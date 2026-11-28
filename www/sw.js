@@ -1,10 +1,13 @@
-const CACHE_NAME = "nybc-cache-v3";
+const CACHE_NAME = "nybc-cache-v4";
 const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icon.svg",
-  "./pastor.jpg"
+  "/",
+  "/index.html",
+  "/manifest.json",
+  "/icon.svg",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/apple-touch-icon.png",
+  "/pastor.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -25,13 +28,18 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.pathname.startsWith("/api/")) {
+  if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
     return;
   }
 
-  // Network-first for HTML navigations so users always get fresh app updates
-  const isHtml = event.request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
-  if (isHtml) {
+  // Network-first for HTML navigations and manifest so mobile devices always receive updates
+  const isFreshAsset =
+    event.request.mode === "navigate" ||
+    url.pathname === "/" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("manifest.json");
+
+  if (isFreshAsset) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
@@ -41,7 +49,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(event.request).then((c) => c || caches.match("/")))
     );
     return;
   }

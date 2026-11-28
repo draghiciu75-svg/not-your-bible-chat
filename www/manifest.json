@@ -1,10 +1,12 @@
 {
+  "id": "/",
   "name": "Not Your Bible Chat — CONSTANTIN DANIEL",
   "short_name": "Bible Chat",
   "description": "Interpretări hazlii, calde și oneste ale textelor biblice și doctrinei creștine — de CONSTANTIN DANIEL (RO / EN / DE).",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#fffaf0",
   "theme_color": "#d94e1f",
@@ -12,22 +14,48 @@
   "categories": ["lifestyle", "entertainment", "books"],
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "shortcuts": [
     {
       "name": "Deschide Chat",
       "short_name": "Chat",
-      "url": "./index.html#chat"
+      "url": "/#chat",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Biblie & Doctrine",
       "short_name": "Doctrine",
-      "url": "./index.html#library"
+      "url": "/#library",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
