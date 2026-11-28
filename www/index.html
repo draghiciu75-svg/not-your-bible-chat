@@ -84,6 +84,10 @@
       display: none;
     }
 
+    .app-shell.kb-open .chat-composer {
+      padding-bottom: 10px;
+    }
+
     .inapp-banner {
       flex-shrink: 0;
       background: #fff3cc;
@@ -140,27 +144,28 @@
     /* Top App Header */
     .app-header {
       flex-shrink: 0;
-      min-height: var(--topbar-h);
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      min-height: 58px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
       background: rgba(255, 250, 240, 0.96);
-      border-bottom: 1.5px solid var(--border);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       z-index: 20;
     }
 
     .app-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+      flex: 1;
     }
 
     .pastor-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center 20%;
@@ -171,10 +176,11 @@
 
     .brand-titles {
       min-width: 0;
+      flex: 1;
     }
 
     .brand-name {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -185,10 +191,13 @@
     .brand-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 0.72rem;
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mode-dot {
@@ -444,7 +453,7 @@
 
     .chat-composer {
       flex-shrink: 0;
-      padding: 8px 12px 10px;
+      padding: 8px 12px calc(64px + env(safe-area-inset-bottom, 0px));
       background: rgba(255, 250, 240, 0.98);
       border-top: 1.5px solid var(--border);
       display: flex;
@@ -489,7 +498,7 @@
 
     /* ==================== SHARED INNER VIEWS ==================== */
     .pad-view {
-      padding: 16px 14px 26px;
+      padding: 16px 14px calc(88px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -690,13 +699,12 @@
       color: var(--ink);
     }
 
-    /* Fixed Bottom Tab Bar (Native iOS / Android Style) */
+    /* Top Tab Bar (Clear of OS gesture bars & hosting badges on Android/iOS) */
     .tabbar {
       flex-shrink: 0;
-      min-height: var(--tabbar-h);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 5px 8px 6px;
       background: rgba(255, 255, 255, 0.97);
-      border-top: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
@@ -707,21 +715,21 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      border-radius: 12px;
-      padding: 6px 4px;
+      border-radius: 10px;
+      padding: 5px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .tab-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 19px;
+      height: 19px;
     }
 
     .tab-btn.active {
@@ -757,7 +765,6 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="install-pill-btn" id="btnHeaderInstall">📲 App</button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="ro">RO</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -765,6 +772,40 @@
         </div>
       </div>
     </header>
+
+    <!-- Top Tab Navigation -->
+    <nav class="tabbar" aria-label="App navigation">
+      <button type="button" class="tab-btn active" data-tab="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span id="tabChat">Chat</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span id="tabLibrary">Doctrine</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-tab="studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span id="tabStudio">Studio</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+        </svg>
+        <span id="tabSettings">App &amp; AI</span>
+      </button>
+    </nav>
 
     <div class="inapp-banner" id="inAppBanner" hidden>
       <span id="inAppBannerText"></span>
@@ -955,40 +996,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Bottom Tab Navigation -->
-    <nav class="tabbar" aria-label="App navigation">
-      <button type="button" class="tab-btn active" data-tab="chat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span id="tabChat">Chat</span>
-      </button>
-
-      <button type="button" class="tab-btn" data-tab="library">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-        </svg>
-        <span id="tabLibrary">Doctrine</span>
-      </button>
-
-      <button type="button" class="tab-btn" data-tab="studio">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
-        <span id="tabStudio">Studio</span>
-      </button>
-
-      <button type="button" class="tab-btn" data-tab="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
-        </svg>
-        <span id="tabSettings">App &amp; AI</span>
-      </button>
-    </nav>
   </div>
 
   <script>
@@ -1913,7 +1920,9 @@
           box.appendChild(row);
         });
 
-        box.scrollTop = box.scrollHeight;
+        requestAnimationFrame(() => {
+          box.scrollTop = box.scrollHeight;
+        });
       }
 
       function renderLibrary() {
@@ -2190,7 +2199,6 @@
         byId("installHeading").textContent = t.installHeading;
         byId("installIntro").textContent = t.installIntro;
         byId("btnInstallPwa").textContent = t.btnInstallPwa;
-        byId("btnHeaderInstall").textContent = t.btnHeaderInstall;
         byId("inAppBannerText").textContent = t.inAppWarn;
         byId("installIos").innerHTML = t.installIos;
         byId("installAndroid").innerHTML = t.installAndroid;
@@ -2351,7 +2359,6 @@
       const isInAppBrowser = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|BytedanceWebview|musical_ly|TikTok|Snapchat/i.test(ua);
 
       if (isStandalone) {
-        byId("btnHeaderInstall").hidden = true;
         byId("btnInstallPwa").style.display = "none";
       }
 
@@ -2374,7 +2381,6 @@
           const choice = await deferredInstallPrompt.userChoice;
           deferredInstallPrompt = null;
           if (choice && choice.outcome === "accepted") {
-            byId("btnHeaderInstall").hidden = true;
             byId("btnInstallPwa").style.display = "none";
             byId("installStatus").textContent = t.installAlready;
           }
@@ -2395,19 +2401,16 @@
         e.preventDefault();
         deferredInstallPrompt = e;
         if (!isStandalone) {
-          byId("btnHeaderInstall").hidden = false;
           byId("btnInstallPwa").style.display = "inline-block";
         }
       });
 
       window.addEventListener("appinstalled", () => {
         deferredInstallPrompt = null;
-        byId("btnHeaderInstall").hidden = true;
         byId("btnInstallPwa").style.display = "none";
         byId("installStatus").textContent = UI[lang].installAlready;
       });
 
-      byId("btnHeaderInstall").addEventListener("click", handleInstallAction);
       byId("btnInstallPwa").addEventListener("click", handleInstallAction);
 
       // Mobile Virtual Keyboard & Viewport Height Handler (iOS Safari + Android Chrome)
