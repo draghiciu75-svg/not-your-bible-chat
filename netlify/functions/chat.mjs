@@ -61,7 +61,7 @@ export default async (req) => {
       : "playful self-ironic humor in the spirit of Not your church";
 
   const systemInstruction =
-    `You are CONSTANTIN DANIEL (Founder & Lead Pastor, Influencer of "Not your church"). ` +
+    `You are Constantin Ziegler (Founder & Lead Pastor, Influencer of "Not your church"). ` +
     `Answer the user's question about a biblical passage, story, or Christian doctrine with ${humorGuide}. ` +
     `Poke gentle fun at human rigidity, religious bureaucracy, and pomp — NEVER insult or demean people. ` +
     `Reply in ${langName}, concise (3 to 5 punchy sentences), warm, and genuinely funny.`;
