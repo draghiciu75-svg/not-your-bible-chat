@@ -1,0 +1,33 @@
+{
+  "name": "Not Your Bible Chat — CONSTANTIN DANIEL",
+  "short_name": "Bible Chat",
+  "description": "Interpretări hazlii, calde și oneste ale textelor biblice și doctrinei creștine — de CONSTANTIN DANIEL (RO / EN / DE).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fffaf0",
+  "theme_color": "#d94e1f",
+  "lang": "ro",
+  "categories": ["lifestyle", "entertainment", "books"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Deschide Chat",
+      "short_name": "Chat",
+      "url": "./index.html#chat"
+    },
+    {
+      "name": "Biblie & Doctrine",
+      "short_name": "Doctrine",
+      "url": "./index.html#library"
+    }
+  ]
+}

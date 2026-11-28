@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d94e1f"/>
+      <stop offset="55%" stop-color="#e87a24"/>
+      <stop offset="100%" stop-color="#f2b705"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- Warm halo -->
+  <ellipse cx="256" cy="112" rx="92" ry="24" fill="none" stroke="#fff7d6" stroke-width="14" opacity="0.95"/>
+  <!-- Chat bubble -->
+  <path d="M120 176 C120 144 146 122 178 122 H334 C366 122 392 144 392 176 V294 C392 326 366 348 334 348 H234 L164 402 V348 H178 C146 348 120 326 120 294 Z" fill="#fffaf0"/>
+  <!-- Open book pages inside bubble -->
+  <path d="M180 202 C208 192 238 196 256 212 C274 196 304 192 332 202 V284 C304 274 274 278 256 292 C238 278 208 274 180 284 Z" fill="none" stroke="#1f1c18" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="256" y1="212" x2="256" y2="292" stroke="#1f1c18" stroke-width="12" stroke-linecap="round"/>
+  <!-- Playful smile under book -->
+  <path d="M222 314 Q256 336 290 314" fill="none" stroke="#d94e1f" stroke-width="12" stroke-linecap="round"/>
+</svg>
