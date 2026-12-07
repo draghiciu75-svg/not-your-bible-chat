@@ -128,10 +128,15 @@ export default async function handler(req, res) {
   });
   contents.push({ role: "user", parts: [{ text: message }] });
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const preferredModels = [
+    process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-2.5-flash-lite"
+  ].filter((v, i, a) => v && a.indexOf(v) === i);
 
-  try {
+  async function callModel(modelId) {
+    const cleanId = String(modelId).replace(/^models\//, "");
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const aiRes = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -140,18 +145,56 @@ export default async function handler(req, res) {
         contents
       })
     });
-    const data = await aiRes.json();
-    if (!aiRes.ok) {
-      return res.status(502).json({ error: data?.error?.message || "Gemini API error" });
-    }
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!reply) return res.status(502).json({ error: "Empty model response." });
+    const data = await aiRes.json().catch(() => ({}));
+    return { ok: aiRes.ok, status: aiRes.status, data, model: cleanId };
+  }
 
-    return res.status(200).json({
-      reply,
-      model,
-      usedFounderKnowledge: Boolean(matchedContext)
-    });
+  try {
+    let lastError = "Gemini API error";
+    for (const candidate of preferredModels) {
+      const attempt = await callModel(candidate);
+      if (attempt.ok) {
+        const reply = attempt.data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (reply) {
+          return res.status(200).json({
+            reply,
+            model: attempt.model,
+            usedFounderKnowledge: Boolean(matchedContext)
+          });
+        }
+      }
+      lastError = attempt.data?.error?.message || lastError;
+    }
+
+    // Dynamic discovery fallback if all preset model IDs changed
+    const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (listRes.ok) {
+      const listData = await listRes.json().catch(() => ({}));
+      const models = Array.isArray(listData.models) ? listData.models : [];
+      const found = models.find(
+        (m) =>
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes("generateContent") &&
+          /flash/i.test(m.name || "") &&
+          !/image|audio|tts|embed|thinking/i.test(m.name || "")
+      );
+      if (found?.name) {
+        const attempt = await callModel(found.name);
+        if (attempt.ok) {
+          const reply = attempt.data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (reply) {
+            return res.status(200).json({
+              reply,
+              model: attempt.model,
+              usedFounderKnowledge: Boolean(matchedContext)
+            });
+          }
+        }
+        lastError = attempt.data?.error?.message || lastError;
+      }
+    }
+
+    return res.status(502).json({ error: lastError });
   } catch (err) {
     return res.status(500).json({ error: String(err) });
   }
