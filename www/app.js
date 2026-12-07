@@ -8,6 +8,8 @@
   const BUILTIN_QAS = window.NYBC_BUILTIN_QAS;
   const TRIVIA = window.NYBC_TRIVIA;
   const BUILTIN_TOPICS = window.NYBC_BUILTIN_TOPICS;
+  const MOODS = window.NYBC_MOODS || [];
+  const VERSES = window.NYBC_VERSES || [];
 
   const FREE_DAILY_AI_LIMIT = 5;
 
@@ -115,8 +117,12 @@
 
   let dailyIdx = 0;
   let activeLensIdx = 0;
+  let activeMoodId = "";
   let libFilter = "all";
   let speakingNow = false;
+  let darkMode = store.get("nybc_dark", false);
+  let breathTimer = null;
+  let breathLeft = 60;
   let deferredInstallPrompt = null;
 
   /* ==================== DAILY RHYTHM & PROGRESS ==================== */
@@ -376,6 +382,240 @@
     byId("btnAdminLogout").style.display = adminUnlocked ? "inline-flex" : "none";
     byId("btnAdminLogin").textContent = t.adminBtnUnlock;
     byId("btnAdminLogout").textContent = t.adminBtnLogout;
+  }
+
+  /* ==================== VIRAL 1080x1350 STORY CARD PNG GENERATOR ==================== */
+  function wrapCanvasText(ctx, text, maxW) {
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const next = cur ? cur + " " + w : w;
+      if (ctx.measureText(next).width > maxW && cur) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function downloadStoryCardPng(refText, headline, quoteText, bodyText) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext("2d");
+
+    // Deep forest gradient background
+    const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, "#101d18");
+    g.addColorStop(0.6, "#1b332a");
+    g.addColorStop(1, "#12221c");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Subtle gold frame
+    ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(52, 52, 976, 1246);
+
+    // Top brand eyebrow
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "700 26px monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("NOT YOUR BIBLE CHAT · " + String(refText || "").toUpperCase().slice(0, 38), 100, 145);
+
+    // Headline
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 54px Georgia, serif";
+    let y = 245;
+    wrapCanvasText(ctx, headline, 880).slice(0, 4).forEach((l) => {
+      ctx.fillText(l, 100, y);
+      y += 68;
+    });
+
+    // Quote
+    if (quoteText) {
+      y += 22;
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "italic 36px Georgia, serif";
+      wrapCanvasText(ctx, quoteText, 860).slice(0, 4).forEach((l) => {
+        ctx.fillText(l, 118, y);
+        y += 50;
+      });
+    }
+
+    // Body commentary
+    y += 30;
+    ctx.fillStyle = "rgba(246, 242, 234, 0.9)";
+    ctx.font = "400 33px sans-serif";
+    wrapCanvasText(ctx, bodyText, 880).slice(0, 8).forEach((l) => {
+      ctx.fillText(l, 100, y);
+      y += 48;
+    });
+
+    // Footer signature
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.beginPath();
+    ctx.moveTo(100, 1140);
+    ctx.lineTo(980, 1140);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 30px Georgia, serif";
+    ctx.fillText("Constantin Daniel Ziegler", 100, 1196);
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "600 23px monospace";
+    ctx.fillText("20+ YRS COUNSELING · 5 LEI / 1 € / 1 $", 100, 1236);
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    ctx.font = "500 22px monospace";
+    ctx.fillText("draghiciu75-svg.github.io/not-your-bible-chat", 100, 1272);
+
+    const link = document.createElement("a");
+    link.download = "not-your-bible-chat-story.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  /* ==================== MOOD CHECK-IN, BREATH RITUAL & VERSE FINDER ==================== */
+  function renderMoods() {
+    const pillsEl = byId("moodPills");
+    const resEl = byId("moodResult");
+    if (!pillsEl) return;
+    pillsEl.innerHTML = "";
+
+    MOODS.forEach((m) => {
+      const loc = m[lang] || m.ro;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mood-pill" + (activeMoodId === m.id ? " active" : "");
+      b.textContent = `${m.emoji} ${loc.label}`;
+      b.addEventListener("click", () => {
+        activeMoodId = m.id;
+        renderMoods();
+      });
+      pillsEl.appendChild(b);
+    });
+
+    const chosen = MOODS.find((m) => m.id === activeMoodId);
+    if (!chosen) {
+      resEl.style.display = "none";
+      return;
+    }
+    const loc = chosen[lang] || chosen.ro;
+    resEl.style.display = "block";
+    resEl.innerHTML = `
+      <span class="eyebrow">${chosen.emoji} ${esc(loc.ref)}</span>
+      <p style="font-family:var(--font-serif);font-style:italic;font-size:1.05rem;margin:10px 0 8px;">${esc(loc.verse)}</p>
+      <p style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:12px;">${esc(loc.note)}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold btn-sm" id="btnMoodChat">${esc(UI[lang].discussBtn)}</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnMoodPng">${esc(UI[lang].cardPngBtn)}</button>
+      </div>
+    `;
+    resEl.querySelector("#btnMoodChat").addEventListener("click", () => {
+      switchTab("chat");
+      sendQuestion(loc.prompt);
+    });
+    resEl.querySelector("#btnMoodPng").addEventListener("click", () => {
+      downloadStoryCardPng(loc.ref, loc.label, loc.verse, loc.note);
+    });
+  }
+
+  function renderVerses() {
+    const listEl = byId("versesList");
+    if (!listEl) return;
+    const q = normalize((byId("verseSearch")?.value || "").trim());
+    listEl.innerHTML = "";
+
+    VERSES.forEach((v) => {
+      const loc = v[lang] || v.ro;
+      if (q && !normalize(`${loc.cat} ${loc.ref} ${loc.text} ${loc.note}`).includes(q)) return;
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="eyebrow">${esc(loc.cat)}</span>
+          <strong style="font-family:var(--font-mono);font-size:0.75rem;color:var(--sage);">${esc(loc.ref)}</strong>
+        </div>
+        <p style="font-family:var(--font-serif);font-style:italic;font-size:1.04rem;margin-bottom:8px;">${esc(loc.text)}</p>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:12px;">${esc(loc.note)}</p>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm btn-v-chat">${esc(UI[lang].discussBtn)}</button>
+          <button type="button" class="btn btn-outline btn-sm btn-v-audio">🔊</button>
+          <button type="button" class="btn btn-outline btn-sm btn-v-png">📸 PNG</button>
+        </div>
+      `;
+      card.querySelector(".btn-v-chat").addEventListener("click", () => {
+        switchTab("chat");
+        sendQuestion(`${loc.ref}: ${loc.text}`);
+      });
+      card.querySelector(".btn-v-audio").addEventListener("click", () => speakText(`${loc.ref}. ${loc.text} ${loc.note}`));
+      card.querySelector(".btn-v-png").addEventListener("click", () => downloadStoryCardPng(loc.ref, loc.cat, loc.text, loc.note));
+      listEl.appendChild(card);
+    });
+  }
+
+  function applyTheme(isDark) {
+    darkMode = Boolean(isDark);
+    store.set("nybc_dark", darkMode);
+    document.documentElement.classList.toggle("dark", darkMode);
+    const t = UI[lang];
+    if (byId("btnThemeToggle")) byId("btnThemeToggle").textContent = darkMode ? t.lightModeBtn : t.darkModeBtn;
+    if (byId("btnMobTheme")) byId("btnMobTheme").textContent = darkMode ? "☀️" : "🌙";
+  }
+
+  function stopBreath() {
+    if (breathTimer) {
+      clearInterval(breathTimer);
+      breathTimer = null;
+    }
+    breathLeft = 60;
+    const orb = byId("breathOrb");
+    if (orb) {
+      orb.classList.remove("inhale", "hold", "exhale");
+      orb.textContent = "60s";
+    }
+    if (byId("breathCue")) byId("breathCue").textContent = "";
+    if (byId("btnBreathToggle")) byId("btnBreathToggle").textContent = UI[lang].breathStart;
+  }
+
+  function toggleBreath() {
+    if (breathTimer) {
+      stopBreath();
+      return;
+    }
+    breathLeft = 60;
+    const orb = byId("breathOrb");
+    const cue = byId("breathCue");
+    byId("btnBreathToggle").textContent = UI[lang].breathStop;
+
+    const tick = () => {
+      const elapsed = 60 - breathLeft;
+      const phase = elapsed % 14;
+      orb.classList.remove("inhale", "hold", "exhale");
+      if (phase < 4) {
+        orb.classList.add("inhale");
+        cue.textContent = UI[lang].breathInhale;
+      } else if (phase < 8) {
+        orb.classList.add("hold");
+        cue.textContent = UI[lang].breathHold;
+      } else {
+        orb.classList.add("exhale");
+        cue.textContent = UI[lang].breathExhale;
+      }
+      orb.textContent = `${breathLeft}s`;
+      if (breathLeft <= 0) {
+        stopBreath();
+        cue.textContent = "✓ 60s";
+        return;
+      }
+      breathLeft -= 1;
+    };
+    tick();
+    breathTimer = setInterval(tick, 1000);
   }
 
   /* ==================== RENDERERS: TODAY ==================== */
@@ -1314,7 +1554,20 @@
       ["btnSaveQa", t.btnSaveQa],
       ["btnSavePlan", t.btnSavePlan],
       ["btnSaveConfig", t.btnSaveConfig],
-      ["btnExportJson", t.btnExportJson]
+      ["btnExportJson", t.btnExportJson],
+      ["moodHeading", t.moodHeading],
+      ["moodSub", t.moodSub],
+      ["breathTitle", t.breathTitle],
+      ["breathSub", t.breathSub],
+      ["btnDailyPng", t.cardPngBtn],
+      ["subtabVerses", t.subtabVerses],
+      ["versesTitle", t.versesTitle],
+      ["versesSub", t.versesSub],
+      ["switchTitle", t.switchTitle],
+      ["switchSaveText", t.switchSaveText],
+      ["humanBannerTitle", t.humanBannerTitle],
+      ["humanBannerDesc", t.humanBannerDesc],
+      ["humanBannerBtn", t.humanBannerBtn]
     ];
 
     pairs.forEach(([id, val]) => {
@@ -1346,17 +1599,21 @@
   function renderAll() {
     renderTodayProgress();
     renderDailyCard();
+    renderMoods();
     renderLenses();
     renderStudyPlans();
     renderStarterChips();
     renderChat();
     renderLibrary();
+    renderVerses();
     renderQAs();
     renderTrivia();
     renderJournal();
     renderAdminLists();
     updateAdminUI();
     updateSupporterUI();
+    applyTheme(darkMode);
+    if (!breathTimer && byId("btnBreathToggle")) byId("btnBreathToggle").textContent = UI[lang].breathStart;
   }
 
   /* ==================== EVENT BINDINGS ==================== */
@@ -1411,6 +1668,18 @@
       setTimeout(() => (byId("btnShareDaily").textContent = UI[lang].shareBtn), 1400);
     } catch (_) {}
   });
+  byId("btnDailyPng").addEventListener("click", () => {
+    const items = getDailyItems();
+    const item = items[dailyIdx % items.length];
+    if (!item) return;
+    downloadStoryCardPng(item.ref, item.title, item.verse, item.body);
+    byId("dailyPngStatus").textContent = UI[lang].cardPngSaved;
+    setTimeout(() => (byId("dailyPngStatus").textContent = ""), 3000);
+  });
+  byId("btnBreathToggle").addEventListener("click", toggleBreath);
+  byId("btnThemeToggle").addEventListener("click", () => applyTheme(!darkMode));
+  byId("btnMobTheme").addEventListener("click", () => applyTheme(!darkMode));
+  if (byId("verseSearch")) byId("verseSearch").addEventListener("input", renderVerses);
   byId("btnCloseModal").addEventListener("click", () => byId("planModal").classList.remove("open"));
   byId("planModal").addEventListener("click", (e) => {
     if (e.target === byId("planModal")) byId("planModal").classList.remove("open");
@@ -1434,8 +1703,9 @@
   // Explore subtabs & filters
   function activateExploreSubtab(name) {
     document.querySelectorAll("#exploreSubtabs .subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.sub === name));
-    ["lessons", "qa", "trivia", "journal"].forEach((s) => {
-      byId(`exp-${s}`).style.display = s === name ? "flex" : "none";
+    ["lessons", "verses", "qa", "trivia", "journal"].forEach((s) => {
+      const el = byId(`exp-${s}`);
+      if (el) el.style.display = s === name ? "flex" : "none";
     });
   }
   document.querySelectorAll("#exploreSubtabs .subtab-btn").forEach((b) => {

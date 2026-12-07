@@ -131,7 +131,28 @@ window.NYBC_UI = {
     btnSaveQa: "Publică Întrebarea",
     btnSavePlan: "Publică Planul de Studiu",
     btnSaveConfig: "Salvează Configurația în Cloud",
-    btnExportJson: "Exportă JSON"
+    btnExportJson: "Exportă JSON",
+    moodHeading: "Cum îți simți inima astăzi?",
+    moodSub: "Alege starea ta și primești instant un verset contextual, un gând din 20 de ani de counseling și un start de discuție.",
+    breathTitle: "60 secunde de liniște",
+    breathSub: "Respiră adânc înainte să răspunzi lumii. Fără grabă, fără vinovăție.",
+    breathStart: "▶ Începe respirația (60s)",
+    breathStop: "⏹ Oprește",
+    breathInhale: "Inspiră încet (4s)...",
+    breathHold: "Menține blând (4s)...",
+    breathExhale: "Expiră toate grijile (6s)...",
+    cardPngBtn: "📸 Card Story PNG",
+    cardPngSaved: "Card PNG descărcat — gata pentru Instagram / WhatsApp / TikTok!",
+    subtabVerses: "Versete pe Stări",
+    versesTitle: "Găsește un verset pentru exact ce trăiești acum",
+    versesSub: "Fiecare verset include contextul real și un gând scurt de la Constantin Ziegler.",
+    switchTitle: "De ce trec oamenii de la aplicații de 13 $/lună la Not Your Bible Chat",
+    switchSaveText: "Economisești peste 90% pe an — și banii tăi nu merg la marketing agresiv, ci la grija reală pentru oameni.",
+    darkModeBtn: "🌙 Mod Noapte",
+    lightModeBtn: "☀️ Mod Zi",
+    humanBannerTitle: "Ai nevoie să vorbești cu un om real, nu doar cu un AI?",
+    humanBannerDesc: "Intră într-un cerc mic pe Zoom sau cere o discuție 1-la-1 cu Constantin Ziegler (20+ ani counseling).",
+    humanBannerBtn: "Conectează-te pe Not Your Church ↗"
   },
   en: {
     brandSub: "Constantin Ziegler · 20+ Yrs Counseling",
@@ -262,7 +283,28 @@ window.NYBC_UI = {
     btnSaveQa: "Publish Q&A",
     btnSavePlan: "Publish Study Plan",
     btnSaveConfig: "Save Configuration to Cloud",
-    btnExportJson: "Export JSON"
+    btnExportJson: "Export JSON",
+    moodHeading: "How is your heart feeling today?",
+    moodSub: "Tap your mood for an instant contextual verse, a 20-year counselor's note, and a 1-tap chat starter.",
+    breathTitle: "60-Second Calm Grounding",
+    breathSub: "Take one unhurried minute before answering the world. Zero guilt, zero noise.",
+    breathStart: "▶ Start 60s Breathing",
+    breathStop: "⏹ Stop",
+    breathInhale: "Inhale slowly (4s)...",
+    breathHold: "Hold gently (4s)...",
+    breathExhale: "Exhale tension (6s)...",
+    cardPngBtn: "📸 Story Card PNG",
+    cardPngSaved: "Story Card PNG saved — ready for Instagram, TikTok, or WhatsApp!",
+    subtabVerses: "Verse Finder",
+    versesTitle: "Find a verse for exactly what you're carrying today",
+    versesSub: "Every verse comes with honest historical context and a warm note from Constantin Ziegler.",
+    switchTitle: "Why subscribers switch from $12.99/mo Bible apps to Not Your Bible Chat",
+    switchSaveText: "Save over 90% per year (~$118/yr saved) — built out of passion & 20 years of counseling, never paywall pressure.",
+    darkModeBtn: "🌙 Night Mode",
+    lightModeBtn: "☀️ Day Mode",
+    humanBannerTitle: "Need to talk to a real human — not just an AI?",
+    humanBannerDesc: "Join a small judgment-free Zoom circle or book a 1-on-1 talk with Constantin Ziegler (20+ yrs counseling).",
+    humanBannerBtn: "Connect on Not Your Church ↗"
   },
   de: {
     brandSub: "Constantin Ziegler · 20+ Jahre Beratung",
@@ -393,7 +435,28 @@ window.NYBC_UI = {
     btnSaveQa: "Frage veröffentlichen",
     btnSavePlan: "Studienplan veröffentlichen",
     btnSaveConfig: "Konfiguration in Cloud speichern",
-    btnExportJson: "JSON exportieren"
+    btnExportJson: "JSON exportieren",
+    moodHeading: "Wie fühlt sich dein Herz heute an?",
+    moodSub: "Wähle deine Stimmung für einen passenden Vers, einen Impuls aus 20 Jahren Beratung und einen Chat-Start.",
+    breathTitle: "60 Sekunden innere Ruhe",
+    breathSub: "Eine ruhige Minute, bevor der Alltag weiterläuft. Ohne Druck, ohne Schuld.",
+    breathStart: "▶ 60s Atemübung starten",
+    breathStop: "⏹ Stopp",
+    breathInhale: "Langsam einatmen (4s)...",
+    breathHold: "Sanft halten (4s)...",
+    breathExhale: "Anspannung ausatmen (6s)...",
+    cardPngBtn: "📸 Story-Karte PNG",
+    cardPngSaved: "Story-Karte als PNG gespeichert — bereit für Instagram & WhatsApp!",
+    subtabVerses: "Vers-Finder",
+    versesTitle: "Finde einen Vers für genau das, was du heute trägst",
+    versesSub: "Jeder Vers mit ehrlichem historischem Kontext und einem warmen Impuls von Constantin Ziegler.",
+    switchTitle: "Warum Menschen von 13 €/Monat Bibel-Apps zu Not Your Bible Chat wechseln",
+    switchSaveText: "Spare über 90 % pro Jahr — aus Leidenschaft und 20 Jahren Beratung gebaut, ohne Abo-Fallen.",
+    darkModeBtn: "🌙 Nachtmodus",
+    lightModeBtn: "☀️ Tagmodus",
+    humanBannerTitle: "Brauchst du ein Gespräch mit einem echten Menschen — nicht nur KI?",
+    humanBannerDesc: "Komm in eine kleine Zoom-Runde oder sprich 1-zu-1 mit Constantin Ziegler (20+ Jahre Beratung).",
+    humanBannerBtn: "Auf Not Your Church vernetzen ↗"
   }
 };
 
@@ -840,5 +903,79 @@ window.NYBC_BUILTIN_TOPICS = [
     ro: { title: "Postul (fără să devii ursuz)", ref: "Doctrină creștină", joke: "Dacă ții post de carne și brânză, dar mănânci nervii colegilor de birou pe pâine — ceva s-a pierdut la traducere! Chiar și în Biblie scrie să nu umbli cu fața tristă ca să vadă toată lumea cât suferi eroic pentru o salată.", moral: "Un post adevărat te face mai liniștit și mai bun cu ceilalți, nu mai irascibil." },
     en: { title: "Fasting (Without Getting Hangry)", ref: "Christian Doctrine", joke: "If you give up chocolate for Lent but snap at everyone in traffic, something got lost in translation! Even the Gospels basically say: don't walk around looking dramatically tragic so everyone notices your heroic salad.", moral: "Real discipline should make you gentler, not grumpier." },
     de: { title: "Das Fasten (ohne schlechte Laune)", ref: "Christliche Lehre", joke: "Wer auf Schokolade verzichtet, dafür aber alle Mitmenschen anknurrt, hat das Kleingedruckte übersehen! Schon im Evangelium heißt es sinngemäß: Lauf nicht mit leidendem Gesicht herum, damit alle deinen heldenhaften Salat bewundern.", moral: "Verzicht ergibt nur Sinn, wenn er uns ruhiger und freundlicher macht." }
+  }
+];
+
+/* Emotional Check-In Presets (Personalizes Today in 1 tap — beats TheBibleChat onboarding!) */
+window.NYBC_MOODS = [
+  {
+    id: "anxious", emoji: "😮‍💨",
+    ro: { label: "Anxios / Epuizat", ref: "Matei 11:28", verse: "„Veniți la Mine toți cei trudiți și împovărați, și Eu vă voi da odihnă.”", note: "Nu trebuie să rezolvi toată viața azi. După 20 de ani de counseling îți spun sigur: odihna fără vinovăție vindecă mai mult decât încă 3 ore de panică.", prompt: "Sunt epuizat și anxios azi — dă-mi un gând calm și practic fără predici." },
+    en: { label: "Anxious / Burned Out", ref: "Matthew 11:28", verse: "“Come to me, all you who are weary and burdened, and I will give you rest.”", note: "You do not have to fix your entire life before dinner. After 20 years of counseling, rest without guilt heals faster than three more hours of overthinking.", prompt: "I feel anxious and burned out today — help me ground myself without a sermon." },
+    de: { label: "Erschöpft / Ängstlich", ref: "Matthäus 11,28", verse: "„Kommt her zu mir, alle, die ihr mühselig und beladen seid; ich will euch erquicken.“", note: "Du musst heute nicht dein ganzes Leben lösen. Aus 20 Jahren Beratung: Ruhe ohne Schuldgefühl heilt mehr als noch mehr Grübeln.", prompt: "Ich bin heute erschöpft und unruhig — gib mir einen ruhigen Impuls ohne Predigt." }
+  },
+  {
+    id: "hurt", emoji: "🩹",
+    ro: { label: "Rănit de biserică", ref: "Psalmul 34:18", verse: "„Domnul este aproape de cei cu inima zdrobită.”", note: "Când o instituție te-a judecat sau controlat, rana e reală — dar conștiința ta sănătoasă nu e greșită. Nu ești obligat să te întorci în rigiditate ca să ai pace.", prompt: "Am fost rănit de oameni din biserică și mi-e greu să mai am încredere." },
+    en: { label: "Church-Hurt", ref: "Psalm 34:18", verse: "“The Lord is close to the brokenhearted.”", note: "When an institution controlled or shamed you, the wound is real — and walking away from manipulation often means your conscience is healthy.", prompt: "I experienced church hurt and find it hard to trust spiritual spaces again." },
+    de: { label: "Kirchenverletzt", ref: "Psalm 34,19", verse: "„Der Herr ist nahe denen, die zerbrochenen Herzens sind.“", note: "Wenn eine Institution dich beschämt oder kontrolliert hat, ist die Wunde echt — Abstand von Starrheit zeigt oft ein gesundes Gewissen.", prompt: "Ich wurde in der Kirche verletzt und tue mich schwer mit neuem Vertrauen." }
+  },
+  {
+    id: "doubt", emoji: "🤔",
+    ro: { label: "Cu îndoieli", ref: "Marcu 9:24", verse: "„Cred, Doamne! Ajută necredinței mele!”", note: "Chiar în Evanghelie cineva recunoaște pe față că are și credință, și îndoială în aceeași propoziție — și e primit cu blândețe, nu cu examen de dogmă.", prompt: "Am multe îndoieli despre Biblie — pot fi sincer cu ele aici?" },
+    en: { label: "Doubting / Skeptical", ref: "Mark 9:24", verse: "“I do believe; help me overcome my unbelief!”", note: "Right inside the Gospel someone admits faith and doubt in the exact same sentence — and receives warmth instead of a doctrinal interrogation.", prompt: "I have honest doubts about the Bible — can we unpack them openly?" },
+    de: { label: "Zweifelnd / Skeptisch", ref: "Markus 9,24", verse: "„Ich glaube; hilf meinem Unglauben!“", note: "Mitten im Evangelium stehen Glaube und Zweifel im selben Satz — und werden mit Wärme statt mit einer Dogmen-Prüfung beantwortet.", prompt: "Ich habe ehrliche Zweifel an der Bibel — lass uns offen darüber reden." }
+  },
+  {
+    id: "lonely", emoji: "🌧️",
+    ro: { label: "Singur", ref: "Eclesiastul 4:9–10", verse: "„Mai bine doi decât unul... dacă cade unul, celălalt îl ridică.”", note: "Singurătatea doare mai ales când ai plecat dintr-o comunitate rigidă. Nu trebuie să treci prin asta singur — ai mereu și opțiunea cercurilor umane reale pe Zoom.", prompt: "Mă simt destul de singur în perioada asta — cum îmi găsesc liniștea și oameni reali?" },
+    en: { label: "Lonely", ref: "Ecclesiastes 4:9–10", verse: "“Two are better than one... if either of them falls down, one can help the other up.”", note: "Loneliness hits hard after leaving a congregation. You don't have to carry it alone — real, zero-pressure Zoom human circles are open whenever you're ready.", prompt: "I've been feeling lonely lately — how do I find grounding and real people?" },
+    de: { label: "Einsam", ref: "Prediger 4,9–10", verse: "„So ist’s ja besser zu zweien als allein... fällt einer, hilft ihm der andere auf.“", note: "Einsamkeit schmerzt besonders nach dem Abschied aus einer Gemeinde. Du musst da nicht allein durch — offene Zoom-Runden stehen dir jederzeit offen.", prompt: "Ich fühle mich gerade einsam — wie finde ich Ruhe und echte Gemeinschaft?" }
+  },
+  {
+    id: "grateful", emoji: "☀️",
+    ro: { label: "Recunoscător", ref: "1 Tesaloniceni 5:16–18", verse: "„Bucurați-vă întotdeauna... mulțumiți pentru lucrurile bune.”", note: "Să observi un lucru simplu bun — o cafea caldă, un prieten sincer, o zi fără dramă — e cea mai sănătoasă formă de spiritualitate.", prompt: "Am o zi bună azi — dă-mi o reflecție caldă și cu umor de dus mai departe." },
+    en: { label: "Grateful", ref: "1 Thessalonians 5:16–18", verse: "“Rejoice always... give thanks in everyday moments.”", note: "Noticing one ordinary good thing — warm coffee, an honest friend, a drama-free afternoon — is the healthiest spirituality on earth.", prompt: "I'm feeling grateful today — give me a warm, witty reflection to carry forward." },
+    de: { label: "Dankbar", ref: "1. Thessalonicher 5,16–18", verse: "„Seid allezeit fröhlich... seid dankbar in den kleinen Momenten.“", note: "Ein einziges gutes Detail zu bemerken — guter Kaffee, ein ehrlicher Mensch — ist die gesündeste Spiritualität überhaupt.", prompt: "Ich bin heute dankbar — gib mir einen warmen, heiteren Impuls für den Tag." }
+  }
+];
+
+/* Curated Verse Finder by Emotion & Life Topic (Beats TheBibleChat's Verse Finder + Context!) */
+window.NYBC_VERSES = [
+  {
+    id: "v-peace", tag: "peace",
+    ro: { cat: "Pace & Anxietate", ref: "Filipeni 4:6–7", text: "„Nu vă îngrijorați de nimic... și pacea care întrece orice pricepere vă va păzi inimile.”", note: "Context real: Pavel scria asta dintr-o situație extrem de grea, nu dintr-un resort de lux. Pacea nu înseamnă absența problemelor, ci să nu le lași să-ți fure respirația." },
+    en: { cat: "Peace & Anxiety", ref: "Philippians 4:6–7", text: "“Do not be anxious about anything... and the peace that transcends understanding will guard your hearts.”", note: "Historical context: Paul wrote this under house arrest, not from a spa retreat. Peace isn't pretending life is easy — it's refusing to let panic run your soul." },
+    de: { cat: "Frieden & Angst", ref: "Philipper 4,6–7", text: "„Sorgt euch um nichts... und der Friede Gottes bewahre eure Herzen.“", note: "Kontext: Paulus schrieb das in Gefangenschaft, nicht im Wellness-Hotel. Frieden heißt nicht, Probleme zu leugnen — sondern der Panik das Steuer zu entziehen." }
+  },
+  {
+    id: "v-grace", tag: "grace",
+    ro: { cat: "Har & Vinovăție", ref: "Romani 8:1", text: "„Nu este acum nicio condamnare...”", note: "Dacă o voce religioasă îți induce constant rușine și teamă, nu vorbește în spiritul acestui verset. Harul eliberează, nu strânge cu ușa." },
+    en: { cat: "Grace & Guilt", ref: "Romans 8:1", text: "“Therefore, there is now no condemnation...”", note: "If a religious voice constantly feeds you shame and fear, it is contradicting this exact line. Real grace sets you free." },
+    de: { cat: "Gnade & Schuld", ref: "Römer 8,1", text: "„So gibt es nun keine Verdammnis mehr...”", note: "Wenn eine religiöse Stimme dir ständig Scham einredet, widerspricht sie genau diesem Vers. Echte Gnade macht frei." }
+  },
+  {
+    id: "v-kindness", tag: "relationships",
+    ro: { cat: "Relații & Demnitate", ref: "Mica 6:8", text: "„Să faci dreptate, să iubești mila și să umbli smerit.”", note: "Un rezumat antic de un singur rând care bate 800 de pagini de regulament bisericesc: fii corect, fii bun, nu te da mare." },
+    en: { cat: "Relationships & Integrity", ref: "Micah 6:8", text: "“Act justly, love mercy, and walk humbly.”", note: "A one-line ancient summary that beats an 800-page rulebook: be fair, be kind, stay humble." },
+    de: { cat: "Beziehungen & Würde", ref: "Micha 6,8", text: "„Gerechtigkeit üben, Güte lieben und demütig wandeln.“", note: "Ein einziger antiker Satz, der jedes 800-Seiten-Regelwerk schlägt: sei fair, sei gütig, bleib bescheiden." }
+  },
+  {
+    id: "v-work", tag: "burnout",
+    ro: { cat: "Muncă & Odihnă", ref: "Psalmul 127:2", text: "„Degeaba vă sculați de dimineață și vă culcați târziu... căci El dă somn celor iubiți.”", note: "Antidot biblic contra hustle culture: chiar și acum 3.000 de ani oamenii uitau că epuizarea nu e virtute." },
+    en: { cat: "Work & Burnout", ref: "Psalm 127:2", text: "“In vain you rise early and stay up late, toiling for food to eat — for he grants sleep to those he loves.”", note: "An ancient antidote to hustle culture: even 3,000 years ago people needed reminding that exhaustion is not a moral achievement." },
+    de: { cat: "Arbeit & Burnout", ref: "Psalm 127,2", text: "„Es ist umsonst, dass ihr früh aufsteht und hernach lange sitzt... denn seinen Freunden gibt er’s im Schlaf.“", note: "Ein 3.000 Jahre altes Gegenmittel gegen Leistungsdruck: Erschöpfung ist keine Tugend." }
+  },
+  {
+    id: "v-doubt", tag: "doubt",
+    ro: { cat: "Îndoială & Onestitate", ref: "Iov 7:11", text: "„De aceea nu-mi voi ține gura, ci voi vorbi în neliniștea duhului meu.”", note: "Cartea lui Iov demonstrează că Biblia nu cere zâmbete false — ai voie să vorbești sincer când te doare sau nu înțelegi." },
+    en: { cat: "Doubt & Honesty", ref: "Job 7:11", text: "“Therefore I will not keep silent; I will speak out in the anguish of my spirit.”", note: "The Book of Job proves Scripture never demands fake smiles — honest protest is built right into the text." },
+    de: { cat: "Zweifel & Ehrlichkeit", ref: "Hiob 7,11", text: "„Darum will auch ich meinem Munde nicht wehren; ich will reden in der Angst meines Herzens.“", note: "Das Buch Hiob beweist: Die Bibel verlangt kein aufgesetztes Lächeln — ehrliche Klage gehört dazu." }
+  },
+  {
+    id: "v-healing", tag: "healing",
+    ro: { cat: "Vindecare & Speranță", ref: "Isaia 42:3", text: "„Trestia frântă n-o va zdrobi și mucul care mai arde încă nu-l va stinge.”", note: "Imaginea perfectă a grijii umane adevărate: când ești obosit sau fragil, nu ai nevoie de reproșuri, ci de blândețe care protejează flacăra." },
+    en: { cat: "Healing & Hope", ref: "Isaiah 42:3", text: "“A bruised reed he will not break, and a smoldering wick he will not snuff out.”", note: "The truest picture of real human care: when you feel fragile, you never need lectures — you need gentleness that protects the spark." },
+    de: { cat: "Heilung & Hoffnung", ref: "Jesaja 42,3", text: "„Das geknickte Rohr wird er nicht zerbrechen, und den glimmenden Docht wird er nicht auslöschen.“", note: "Das schönste Bild echter Fürsorge: Wenn du erschöpft bist, brauchst du keine Belehrung, sondern Behutsamkeit." }
   }
 ];

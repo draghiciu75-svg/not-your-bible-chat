@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261207-gh" />
+  <link rel="stylesheet" href="./styles.css?v=20261207-v3" />
 </head>
 <body>
   <div class="app-layout" id="appLayout">
@@ -73,14 +73,15 @@
           <button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-jump="supporter" id="sideMiniBtn">Vezi abonamentul →</button>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn active" data-lang="ro">RO</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
             <button type="button" class="lang-btn" data-lang="de">DE</button>
           </div>
-          <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;font-weight:700;color:var(--muted);text-decoration:none;">Not Your Church ↗</a>
+          <button type="button" class="btn btn-outline btn-sm" id="btnThemeToggle" style="padding:5px 10px;font-size:0.74rem;">🌙 Mod Noapte</button>
         </div>
+        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;font-weight:700;color:var(--muted);text-decoration:none;text-align:center;">Not Your Church · Cercuri Zoom ↗</a>
       </div>
     </aside>
 
@@ -95,10 +96,13 @@
             <div class="brand-sub" id="mobBrandSub" style="font-size:0.68rem;">20+ ani Counseling · 5 lei / 1€ / 1$</div>
           </div>
         </div>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="ro">RO</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnMobTheme" aria-label="Toggle night mode" style="padding:5px 8px;font-size:0.78rem;">🌙</button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="de">DE</button>
+          </div>
         </div>
       </header>
 
@@ -161,10 +165,33 @@
             <p class="verse-body" id="dailyVerseBody"></p>
             <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
               <button type="button" class="btn btn-gold btn-sm" id="btnDailyDiscuss">Discută în Chat →</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDailyPng" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">📸 Card Story PNG</button>
               <button type="button" class="btn btn-outline btn-sm" id="btnMarkDailyRead" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Marchează citit ✓</button>
               <button type="button" class="btn btn-outline btn-sm" id="btnShareDaily" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Distribuie</button>
             </div>
+            <div class="status-note" id="dailyPngStatus" style="color:var(--gold);margin-top:8px;"></div>
           </article>
+
+          <!-- Emotional Heart Check-In (1-Tap Personalization) -->
+          <div class="card card-cream">
+            <h2 id="moodHeading" style="font-size:1.35rem;margin-bottom:4px;">Cum îți simți inima astăzi?</h2>
+            <p id="moodSub" style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;"></p>
+            <div class="mood-pills" id="moodPills"></div>
+            <div class="mood-result" id="moodResult" style="display:none;"></div>
+          </div>
+
+          <!-- 60-Second Calm Grounding Breath Ritual -->
+          <div class="breath-box">
+            <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:240px;">
+              <div class="breath-orb" id="breathOrb">60s</div>
+              <div>
+                <h3 id="breathTitle" style="font-size:1.15rem;margin-bottom:3px;">60 secunde de liniște</h3>
+                <p id="breathSub" style="font-size:0.86rem;color:var(--muted);"></p>
+                <div id="breathCue" style="font-size:0.86rem;font-weight:800;color:var(--sage);margin-top:5px;"></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" id="btnBreathToggle">▶ Începe respirația (60s)</button>
+          </div>
 
           <!-- Interactive Topic Lenses (TheBibleChat Signature UX) -->
           <div style="display:flex;flex-direction:column;gap:12px;">
@@ -183,6 +210,15 @@
               <p id="plansSub" style="color:var(--muted);font-size:0.9rem;"></p>
             </div>
             <div class="grid-2" id="studyPlansGrid"></div>
+          </div>
+
+          <!-- Real Human Care Bridge (Unbeatable vs Solo AI Apps) -->
+          <div class="human-bridge">
+            <div>
+              <h3 id="humanBannerTitle">Ai nevoie să vorbești cu un om real, nu doar cu un AI?</h3>
+              <p id="humanBannerDesc"></p>
+            </div>
+            <a href="https://draghiciu75-svg.github.io/not-your-church/#connect" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="humanBannerBtn">Conectează-te pe Not Your Church ↗</a>
           </div>
         </div>
       </section>
@@ -222,6 +258,7 @@
 
           <div class="subtabs" id="exploreSubtabs">
             <button type="button" class="subtab-btn active" data-sub="lessons" id="subtabLessons">Biblie &amp; Doctrine</button>
+            <button type="button" class="subtab-btn" data-sub="verses" id="subtabVerses">Versete pe Stări</button>
             <button type="button" class="subtab-btn" data-sub="qa" id="subtabQA">Întrebări Tabu</button>
             <button type="button" class="subtab-btn" data-sub="trivia" id="subtabTrivia">Quiz Biblic</button>
             <button type="button" class="subtab-btn" data-sub="journal" id="subtabJournal">Jurnalul Meu</button>
@@ -239,6 +276,16 @@
               <button type="button" class="filter-pill" data-cat="cloud" id="fltCloud">Publicate de Fondator</button>
             </div>
             <div class="grid-2" id="libList"></div>
+          </div>
+
+          <!-- Sub-view V: Verse Finder by Emotion -->
+          <div id="exp-verses" style="display:none;flex-direction:column;gap:14px;">
+            <div>
+              <h3 id="versesTitle" style="font-size:1.25rem;">Găsește un verset pentru exact ce trăiești acum</h3>
+              <p id="versesSub" style="color:var(--muted);font-size:0.88rem;"></p>
+            </div>
+            <input type="search" class="input" id="verseSearch" placeholder="Caută (pace, har, anxietate, muncă, vindecare)..." />
+            <div class="grid-2" id="versesList"></div>
           </div>
 
           <!-- Sub-view B: Taboo Q&A -->
@@ -313,6 +360,51 @@
               </ul>
               <button type="button" class="btn btn-gold" id="btnSubscribeNow" style="width:100%;padding:13px;">Activează cu 5 lei / lună →</button>
               <div class="status-note" id="subscribeStatus" style="color:var(--gold);"></div>
+            </div>
+          </div>
+
+          <!-- Switch & Save 92% vs $12.99/mo Bible Apps -->
+          <div class="card">
+            <span class="eyebrow">SWITCH &amp; SAVE 92% · ZERO LOCK-IN</span>
+            <h3 id="switchTitle" style="font-size:1.25rem;margin-top:8px;">De ce trec oamenii de la aplicații de 13 $/lună la Not Your Bible Chat</h3>
+            <p id="switchSaveText" style="color:var(--muted);font-size:0.88rem;margin-top:4px;"></p>
+            <div class="switch-table-wrap">
+              <table class="switch-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Bible Chat / Hallow (~$12.99/mo)</th>
+                    <th>Not Your Bible Chat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Price</strong></td>
+                    <td>~$12.99/mo ($40–$130/yr)</td>
+                    <td class="win">✓ 5 lei / 1 € / $1 per month (Free scholarship)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Instant Web + Mobile</strong></td>
+                    <td>App-store download wall only</td>
+                    <td class="win">✓ Instant Web + iOS + Android PWA</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Built By</strong></td>
+                    <td>VC-funded app studios</td>
+                    <td class="win">✓ 20+ yrs Counselor (Passion, not profit)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Doubt &amp; Church Hurt</strong></td>
+                    <td>Mainstream dogma / devotional</td>
+                    <td class="win">✓ Zero-guilt M.A. context + warm humor</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Real Human Connection</strong></td>
+                    <td>Solo app only</td>
+                    <td class="win">✓ Live Zoom Circles + 1-on-1 Counseling</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
@@ -664,7 +756,7 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261207-gh"></script>
-  <script src="./app.js?v=20261207-gh"></script>
+  <script src="./content.js?v=20261207-v3"></script>
+  <script src="./app.js?v=20261207-v3"></script>
 </body>
 </html>

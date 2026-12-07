@@ -1077,3 +1077,178 @@ a { color: inherit; }
   .chat-composer { padding: 8px 12px 10px; }
   .msg-row { max-width: 92%; }
 }
+
+/* ================= NIGHT MODE (THEBIBLECHAT DARK READING THEME) ================= */
+html.dark {
+  --bg: #0c1311;
+  --surface: #131f1b;
+  --surface-warm: #1a2924;
+  --ink: #f6f2ea;
+  --ink-soft: #e2dcd0;
+  --muted: #9eb0a8;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+}
+
+html.dark body,
+html.dark .app-layout,
+html.dark .chat-topbar,
+html.dark .chat-composer,
+html.dark .mobile-header,
+html.dark .mobile-tabbar,
+html.dark .card,
+html.dark .modal-card,
+html.dark .btn-outline,
+html.dark .lang-switch,
+html.dark .lens-tab,
+html.dark .starter-chip,
+html.dark .subtab-btn,
+html.dark .filter-pill,
+html.dark .trivia-opt,
+html.dark .react-chip,
+html.dark .input,
+html.dark .field input,
+html.dark .field select,
+html.dark .field textarea {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+html.dark .card-cream,
+html.dark .today-hero,
+html.dark .lens-showcase,
+html.dark .streak-box,
+html.dark .daily-step-pill,
+html.dark .lens-prompt-btn,
+html.dark .plan-card-item {
+  background: var(--surface-warm);
+  color: var(--ink);
+}
+
+html.dark .btn-dark,
+html.dark .side-nav-btn.active,
+html.dark .filter-pill.active,
+html.dark .lens-tab.active,
+html.dark .tone-pill.active,
+html.dark .curr-btn.active,
+html.dark .lang-btn.active {
+  background: var(--gold);
+  color: #030712;
+}
+
+html.dark .side-nav-btn.active svg { color: #030712; }
+html.dark .msg-row.user .bubble { background: var(--gold); color: #030712; }
+html.dark .msg-row.bot .bubble { background: var(--surface-warm); }
+html.dark .chat-input { background: var(--surface-warm); color: var(--ink); }
+html.dark .send-btn { background: var(--gold); color: #030712; }
+html.dark .eyebrow { background: rgba(251, 191, 36, 0.18); color: var(--gold); }
+html.dark .daily-step-pill.done { background: rgba(43, 110, 93, 0.28); color: #a7f3d0; }
+
+/* ================= MOOD CHECK-IN, BREATH ORB & SWITCH TABLE ================= */
+.mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mood-pill {
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mood-pill:hover { border-color: var(--ink); transform: translateY(-1px); }
+.mood-pill.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+html.dark .mood-pill.active { background: var(--gold); color: #030712; border-color: var(--gold); }
+
+.mood-result {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+}
+
+.breath-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(135deg, rgba(43, 110, 93, 0.12) 0%, rgba(251, 191, 36, 0.14) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 22px;
+}
+
+.breath-orb {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0%, var(--sage) 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.92rem;
+  transition: transform 3.8s ease-in-out;
+  box-shadow: 0 0 28px rgba(43, 110, 93, 0.3);
+  flex-shrink: 0;
+}
+
+.breath-orb.inhale { transform: scale(1.24); }
+.breath-orb.hold { transform: scale(1.24); }
+.breath-orb.exhale { transform: scale(0.92); }
+
+.switch-table-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-strong);
+  margin-top: 12px;
+}
+
+.switch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 520px;
+}
+
+.switch-table th, .switch-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.switch-table th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.switch-table tr:last-child td { border-bottom: none; }
+.switch-table td.win { font-weight: 800; color: var(--sage); }
+html.dark .switch-table td.win { color: #7ee2b8; }
+
+.human-bridge {
+  background: linear-gradient(135deg, var(--forest) 0%, #244237 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.human-bridge h3 { color: var(--gold); font-size: 1.18rem; margin-bottom: 4px; }
+.human-bridge p { color: rgba(255, 255, 255, 0.84); font-size: 0.88rem; max-width: 560px; }
