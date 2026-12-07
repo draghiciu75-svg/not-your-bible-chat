@@ -90,11 +90,33 @@
   let cloudDaily = [];
   let cloudQas = [];
   let cloudPlans = [];
-  let publicConfig = { apiBaseUrl: "", aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, stripeApiReady: false };
+  const DEFAULT_API_BASE = "https://not-your-bible-chat.vercel.app";
+  const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
+
+  function isNativeApp() {
+    try {
+      if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function") {
+        return Boolean(window.Capacitor.isNativePlatform());
+      }
+      if (new URLSearchParams(location.search).get("native") === "1") return true;
+    } catch (_) {}
+    return location.protocol === "capacitor:" || location.protocol === "ionic:";
+  }
+
+  function canUseRemoteApi() {
+    return location.protocol.startsWith("http") || isNativeApp();
+  }
+
+  if (isNativeApp()) {
+    document.documentElement.classList.add("native-app");
+  }
+
+  let publicConfig = { apiBaseUrl: DEFAULT_API_BASE, aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, stripeApiReady: false };
 
   function apiEndpoint(path) {
     const base = String(publicConfig?.apiBaseUrl || "").trim().replace(/\/+$/, "");
     if (base && /^https?:\/\//i.test(base)) return `${base}${path}`;
+    if (isNativeApp() || location.hostname.endsWith("github.io")) return `${DEFAULT_API_BASE}${path}`;
     return path;
   }
 
@@ -271,24 +293,42 @@
     return [...cloudList, ...builtinList];
   }
 
-  /* ==================== CLOUD API SYNC (NETLIFY OR GITHUB PAGES) ==================== */
+  /* ==================== CLOUD API SYNC (NETLIFY, VERCEL OR GITHUB PAGES) ==================== */
   async function loadCloudContent() {
-    if (!location.protocol.startsWith("http")) return;
+    if (!canUseRemoteApi()) return;
     let loaded = false;
-    try {
-      const res = await fetch("/api/notes", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.cloudEnabled) {
+
+    if (isNativeApp()) {
+      try {
+        const res = await fetch(`${GH_CLOUD_JSON}?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
           if (Array.isArray(data.notes)) cloudNotes = data.notes.map((n) => ({ ...n, isCloud: true }));
           if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
           if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
           if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
-          if (data.publicConfig) publicConfig = data.publicConfig;
+          if (data.publicConfig) publicConfig = { ...publicConfig, ...data.publicConfig };
           loaded = true;
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
+
+    if (!loaded && location.protocol.startsWith("http") && !location.hostname.endsWith("github.io")) {
+      try {
+        const res = await fetch("/api/notes", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.cloudEnabled) {
+            if (Array.isArray(data.notes)) cloudNotes = data.notes.map((n) => ({ ...n, isCloud: true }));
+            if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
+            if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
+            if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
+            if (data.publicConfig) publicConfig = { ...publicConfig, ...data.publicConfig };
+            loaded = true;
+          }
+        }
+      } catch (_) {}
+    }
 
     if (!loaded) {
       try {
@@ -299,7 +339,7 @@
           if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
           if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
           if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
-          if (data.publicConfig) publicConfig = data.publicConfig;
+          if (data.publicConfig) publicConfig = { ...publicConfig, ...data.publicConfig };
         }
       } catch (_) {}
     }
@@ -308,7 +348,7 @@
   }
 
   async function verifyAdminPass(pass, silent = false) {
-    if (!pass || !location.protocol.startsWith("http")) return false;
+    if (!pass || !canUseRemoteApi()) return false;
 
     // Mode A: GitHub Fine-Grained Token (for GitHub Pages zero-cost CMS!)
     if (/^(ghp_|github_pat_)/i.test(pass)) {
@@ -739,7 +779,7 @@
 
   /* ==================== CHAT ENGINE ==================== */
   function hasUnlimitedAI() {
-    return Boolean(supporter.active || adminUnlocked || settings.geminiKey);
+    return Boolean(isNativeApp() || supporter.active || adminUnlocked || settings.geminiKey);
   }
 
   function remainingFreeAI() {
@@ -757,6 +797,9 @@
     if (adminUnlocked) {
       pill.textContent = t.quotaAdmin;
       pill.className = "quota-pill pro";
+    } else if (isNativeApp()) {
+      pill.textContent = "✓ AI Live 24/7";
+      pill.className = "quota-pill pro";
     } else if (supporter.active) {
       pill.textContent = t.quotaUnlimited;
       pill.className = "quota-pill pro";
@@ -764,6 +807,45 @@
       const left = remainingFreeAI();
       pill.textContent = t.quotaFree.replace("{left}", String(left));
       pill.className = "quota-pill";
+    }
+
+    if (isNativeApp()) {
+      const nativeCopy = {
+        ro: {
+          nav: "Comunitate",
+          mobNav: "Info",
+          brandSub: "20+ ani Counseling · RO · EN · DE",
+          title: "Not Your Bible Chat — Despre & Setări",
+          sub: "Construit din pasiune, nu pentru bani — 20+ ani de consiliere umană & teologie fără dogmatism.",
+          mTitle: "Construit din pasiune & 20+ ani de consiliere umană",
+          mDesc: "Not Your Bible Chat a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
+        },
+        en: {
+          nav: "Community",
+          mobNav: "About",
+          brandSub: "20+ yrs Counseling · RO · EN · DE",
+          title: "Not Your Bible Chat — About & Settings",
+          sub: "Built out of passion, not for profit — 20+ years of hands-on counseling & honest theology.",
+          mTitle: "Built out of passion & 20+ years of human counseling",
+          mDesc: "Created by Constantin Daniel Ziegler (M.A. Theology, Friedensau · 20+ years counseling) as an honest, compassionate alternative to rigid religious institutions. This mobile edition gives you open access to 24/7 AI chat, daily reflections, guided plans, and your private journal — completely ad-free."
+        },
+        de: {
+          nav: "Community",
+          mobNav: "Info",
+          brandSub: "20+ J. Beratung · RO · EN · DE",
+          title: "Not Your Bible Chat — Über & Einstellungen",
+          sub: "Aus Leidenschaft gebaut, nicht für Geld — 20+ Jahre Beratung & ehrliche Theologie.",
+          mTitle: "Aus Leidenschaft & 20+ Jahren Beratung gebaut",
+          mDesc: "Erstellt von Constantin Daniel Ziegler (M.A. Theologie, Friedensau · 20+ Jahre Beratung) als ehrliche, warme Alternative zu starren kirchlichen Strukturen. Diese mobile Edition bietet offenen Zugang zu 24/7 AI-Chat, täglichen Impulsen, Plänen und deinem privaten Tagebuch — ganz ohne Werbung."
+        }
+      }[lang] || {};
+      if (byId("sideNavSupporter")) byId("sideNavSupporter").textContent = nativeCopy.nav;
+      if (byId("mobNavSupporter")) byId("mobNavSupporter").textContent = nativeCopy.mobNav;
+      if (byId("mobBrandSub")) byId("mobBrandSub").textContent = nativeCopy.brandSub;
+      if (byId("supporterTitle")) byId("supporterTitle").textContent = nativeCopy.title;
+      if (byId("supporterSub")) byId("supporterSub").textContent = nativeCopy.sub;
+      if (byId("nativeMissionTitle")) byId("nativeMissionTitle").textContent = nativeCopy.mTitle;
+      if (byId("nativeMissionDesc")) byId("nativeMissionDesc").textContent = nativeCopy.mDesc;
     }
 
     byId("supporterActivePill").style.display = supporter.active ? "inline-flex" : "none";
@@ -862,7 +944,7 @@
       .slice(-6)
       .map((m) => ({ role: m.role, text: m.text }));
 
-    if (!settings.geminiKey && location.protocol.startsWith("http")) {
+    if (!settings.geminiKey && canUseRemoteApi()) {
       const res = await fetch(apiEndpoint("/api/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1792,7 +1874,7 @@
 
     // Try server endpoint first (Netlify/Vercel)
     try {
-      const res = await fetch("/api/subscribe", {
+      const res = await fetch(apiEndpoint("/api/subscribe"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "redeem_code", code })
@@ -1874,6 +1956,33 @@
     renderChat();
     byId("settingsStatus").textContent = "Istoricul chat a fost șters.";
   });
+  if (byId("btnResetAllData")) {
+    byId("btnResetAllData").addEventListener("click", () => {
+      const msg =
+        lang === "en"
+          ? "Delete all local data (chat history, private journal, streak, and settings) from this device?"
+          : lang === "de"
+          ? "Alle lokalen Daten (Chatverlauf, Tagebuch, Streak und Einstellungen) von diesem Gerät löschen?"
+          : "Ștergi toate datele locale (istoric chat, jurnal privat, serie zilnică și setări) de pe acest dispozitiv?";
+      if (!confirm(msg)) return;
+      [
+        "nybc_chat",
+        "nybc_journal",
+        "nybc_streak",
+        "nybc_daily_steps",
+        "nybc_settings",
+        "nybc_custom_notes",
+        "nybc_ai_usage",
+        "nybc_supporter",
+        "nybc_admin_pass"
+      ].forEach((k) => {
+        try {
+          localStorage.removeItem(k);
+        } catch (_) {}
+      });
+      location.reload();
+    });
+  }
 
   // Admin subtabs & forms
   document.querySelectorAll("#adminSubtabs .subtab-btn").forEach((b) => {
@@ -2133,7 +2242,7 @@
   window.addEventListener("resize", syncViewport);
   syncViewport();
 
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !isNativeApp()) {
     navigator.serviceWorker.register("./sw.js").then((r) => r.update().catch(() => {})).catch(() => {});
   }
 

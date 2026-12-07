@@ -1,10 +1,12 @@
-const CACHE_NAME = "nybc-cache-v11";
+const CACHE_NAME = "nybc-cache-v12";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./content.js",
   "./app.js",
+  "./privacy.html",
+  "./terms.html",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",

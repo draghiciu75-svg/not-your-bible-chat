@@ -57,7 +57,7 @@
         <button type="button" class="side-nav-btn" data-tab="supporter">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span id="sideNavSupporter">Susținător</span>
-          <span class="nav-badge" id="sidePriceBadge">5 lei / 1€ / 1$</span>
+          <span class="nav-badge web-only-billing" id="sidePriceBadge">5 lei / 1€ / 1$</span>
         </button>
 
         <button type="button" class="side-nav-btn" data-tab="admin">
@@ -67,7 +67,7 @@
       </nav>
 
       <div class="side-footer">
-        <div class="supporter-mini" id="sideSupporterBox">
+        <div class="supporter-mini web-only-billing" id="sideSupporterBox">
           <strong id="sideMiniTitle">5 lei / 1 € / 1 $ pe lună</strong>
           <p id="sideMiniDesc">Construit din pasiune, nu pentru bani. Susține serverele AI și păstrează grija umană gratuită.</p>
           <button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-jump="supporter" id="sideMiniBtn">Vezi abonamentul →</button>
@@ -81,7 +81,11 @@
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="btnThemeToggle" style="padding:5px 10px;font-size:0.74rem;">🌙 Mod Noapte</button>
         </div>
-        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;font-weight:700;color:var(--muted);text-decoration:none;text-align:center;">Not Your Church · Cercuri Zoom ↗</a>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:0.72rem;">
+          <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--muted);text-decoration:none;">Not Your Church ↗</a>
+          <a href="./privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;">Privacy</a>
+          <a href="./terms.html" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;">Terms</a>
+        </div>
       </div>
     </aside>
 
@@ -324,8 +328,17 @@
             <p id="supporterSub" style="color:var(--muted);font-size:0.95rem;margin-top:6px;max-width:740px;"></p>
           </div>
 
-          <!-- Currency Switcher: 5 lei / 1 € / 1 $ -->
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <!-- Native Mobile Store Edition Info (Apple Guideline 3.1.1 & Google Play compliant) -->
+          <div class="card card-cream native-only-info" id="nativeMissionCard">
+            <span class="eyebrow" style="background:#ecfdf5;color:var(--sage);">✓ EDIȚIE MOBILĂ DESCHISĂ · ZERO RECLAME</span>
+            <h3 id="nativeMissionTitle" style="font-size:1.25rem;margin-top:10px;">Construit din pasiune &amp; 20+ ani de consiliere umană</h3>
+            <p id="nativeMissionDesc" style="color:var(--muted);font-size:0.9rem;margin-top:6px;line-height:1.55;">
+              Not Your Bible Chat a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă, caldă și lipsită de dogmatism la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame și fără presiune.
+            </p>
+          </div>
+
+          <!-- Currency Switcher: 5 lei / 1 € / 1 $ (Web Only) -->
+          <div class="web-only-billing" id="supporterCurrencyBar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
             <div class="currency-switch" role="group" aria-label="Choose currency">
               <button type="button" class="curr-btn active" data-curr="RON">🇷🇴 5 lei / lună</button>
               <button type="button" class="curr-btn" data-curr="EUR">🇪🇺 1 € / lună</button>
@@ -334,7 +347,7 @@
             <div id="supporterActivePill" class="eyebrow" style="display:none;background:#ecfdf5;color:var(--sage);">✓ Susținător Activ</div>
           </div>
 
-          <div class="grid-2" style="align-items:stretch;">
+          <div class="grid-2 web-only-billing" id="supporterPricingGrid" style="align-items:stretch;">
             <div class="card card-cream">
               <h3 id="freeTierTitle">Acces Deschis</h3>
               <div class="price-big" id="freeTierPrice">0 lei</div>
@@ -363,8 +376,8 @@
             </div>
           </div>
 
-          <!-- Switch & Save 92% vs $12.99/mo Bible Apps -->
-          <div class="card">
+          <!-- Switch & Save 92% vs $12.99/mo Bible Apps (Web Only) -->
+          <div class="card web-only-billing" id="supporterSwitchCard">
             <span class="eyebrow">SWITCH &amp; SAVE 92% · ZERO LOCK-IN</span>
             <h3 id="switchTitle" style="font-size:1.25rem;margin-top:8px;">De ce trec oamenii de la aplicații de 13 $/lună la Not Your Bible Chat</h3>
             <p id="switchSaveText" style="color:var(--muted);font-size:0.88rem;margin-top:4px;"></p>
@@ -408,8 +421,8 @@
             </div>
           </div>
 
-          <!-- Access Code / Scholarship Card -->
-          <div class="card">
+          <!-- Access Code / Scholarship Card (Web Only) -->
+          <div class="card web-only-billing" id="redeemCard">
             <h3 id="redeemTitle" style="font-size:1.1rem;margin-bottom:6px;">Ai un cod de susținător sau bursă gratuită?</h3>
             <p id="scholarshipNote" style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;"></p>
             <form id="redeemForm" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -421,7 +434,7 @@
 
           <!-- Install on Phone + Local Settings -->
           <div class="grid-2">
-            <div class="card">
+            <div class="card web-only-billing" id="installPwaCard">
               <h3 id="installTitle" style="font-size:1.1rem;margin-bottom:6px;">📲 Instalează pe Android &amp; iPhone</h3>
               <p id="installDesc" style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">Funcționează ca aplicație nativă pe telefon (PWA + Capacitor pregătit pentru App Store &amp; Google Play).</p>
               <button type="button" class="btn btn-dark btn-sm" id="btnInstallPwa">Instalează aplicația acum</button>
@@ -449,8 +462,18 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-dark btn-sm" id="btnSaveSettings">Salvează</button>
                 <button type="button" class="btn btn-danger btn-sm" id="btnClearChat">Șterge istoricul chat</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnResetAllData">Șterge toate datele locale</button>
               </div>
               <div class="status-note" id="settingsStatus"></div>
+            </div>
+          </div>
+
+          <div class="legal-footer">
+            <span>Not Your Bible Chat · Constantin Daniel Ziegler (v1.0.0)</span>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy / Confidențialitate</a>
+              <a href="./terms.html" target="_blank" rel="noopener noreferrer">Terms of Use / Termeni</a>
+              <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Support / Contact ↗</a>
             </div>
           </div>
         </div>
@@ -760,7 +783,7 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261207-v4"></script>
-  <script src="./app.js?v=20261207-v4"></script>
+  <script src="./content.js?v=20261207-v5"></script>
+  <script src="./app.js?v=20261207-v5"></script>
 </body>
 </html>
