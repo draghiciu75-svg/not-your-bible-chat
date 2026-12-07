@@ -183,30 +183,7 @@ jobs:
               CODE_SIGN_IDENTITY="Apple Distribution" \
               archive
 
-            python3 -c '
-import os
-tpl = """<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>method</key>
-  <string>app-store-connect</string>
-  <key>teamID</key>
-  <string>{team}</string>
-  <key>signingStyle</key>
-  <string>manual</string>
-  <key>provisioningProfiles</key>
-  <dict>
-    <key>app.notyourchurch.biblechat</key>
-    <string>{profile}</string>
-  </dict>
-</dict>
-</plist>
-"""
-out = os.path.join(os.environ["RUNNER_TEMP"], "ExportOptions.plist")
-with open(out, "w") as f:
-    f.write(tpl.format(team=os.environ["TEAM_ID"], profile=os.environ["PROFILE_NAME"]))
-'
+            python3 -c 'import os, plistlib; p={"method":"app-store-connect","teamID":os.environ["TEAM_ID"],"signingStyle":"manual","provisioningProfiles":{"app.notyourchurch.biblechat":os.environ["PROFILE_NAME"]}}; plistlib.dump(p, open(os.path.join(os.environ["RUNNER_TEMP"], "ExportOptions.plist"), "wb"))'
 
             xcodebuild -exportArchive \
               -archivePath "$RUNNER_TEMP/App.xcarchive" \
