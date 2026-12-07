@@ -3,10 +3,18 @@
   "appName": "Not Your Bible Chat",
   "webDir": "www",
   "bundledWebRuntime": false,
+  "backgroundColor": "#faf7f2",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#faf7f2"
   },
   "ios": {
-    "contentInset": "automatic"
+    "contentInset": "automatic",
+    "allowsLinkPreview": false,
+    "backgroundColor": "#faf7f2"
   }
 }
