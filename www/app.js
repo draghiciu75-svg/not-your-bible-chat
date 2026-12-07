@@ -90,7 +90,13 @@
   let cloudDaily = [];
   let cloudQas = [];
   let cloudPlans = [];
-  let publicConfig = { paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, stripeApiReady: false };
+  let publicConfig = { apiBaseUrl: "", aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, stripeApiReady: false };
+
+  function apiEndpoint(path) {
+    const base = String(publicConfig?.apiBaseUrl || "").trim().replace(/\/+$/, "");
+    if (base && /^https?:\/\//i.test(base)) return `${base}${path}`;
+    return path;
+  }
 
   let adminPassword = store.get("nybc_admin_pass", "");
   let adminUnlocked = false;
@@ -317,6 +323,8 @@
             adminPassword = pass;
             adminUnlocked = true;
             store.set("nybc_admin_pass", pass);
+            adminConfig.apiBaseUrl = publicConfig.apiBaseUrl || "";
+            adminConfig.aiInstructions = publicConfig.aiInstructions || adminConfig.aiInstructions || "";
             adminConfig.paymentLinks = publicConfig.paymentLinks || adminConfig.paymentLinks;
             populateAdminConfigForm();
             updateAdminUI();
@@ -368,7 +376,8 @@
   }
 
   function populateAdminConfigForm() {
-    byId("cfgAi").value = adminConfig.aiInstructions || "";
+    if (byId("cfgApiBase")) byId("cfgApiBase").value = adminConfig.apiBaseUrl || publicConfig.apiBaseUrl || "";
+    byId("cfgAi").value = adminConfig.aiInstructions || publicConfig.aiInstructions || "";
     byId("cfgLinkRon").value = adminConfig.paymentLinks?.ronUrl || "";
     byId("cfgLinkEur").value = adminConfig.paymentLinks?.eurUrl || "";
     byId("cfgLinkUsd").value = adminConfig.paymentLinks?.usdUrl || "";
@@ -854,7 +863,7 @@
       .map((m) => ({ role: m.role, text: m.text }));
 
     if (!settings.geminiKey && location.protocol.startsWith("http")) {
-      const res = await fetch("/api/chat", {
+      const res = await fetch(apiEndpoint("/api/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: question, lang, humor: settings.humor, history: recentHistory })
@@ -1264,6 +1273,8 @@
         if (clean) hashes.push(await sha256Hex(clean));
       }
       doc.publicConfig = {
+        apiBaseUrl: typeof payload.apiBaseUrl === "string" ? payload.apiBaseUrl.trim().replace(/\/+$/, "") : (doc.publicConfig?.apiBaseUrl || ""),
+        aiInstructions: typeof payload.aiInstructions === "string" ? payload.aiInstructions.trim().slice(0, 2000) : (doc.publicConfig?.aiInstructions || ""),
         paymentLinks: payload.paymentLinks || doc.publicConfig?.paymentLinks || { ronUrl: "", eurUrl: "", usdUrl: "" },
         supporterCodeHashes: hashes
       };
@@ -1750,7 +1761,7 @@
     };
 
     try {
-      const res = await fetch("/api/subscribe", {
+      const res = await fetch(apiEndpoint("/api/subscribe"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "checkout", currency: selectedCurrency, lang })
@@ -1827,7 +1838,7 @@
       const curr = params.get("currency") || selectedCurrency;
       if (sessionId && location.protocol.startsWith("http")) {
         try {
-          const res = await fetch("/api/subscribe", {
+          const res = await fetch(apiEndpoint("/api/subscribe"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "verify_session", sessionId })
@@ -2056,6 +2067,7 @@
     try {
       const data = await adminPost({
         action: "save_config",
+        apiBaseUrl: byId("cfgApiBase") ? byId("cfgApiBase").value.trim() : "",
         aiInstructions: byId("cfgAi").value.trim(),
         paymentLinks: {
           ronUrl: byId("cfgLinkRon").value.trim(),
@@ -2065,6 +2077,7 @@
         supporterCodes: codes
       });
       adminConfig = data.adminConfig || adminConfig;
+      if (byId("cfgApiBase")) adminConfig.apiBaseUrl = byId("cfgApiBase").value.trim();
       st.className = "status-note";
       st.textContent = "☁️ Instrucțiunile AI, linkurile Stripe (5 lei / 1 € / 1 $) și codurile au fost salvate!";
       loadCloudContent();

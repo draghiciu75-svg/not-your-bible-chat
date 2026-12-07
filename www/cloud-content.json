@@ -4,6 +4,8 @@
   "qas": [],
   "plans": [],
   "publicConfig": {
+    "apiBaseUrl": "",
+    "aiInstructions": "",
     "paymentLinks": {
       "ronUrl": "",
       "eurUrl": "",
@@ -11,5 +13,5 @@
     },
     "supporterCodeHashes": []
   },
-  "updatedAt": "2026-12-07T09:20:00Z"
+  "updatedAt": "2026-12-07T09:42:00Z"
 }

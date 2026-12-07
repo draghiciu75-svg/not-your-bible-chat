@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261207-v3" />
+  <link rel="stylesheet" href="./styles.css?v=20261207-v4" />
 </head>
 <body>
   <div class="app-layout" id="appLayout">
@@ -687,6 +687,10 @@
               </p>
               <form id="configAdminForm">
                 <div class="field">
+                  <label for="cfgApiBase">Backend AI URL (Vercel gratuit — ex: https://not-your-bible-chat.vercel.app)</label>
+                  <input type="url" id="cfgApiBase" placeholder="https://not-your-bible-chat.vercel.app (lasă gol dacă rulezi direct pe Vercel/Netlify)" />
+                </div>
+                <div class="field">
                   <label for="cfgAi">Instrucțiuni suplimentare pentru AI (se injectează live în /api/chat)</label>
                   <textarea id="cfgAi" placeholder="Ex: Menționează întotdeauna că nu judecăm pe nimeni; recomandă cercurile Zoom atunci când cineva se simte singur..."></textarea>
                 </div>
@@ -756,7 +760,7 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261207-v3"></script>
-  <script src="./app.js?v=20261207-v3"></script>
+  <script src="./content.js?v=20261207-v4"></script>
+  <script src="./app.js?v=20261207-v4"></script>
 </body>
 </html>
