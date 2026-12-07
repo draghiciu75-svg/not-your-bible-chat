@@ -4,7 +4,7 @@
   "qas": [],
   "plans": [],
   "publicConfig": {
-    "apiBaseUrl": "",
+    "apiBaseUrl": "https://not-your-bible-chat.vercel.app",
     "aiInstructions": "",
     "paymentLinks": {
       "ronUrl": "",
@@ -13,5 +13,5 @@
     },
     "supporterCodeHashes": []
   },
-  "updatedAt": "2026-12-07T09:42:00Z"
+  "updatedAt": "2026-12-07T10:12:30Z"
 }
