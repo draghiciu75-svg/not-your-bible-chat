@@ -1,6 +1,10 @@
 const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
 const ALLOWED_ORIGINS = [
   "https://draghiciu75-svg.github.io",
+  "https://localhost",
+  "http://localhost",
+  "capacitor://localhost",
+  "ionic://localhost",
   "http://localhost:3000",
   "http://localhost:8888",
   "http://127.0.0.1:8080"

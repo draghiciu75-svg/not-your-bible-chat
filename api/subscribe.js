@@ -1,5 +1,9 @@
 const ALLOWED_ORIGINS = [
   "https://draghiciu75-svg.github.io",
+  "https://localhost",
+  "http://localhost",
+  "capacitor://localhost",
+  "ionic://localhost",
   "http://localhost:3000",
   "http://localhost:8888"
 ];
