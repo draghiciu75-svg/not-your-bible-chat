@@ -888,7 +888,7 @@
     if (settings.geminiKey) {
       const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
       const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of Not Your Church). Reply in ${langName} with warmth, historical honesty, and zero dogma.`;
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
