@@ -1,0 +1,15 @@
+{
+  "notes": [],
+  "daily": [],
+  "qas": [],
+  "plans": [],
+  "publicConfig": {
+    "paymentLinks": {
+      "ronUrl": "",
+      "eurUrl": "",
+      "usdUrl": ""
+    },
+    "supporterCodeHashes": []
+  },
+  "updatedAt": "2026-12-07T09:20:00Z"
+}

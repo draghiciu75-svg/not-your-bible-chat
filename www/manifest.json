@@ -1,61 +1,47 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Not Your Bible Chat — Constantin Ziegler",
   "short_name": "Bible Chat",
-  "description": "Interpretări hazlii, calde și oneste ale textelor biblice și doctrinei creștine — de Constantin Ziegler (RO / EN / DE).",
-  "start_url": "/",
-  "scope": "/",
+  "description": "O alternativă corectă la instituțiile religioase — chat biblic 24/7, reflecții zilnice și planuri ghidate (RO / EN / DE).",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#fffaf0",
-  "theme_color": "#d94e1f",
+  "background_color": "#ffffff",
+  "theme_color": "#152520",
   "lang": "ro",
-  "categories": ["lifestyle", "entertainment", "books"],
+  "categories": ["lifestyle", "books", "education"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Deschide Chat",
-      "short_name": "Chat",
-      "url": "/#chat",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Biblie & Doctrine",
-      "short_name": "Doctrine",
-      "url": "/#library",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

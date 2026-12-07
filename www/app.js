@@ -92,7 +92,26 @@
 
   let adminPassword = store.get("nybc_admin_pass", "");
   let adminUnlocked = false;
+  let adminBackend = "netlify"; // "netlify" | "github"
+  const GH_REPO = "draghiciu75-svg/not-your-bible-chat";
+  const GH_CONTENT_PATH = "www/cloud-content.json";
   let adminConfig = { aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, supporterCodes: [] };
+
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function toBase64Utf8(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function fromBase64Utf8(b64) {
+    return decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
+  }
 
   let dailyIdx = 0;
   let activeLensIdx = 0;
@@ -240,24 +259,73 @@
     return [...cloudList, ...builtinList];
   }
 
-  /* ==================== CLOUD API SYNC ==================== */
+  /* ==================== CLOUD API SYNC (NETLIFY OR GITHUB PAGES) ==================== */
   async function loadCloudContent() {
     if (!location.protocol.startsWith("http")) return;
+    let loaded = false;
     try {
       const res = await fetch("/api/notes", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data.notes)) cloudNotes = data.notes.map((n) => ({ ...n, isCloud: true }));
-      if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
-      if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
-      if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
-      if (data.publicConfig) publicConfig = data.publicConfig;
-      renderAll();
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.cloudEnabled) {
+          if (Array.isArray(data.notes)) cloudNotes = data.notes.map((n) => ({ ...n, isCloud: true }));
+          if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
+          if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
+          if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
+          if (data.publicConfig) publicConfig = data.publicConfig;
+          loaded = true;
+        }
+      }
     } catch (_) {}
+
+    if (!loaded) {
+      try {
+        const res = await fetch(`./cloud-content.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.notes)) cloudNotes = data.notes.map((n) => ({ ...n, isCloud: true }));
+          if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
+          if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
+          if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
+          if (data.publicConfig) publicConfig = data.publicConfig;
+        }
+      } catch (_) {}
+    }
+
+    renderAll();
   }
 
   async function verifyAdminPass(pass, silent = false) {
     if (!pass || !location.protocol.startsWith("http")) return false;
+
+    // Mode A: GitHub Fine-Grained Token (for GitHub Pages zero-cost CMS!)
+    if (/^(ghp_|github_pat_)/i.test(pass)) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_REPO}`, {
+          headers: { Authorization: `Bearer ${pass}`, Accept: "application/vnd.github+json" }
+        });
+        if (res.ok) {
+          const repo = await res.json();
+          if (repo?.permissions?.push) {
+            adminBackend = "github";
+            adminPassword = pass;
+            adminUnlocked = true;
+            store.set("nybc_admin_pass", pass);
+            adminConfig.paymentLinks = publicConfig.paymentLinks || adminConfig.paymentLinks;
+            populateAdminConfigForm();
+            updateAdminUI();
+            updateSupporterUI();
+            if (!silent) {
+              byId("adminStatus").className = "status-note";
+              byId("adminStatus").textContent = "☁️ GitHub Admin conectat — tot ce publici face commit direct pe GitHub Pages!";
+            }
+            return true;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Mode B: Netlify Admin Password (/api/notes)
     try {
       const res = await fetch("/api/notes", {
         method: "POST",
@@ -266,6 +334,7 @@
       });
       if (res.ok) {
         const data = await res.json();
+        adminBackend = "netlify";
         adminPassword = pass;
         adminUnlocked = true;
         store.set("nybc_admin_pass", pass);
@@ -282,11 +351,12 @@
         return true;
       }
     } catch (_) {}
+
     adminUnlocked = false;
     updateAdminUI();
     if (!silent) {
       byId("adminStatus").className = "status-note error";
-      byId("adminStatus").textContent = "Parolă incorectă sau backend-ul Netlify nu este încă activ.";
+      byId("adminStatus").textContent = "Token GitHub (cu permisiune Contents: Read & Write) sau Parolă Admin invalidă.";
     }
     return false;
   }
@@ -918,7 +988,93 @@
   }
 
   /* ==================== RENDERERS: ADMIN CMS LISTS ==================== */
+  async function githubAdminPost(payload) {
+    const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_CONTENT_PATH}`;
+    const headers = {
+      Authorization: `Bearer ${adminPassword}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    let sha = undefined;
+    let doc = {
+      notes: [],
+      daily: [],
+      qas: [],
+      plans: [],
+      publicConfig: { paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, supporterCodeHashes: [] }
+    };
+
+    const getRes = await fetch(apiUrl, { headers, cache: "no-store" });
+    if (getRes.ok) {
+      const fileData = await getRes.json();
+      sha = fileData.sha;
+      try {
+        doc = { ...doc, ...JSON.parse(fromBase64Utf8(fileData.content || "")) };
+      } catch (_) {}
+    }
+
+    const action = payload.action || "add";
+    const kind = payload.kind || "note";
+
+    if (action === "save_config") {
+      const hashes = [];
+      for (const code of payload.supporterCodes || []) {
+        const clean = String(code || "").trim().toUpperCase();
+        if (clean) hashes.push(await sha256Hex(clean));
+      }
+      doc.publicConfig = {
+        paymentLinks: payload.paymentLinks || doc.publicConfig?.paymentLinks || { ronUrl: "", eurUrl: "", usdUrl: "" },
+        supporterCodeHashes: hashes
+      };
+    } else if (kind === "daily") {
+      if (action === "delete") doc.daily = (doc.daily || []).filter((d) => d.id !== payload.id);
+      else doc.daily = [{ id: `daily-${Date.now()}`, ...payload, createdAt: new Date().toISOString() }, ...(doc.daily || [])];
+    } else if (kind === "qa") {
+      if (action === "delete") doc.qas = (doc.qas || []).filter((q) => q.id !== payload.id);
+      else doc.qas = [{ id: `qa-${Date.now()}`, askedCount: 50, ...payload, createdAt: new Date().toISOString() }, ...(doc.qas || [])];
+    } else if (kind === "plan") {
+      if (action === "delete") doc.plans = (doc.plans || []).filter((p) => p.id !== payload.id);
+      else doc.plans = [{ id: `plan-${Date.now()}`, ...payload, createdAt: new Date().toISOString() }, ...(doc.plans || [])];
+    } else {
+      if (action === "delete") doc.notes = (doc.notes || []).filter((n) => n.id !== payload.id);
+      else if (action === "edit") doc.notes = (doc.notes || []).map((n) => (n.id === payload.id ? { ...n, ...payload } : n));
+      else doc.notes = [{ id: `cloud-${Date.now()}`, ...payload, createdAt: new Date().toISOString() }, ...(doc.notes || [])];
+    }
+
+    doc.updatedAt = new Date().toISOString();
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: `Admin CMS: ${action} ${kind}`,
+        content: toBase64Utf8(JSON.stringify(doc, null, 2)),
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || "GitHub commit failed");
+    }
+
+    publicConfig = doc.publicConfig;
+    return {
+      ok: true,
+      notes: doc.notes,
+      daily: doc.daily,
+      qas: doc.qas,
+      plans: doc.plans,
+      adminConfig: {
+        aiInstructions: payload.aiInstructions || adminConfig.aiInstructions || "",
+        paymentLinks: doc.publicConfig.paymentLinks,
+        supporterCodes: payload.supporterCodes || adminConfig.supporterCodes || []
+      }
+    };
+  }
+
   async function adminPost(payload) {
+    if (adminBackend === "github") return githubAdminPost(payload);
     const res = await fetch("/api/notes", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-admin-password": adminPassword },
@@ -1317,50 +1473,80 @@
   byId("btnSubscribeNow").addEventListener("click", async () => {
     const st = byId("subscribeStatus");
     st.textContent = "Se pregătește plata securizată...";
+    const directMap = {
+      RON: publicConfig?.paymentLinks?.ronUrl || "",
+      EUR: publicConfig?.paymentLinks?.eurUrl || "",
+      USD: publicConfig?.paymentLinks?.usdUrl || ""
+    };
+
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "checkout", currency: selectedCurrency, lang })
       });
-      const data = await res.json();
-      if (data && data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-        return;
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+          return;
+        }
       }
-      st.textContent = data.message || "Configurează linkurile Stripe (5 lei / 1 € / 1 $) în Admin Studio → AI & Plăți.";
-    } catch (_) {
-      st.textContent = "Plata online se activează după deploy pe Netlify (sau folosește un cod de susținător mai jos).";
+    } catch (_) {}
+
+    if (directMap[selectedCurrency]) {
+      window.location.href = directMap[selectedCurrency];
+      return;
     }
+
+    st.textContent =
+      "Configurează linkurile Stripe (5 lei / 1 € / 1 $) direct în Admin Studio → ⚙️ AI & Plăți, sau activează cu un cod de susținător mai jos.";
   });
 
   byId("redeemForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const code = byId("redeemCodeInput").value.trim();
+    const code = byId("redeemCodeInput").value.trim().toUpperCase();
     const st = byId("redeemStatus");
     if (!code) return;
+
+    // Try server endpoint first (Netlify/Vercel)
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "redeem_code", code })
       });
-      const data = await res.json();
-      if (res.ok && data.active) {
+      if (res.ok) {
+        const data = await res.json();
+        if (data.active) {
+          supporter = { active: true, plan: "CODE", currency: selectedCurrency };
+          store.set("nybc_supporter", supporter);
+          st.className = "status-note";
+          st.textContent = "✓ Cod activat! Ai acum acces nelimitat la AI Chat.";
+          byId("redeemCodeInput").value = "";
+          updateSupporterUI();
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // Fallback: SHA-256 verification against cloud-content.json (GitHub Pages)
+    try {
+      const hashes = Array.isArray(publicConfig?.supporterCodeHashes) ? publicConfig.supporterCodeHashes : [];
+      const h = await sha256Hex(code);
+      if (hashes.includes(h)) {
         supporter = { active: true, plan: "CODE", currency: selectedCurrency };
         store.set("nybc_supporter", supporter);
         st.className = "status-note";
-        st.textContent = "✓ Cod activat! Ai acum acces nelimitat la AI Chat.";
+        st.textContent = "✓ Cod activat! Ai acum acces nelimitat.";
         byId("redeemCodeInput").value = "";
         updateSupporterUI();
         return;
       }
-      st.className = "status-note error";
-      st.textContent = data.error || "Cod invalid.";
-    } catch (_) {
-      st.className = "status-note error";
-      st.textContent = "Nu am putut verifica codul acum.";
-    }
+    } catch (_) {}
+
+    st.className = "status-note error";
+    st.textContent = "Cod invalid sau expirat.";
   });
 
   // Check Stripe return query params (?subscribed=1&session_id=...)
@@ -1665,7 +1851,7 @@
   syncViewport();
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("/sw.js").then((r) => r.update().catch(() => {})).catch(() => {});
+    navigator.serviceWorker.register("./sw.js").then((r) => r.update().catch(() => {})).catch(() => {});
   }
 
   // Boot

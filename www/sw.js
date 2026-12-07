@@ -1,16 +1,16 @@
-const CACHE_NAME = "nybc-cache-v8";
+const CACHE_NAME = "nybc-cache-v9";
 const ASSETS = [
-  "/",
-  "/index.html",
-  "/styles.css",
-  "/content.js",
-  "/app.js",
-  "/manifest.json",
-  "/icon.svg",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/apple-touch-icon.png",
-  "/pastor.jpg"
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./content.js",
+  "./app.js",
+  "./manifest.json",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png",
+  "./pastor.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,13 +31,18 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
+  if (
+    event.request.method !== "GET" ||
+    url.origin !== self.location.origin ||
+    url.pathname.includes("/api/") ||
+    url.pathname.endsWith("cloud-content.json")
+  ) {
     return;
   }
 
   const isFreshAsset =
     event.request.mode === "navigate" ||
-    url.pathname === "/" ||
+    url.pathname.endsWith("/") ||
     url.pathname.endsWith(".html") ||
     url.pathname.endsWith(".js") ||
     url.pathname.endsWith(".css") ||
@@ -53,7 +58,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((c) => c || caches.match("/")))
+        .catch(() => caches.match(event.request).then((c) => c || caches.match("./")))
     );
     return;
   }
