@@ -1,7 +1,10 @@
-const CACHE_NAME = "nybc-cache-v6";
+const CACHE_NAME = "nybc-cache-v8";
 const ASSETS = [
   "/",
   "/index.html",
+  "/styles.css",
+  "/content.js",
+  "/app.js",
   "/manifest.json",
   "/icon.svg",
   "/icon-192.png",
@@ -32,11 +35,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML navigations and manifest so mobile devices always receive updates
   const isFreshAsset =
     event.request.mode === "navigate" ||
     url.pathname === "/" ||
     url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
     url.pathname.endsWith("manifest.json");
 
   if (isFreshAsset) {
@@ -58,7 +62,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
         .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
+          if (res && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }

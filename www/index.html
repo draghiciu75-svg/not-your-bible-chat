@@ -3,2474 +3,668 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Not Your Bible Chat — Constantin Ziegler</title>
-  <meta name="description" content="Interpretări hazlii, calde și oneste ale textelor biblice și doctrinei creștine — aplicație Android & Apple de Constantin Ziegler." />
+  <title>Not Your Bible Chat — Constantin Daniel Ziegler</title>
+  <meta name="description" content="O alternativă corectă la instituțiile religioase rigide — chat biblic 24/7, reflecții zilnice și planuri de studiu din 20 de ani de counseling. 5 lei / 1 € / 1 $ pe lună." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Not Your Bible Chat" />
   <meta property="og:url" content="https://not-your-bible-chat.netlify.app/" />
-  <meta property="og:title" content="Not Your Bible Chat — Constantin Ziegler" />
-  <meta property="og:description" content="Aplicația Android & iPhone pe modelul Bible Chat cu interpretări hazlii ale textelor biblice și doctrinei creștine (RO / EN / DE)." />
+  <meta property="og:title" content="Not Your Bible Chat — Constantin Daniel Ziegler" />
+  <meta property="og:description" content="Chat biblic 24/7 fără dogmatism și fără vinovăție, construit din pasiune și 20 de ani de counseling. Gratuit sau 5 lei / 1 € / 1 $ pe lună." />
   <meta property="og:image" content="https://not-your-bible-chat.netlify.app/pastor.jpg" />
-  <meta property="og:image:alt" content="Not Your Bible Chat — Constantin Ziegler" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Not Your Bible Chat — Constantin Ziegler" />
-  <meta name="twitter:description" content="Aplicația Android & iPhone cu interpretări hazlii ale textelor biblice și doctrinei creștine (RO / EN / DE)." />
-  <meta name="twitter:image" content="https://not-your-bible-chat.netlify.app/pastor.jpg" />
-  <meta name="theme-color" content="#d94e1f" />
+  <meta name="theme-color" content="#152520" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bible Chat" />
+  <meta name="apple-mobile-web-app-title" content="Not Your Bible Chat" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <style>
-    :root {
-      --bg: #fffaf0;
-      --bg-soft: #fef3dc;
-      --bg-peach: #fde6c4;
-      --bg-mint: #eef7f1;
-      --card: #ffffff;
-      --ink: #1f1c18;
-      --muted: #61574c;
-      --primary: #d94e1f;
-      --primary-dark: #b63d14;
-      --gold: #f2b705;
-      --gold-soft: #fff2c2;
-      --border: rgba(31, 28, 24, 0.12);
-      --shadow: 0 8px 24px rgba(31, 28, 24, 0.08);
-      --radius: 18px;
-      --topbar-h: 64px;
-      --tabbar-h: 68px;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      height: 100%;
-      width: 100%;
-      background: #f4ead9;
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.55;
-      overflow: hidden;
-      overscroll-behavior: none;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    /* Native App Shell Frame (full screen on mobile, centered phone-style shell on desktop) */
-    .app-shell {
-      height: 100%;
-      height: 100dvh;
-      height: var(--app-h, 100dvh);
-      max-width: 540px;
-      margin: 0 auto;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 50px rgba(31, 28, 24, 0.14);
-      overflow: hidden;
-    }
-
-    .app-shell.kb-open .daily-strip,
-    .app-shell.kb-open .tabbar {
-      display: none;
-    }
-
-    .app-shell.kb-open .chat-composer {
-      padding-bottom: 10px;
-    }
-
-    .inapp-banner {
-      flex-shrink: 0;
-      background: #fff3cc;
-      border-bottom: 1.5px solid rgba(217, 78, 31, 0.3);
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .inapp-banner[hidden] {
-      display: none;
-    }
-
-    .inapp-close {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .install-pill-btn {
-      border: 1.5px solid rgba(217, 78, 31, 0.35);
-      background: var(--bg-soft);
-      color: var(--primary-dark);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .install-pill-btn[hidden] {
-      display: none;
-    }
-
-    /* Top App Header */
-    .app-header {
-      flex-shrink: 0;
-      min-height: 58px;
-      padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
-      background: rgba(255, 250, 240, 0.96);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 20;
-    }
-
-    .app-brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .pastor-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      border: 2px solid var(--primary);
-      flex-shrink: 0;
-      background: #2b211a;
-    }
-
-    .brand-titles {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .brand-name {
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mode-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2e8b57;
-      display: inline-block;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    /* Main Scrollable Views */
-    .app-body {
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .view {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-    }
-
-    .view.active {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ==================== VIEW 1: CHAT ==================== */
-    .chat-view.active {
-      overflow: hidden;
-    }
-
-    .daily-strip {
-      flex-shrink: 0;
-      margin: 12px 14px 4px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fff3cc 0%, #fde5be 100%);
-      border: 1.5px solid rgba(217, 78, 31, 0.25);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .daily-strip-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-
-    .daily-strip-text {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .mini-pill-btn {
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .mini-pill-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .chat-messages {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding: 12px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .msg-row {
-      display: flex;
-      gap: 8px;
-      align-items: flex-end;
-      max-width: 92%;
-    }
-
-    .msg-row.user {
-      align-self: flex-end;
-      flex-direction: row-reverse;
-    }
-
-    .msg-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      border: 1.5px solid var(--primary);
-      flex-shrink: 0;
-    }
-
-    .bubble {
-      padding: 12px 14px;
-      border-radius: 18px;
-      font-size: 0.93rem;
-      box-shadow: 0 3px 12px rgba(31, 28, 24, 0.05);
-      word-wrap: break-word;
-    }
-
-    .msg-row.bot .bubble {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-bottom-left-radius: 6px;
-    }
-
-    .msg-row.user .bubble {
-      background: var(--primary);
-      color: #ffffff;
-      border-bottom-right-radius: 6px;
-    }
-
-    .bubble-ref {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: var(--gold-soft);
-      color: var(--ink);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .bubble-body {
-      white-space: pre-line;
-    }
-
-    .bubble-moral {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .bubble-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 9px;
-    }
-
-    .react-chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .react-chip.active {
-      background: var(--gold-soft);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .typing-bubble {
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .chips-bar {
-      padding: 6px 14px 8px;
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex-shrink: 0;
-    }
-
-    .chips-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .starter-chip {
-      border: 1.5px solid rgba(217, 78, 31, 0.28);
-      background: #ffffff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .starter-chip:hover {
-      background: var(--bg-soft);
-      border-color: var(--primary);
-    }
-
-    .chat-composer {
-      flex-shrink: 0;
-      padding: 8px 12px calc(64px + env(safe-area-inset-bottom, 0px));
-      background: rgba(255, 250, 240, 0.98);
-      border-top: 1.5px solid var(--border);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .chat-input {
-      flex: 1;
-      min-width: 0;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      border-radius: 999px;
-      padding: 10px 15px;
-      font: inherit;
-      font-size: 16px;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .chat-input:focus {
-      border-color: var(--primary);
-    }
-
-    .send-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: none;
-      background: var(--primary);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .send-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* ==================== SHARED INNER VIEWS ==================== */
-    .pad-view {
-      padding: 16px 14px calc(88px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .view-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .view-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .search-input,
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 10px 13px;
-      font: inherit;
-      font-size: 16px;
-      color: var(--ink);
-    }
-
-    .field textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 11px;
-    }
-
-    .field label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .filter-pill.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .panel-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(31, 28, 24, 0.04);
-    }
-
-    .topic-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .topic-card h3 {
-      font-size: 1.03rem;
-      font-weight: 800;
-    }
-
-    .topic-cat {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      background: var(--bg-soft);
-      color: var(--primary-dark);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .topic-ref {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .topic-joke {
-      font-size: 0.9rem;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .topic-moral {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-style: italic;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn {
-      border: 1.5px solid transparent;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--ink);
-    }
-
-    .btn-danger {
-      background: #fff0ec;
-      color: #a92d18;
-      border-color: rgba(169, 45, 24, 0.25);
-    }
-
-    .status-note {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-      min-height: 1.2em;
-      margin-top: 6px;
-    }
-
-    .install-steps {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .install-steps li {
-      background: var(--bg);
-      padding: 8px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .install-steps strong {
-      color: var(--ink);
-    }
-
-    /* Top Tab Bar (Clear of OS gesture bars & hosting badges on Android/iOS) */
-    .tabbar {
-      flex-shrink: 0;
-      padding: 5px 8px 6px;
-      background: rgba(255, 255, 255, 0.97);
-      border-bottom: 1.5px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      z-index: 20;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 5px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      background: rgba(217, 78, 31, 0.08);
-    }
-
-    @media (min-width: 600px) {
-      body {
-        padding: 14px 0;
-      }
-      .app-shell {
-        height: calc(100dvh - 28px);
-        border-radius: 26px;
-        border: 2px solid var(--border);
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261207" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="app-header">
-      <div class="app-brand">
-        <img src="pastor.jpg" alt="Constantin Ziegler" class="pastor-avatar" />
-        <div class="brand-titles">
-          <div class="brand-name">Not Your Bible Chat</div>
-          <div class="brand-meta">
-            <span class="mode-dot" aria-hidden="true"></span>
-            <span id="headerSubtitle">Constantin Ziegler · Hibrid</span>
-          </div>
+  <div class="app-layout" id="appLayout">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand-card">
+        <img src="pastor.jpg" alt="Constantin Ziegler" class="avatar-ring" />
+        <div>
+          <div class="brand-title">Not Your Bible Chat</div>
+          <div class="brand-sub" id="sideBrandSub">Constantin Ziegler · 20+ ani Counseling</div>
         </div>
       </div>
 
-      <div class="header-actions">
+      <nav class="side-nav">
+        <button type="button" class="side-nav-btn active" data-tab="today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+          <span id="sideNavToday">Astăzi</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-tab="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span id="sideNavChat">Chat 24/7</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-tab="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          <span id="sideNavExplore">Explorează</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-tab="supporter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span id="sideNavSupporter">Susținător</span>
+          <span class="nav-badge" id="sidePriceBadge">5 lei / 1€ / 1$</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-tab="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span id="sideNavAdmin">Admin Studio</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <div class="supporter-mini" id="sideSupporterBox">
+          <strong id="sideMiniTitle">5 lei / 1 € / 1 $ pe lună</strong>
+          <p id="sideMiniDesc">Construit din pasiune, nu pentru bani. Susține serverele AI și păstrează grija umană gratuită.</p>
+          <button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-jump="supporter" id="sideMiniBtn">Vezi abonamentul →</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="de">DE</button>
+          </div>
+          <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;font-weight:700;color:var(--muted);text-decoration:none;">Not Your Church ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+      <!-- MOBILE HEADER -->
+      <header class="mobile-header">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+          <img src="pastor.jpg" alt="Constantin Ziegler" class="avatar-ring" style="width:36px;height:36px;" />
+          <div style="min-width:0;">
+            <div class="brand-title" style="font-size:0.95rem;">Not Your Bible Chat</div>
+            <div class="brand-sub" id="mobBrandSub" style="font-size:0.68rem;">20+ ani Counseling · 5 lei / 1€ / 1$</div>
+          </div>
+        </div>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="ro">RO</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="de">DE</button>
         </div>
+      </header>
+
+      <div class="inapp-banner" id="inAppBanner" hidden>
+        <span id="inAppBannerText"></span>
+        <button type="button" style="border:none;background:transparent;font-size:1.1rem;font-weight:800;cursor:pointer;" id="btnCloseInApp">×</button>
       </div>
-    </header>
 
-    <!-- Top Tab Navigation -->
-    <nav class="tabbar" aria-label="App navigation">
-      <button type="button" class="tab-btn active" data-tab="chat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span id="tabChat">Chat</span>
-      </button>
-
-      <button type="button" class="tab-btn" data-tab="library">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-        </svg>
-        <span id="tabLibrary">Doctrine</span>
-      </button>
-
-      <button type="button" class="tab-btn" data-tab="studio">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
-        <span id="tabStudio">Studio</span>
-      </button>
-
-      <button type="button" class="tab-btn" data-tab="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
-        </svg>
-        <span id="tabSettings">App &amp; AI</span>
-      </button>
-    </nav>
-
-    <div class="inapp-banner" id="inAppBanner" hidden>
-      <span id="inAppBannerText"></span>
-      <button type="button" class="inapp-close" id="btnCloseInApp" aria-label="Close">×</button>
-    </div>
-
-    <!-- Main Content Area -->
-    <main class="app-body">
-      <!-- TAB 1: BIBLE CHAT -->
-      <section class="view chat-view active" id="view-chat">
-        <div class="daily-strip">
-          <div>
-            <div class="daily-strip-label" id="dailyLabel">Pastila biblică a zilei</div>
-            <div class="daily-strip-text" id="dailyJokeText"></div>
-          </div>
-          <button type="button" class="mini-pill-btn" id="btnNextDaily">Altă pastilă</button>
-        </div>
-
-        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-
-        <div class="chips-bar" id="starterChips"></div>
-
-        <form class="chat-composer" id="chatForm">
-          <input
-            type="text"
-            class="chat-input"
-            id="chatInput"
-            autocomplete="off"
-            placeholder="Întreabă despre Noe, Iona, zeciuială, post, har..."
-          />
-          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </button>
-        </form>
-      </section>
-
-      <!-- TAB 2: LIBRARY (BIBLE & DOCTRINES) -->
-      <section class="view" id="view-library">
-        <div class="pad-view">
-          <div>
-            <h2 class="view-title" id="libTitle">Biblie &amp; Doctrine pe înțeles hazliu</h2>
-            <p class="view-sub" id="libSub">Alege un pasaj sau o doctrină creștină și intră direct în chat cu interpretarea lui Constantin Ziegler.</p>
-          </div>
-
-          <input type="search" class="search-input" id="libSearch" placeholder="Caută (ex: Noe, Iona, har, post, Babel)..." />
-
-          <div class="filter-row" id="libFilters">
-            <button type="button" class="filter-pill active" data-cat="all" id="fltAll">Toate</button>
-            <button type="button" class="filter-pill" data-cat="ot" id="fltOt">Vechiul Testament</button>
-            <button type="button" class="filter-pill" data-cat="nt" id="fltNt">Noul Testament</button>
-            <button type="button" class="filter-pill" data-cat="doctrine" id="fltDoc">Doctrine</button>
-            <button type="button" class="filter-pill" data-cat="custom" id="fltCustom">Notele mele</button>
-          </div>
-
-          <div id="libList" style="display: grid; gap: 12px;"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: PASTOR'S STUDIO -->
-      <section class="view" id="view-studio">
-        <div class="pad-view">
-          <div>
-            <h2 class="view-title" id="studioTitle">Studio Pastor — Interpretările tale</h2>
-            <p class="view-sub" id="studioSub">Adaugă propria ta interpretare hazlie pentru orice verset sau doctrină. Când ești conectat ca Admin Cloud, apare instant la toți utilizatorii!</p>
-          </div>
-
-          <!-- Cloud Admin Login / Status Bar -->
-          <div class="panel-card" id="adminAuthCard" style="background: linear-gradient(135deg, #fffdf7, #fef3dc); border-color: rgba(217, 78, 31, 0.28);">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+      <!-- ==================== VIEW 1: TODAY (DAILY JOURNEY) ==================== -->
+      <section class="view active" id="view-today">
+        <div class="container">
+          <div class="today-hero">
+            <div class="today-hero-top">
               <div>
-                <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);" id="adminBadgeLabel">Panou Admin în Cloud</div>
-                <div style="font-size: 0.86rem; font-weight: 600; color: var(--ink); margin-top: 2px;" id="adminStateText">Introdu parola de Admin pentru a publica global pentru toți utilizatorii.</div>
+                <span class="eyebrow">NOT YOUR BIBLE CHAT · 20+ YRS COUNSELING</span>
+                <h1 id="todayGreeting">Salut, om bun.</h1>
+                <p class="today-hero-sub" id="todayHeroSub"></p>
               </div>
-              <button type="button" class="btn btn-outline" id="btnAdminLogout" style="display: none;">Deconectare</button>
+
+              <div class="streak-box">
+                <div class="streak-head">
+                  <span id="streakTitle">Ritm zilnic</span>
+                  <span id="streakCountBadge" style="color:var(--coral);">🔥 1</span>
+                </div>
+                <div class="streak-days" id="streakDays"></div>
+                <div class="progress-wrap">
+                  <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:700;color:var(--muted);">
+                    <span id="progressLabel">Progres azi</span>
+                    <span id="progressPct">0%</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+                </div>
+              </div>
             </div>
-            <form id="adminLoginForm" style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-              <input type="password" id="adminPasswordInput" placeholder="Parolă Admin..." style="flex: 1; min-width: 170px; border: 1.5px solid var(--border); background: #ffffff; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 16px;" />
-              <button type="submit" class="btn btn-primary" id="btnAdminLogin">Deblochează Cloud</button>
-            </form>
-            <div class="status-note" id="adminStatus" role="status"></div>
+
+            <div class="daily-steps-grid">
+              <button type="button" class="daily-step-pill" id="stepPillRead">
+                <span id="stepReadLbl">Citește reflecția zilei</span><span id="stepReadIcon">○</span>
+              </button>
+              <button type="button" class="daily-step-pill" id="stepPillJournal">
+                <span id="stepJournalLbl">Notează un gând</span><span id="stepJournalIcon">○</span>
+              </button>
+              <button type="button" class="daily-step-pill" id="stepPillChat">
+                <span id="stepChatLbl">Întreabă în Chat</span><span id="stepChatIcon">○</span>
+              </button>
+            </div>
           </div>
 
-          <div class="panel-card">
-            <form id="studioForm">
-              <div class="field">
-                <label for="stTitle" id="lblStTitle">Titlu (verset sau doctrină)</label>
-                <input type="text" id="stTitle" required placeholder="Ex: Pilda talanților fără anxietate financiară" />
+          <!-- Verse & Reflection of the Day -->
+          <article class="verse-card" id="dailyVerseCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="eyebrow eyebrow-dark" id="dailyVerseRef">Reflecția zilei</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn btn-gold btn-sm" id="btnListenDaily">🔊 Ascultă</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnNextDaily" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.22);">↻</button>
               </div>
+            </div>
+            <h2 id="dailyVerseTitle"></h2>
+            <blockquote class="verse-quote" id="dailyVerseQuote"></blockquote>
+            <p class="verse-body" id="dailyVerseBody"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
+              <button type="button" class="btn btn-gold btn-sm" id="btnDailyDiscuss">Discută în Chat →</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnMarkDailyRead" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Marchează citit ✓</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnShareDaily" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Distribuie</button>
+            </div>
+          </article>
+
+          <!-- Interactive Topic Lenses (TheBibleChat Signature UX) -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <h2 id="lensesTitle" style="font-size:1.45rem;">Explorează viața &amp; credința fără tabuuri</h2>
+              <p id="lensesSub" style="color:var(--muted);font-size:0.9rem;"></p>
+            </div>
+            <div class="lens-tabs" id="lensTabs" role="tablist"></div>
+            <div class="lens-showcase" id="lensShowcase"></div>
+          </div>
+
+          <!-- Guided Study Plans -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <h2 id="plansTitle" style="font-size:1.45rem;">Planuri scurte de reflecție</h2>
+              <p id="plansSub" style="color:var(--muted);font-size:0.9rem;"></p>
+            </div>
+            <div class="grid-2" id="studyPlansGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: CHAT 24/7 ==================== -->
+      <section class="view view-chat" id="view-chat">
+        <div class="chat-shell">
+          <div class="chat-topbar">
+            <div class="tone-pills" id="tonePills">
+              <button type="button" class="tone-pill" data-tone="counseling" id="btnToneCounseling">Counseling (20+ ani)</button>
+              <button type="button" class="tone-pill active" data-tone="classic" id="btnToneClassic">Autoironie clasică</button>
+              <button type="button" class="tone-pill" data-tone="standup" id="btnToneStandup">Stand-up teologic</button>
+            </div>
+            <button type="button" class="quota-pill" id="chatQuotaPill" data-jump="supporter"></button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+          <div class="chips-bar" id="starterChips"></div>
+
+          <form class="chat-composer" id="chatForm">
+            <input type="text" class="chat-input" id="chatInput" autocomplete="off" placeholder="Întreabă orice..." />
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: EXPLORE HUB ==================== -->
+      <section class="view" id="view-explore">
+        <div class="container">
+          <div>
+            <h1 id="exploreTitle" style="font-size:1.75rem;">Explorează biblioteca lui Constantin</h1>
+            <p id="exploreSub" style="color:var(--muted);font-size:0.93rem;margin-top:4px;"></p>
+          </div>
+
+          <div class="subtabs" id="exploreSubtabs">
+            <button type="button" class="subtab-btn active" data-sub="lessons" id="subtabLessons">Biblie &amp; Doctrine</button>
+            <button type="button" class="subtab-btn" data-sub="qa" id="subtabQA">Întrebări Tabu</button>
+            <button type="button" class="subtab-btn" data-sub="trivia" id="subtabTrivia">Quiz Biblic</button>
+            <button type="button" class="subtab-btn" data-sub="journal" id="subtabJournal">Jurnalul Meu</button>
+          </div>
+
+          <!-- Sub-view A: Bible & Doctrines -->
+          <div id="exp-lessons" style="display:flex;flex-direction:column;gap:14px;">
+            <input type="search" class="input" id="libSearch" placeholder="Caută..." />
+            <div class="filter-row" id="libFilters">
+              <button type="button" class="filter-pill active" data-cat="all" id="fltAll">Toate</button>
+              <button type="button" class="filter-pill" data-cat="ot" id="fltOt">Vechiul Testament</button>
+              <button type="button" class="filter-pill" data-cat="nt" id="fltNt">Noul Testament</button>
+              <button type="button" class="filter-pill" data-cat="doctrine" id="fltDoc">Doctrine</button>
+              <button type="button" class="filter-pill" data-cat="life" id="fltLife">Viață &amp; Counseling</button>
+              <button type="button" class="filter-pill" data-cat="cloud" id="fltCloud">Publicate de Fondator</button>
+            </div>
+            <div class="grid-2" id="libList"></div>
+          </div>
+
+          <!-- Sub-view B: Taboo Q&A -->
+          <div id="exp-qa" style="display:none;flex-direction:column;gap:14px;">
+            <div class="grid-2" id="qaList"></div>
+          </div>
+
+          <!-- Sub-view C: Bible Quiz / Trivia -->
+          <div id="exp-trivia" style="display:none;flex-direction:column;gap:14px;">
+            <div class="grid-2" id="triviaList"></div>
+          </div>
+
+          <!-- Sub-view D: Private Spiritual Journal -->
+          <div id="exp-journal" style="display:none;flex-direction:column;gap:14px;">
+            <div class="card card-cream">
+              <h3 id="journalTitle" style="margin-bottom:4px;">Jurnalul tău spiritual privat</h3>
+              <p id="journalSub" style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;"></p>
+              <form id="journalForm">
+                <div class="field">
+                  <textarea id="journalInput" required placeholder="Scrie un gând sincer..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark" id="journalSaveBtn">Salvează în jurnal</button>
+              </form>
+            </div>
+            <div id="journalList" style="display:grid;gap:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: SUPPORTER (5 LEI / 1 EUR / 1 USD) & APP ==================== -->
+      <section class="view" id="view-supporter">
+        <div class="container">
+          <div>
+            <span class="eyebrow">PASSION, NOT PROFIT · ZERO GUILT PAYWALLS</span>
+            <h1 id="supporterTitle" style="font-size:1.8rem;margin-top:8px;">Susține proiectul — 5 lei, 1 € sau 1 $ pe lună</h1>
+            <p id="supporterSub" style="color:var(--muted);font-size:0.95rem;margin-top:6px;max-width:740px;"></p>
+          </div>
+
+          <!-- Currency Switcher: 5 lei / 1 € / 1 $ -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div class="currency-switch" role="group" aria-label="Choose currency">
+              <button type="button" class="curr-btn active" data-curr="RON">🇷🇴 5 lei / lună</button>
+              <button type="button" class="curr-btn" data-curr="EUR">🇪🇺 1 € / lună</button>
+              <button type="button" class="curr-btn" data-curr="USD">🇺🇸 1 $ / month</button>
+            </div>
+            <div id="supporterActivePill" class="eyebrow" style="display:none;background:#ecfdf5;color:var(--sage);">✓ Susținător Activ</div>
+          </div>
+
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card card-cream">
+              <h3 id="freeTierTitle">Acces Deschis</h3>
+              <div class="price-big" id="freeTierPrice">0 lei</div>
+              <div id="freeTierCadence" style="font-size:0.82rem;color:var(--muted);font-weight:600;">Gratuit mereu · Fără reclame</div>
+              <ul class="check-list" id="freeTierList">
+                <li>Reflecția &amp; versetul zilnic al lui Constantin</li>
+                <li>Toată biblioteca de Biblie, Doctrine, Întrebări Tabu &amp; Quiz</li>
+                <li>Planuri ghidate &amp; Jurnal spiritual privat</li>
+                <li>5 conversații AI live gratuite în fiecare zi</li>
+              </ul>
+            </div>
+
+            <div class="price-card-featured">
+              <span class="eyebrow eyebrow-dark" id="proTierBadge">CORECT &amp; ACCESIBIL</span>
+              <h3 id="proTierTitle" style="color:#fff;margin-top:10px;">Susținător Not Your Bible Chat</h3>
+              <div class="price-big" id="proPriceBig">5 lei / lună</div>
+              <div id="proPriceSub" style="font-size:0.84rem;color:rgba(255,255,255,0.78);">Fără contract · Anulezi cu 1 clic oricând</div>
+              <ul class="check-list" id="proTierList">
+                <li>Conversații AI 24/7 nelimitate cu vocea și conținutul lui Constantin</li>
+                <li>Toate modurile: Counseling (20+ ani), Autoironie &amp; Stand-up teologic</li>
+                <li>Acces complet la toate planurile noi publicate din Admin Studio</li>
+                <li>Acoperă costurile serverelor AI și ține comunitatea gratuită pentru toți</li>
+              </ul>
+              <button type="button" class="btn btn-gold" id="btnSubscribeNow" style="width:100%;padding:13px;">Activează cu 5 lei / lună →</button>
+              <div class="status-note" id="subscribeStatus" style="color:var(--gold);"></div>
+            </div>
+          </div>
+
+          <!-- Access Code / Scholarship Card -->
+          <div class="card">
+            <h3 id="redeemTitle" style="font-size:1.1rem;margin-bottom:6px;">Ai un cod de susținător sau bursă gratuită?</h3>
+            <p id="scholarshipNote" style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;"></p>
+            <form id="redeemForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" class="input" id="redeemCodeInput" style="flex:1;min-width:180px;" placeholder="Introdu codul..." />
+              <button type="submit" class="btn btn-dark" id="btnRedeemCode">Activează codul</button>
+            </form>
+            <div class="status-note" id="redeemStatus"></div>
+          </div>
+
+          <!-- Install on Phone + Local Settings -->
+          <div class="grid-2">
+            <div class="card">
+              <h3 id="installTitle" style="font-size:1.1rem;margin-bottom:6px;">📲 Instalează pe Android &amp; iPhone</h3>
+              <p id="installDesc" style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">Funcționează ca aplicație nativă pe telefon (PWA + Capacitor pregătit pentru App Store &amp; Google Play).</p>
+              <button type="button" class="btn btn-dark btn-sm" id="btnInstallPwa">Instalează aplicația acum</button>
+              <div class="status-note" id="installStatus"></div>
+              <ul style="margin-top:10px;padding-left:18px;font-size:0.82rem;color:var(--muted);display:grid;gap:6px;">
+                <li id="installIos"><strong>iPhone / iPad (Safari):</strong> Share (↑) → Add to Home Screen.</li>
+                <li id="installAndroid"><strong>Android (Chrome):</strong> Meniu ⋮ → Install app.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 id="localSetTitle" style="font-size:1.1rem;margin-bottom:8px;">⚙️ Setări locale Chat &amp; AI</h3>
               <div class="field">
-                <label for="stRef" id="lblStRef">Referință biblică / Categorie doctrinară</label>
-                <input type="text" id="stRef" placeholder="Ex: Matei 25:14–30" />
-              </div>
-              <div class="field">
-                <label for="stCat" id="lblStCat">Secțiune</label>
-                <select id="stCat">
-                  <option value="ot">Vechiul Testament</option>
-                  <option value="nt">Noul Testament</option>
-                  <option value="doctrine">Doctrină creștină</option>
+                <label for="aiModeSelect" id="lblAiMode">Mod motor răspunsuri</label>
+                <select id="aiModeSelect">
+                  <option value="hybrid" id="aiOptHybrid">Hibrid (Conținut Constantin + AI Live)</option>
+                  <option value="ai" id="aiOptAi">Prioritate AI Live (/api/chat)</option>
+                  <option value="offline" id="aiOptOffline">100% Offline Instant</option>
                 </select>
               </div>
               <div class="field">
-                <label for="stKeywords" id="lblStKeywords">Cuvinte-cheie pentru chat (separate prin virgulă)</label>
-                <input type="text" id="stKeywords" placeholder="Ex: talanti, bani, investitie, matei 25" />
+                <label for="geminiKeyInput" id="lblGeminiKey">Cheie proprie Gemini (opțional, salvată local)</label>
+                <input type="password" id="geminiKeyInput" placeholder="AIza... (lasă gol pentru /api/chat)" />
               </div>
-              <div class="field">
-                <label for="stJoke" id="lblStJoke">Interpretarea ta hazlie</label>
-                <textarea id="stJoke" required placeholder="Scrie varianta ta plină de umor și bun-simț..."></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-dark btn-sm" id="btnSaveSettings">Salvează</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnClearChat">Șterge istoricul chat</button>
               </div>
-              <div class="field">
-                <label for="stMoral" id="lblStMoral">Morala caldă (1 propoziție)</label>
-                <input type="text" id="stMoral" placeholder="Ex: Talentele nu cresc îngropate în frică." />
+              <div class="status-note" id="settingsStatus"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: ADMIN STUDIO (FULL FOUNDER CMS) ==================== -->
+      <section class="view" id="view-admin">
+        <div class="container">
+          <div>
+            <span class="eyebrow">FOUNDER &amp; ADMINISTRATOR CMS · CLOUD SYNC</span>
+            <h1 id="adminTitle" style="font-size:1.75rem;margin-top:8px;">Admin Studio — Panou Fondator &amp; Administrator</h1>
+            <p id="adminSub" style="color:var(--muted);font-size:0.92rem;margin-top:4px;"></p>
+          </div>
+
+          <!-- Admin Auth Card -->
+          <div class="card card-outlined" id="adminAuthCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.7rem;font-weight:800;color:var(--coral);text-transform:uppercase;">Netlify Cloud Admin (Blobs)</div>
+                <div id="adminStateText" style="font-size:0.9rem;font-weight:700;margin-top:3px;"></div>
               </div>
-              <div class="btn-row">
-                <button type="submit" class="btn btn-primary" id="btnSaveStudio">Salvează interpretarea</button>
-                <button type="button" class="btn btn-outline" id="btnExportStudio">Exportă JSON</button>
-              </div>
-              <div class="status-note" id="studioStatus" role="status"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAdminLogout" style="display:none;">Deconectare</button>
+            </div>
+            <form id="adminLoginForm" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <input type="password" class="input" id="adminPasswordInput" style="flex:1;min-width:190px;" placeholder="Parolă Admin (ADMIN_PASSWORD din Netlify)..." />
+              <button type="submit" class="btn btn-dark" id="btnAdminLogin">Deblochează Admin</button>
             </form>
+            <div class="status-note" id="adminStatus"></div>
           </div>
 
-          <div>
-            <h3 style="font-size: 0.98rem; font-weight: 800; margin-bottom: 8px;" id="myNotesHeading">Interpretările mele salvate</h3>
-            <div id="customNotesList" style="display: grid; gap: 10px;"></div>
+          <!-- Admin CMS Subtabs -->
+          <div class="subtabs" id="adminSubtabs">
+            <button type="button" class="subtab-btn active" data-asub="lesson" id="asubLesson">+ Lecție / Interpretare</button>
+            <button type="button" class="subtab-btn" data-asub="daily" id="asubDaily">+ Reflecția Zilei</button>
+            <button type="button" class="subtab-btn" data-asub="qa" id="asubQa">+ Întrebare Tabu</button>
+            <button type="button" class="subtab-btn" data-asub="plan" id="asubPlan">+ Plan de Studiu</button>
+            <button type="button" class="subtab-btn" data-asub="config" id="asubConfig">⚙️ AI &amp; Plăți (5 lei/1€/1$)</button>
+          </div>
+
+          <!-- ADMIN SUBTAB 1: BIBLE / DOCTRINE LESSON -->
+          <div id="adm-lesson" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 id="admLessonTitle" style="margin-bottom:12px;">Publică sau editează o lecție / interpretare biblică</h3>
+              <form id="lessonForm">
+                <input type="hidden" id="lsEditId" value="" />
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="lsTitle">Titlu *</label>
+                    <input type="text" id="lsTitle" required placeholder="Ex: Pilda talanților fără anxietate" />
+                  </div>
+                  <div class="field">
+                    <label for="lsRef">Referință biblică / Temă</label>
+                    <input type="text" id="lsRef" placeholder="Ex: Matei 25:14–30" />
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="lsCat">Categorie</label>
+                    <select id="lsCat">
+                      <option value="ot">Vechiul Testament</option>
+                      <option value="nt">Noul Testament</option>
+                      <option value="doctrine">Doctrină</option>
+                      <option value="life">Viață &amp; Counseling</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="lsLang">Limbă</label>
+                    <select id="lsLang">
+                      <option value="all">Toate (RO / EN / DE)</option>
+                      <option value="ro">Română</option>
+                      <option value="en">English</option>
+                      <option value="de">Deutsch</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="lsKeywords">Cuvinte-cheie chat (cu virgulă)</label>
+                    <input type="text" id="lsKeywords" placeholder="talanti, bani, frica, matei 25" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="lsBody">Conținutul / Interpretarea ta *</label>
+                  <textarea id="lsBody" required placeholder="Scrie interpretarea ta — va apărea în Bibliotecă și va ghida automat răspunsurile AI-ului..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="lsMoral">Gând de luat cu tine (1 propoziție)</label>
+                  <input type="text" id="lsMoral" placeholder="Ex: Harul nu se măsoară în frică." />
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="submit" class="btn btn-dark" id="btnSaveLesson">Publică lecția</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelLessonEdit" style="display:none;">Anulează editarea</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Exportă JSON</button>
+                </div>
+                <div class="status-note" id="lessonStatus"></div>
+              </form>
+            </div>
+            <div id="adminLessonsList" style="display:grid;gap:12px;"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 2: DAILY REFLECTION / VERSE -->
+          <div id="adm-daily" style="display:none;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 id="admDailyTitle" style="margin-bottom:12px;">Publică Reflecția &amp; Versetul Zilei (apare prima pe tab-ul Astăzi)</h3>
+              <form id="dailyAdminForm">
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="daDate">Data</label>
+                    <input type="date" id="daDate" />
+                  </div>
+                  <div class="field">
+                    <label for="daLang">Limbă</label>
+                    <select id="daLang">
+                      <option value="all">Toate</option>
+                      <option value="ro">Română</option>
+                      <option value="en">English</option>
+                      <option value="de">Deutsch</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="daRef">Referință biblică</label>
+                    <input type="text" id="daRef" placeholder="Ex: Psalmul 23:1–3" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="daTitle">Titlul reflecției *</label>
+                  <input type="text" id="daTitle" required placeholder="Ex: Liniștea nu se cumpără cu epuizare" />
+                </div>
+                <div class="field">
+                  <label for="daVerse">Citat / Verset</label>
+                  <input type="text" id="daVerse" placeholder="Textul versetului..." />
+                </div>
+                <div class="field">
+                  <label for="daBody">Comentariul tău *</label>
+                  <textarea id="daBody" required placeholder="Gândul tău din experiența de counseling..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="daPrompt">Întrebare de jurnal pentru cititor</label>
+                  <input type="text" id="daPrompt" placeholder="Ex: Ce grijă poți lăsa jos astăzi?" />
+                </div>
+                <button type="submit" class="btn btn-dark" id="btnSaveDaily">Publică Reflecția Zilei</button>
+                <div class="status-note" id="dailyAdminStatus"></div>
+              </form>
+            </div>
+            <div id="adminDailyList" style="display:grid;gap:12px;"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 3: TABOO Q&A -->
+          <div id="adm-qa" style="display:none;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 id="admQaTitle" style="margin-bottom:12px;">Adaugă o Întrebare Tabu (apare în Explorează &amp; antrenează AI-ul)</h3>
+              <form id="qaAdminForm">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="qaTag">Etichetă temă</label>
+                    <input type="text" id="qaTag" placeholder="Ex: Church Hurt / Deconstrucție / Credință" />
+                  </div>
+                  <div class="field">
+                    <label for="qaLang">Limbă</label>
+                    <select id="qaLang">
+                      <option value="all">Toate</option>
+                      <option value="ro">Română</option>
+                      <option value="en">English</option>
+                      <option value="de">Deutsch</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="qaQuestion">Întrebarea *</label>
+                  <input type="text" id="qaQuestion" required placeholder="Ex: Ce fac dacă familia mă judecă pentru că nu mai merg la biserică?" />
+                </div>
+                <div class="field">
+                  <label for="qaAnswer">Răspunsul tău sincer *</label>
+                  <textarea id="qaAnswer" required placeholder="Răspunsul tău cald și direct..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="qaMoral">Concluzie scurtă</label>
+                  <input type="text" id="qaMoral" placeholder="1 propoziție de sprijin" />
+                </div>
+                <button type="submit" class="btn btn-dark" id="btnSaveQa">Publică Întrebarea</button>
+                <div class="status-note" id="qaAdminStatus"></div>
+              </form>
+            </div>
+            <div id="adminQaList" style="display:grid;gap:12px;"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 4: STUDY PLAN -->
+          <div id="adm-plan" style="display:none;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 id="admPlanTitle" style="margin-bottom:12px;">Creează un Plan Ghidat (3 zile)</h3>
+              <form id="planAdminForm">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="plTitle">Titlul planului *</label>
+                    <input type="text" id="plTitle" required placeholder="Ex: 3 zile de liniște fără vinovăție" />
+                  </div>
+                  <div class="field">
+                    <label for="plLang">Limbă</label>
+                    <select id="plLang">
+                      <option value="all">Toate</option>
+                      <option value="ro">Română</option>
+                      <option value="en">English</option>
+                      <option value="de">Deutsch</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="plSub">Descriere scurtă</label>
+                  <input type="text" id="plSub" placeholder="Pentru cine este acest plan..." />
+                </div>
+                <div class="field">
+                  <label for="plDay1">Ziua 1 — Titlu | Referință | Text *</label>
+                  <textarea id="plDay1" required placeholder="Scrie textul pentru Ziua 1..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="plDay2">Ziua 2 — Text (opțional)</label>
+                  <textarea id="plDay2" placeholder="Scrie textul pentru Ziua 2..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="plDay3">Ziua 3 — Text (opțional)</label>
+                  <textarea id="plDay3" placeholder="Scrie textul pentru Ziua 3..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark" id="btnSavePlan">Publică Planul de Studiu</button>
+                <div class="status-note" id="planAdminStatus"></div>
+              </form>
+            </div>
+            <div id="adminPlansList" style="display:grid;gap:12px;"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 5: AI PERSONA & STRIPE LINKS (5 LEI / 1 EUR / 1 USD) -->
+          <div id="adm-config" style="display:none;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 id="admConfigTitle" style="margin-bottom:6px;">Creierul AI al lui Constantin &amp; Linkuri de Plată (5 lei / 1 € / 1 $)</h3>
+              <p id="admConfigDesc" style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">
+                Aici poți adăuga instrucțiuni directe pentru modul în care răspunde chat-ul AI și poți lipi cele 3 Payment Links din Stripe (5 RON, 1 EUR, 1 USD) + coduri de acces gratuite pentru burse.
+              </p>
+              <form id="configAdminForm">
+                <div class="field">
+                  <label for="cfgAi">Instrucțiuni suplimentare pentru AI (se injectează live în /api/chat)</label>
+                  <textarea id="cfgAi" placeholder="Ex: Menționează întotdeauna că nu judecăm pe nimeni; recomandă cercurile Zoom atunci când cineva se simte singur..."></textarea>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="cfgLinkRon">Stripe Link — 5 lei / lună (RON)</label>
+                    <input type="url" id="cfgLinkRon" placeholder="https://buy.stripe.com/..." />
+                  </div>
+                  <div class="field">
+                    <label for="cfgLinkEur">Stripe Link — 1 € / lună (EUR)</label>
+                    <input type="url" id="cfgLinkEur" placeholder="https://buy.stripe.com/..." />
+                  </div>
+                  <div class="field">
+                    <label for="cfgLinkUsd">Stripe Link — 1 $ / month (USD)</label>
+                    <input type="url" id="cfgLinkUsd" placeholder="https://buy.stripe.com/..." />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cfgCodes">Coduri Susținător / Bursă gratuită (separate prin virgulă)</label>
+                  <input type="text" id="cfgCodes" placeholder="Ex: PRIETEN2026, BURSA-LIBERA, FOUNDING" />
+                </div>
+                <button type="submit" class="btn btn-gold" id="btnSaveConfig">Salvează Configurația în Cloud</button>
+                <div class="status-note" id="configAdminStatus"></div>
+              </form>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: APP & AI SETTINGS -->
-      <section class="view" id="view-settings">
-        <div class="pad-view">
-          <div>
-            <h2 class="view-title" id="setTitle">Aplicație Android, Apple &amp; Mod AI</h2>
-            <p class="view-sub" id="setSub">Instalează aplicația direct pe telefon și configurează nivelul de umor sau AI-ul live.</p>
-          </div>
-
-          <!-- Install on Phone Card -->
-          <div class="panel-card">
-            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;" id="installHeading">Instalează pe Android &amp; iPhone</h3>
-            <p style="font-size: 0.86rem; color: var(--muted);" id="installIntro">
-              Aceasta este o aplicație PWA completă (funcționează și offline) și proiectul include deja configurarea Capacitor pentru App Store &amp; Google Play.
-            </p>
-            <div class="btn-row" style="margin-top: 10px;">
-              <button type="button" class="btn btn-primary" id="btnInstallPwa">Instalează aplicația acum</button>
-            </div>
-            <div class="status-note" id="installStatus" role="status"></div>
-            <ul class="install-steps">
-              <li id="installIos"><strong>Apple iPhone / iPad (Safari):</strong> Apasă butonul <strong>Share (↑)</strong> → alege <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
-              <li id="installAndroid"><strong>Android (Chrome):</strong> Apasă meniul <strong>⋮</strong> din colțul dreapta-sus → <strong>Install app / Adaugă la ecranul principal</strong>.</li>
-            </ul>
-          </div>
-
-          <!-- Humor & AI Mode Card -->
-          <div class="panel-card">
-            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px;" id="aiCardHeading">Motor Hibrid de Răspunsuri</h3>
-
-            <div class="field">
-              <label for="aiModeSelect" id="lblAiMode">Mod de răspuns</label>
-              <select id="aiModeSelect">
-                <option value="hybrid">Hibrid (Notele tale + Colecție instant + AI Live)</option>
-                <option value="offline">100% Offline Instant (fără API extern)</option>
-                <option value="ai">Prioritate AI Live (/api/chat sau cheie Gemini)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="humorLevelSelect" id="lblHumorLevel">Doză de umor</label>
-              <select id="humorLevelSelect">
-                <option value="warm">Blând &amp; cald</option>
-                <option value="classic" selected>Autoironie clasică (Not your church)</option>
-                <option value="standup">Stand-up teologic (extra hazliu)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="geminiKeyInput" id="lblGeminiKey">Cheie Google Gemini (opțional, salvată doar în telefonul tău)</label>
-              <input type="password" id="geminiKeyInput" placeholder="AIza... (lasă gol pentru /api/chat sau mod offline)" />
-            </div>
-
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary" id="btnSaveSettings">Salvează setările</button>
-              <button type="button" class="btn btn-danger" id="btnClearChat">Șterge conversația</button>
-            </div>
-            <div class="status-note" id="settingsStatus" role="status"></div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <!-- MOBILE BOTTOM TAB BAR -->
+      <nav class="mobile-tabbar" aria-label="Mobile navigation">
+        <button type="button" class="m-tab-btn active" data-tab="today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+          <span id="mobNavToday">Astăzi</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span id="mobNavChat">Chat</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          <span id="mobNavExplore">Explorează</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="supporter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span id="mobNavSupporter">5 lei / 1€</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span id="mobNavAdmin">Admin</span>
+        </button>
+      </nav>
+    </div>
   </div>
 
-  <script>
-    (function () {
-      "use strict";
-
-      /* ==================== UI STRINGS (RO / EN / DE) ==================== */
-      const UI = {
-        ro: {
-          headerSub: "Constantin Ziegler · Hibrid",
-          dailyLabel: "Pastila biblică a zilei",
-          btnNextDaily: "Altă pastilă",
-          chatPlaceholder: "Întreabă despre Noe, Iona, har, zeciuială, post...",
-          welcomeMsg: "Salut! Sunt Constantin Ziegler. Aici citim Biblia și doctrinele creștine fără încruntare, fără limbaj de lemn și cu zâmbetul pe buze.\n\nAlege un subiect de mai jos sau scrie-mi orice pasaj ori doctrină!",
-          welcomeMoral: "Aici râdem de rigiditate, dar iubim oamenii.",
-          typingText: "Constantin Ziegler caută o interpretare cu umor...",
-          shareBtn: "Distribuie",
-          copiedBtn: "Copiat!",
-          discussBtn: "Discută în Chat →",
-          deleteBtn: "Șterge",
-          tabChat: "Chat",
-          tabLibrary: "Doctrine",
-          tabStudio: "Studio",
-          tabSettings: "App & AI",
-          libTitle: "Biblie & Doctrine pe înțeles hazliu",
-          libSub: "Alege un pasaj sau o doctrină creștină și intră direct în chat cu interpretarea lui Constantin Ziegler.",
-          libSearchPh: "Caută (ex: Noe, Iona, har, post, Babel)...",
-          fltAll: "Toate",
-          fltOt: "Vechiul Testament",
-          fltNt: "Noul Testament",
-          fltDoc: "Doctrine",
-          fltCustom: "Notele mele",
-          catLabels: { ot: "Vechiul Testament", nt: "Noul Testament", doctrine: "Doctrină", custom: "Nota Pastorului" },
-          emptyLib: "Nicio interpretare găsită. O poți adăuga chiar tu din tab-ul Studio!",
-          studioTitle: "Studio Pastor — Interpretările tale",
-          studioSub: "Adaugă propria ta interpretare hazlie pentru orice verset sau doctrină. Chat-ul o va folosi automat!",
-          lblStTitle: "Titlu (verset sau doctrină)",
-          lblStRef: "Referință biblică / Doctrină",
-          lblStCat: "Secțiune",
-          lblStKeywords: "Cuvinte-cheie pentru chat (separate prin virgulă)",
-          lblStJoke: "Interpretarea ta hazlie",
-          lblStMoral: "Morala caldă (1 propoziție)",
-          btnSaveStudio: "Salvează interpretarea",
-          btnExportStudio: "Exportă JSON",
-          myNotesHeading: "Interpretările mele salvate",
-          noCustomNotes: "Încă nu ai adăugat interpretări proprii. Scrie prima ta notă mai sus!",
-          studioSaved: "Salvat! Chat-ul folosește acum această interpretare.",
-          studioSavedCloud: "Publicat în Cloud! Toți utilizatorii văd acum această interpretare.",
-          studioDeletedCloud: "Șters din Cloud pentru toți utilizatorii.",
-          studioCloudError: "Nu am putut salva în Cloud. Verifică parola sau conexiunea.",
-          adminUnlockedText: "☁️ Admin Cloud conectat — tot ce publici aici apare instant la toți utilizatorii!",
-          adminLockedText: "Introdu parola de Admin pentru a publica global pentru toți utilizatorii.",
-          adminWrongPass: "Parolă incorectă sau backend-ul Cloud nu este încă activ.",
-          adminLoggedOut: "Te-ai deconectat din modul Admin Cloud.",
-          adminBtnUnlock: "Deblochează Cloud",
-          adminBtnLogout: "Deconectare",
-          studioExported: "JSON-ul cu interpretările tale a fost copiat în clipboard.",
-          setTitle: "Aplicație Android, Apple & Mod AI",
-          setSub: "Instalează aplicația pe telefon și alege nivelul de umor sau AI-ul live.",
-          installHeading: "Instalează pe Android & iPhone",
-          installIntro: "Funcționează ca aplicație de sine stătătoare pe ambele telefoane, iar codul include configurarea Capacitor pentru App Store & Google Play.",
-          btnInstallPwa: "Instalează aplicația acum",
-          btnHeaderInstall: "📲 Instalează",
-          inAppWarn: "Ești într-un browser intern (Facebook/Instagram/TikTok). Apasă meniul ⋯ și alege „Deschide în Safari / Chrome” pentru a instala aplicația pe telefon.",
-          installHintIos: "Pe iPhone / iPad (Safari): apasă butonul Share (↑) din bara de jos → „Add to Home Screen” (Adaugă pe ecranul principal) → „Add”.",
-          installHintAndroid: "Pe Android (Chrome): apasă meniul ⋮ din colțul dreapta-sus → „Install app” (Instalează aplicația) → „Install”.",
-          installHintInApp: "Mai întâi deschide linkul în Chrome (Android) sau Safari (iPhone) folosind meniul ⋯ din colț, apoi instalează aplicația!",
-          installAlready: "✅ Aplicația este deja instalată pe telefonul tău!",
-          installIos: "<strong>Apple iPhone / iPad (Safari):</strong> Apasă <strong>Share (↑)</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.",
-          installAndroid: "<strong>Android (Chrome):</strong> Apasă meniul <strong>⋮</strong> → <strong>Install app / Adaugă la ecranul principal</strong>.",
-          aiCardHeading: "Motor Hibrid de Răspunsuri",
-          lblAiMode: "Mod de răspuns",
-          lblHumorLevel: "Doză de umor",
-          lblGeminiKey: "Cheie Google Gemini (opțional, salvată doar local)",
-          btnSaveSettings: "Salvează setările",
-          btnClearChat: "Șterge conversația",
-          settingsSaved: "Setările au fost salvate!",
-          chatCleared: "Conversația a fost resetată.",
-          moralPrefix: "Morala fără limbaj de lemn: ",
-          fallbackIntros: {
-            warm: "Bună întrebare! Dacă m-ai întreba la o cafea despre „{q}”, ți-aș spune așa:",
-            classic: "Aha, ai atins un subiect serios — „{q}”. Hai să-l scoatem puțin din atmosfera de muzeu:",
-            standup: "Bun venit la stand-up teologic pe tema „{q}”! Ia loc, nu dăm extemporal:"
-          },
-          fallbackBody: "De 2000 de ani, teologii scriu tratate de 900 de pagini despre subiecte ca acesta și tot ajung să se certe la pauza de cafea. Varianta pe scurt de la Not Your Church? Dacă o interpretare te face mai blând, mai sincer și mai relaxat cu vecinul tău, ești pe drumul bun. Dacă te face să pari supărat pe toată lumea — mai las-o la dospit.",
-          fallbackMoral: "Poți adăuga chiar tu o interpretare dedicată pentru „{q}” din tab-ul Studio!",
-          dailyPills: [
-            "Dacă Noe ar fi construit Arca azi, ar fi așteptat 6 ani autorizația de mediu pentru cele două girafe.",
-            "Iona a inventat conceptul de „work from home” într-un pește, doar ca să evite o delegație la Ninive.",
-            "Prima minune a lui Isus a fost la o nuntă, ca să nu se termine vinul. Priorități clare!",
-            "La Turnul Babel a apărut prima ședință în care toți vorbeau, dar nimeni nu se mai înțelegea — practic un Zoom din 2026.",
-            "Harul (Sola Gratia) înseamnă că nu intri în Rai pe bază de puncte de fidelitate de la supermarket."
-          ]
-        },
-
-        en: {
-          headerSub: "Constantin Ziegler · Hybrid",
-          dailyLabel: "Daily Bible Chuckle",
-          btnNextDaily: "Another one",
-          chatPlaceholder: "Ask about Noah, Jonah, grace, tithing, fasting...",
-          welcomeMsg: "Hey! I'm Constantin Ziegler. Here we read Bible passages and Christian doctrine without stiff faces, without wooden jargon, and with a warm smile.\n\nTap a topic below or ask me about any verse or doctrine!",
-          welcomeMoral: "Here we laugh at rigidity, while taking people seriously.",
-          typingText: "Constantin Ziegler is brewing a witty take...",
-          shareBtn: "Share",
-          copiedBtn: "Copied!",
-          discussBtn: "Chat about this →",
-          deleteBtn: "Delete",
-          tabChat: "Chat",
-          tabLibrary: "Doctrines",
-          tabStudio: "Studio",
-          tabSettings: "App & AI",
-          libTitle: "Bible & Doctrines — With a Smile",
-          libSub: "Pick any biblical story or Christian doctrine and jump straight into chat with Constantin Ziegler's humorous take.",
-          libSearchPh: "Search (e.g. Noah, Jonah, grace, fasting, Babel)...",
-          fltAll: "All",
-          fltOt: "Old Testament",
-          fltNt: "New Testament",
-          fltDoc: "Doctrines",
-          fltCustom: "My Notes",
-          catLabels: { ot: "Old Testament", nt: "New Testament", doctrine: "Doctrine", custom: "Pastor's Note" },
-          emptyLib: "No matching entry yet. You can add your own in the Studio tab!",
-          studioTitle: "Pastor's Studio — Your Own Takes",
-          studioSub: "Write your own funny take on any verse or doctrine. The Chat tab will automatically answer with it!",
-          lblStTitle: "Title (verse or doctrine)",
-          lblStRef: "Bible Reference / Topic",
-          lblStCat: "Category",
-          lblStKeywords: "Chat trigger keywords (comma-separated)",
-          lblStJoke: "Your humorous interpretation",
-          lblStMoral: "Warm human takeaway (1 sentence)",
-          btnSaveStudio: "Save Interpretation",
-          btnExportStudio: "Export JSON",
-          myNotesHeading: "My Saved Interpretations",
-          noCustomNotes: "No custom interpretations yet. Write your first one above!",
-          studioSaved: "Saved! The Chat engine will now use your interpretation.",
-          studioSavedCloud: "Published to Cloud! All users can now see this interpretation.",
-          studioDeletedCloud: "Deleted from Cloud for all users.",
-          studioCloudError: "Could not save to Cloud. Check your password or connection.",
-          adminUnlockedText: "☁️ Cloud Admin connected — everything you publish here goes live for everyone!",
-          adminLockedText: "Enter your Admin password to publish globally to all users.",
-          adminWrongPass: "Incorrect password or Cloud backend is not active yet.",
-          adminLoggedOut: "Signed out of Cloud Admin mode.",
-          adminBtnUnlock: "Unlock Cloud",
-          adminBtnLogout: "Sign Out",
-          studioExported: "Your custom interpretations JSON was copied to clipboard.",
-          setTitle: "Android, Apple App & AI Mode",
-          setSub: "Install directly on your phone and tune humor intensity or live AI.",
-          installHeading: "Install on Android & iPhone",
-          installIntro: "Works as an installable standalone app on both phones, and the project includes Capacitor config for App Store & Google Play.",
-          btnInstallPwa: "Install App Now",
-          btnHeaderInstall: "📲 Install",
-          inAppWarn: "You're in an in-app browser (Facebook/Instagram/TikTok). Tap ⋯ and choose 'Open in Safari / Chrome' to install the app on your phone.",
-          installHintIos: "On iPhone / iPad (Safari): tap Share (↑) at the bottom → 'Add to Home Screen' → 'Add'.",
-          installHintAndroid: "On Android (Chrome): tap the ⋮ menu in the top-right → 'Install app' → 'Install'.",
-          installHintInApp: "First open this link in Chrome (Android) or Safari (iPhone) using the corner ⋯ menu, then install the app!",
-          installAlready: "✅ The app is already installed on your phone!",
-          installIos: "<strong>Apple iPhone / iPad (Safari):</strong> Tap <strong>Share (↑)</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.",
-          installAndroid: "<strong>Android (Chrome):</strong> Tap menu <strong>⋮</strong> → <strong>Install app / Add to Home Screen</strong>.",
-          aiCardHeading: "Hybrid Response Engine",
-          lblAiMode: "Response Mode",
-          lblHumorLevel: "Humor Intensity",
-          lblGeminiKey: "Google Gemini API Key (optional, saved locally only)",
-          btnSaveSettings: "Save Settings",
-          btnClearChat: "Clear Chat",
-          settingsSaved: "Settings saved!",
-          chatCleared: "Chat history cleared.",
-          moralPrefix: "Human takeaway: ",
-          fallbackIntros: {
-            warm: "Great question! If we were having coffee talking about “{q}”, here's how I'd put it:",
-            classic: "Ooh, you picked a classic — “{q}”. Let's dust it off and take it out of the museum:",
-            standup: "Welcome to theological stand-up on “{q}”! Relax, there's no pop quiz:"
-          },
-          fallbackBody: "For 2,000 years, theologians have written 900-page books on topics like this and still ended up arguing during coffee break. The Not Your Church summary? If an interpretation makes you kinder, more honest, and gentler with your neighbor, you're doing great. If it makes you grumpy at everyone — let it simmer a bit longer.",
-          fallbackMoral: "You can even add your own custom take on “{q}” in the Studio tab!",
-          dailyPills: [
-            "If Noah built the Ark today, he'd spend 6 years waiting for municipal zoning permits for two giraffes.",
-            "Jonah invented 'quiet quitting' inside a giant fish just to dodge a work trip to Nineveh.",
-            "Jesus' first miracle was making sure a wedding didn't run out of wine. Solid hospitality priorities!",
-            "The Tower of Babel was humanity's first Zoom call where everyone talked at once and nobody understood a word.",
-            "Sola Gratia means heaven isn't unlocked with supermarket loyalty points."
-          ]
-        },
-
-        de: {
-          headerSub: "Constantin Ziegler · Hybrid",
-          dailyLabel: "Bibel-Schmunzler des Tages",
-          btnNextDaily: "Noch einer",
-          chatPlaceholder: "Frag nach Noah, Jona, Gnade, Zehntem, Fasten...",
-          welcomeMsg: "Hallo! Ich bin Constantin Ziegler. Hier lesen wir Bibeltexte und christliche Lehren ohne grimmige Miene, ohne Floskeln und mit einem warmen Lächeln.\n\nWähle unten ein Thema oder frag nach einer beliebigen Bibelstelle!",
-          welcomeMoral: "Hier lachen wir über Starrheit und nehmen Menschen ernst.",
-          typingText: "Constantin Ziegler formuliert eine heitere Auslegung...",
-          shareBtn: "Teilen",
-          copiedBtn: "Kopiert!",
-          discussBtn: "Im Chat besprechen →",
-          deleteBtn: "Löschen",
-          tabChat: "Chat",
-          tabLibrary: "Lehren",
-          tabStudio: "Studio",
-          tabSettings: "App & KI",
-          libTitle: "Bibel & Lehren — mit Humor erklärt",
-          libSub: "Wähle eine biblische Geschichte oder Lehre und starte direkt den Chat mit Constantin Zieglers Auslegung.",
-          libSearchPh: "Suchen (z. B. Noah, Jona, Gnade, Fasten, Babel)...",
-          fltAll: "Alle",
-          fltOt: "Altes Testament",
-          fltNt: "Neues Testament",
-          fltDoc: "Lehren",
-          fltCustom: "Meine Notizen",
-          catLabels: { ot: "Altes Testament", nt: "Neues Testament", doctrine: "Lehre", custom: "Pastoren-Notiz" },
-          emptyLib: "Noch kein passender Eintrag. Du kannst ihn direkt im Studio-Tab ergänzen!",
-          studioTitle: "Pastoren-Studio — Deine Auslegungen",
-          studioSub: "Schreibe deine eigene humorvolle Auslegung zu jeder Bibelstelle oder Lehre. Der Chat nutzt sie sofort!",
-          lblStTitle: "Titel (Bibelstelle oder Lehre)",
-          lblStRef: "Bibelstelle / Thema",
-          lblStCat: "Kategorie",
-          lblStKeywords: "Stichwörter für den Chat (mit Komma getrennt)",
-          lblStJoke: "Deine humorvolle Auslegung",
-          lblStMoral: "Warme Kernbotschaft (1 Satz)",
-          btnSaveStudio: "Auslegung speichern",
-          btnExportStudio: "JSON exportieren",
-          myNotesHeading: "Meine gespeicherten Auslegungen",
-          noCustomNotes: "Noch keine eigenen Auslegungen. Schreibe oben deine erste!",
-          studioSaved: "Gespeichert! Der Chat verwendet deine Auslegung ab sofort.",
-          studioSavedCloud: "In der Cloud veröffentlicht! Alle Nutzer sehen diese Auslegung sofort.",
-          studioDeletedCloud: "Aus der Cloud für alle Nutzer gelöscht.",
-          studioCloudError: "Speichern in der Cloud fehlgeschlagen. Prüfe Passwort oder Verbindung.",
-          adminUnlockedText: "☁️ Cloud-Admin verbunden – alles, was du hier veröffentlichst, ist sofort für alle live!",
-          adminLockedText: "Gib dein Admin-Passwort ein, um weltweit für alle Nutzer zu veröffentlichen.",
-          adminWrongPass: "Falsches Passwort oder Cloud-Backend noch nicht aktiv.",
-          adminLoggedOut: "Vom Cloud-Admin abgemeldet.",
-          adminBtnUnlock: "Cloud entsperren",
-          adminBtnLogout: "Abmelden",
-          studioExported: "Dein Auslegungs-JSON wurde in die Zwischenablage kopiert.",
-          setTitle: "Android-, Apple-App & KI-Modus",
-          setSub: "Installiere die App auf deinem Handy und wähle Humorstufe oder Live-KI.",
-          installHeading: "Auf Android & iPhone installieren",
-          installIntro: "Läuft sofort als eigenständige App auf beiden Geräten – inklusive Capacitor-Konfiguration für App Store & Google Play.",
-          btnInstallPwa: "App jetzt installieren",
-          btnHeaderInstall: "📲 Installieren",
-          inAppWarn: "Du bist im In-App-Browser (Facebook/Instagram/TikTok). Tippe auf ⋯ → „In Safari / Chrome öffnen“, um die App zu installieren.",
-          installHintIos: "Auf iPhone / iPad (Safari): Tippe unten auf Teilen (↑) → „Zum Home-Bildschirm“ → „Hinzufügen“.",
-          installHintAndroid: "Auf Android (Chrome): Tippe oben rechts auf ⋮ → „App installieren“ → „Installieren“.",
-          installHintInApp: "Öffne den Link zuerst über das Menü ⋯ in Chrome (Android) oder Safari (iPhone), dann kannst du die App installieren!",
-          installAlready: "✅ Die App ist bereits auf deinem Handy installiert!",
-          installIos: "<strong>Apple iPhone / iPad (Safari):</strong> Tippe auf <strong>Teilen (↑)</strong> → <strong>Zum Home-Bildschirm</strong> → <strong>Hinzufügen</strong>.",
-          installAndroid: "<strong>Android (Chrome):</strong> Tippe auf Menü <strong>⋮</strong> → <strong>App installieren / Zum Startbildschirm</strong>.",
-          aiCardHeading: "Hybride Antwort-Engine",
-          lblAiMode: "Antwortmodus",
-          lblHumorLevel: "Humor-Dosis",
-          lblGeminiKey: "Google Gemini API-Key (optional, nur lokal gespeichert)",
-          btnSaveSettings: "Einstellungen speichern",
-          btnClearChat: "Chat leeren",
-          settingsSaved: "Einstellungen gespeichert!",
-          chatCleared: "Chatverlauf wurde geleert.",
-          moralPrefix: "Menschliche Pointe: ",
-          fallbackIntros: {
-            warm: "Gute Frage! Wenn wir bei einem Kaffee über „{q}“ reden würden, würde ich sagen:",
-            classic: "Aha, ein echter Klassiker – „{q}“. Holen wir das Thema mal aus der verstaubten Vitrine:",
-            standup: "Willkommen beim theologischen Stand-up zu „{q}“! Keine Sorge, es gibt keinen Test:"
-          },
-          fallbackBody: "Seit 2.000 Jahren schreiben Theologen 900-seitige Wälzer über solche Themen und diskutieren in der Kaffeepause trotzdem weiter. Kurzfassung von Not Your Church: Wenn dich eine Auslegung freundlicher, ehrlicher und entspannter macht, bist du richtig. Wenn sie dich nur grimmig macht – lass sie noch kurz ziehen.",
-          fallbackMoral: "Du kannst deine eigene Auslegung zu „{q}“ jederzeit im Studio-Tab speichern!",
-          dailyPills: [
-            "Hätte Noah die Arche heute gebaut, würde er sechs Jahre auf die Baugenehmigung für zwei Giraffen warten.",
-            "Jona hat im großen Fisch quasi das erste Homeoffice erfunden, um einer Dienstreise nach Ninive zu entgehen.",
-            "Das erste Wunder Jesu war dafür zu sorgen, dass auf einer Hochzeit der Wein nicht ausgeht. Starke Prioritäten!",
-            "Beim Turmbau zu Babel gab es den ersten Zoom-Call der Geschichte: Alle reden, niemand versteht den anderen.",
-            "Sola Gratia heißt: Der Himmel funktioniert nicht über Treuepunkte aus dem Supermarkt."
-          ]
-        }
-      };
-
-      /* ==================== BUILT-IN TRILINGUAL BIBLE & DOCTRINE KNOWLEDGE ==================== */
-      const BUILTIN_TOPICS = [
-        {
-          id: "noah",
-          cat: "ot",
-          keywords: ["noe", "arca", "potop", "noah", "ark", "flood", "arche", "sintflut", "facerea 6", "genesis 6"],
-          ro: {
-            title: "Arca lui Noe",
-            ref: "Facerea 6–9",
-            joke: "Imaginează-ți să construiești un vas de croazieră din lemn, în mijlocul uscatului, fără tutorial pe YouTube, în timp ce vecinii îți dau recenzii de o stea. Apoi 40 de zile de ploaie închis cu doi elefanți, doi lei și — partea pe care nimeni n-o explică — doi țânțari pe care chiar ar fi putut să-i uite pe mal.",
-            moral: "Uneori pare ridicol să pregătești ceva bun înainte să înțeleagă lumea de ce o faci."
-          },
-          en: {
-            title: "Noah's Ark",
-            ref: "Genesis 6–9",
-            joke: "Picture building a giant wooden cruise ship on dry land with zero YouTube tutorials while your neighbors leave one-star reviews. Then spending 40 rainy days indoors with two elephants, two lions, and — the part nobody defends — two mosquitoes he really could have left behind.",
-            moral: "Doing the right thing often looks slightly absurd before the rain starts."
-          },
-          de: {
-            title: "Die Arche Noah",
-            ref: "1. Mose 6–9",
-            joke: "Stell dir vor, du baust mitten im Trockenen ein riesiges Holzschiff ohne YouTube-Anleitung, während die Nachbarn Ein-Sterne-Bewertungen verteilen. Und dann 40 Regentage drinnen mit zwei Elefanten, zwei Löwen – und zwei Stechmücken, die man wirklich hätte vergessen dürfen.",
-            moral: "Das Richtige vorzubereiten wirkt oft seltsam, solange der Himmel noch blau ist."
-          }
-        },
-        {
-          id: "jonah",
-          cat: "ot",
-          keywords: ["iona", "peste", "balena", "ninive", "jonah", "whale", "fish", "nineveh", "jona", "fisch", "wal"],
-          ro: {
-            title: "Iona și peștele cel mare",
-            ref: "Cartea lui Iona 1–4",
-            joke: "Dumnezeu îi spune lui Iona: «Du-te spre est, la Ninive.» Iona își cumpără imediat bilet spre vest — probabil cel mai clar «Seen» din Vechiul Testament. A urmat un Airbnb neconvențional de 3 zile în burta unui pește, fără Wi-Fi, dar cu timp berechet pentru reevaluarea planului de carieră.",
-            moral: "Când fugim de lucrurile pe care știm că trebuie să le facem, ocolul e mereu mai incomod decât drumul direct."
-          },
-          en: {
-            title: "Jonah & the Big Fish",
-            ref: "Book of Jonah 1–4",
-            joke: "God tells Jonah: 'Go east to Nineveh.' Jonah immediately buys a boat ticket west — easily the boldest 'left on read' in the Old Testament. Cue a 3-day all-inclusive stay inside a giant fish, zero Wi-Fi, plenty of time to rethink his life choices.",
-            moral: "Running away from what matters usually takes a much weirder detour than just showing up."
-          },
-          de: {
-            title: "Jona und der große Fisch",
-            ref: "Buch Jona 1–4",
-            joke: "Gott sagt zu Jona: ‚Geh nach Osten, nach Ninive.‘ Jona bucht sofort ein Schiff nach Westen – das wohl deutlichste ‚Gelesen, ignoriert‘ im Alten Testament. Ergebnis: drei Tage unkonventionelles Airbnb im Bauch eines Fisches ohne WLAN, aber mit viel Zeit zum Nachdenken.",
-            moral: "Vor dem Wichtigen wegzulaufen führt selten auf den bequemeren Weg."
-          }
-        },
-        {
-          id: "babel",
-          cat: "ot",
-          keywords: ["babel", "turn", "limbi", "tower", "languages", "turm", "turmbau", "sprachen", "facerea 11"],
-          ro: {
-            title: "Turnul Babel",
-            ref: "Facerea 11",
-            joke: "Oamenii au vrut să construiască primul zgârie-nori ca să-și facă un brand personal până la cer. Rezultatul? Peste noapte nimeni nu mai înțelegea ce cere managerul de proiect — practic, invenția oficială a ședințelor corporatiste și a Google Translate.",
-            moral: "Orgoliul uriaș ne face să vorbim mult și să ne înțelegem din ce în ce mai puțin."
-          },
-          en: {
-            title: "The Tower of Babel",
-            ref: "Genesis 11",
-            joke: "Humanity tried to build the world's first skyscraper purely for personal branding. Overnight nobody understood what the project manager was asking for — officially inventing both corporate meetings and the need for Google Translate.",
-            moral: "Ego builds taller towers, while humility actually helps people understand each other."
-          },
-          de: {
-            title: "Der Turmbau zu Babel",
-            ref: "1. Mose 11",
-            joke: "Die Menschheit wollte den ersten Wolkenkratzer für reines Eigenmarketing bauen. Über Nacht verstand niemand mehr den Projektleiter – die offizielle Geburtsstunde sowohl moderner Meetings als auch von Übersetzungs-Apps.",
-            moral: "Großes Ego baut hohe Türme, aber erst Zuhören schafft echte Verständigung."
-          }
-        },
-        {
-          id: "david",
-          cat: "ot",
-          keywords: ["david", "goliat", "prastie", "goliath", "sling", "1 samuel"],
-          ro: {
-            title: "David și Goliat",
-            ref: "1 Samuel 17",
-            joke: "Goliat avea armură premium, suliță versiunea Pro Max și trei metri de încredere în sine. David a încercat armura regelui Saul, a văzut că nu-i vine măsura, și-a luat praștia și cinci pietre netede. Lecție de produs: uneori soluția simplă bate bugetul de marketing.",
-            moral: "Nu trebuie să porți armura altcuiva ca să ai curaj — folosește ce ai autentic în mână."
-          },
-          en: {
-            title: "David & Goliath",
-            ref: "1 Samuel 17",
-            joke: "Goliath showed up with Pro Max bronze armor and ten feet of trash talk. David tried on King Saul's armor, realized it didn't fit, and went with a simple sling and five smooth stones. Classic startup lesson: nimble focus beats an oversized budget.",
-            moral: "You don't need someone else's armor to be brave — use what is genuinely yours."
-          },
-          de: {
-            title: "David und Goliat",
-            ref: "1. Samuel 17",
-            joke: "Goliat kam in Premium-Rüstung mit drei Metern Selbstbewusstsein. David probierte König Sauls Rüstung an, merkte, dass sie nicht passt, und nahm einfach seine Schleuder und fünf glatte Steine. Alte Weisheit: Einfachheit schlägt oft das Riesenbudget.",
-            moral: "Du musst keine fremde Rüstung tragen, um mutig zu sein."
-          }
-        },
-        {
-          id: "cana",
-          cat: "nt",
-          keywords: ["cana", "nunta", "vin", "apa", "wedding", "wine", "water", "hochzeit", "kana", "wein", "ioan 2", "john 2"],
-          ro: {
-            title: "Nunta din Cana",
-            ref: "Ioan 2:1–11",
-            joke: "Mama lui Isus observă criza logistică supremă: s-a terminat vinul la nuntă! Isus zice inițial «încă nu mi-a venit ceasul», dar orice om știe că atunci când mama insistă politicos, planul se ajustează. Așa a ieșit cel mai apreciat catering din istorie — și culmea, vinul bun a venit la final.",
-            moral: "Credința autentică nu strică bucuria unei sărbători — dimpotrivă, o salvează."
-          },
-          en: {
-            title: "The Wedding at Cana",
-            ref: "John 2:1–11",
-            joke: "Jesus' mother spots the ultimate hospitality crisis: the wedding ran out of wine! Jesus initially says 'my hour has not yet come,' yet everyone knows that when Mom politely tells the staff 'do whatever he says,' the schedule adjusts. Result: the greatest catering rescue in history.",
-            moral: "Real spirituality doesn't ruin a celebration — it brings joy back to the table."
-          },
-          de: {
-            title: "Die Hochzeit zu Kana",
-            ref: "Johannes 2,1–11",
-            joke: "Jesu Mutter bemerkt die ultimative Party-Krise: Der Wein ist alle! Jesus meint erst, seine Stunde sei noch nicht gekommen – aber jeder weiß: Wenn die Mutter dem Service ruhig sagt ‚Tut, was er euch sagt‘, wird der Zeitplan flexibel. Ergebnis: das beste Catering-Wunder der Geschichte.",
-            moral: "Echter Glaube ist kein Spielverderber – er rettet die Freude."
-          }
-        },
-        {
-          id: "sermon",
-          cat: "nt",
-          keywords: ["munte", "fericiri", "obraz", "aproapele", "sermon", "mount", "neighbor", "bergpredigt", "nächstenliebe", "matei 5"],
-          ro: {
-            title: "Predica de pe Munte",
-            ref: "Matei 5–7",
-            joke: "Partea ușoară din Predica de pe Munte: «Iubește-ți aproapele.» Partea unde toți ne scărpinăm în cap: «inclusiv pe cel care parchează pe două locuri și pune muzică la 3 dimineața.» Plus celebrul sfat despre bârna din ochiul propriu — cel mai vechi anti-bârfă din literatură.",
-            moral: "E mult mai sănătos să-ți verifici propria oglindă înainte să corectezi toată planeta."
-          },
-          en: {
-            title: "Sermon on the Mount",
-            ref: "Matthew 5–7",
-            joke: "The easy part: 'Love your neighbor.' The part where everyone suddenly checks their phone: 'including the one who parks across two spaces.' Plus the plank-in-your-own-eye line — history's sharpest reminder to check your own mirror before auditing everyone else.",
-            moral: "Self-awareness beats moral policing every single day of the week."
-          },
-          de: {
-            title: "Die Bergpredigt",
-            ref: "Matthäus 5–7",
-            joke: "Der leichte Teil: ‚Liebe deinen Nächsten.‘ Der Teil, bei dem plötzlich alle aufs Handy schauen: ‚auch den, der auf zwei Parkplätzen steht.‘ Und der Balken im eigenen Auge bleibt der älteste Spiegel der Menschheit.",
-            moral: "Erst bei sich selbst schauen macht das Leben für alle entspannter."
-          }
-        },
-        {
-          id: "prodigal",
-          cat: "nt",
-          keywords: ["risipitor", "fiu", "prodigal", "son", "verlorene", "sohn", "luca 15", "luke 15"],
-          ro: {
-            title: "Fiul risipitor",
-            ref: "Luca 15:11–32",
-            joke: "Fiul cel mic cere moștenirea în avans, o cheltuie pe distracții și ajunge să invidieze meniul porcilor. Se întoarce acasă pregătind un discurs oficial de scuze — și tatăl nici nu-l lasă să termine prezentarea PowerPoint, ci dă petrecere. Între timp, fratele mai mare stă supărat la ușă, inventând clasicul «dar eu am respectat regulamentul!».",
-            moral: "Harul strică întotdeauna socotelile celor care țin scorul cu pixul."
-          },
-          en: {
-            title: "The Prodigal Son",
-            ref: "Luke 15:11–32",
-            joke: "The younger son takes his inheritance early, blows it all, and ends up envying pig food. He rehearses a formal apology speech on the walk home — and his dad doesn't even let him finish slide 1 before throwing a feast. Meanwhile the older brother stands outside inventing 'but I followed every rule!'",
-            moral: "Grace always ruins the spreadsheet for anyone keeping score."
-          },
-          de: {
-            title: "Der verlorene Sohn",
-            ref: "Lukas 15,11–32",
-            joke: "Der jüngere Sohn verprasst sein Erbe und beneidet am Ende sogar das Schweinefutter. Auf dem Heimweg probt er eine tadellose Entschuldigungsrede – doch der Vater unterbricht ihn schon nach Satz eins und schmeißt ein Fest. Draußen schmollt der ältere Bruder: ‚Aber ich habe mich immer an die Hausordnung gehalten!‘",
-            moral: "Gnade sprengt jede kleinkarierte Punkterechung."
-          }
-        },
-        {
-          id: "originalsin",
-          cat: "doctrine",
-          keywords: ["pacat", "originar", "mar", "adam", "eva", "original sin", "sin", "erbsünde", "sünde", "apfel"],
-          ro: {
-            title: "Păcatul originar",
-            ref: "Doctrină creștină",
-            joke: "Pe scurt: ni s-a spus să nu atingem un singur buton roșu din toată grădina, iar omenirea a zis imediat «dar oare ce face butonul ăsta?». De atunci avem cu toții acea aplicație preinstalată care nu se poate dezinstala și care ne face să dăm vina pe altcineva («nu eu, șarpele!»).",
-            moral: "Să recunoști că ești imperfect nu e rușine — e începutul sincerității."
-          },
-          en: {
-            title: "Original Sin",
-            ref: "Christian Doctrine",
-            joke: "In short: humanity was given an entire paradise with one big red 'Do Not Touch' button and immediately asked 'wait, what does it do?' Ever since, we all come with a pre-installed bug that makes us point fingers ('wasn't me, talk to the snake').",
-            moral: "Admitting we're flawed isn't shame — it's where honesty begins."
-          },
-          de: {
-            title: "Die Erbsünde",
-            ref: "Christliche Lehre",
-            joke: "Kurz gesagt: Ein ganzes Paradies, nur ein einziger roter ‚Nicht drücken‘-Knopf – und die Menschheit fragt sofort: ‚Was passiert wohl, wenn man drückt?‘ Seitdem haben wir alle dieses vorinstallierte Programm, das sofort sagt: ‚Ich war’s nicht, die Schlange war’s!‘",
-            moral: "Zuzugeben, dass niemand perfekt ist, macht uns menschlicher und ehrlicher."
-          }
-        },
-        {
-          id: "grace",
-          cat: "doctrine",
-          keywords: ["har", "sola gratia", "mantuire", "grace", "salvation", "gnade", "erlösung"],
-          ro: {
-            title: "Sola Gratia — Harul gratuit",
-            ref: "Doctrină creștină",
-            joke: "Harul este singurul lucru din univers care nu cere abonament Premium, nu are costuri ascunse la checkout și nu se obține strângând ștampile pe un card de fidelitate spirituală. Tocmai de-aia ne e așa greu să-l credem: suntem obișnuiți ca nimic bun să nu fie pe gratis.",
-            moral: "Nu trebuie să meriți totul prin epuizare ca să fii valoros."
-          },
-          en: {
-            title: "Sola Gratia — Grace Alone",
-            ref: "Christian Doctrine",
-            joke: "Grace is the only thing in the universe with no Premium subscription, no hidden checkout fee, and no spiritual loyalty punch-card. That's honestly why humans find it so suspicious — we're used to earning everything the hard way.",
-            moral: "Your worth isn't a performance review."
-          },
-          de: {
-            title: "Sola Gratia — Allein aus Gnade",
-            ref: "Christliche Lehre",
-            joke: "Gnade ist das Einzige im Universum ohne Premium-Abo, ohne versteckte Gebühren und ohne spirituelle Stempelkarte. Genau deshalb misstrauen wir ihr oft – wir sind es gewohnt, uns alles mühsam erarbeiten zu müssen.",
-            moral: "Dein Wert hängt nicht von einer Leistungsbilanz ab."
-          }
-        },
-        {
-          id: "predestination",
-          cat: "doctrine",
-          keywords: ["predestinare", "liber arbitru", "destin", "predestination", "free will", "prädestination", "freier wille"],
-          ro: {
-            title: "Predestinarea vs. Liberul Arbitru",
-            ref: "Doctrină creștină",
-            joke: "Cea mai veche dezbatere teologică: dacă totul e predestinat, de ce mai aleg eu? Răspunsul autoironic de la Not Your Church: poate că ai fost predestinat chiar azi să ai liberul arbitru de a deschide aplicația asta și de a zâmbi. Sah-mat, filosofie!",
-            moral: "Indiferent cum funcționează ecuația cosmică, alegerile bune de azi chiar contează."
-          },
-          en: {
-            title: "Predestination vs. Free Will",
-            ref: "Christian Doctrine",
-            joke: "The oldest theological loop: if everything is predestined, do my choices matter? The Not Your Church resolution: maybe you were predestined today to freely choose to open this app and smile. Checkmate, philosophy!",
-            moral: "However the cosmic math works, choosing kindness today still matters."
-          },
-          de: {
-            title: "Prädestination vs. Freier Wille",
-            ref: "Christliche Lehre",
-            joke: "Die älteste theologische Endlosschleife: Wenn alles vorherbestimmt ist, wozu entscheide ich noch? Lösung von Not Your Church: Vielleicht warst du heute genau dazu vorherbestimmt, dich frei für ein Lächeln zu entscheiden. Schachmatt!",
-            moral: "Wie auch immer die kosmische Gleichung lautet – heute freundlich zu handeln zählt."
-          }
-        },
-        {
-          id: "tithing",
-          cat: "doctrine",
-          keywords: ["zeciuiala", "bani", "donatii", "tithing", "tithe", "money", "zehnte", "geld", "spenden"],
-          ro: {
-            title: "Zeciuiala & Generozitatea",
-            ref: "Doctrină creștină",
-            joke: "Unele predici despre zeciuială sună ca un abonament cu reînnoire automată și penalități de întârziere. În realitate, generozitatea forțată cu vinovăție nu e generozitate — e doar o factură mascată. Dăruiește când vrei, cu bucurie, iar dacă n-ai acum, un zâmbet și un ajutor concret valorează enorm.",
-            moral: "Generozitatea autentică vine din libertate, niciodată din presiune."
-          },
-          en: {
-            title: "Tithing & Generosity",
-            ref: "Christian Doctrine",
-            joke: "Some sermons about tithing sound like an auto-renewing subscription with late fees. In reality, guilt-tripped giving isn't generosity — it's just an invoice in disguise. Give freely when you want to, and when you can't, kindness costs zero.",
-            moral: "Real generosity grows out of freedom, never out of guilt."
-          },
-          de: {
-            title: "Der Zehnte & Großzügigkeit",
-            ref: "Christliche Lehre",
-            joke: "Manche Predigten über den Zehnten klingen wie ein Abo mit automatischer Verlängerung und Mahngebühren. Großzügigkeit aus schlechtem Gewissen ist aber keine Großzügigkeit, sondern eine getarnte Rechnung. Gib freiwillig – oder schenk einfach Zeit und Herzlichkeit.",
-            moral: "Echte Großzügigkeit entsteht aus Freiheit, niemals aus Druck."
-          }
-        },
-        {
-          id: "fasting",
-          cat: "doctrine",
-          keywords: ["post", "mancare", "dieta", "fasting", "fast", "food", "fasten", "essen"],
-          ro: {
-            title: "Postul (fără să devii ursuz)",
-            ref: "Doctrină creștină",
-            joke: "Dacă ții post de carne și brânză, dar mănânci nervii colegilor de birou pe pâine — ceva s-a pierdut la traducere! Chiar și în Biblie scrie să nu umbli cu fața tristă ca să vadă toată lumea cât suferi eroic pentru o salată.",
-            moral: "Un post adevărat te face mai liniștit și mai bun cu ceilalți, nu mai irascibil."
-          },
-          en: {
-            title: "Fasting (Without Getting Hangry)",
-            ref: "Christian Doctrine",
-            joke: "If you give up chocolate for Lent but snap at everyone in traffic, something got lost in translation! Even the Gospels basically say: don't walk around looking dramatically tragic so everyone notices your heroic salad.",
-            moral: "Real discipline should make you gentler, not grumpier."
-          },
-          de: {
-            title: "Das Fasten (ohne schlechte Laune)",
-            ref: "Christliche Lehre",
-            joke: "Wer auf Schokolade verzichtet, dafür aber alle Mitmenschen anknurrt, hat das Kleingedruckte übersehen! Schon im Evangelium heißt es sinngemäß: Lauf nicht mit leidendem Gesicht herum, damit alle deinen heldenhaften Salat bewundern.",
-            moral: "Verzicht ergibt nur Sinn, wenn er uns ruhiger und freundlicher macht."
-          }
-        }
-      ];
-
-      /* ==================== STATE & STORAGE ==================== */
-      const store = {
-        get(key, fallback) {
-          try {
-            const raw = localStorage.getItem(key);
-            return raw ? JSON.parse(raw) : fallback;
-          } catch (_) {
-            return fallback;
-          }
-        },
-        set(key, val) {
-          try {
-            localStorage.setItem(key, JSON.stringify(val));
-          } catch (_) {}
-        }
-      };
-
-      let lang = store.get("nybc_lang", "ro");
-      if (!UI[lang]) lang = "ro";
-
-      let settings = store.get("nybc_settings", {
-        aiMode: "hybrid",
-        humor: "classic",
-        geminiKey: ""
-      });
-
-      let customNotes = store.get("nybc_custom_notes", []);
-      let cloudNotes = [];
-      let adminPassword = store.get("nybc_admin_pass", "");
-      let adminUnlocked = false;
-      let chatHistory = store.get("nybc_chat", []);
-
-      function getCombinedPastorNotes() {
-        const seen = new Set();
-        const merged = [];
-        [...cloudNotes, ...customNotes].forEach((item) => {
-          if (!item || !item.id || seen.has(item.id)) return;
-          seen.add(item.id);
-          merged.push(item);
-        });
-        return merged;
-      }
-
-      function updateAdminUI() {
-        const t = UI[lang];
-        byId("adminStateText").textContent = adminUnlocked ? t.adminUnlockedText : t.adminLockedText;
-        byId("adminLoginForm").style.display = adminUnlocked ? "none" : "flex";
-        byId("btnAdminLogout").style.display = adminUnlocked ? "inline-block" : "none";
-        byId("btnAdminLogin").textContent = t.adminBtnUnlock;
-        byId("btnAdminLogout").textContent = t.adminBtnLogout;
-      }
-
-      async function loadCloudNotes() {
-        if (!location.protocol.startsWith("http")) return;
-        try {
-          const res = await fetch("/api/notes", { cache: "no-store" });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && Array.isArray(data.notes)) {
-            cloudNotes = data.notes.map((n) => ({ ...n, isCloud: true }));
-            renderLibrary();
-            renderCustomNotes();
-          }
-        } catch (_) {}
-      }
-
-      async function verifyAdminPass(pass, silent = false) {
-        if (!pass || !location.protocol.startsWith("http")) return false;
-        try {
-          const res = await fetch("/api/notes", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "x-admin-password": pass
-            },
-            body: JSON.stringify({ action: "verify" })
-          });
-          if (res.ok) {
-            adminPassword = pass;
-            adminUnlocked = true;
-            store.set("nybc_admin_pass", pass);
-            updateAdminUI();
-            if (!silent) byId("adminStatus").textContent = UI[lang].adminUnlockedText;
-            return true;
-          }
-        } catch (_) {}
-        adminUnlocked = false;
-        updateAdminUI();
-        if (!silent) byId("adminStatus").textContent = UI[lang].adminWrongPass;
-        return false;
-      }
-      let dailyIdx = 0;
-      let libFilter = "all";
-      let deferredInstallPrompt = null;
-
-      const byId = (id) => document.getElementById(id);
-
-      function normalize(str) {
-        return String(str || "")
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
-      }
-
-      /* ==================== HYBRID ANSWER ENGINE ==================== */
-      function findLocalMatch(query) {
-        const q = normalize(query);
-        const words = q.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
-
-        // 1. Check Pastor's own cloud + local custom interpretations FIRST!
-        let bestCustom = null;
-        let bestCustomScore = 0;
-        getCombinedPastorNotes().forEach((item) => {
-          const hay = normalize([item.title, item.ref, item.keywords, item.joke].join(" "));
-          let score = 0;
-          if (item.title && q.includes(normalize(item.title))) score += 6;
-          String(item.keywords || "")
-            .split(",")
-            .map((k) => normalize(k.trim()))
-            .filter(Boolean)
-            .forEach((kw) => {
-              if (q.includes(kw)) score += 5;
-            });
-          words.forEach((w) => {
-            if (hay.includes(w)) score += 1;
-          });
-          if (score > bestCustomScore) {
-            bestCustomScore = score;
-            bestCustom = item;
-          }
-        });
-
-        if (bestCustom && bestCustomScore >= 2) {
-          return {
-            ref: bestCustom.ref || UI[lang].catLabels.custom,
-            text: bestCustom.joke,
-            moral: bestCustom.moral || ""
-          };
-        }
-
-        // 2. Check built-in trilingual library
-        let bestTopic = null;
-        let bestScore = 0;
-        BUILTIN_TOPICS.forEach((topic) => {
-          const localized = topic[lang] || topic.ro;
-          let score = 0;
-          topic.keywords.forEach((kw) => {
-            const nkw = normalize(kw);
-            if (q.includes(nkw)) score += 4;
-          });
-          const hay = normalize([localized.title, localized.ref, localized.joke].join(" "));
-          words.forEach((w) => {
-            if (hay.includes(w)) score += 1;
-          });
-          if (score > bestScore) {
-            bestScore = score;
-            bestTopic = topic;
-          }
-        });
-
-        if (bestTopic && bestScore >= 2) {
-          const loc = bestTopic[lang] || bestTopic.ro;
-          return {
-            ref: `${loc.title} · ${loc.ref}`,
-            text: loc.joke,
-            moral: loc.moral
-          };
-        }
-
-        return null;
-      }
-
-      async function askLiveAI(question) {
-        const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
-        const humorDesc = settings.humor === "warm"
-          ? "gentle, warm, light humor"
-          : settings.humor === "standup"
-          ? "sharp, witty theological stand-up comedy style"
-          : "playful self-ironic humor in the style of Not your church";
-
-        const systemPrompt =
-          `You are Constantin Ziegler (Founder & Lead Pastor, Influencer of "Not your church"). ` +
-          `Give a short, witty, humorous, warm interpretation of biblical texts and Christian doctrine (${humorDesc}). ` +
-          `Poke fun at human rigidity, bureaucracy, and religious pomp — NEVER demean people. ` +
-          `Respond in ${langName} in 3-5 lively sentences, ending with a brief warm human takeaway.`;
-
-        // Option A: Try Netlify Function /api/chat (Netlify AI Gateway)
-        if (!settings.geminiKey && location.protocol.startsWith("http")) {
-          const res = await fetch("/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              message: question,
-              lang,
-              humor: settings.humor
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.reply) {
-              return { ref: "AI Live · Not Your Bible Chat", text: data.reply, moral: data.moral || "" };
-            }
-          }
-        }
-
-        // Option B: Direct optional Gemini API key set by the user in Settings
-        if (settings.geminiKey) {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              system_instruction: { parts: [{ text: systemPrompt }] },
-              contents: [{ role: "user", parts: [{ text: question }] }]
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-            if (text) {
-              return { ref: "Gemini AI · Constantin Ziegler", text, moral: "" };
-            }
-          }
-        }
-
-        return null;
-      }
-
-      async function generateReply(question) {
-        const localMatch = findLocalMatch(question);
-
-        if (settings.aiMode === "offline") {
-          if (localMatch) return localMatch;
-        } else if (settings.aiMode === "ai") {
-          try {
-            const aiReply = await askLiveAI(question);
-            if (aiReply) return aiReply;
-          } catch (_) {}
-          if (localMatch) return localMatch;
-        } else {
-          // Hybrid: custom Studio notes & curated library are instant; unknown topics try Live AI first!
-          if (localMatch) return localMatch;
-          try {
-            const aiReply = await askLiveAI(question);
-            if (aiReply) return aiReply;
-          } catch (_) {}
-        }
-
-        // Clever offline fallback for arbitrary questions
-        const t = UI[lang];
-        const intro = (t.fallbackIntros[settings.humor] || t.fallbackIntros.classic).replace("{q}", question);
-        return {
-          ref: "Not Your Bible Chat",
-          text: `${intro}\n\n${t.fallbackBody}`,
-          moral: t.fallbackMoral.replace("{q}", question)
-        };
-      }
-
-      /* ==================== RENDERERS ==================== */
-      function renderDailyPill() {
-        const pills = UI[lang].dailyPills;
-        byId("dailyJokeText").textContent = pills[dailyIdx % pills.length];
-      }
-
-      function renderStarterChips() {
-        const bar = byId("starterChips");
-        bar.innerHTML = "";
-        const sampleTopics = BUILTIN_TOPICS.slice(0, 7);
-        sampleTopics.forEach((topic) => {
-          const loc = topic[lang] || topic.ro;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "starter-chip";
-          btn.textContent = loc.title;
-          btn.addEventListener("click", () => sendQuestion(loc.title));
-          bar.appendChild(btn);
-        });
-      }
-
-      function renderChat() {
-        const box = byId("chatMessages");
-        box.innerHTML = "";
-        const t = UI[lang];
-
-        const msgs = chatHistory.length
-          ? chatHistory
-          : [{
-              id: "welcome",
-              role: "bot",
-              ref: "Constantin Ziegler",
-              text: t.welcomeMsg,
-              moral: t.welcomeMoral,
-              reactions: {}
-            }];
-
-        msgs.forEach((m) => {
-          const row = document.createElement("div");
-          row.className = `msg-row ${m.role}`;
-
-          if (m.role === "bot") {
-            const av = document.createElement("img");
-            av.src = "pastor.jpg";
-            av.alt = "Constantin Ziegler";
-            av.className = "msg-avatar";
-            row.appendChild(av);
-          }
-
-          const bubble = document.createElement("div");
-          bubble.className = "bubble";
-
-          if (m.ref) {
-            const refEl = document.createElement("div");
-            refEl.className = "bubble-ref";
-            refEl.textContent = m.ref;
-            bubble.appendChild(refEl);
-          }
-
-          const bodyEl = document.createElement("div");
-          bodyEl.className = "bubble-body";
-          bodyEl.textContent = m.text;
-          bubble.appendChild(bodyEl);
-
-          if (m.moral) {
-            const moralEl = document.createElement("div");
-            moralEl.className = "bubble-moral";
-            moralEl.textContent = `${t.moralPrefix}${m.moral}`;
-            bubble.appendChild(moralEl);
-          }
-
-          if (m.role === "bot" && m.id !== "typing") {
-            const actions = document.createElement("div");
-            actions.className = "bubble-actions";
-
-            ["😂", "🙏", "☕"].forEach((emoji) => {
-              const chip = document.createElement("button");
-              chip.type = "button";
-              const active = Boolean(m.reactions && m.reactions[emoji]);
-              chip.className = `react-chip${active ? " active" : ""}`;
-              chip.textContent = active ? `${emoji} 1` : emoji;
-              chip.addEventListener("click", () => {
-                if (!m.reactions) m.reactions = {};
-                m.reactions[emoji] = !m.reactions[emoji];
-                if (m.id !== "welcome") store.set("nybc_chat", chatHistory);
-                renderChat();
-              });
-              actions.appendChild(chip);
-            });
-
-            const shareBtn = document.createElement("button");
-            shareBtn.type = "button";
-            shareBtn.className = "react-chip";
-            shareBtn.textContent = t.shareBtn;
-            shareBtn.addEventListener("click", async () => {
-              const shareText = `${m.ref ? m.ref + "\n" : ""}${m.text}${m.moral ? "\n— " + m.moral : ""}\n(Not Your Bible Chat · Constantin Ziegler)`;
-              if (navigator.share) {
-                try {
-                  await navigator.share({ title: "Not Your Bible Chat", text: shareText });
-                  return;
-                } catch (_) {}
-              }
-              try {
-                await navigator.clipboard.writeText(shareText);
-                shareBtn.textContent = t.copiedBtn;
-                setTimeout(() => { shareBtn.textContent = UI[lang].shareBtn; }, 1400);
-              } catch (_) {}
-            });
-            actions.appendChild(shareBtn);
-            bubble.appendChild(actions);
-          }
-
-          row.appendChild(bubble);
-          box.appendChild(row);
-        });
-
-        requestAnimationFrame(() => {
-          box.scrollTop = box.scrollHeight;
-        });
-      }
-
-      function renderLibrary() {
-        const t = UI[lang];
-        const listEl = byId("libList");
-        const query = normalize(byId("libSearch").value.trim());
-        listEl.innerHTML = "";
-
-        const customEntries = getCombinedPastorNotes().map((n) => ({
-          id: n.id,
-          cat: n.cat || "custom",
-          isCustom: true,
-          title: n.title,
-          ref: n.ref || t.catLabels.custom,
-          joke: n.joke,
-          moral: n.moral || ""
-        }));
-
-        const builtinEntries = BUILTIN_TOPICS.map((item) => {
-          const loc = item[lang] || item.ro;
-          return {
-            id: item.id,
-            cat: item.cat,
-            isCustom: false,
-            title: loc.title,
-            ref: loc.ref,
-            joke: loc.joke,
-            moral: loc.moral
-          };
-        });
-
-        const all = [...customEntries, ...builtinEntries].filter((entry) => {
-          if (libFilter === "custom" && !entry.isCustom) return false;
-          if (libFilter !== "all" && libFilter !== "custom" && entry.cat !== libFilter) return false;
-          if (!query) return true;
-          return normalize(`${entry.title} ${entry.ref} ${entry.joke} ${entry.moral}`).includes(query);
-        });
-
-        if (!all.length) {
-          const empty = document.createElement("div");
-          empty.className = "panel-card";
-          empty.style.color = "var(--muted)";
-          empty.textContent = t.emptyLib;
-          listEl.appendChild(empty);
-          return;
-        }
-
-        all.forEach((entry) => {
-          const card = document.createElement("article");
-          card.className = "panel-card";
-
-          const head = document.createElement("div");
-          head.className = "topic-card-head";
-
-          const h3 = document.createElement("h3");
-          h3.textContent = entry.title;
-
-          const pill = document.createElement("span");
-          pill.className = "topic-cat";
-          pill.textContent = entry.isCustom ? t.catLabels.custom : (t.catLabels[entry.cat] || entry.cat);
-
-          head.appendChild(h3);
-          head.appendChild(pill);
-
-          const ref = document.createElement("div");
-          ref.className = "topic-ref";
-          ref.textContent = entry.ref;
-
-          const joke = document.createElement("p");
-          joke.className = "topic-joke";
-          joke.textContent = entry.joke;
-
-          const moral = document.createElement("p");
-          moral.className = "topic-moral";
-          moral.textContent = entry.moral;
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn btn-primary";
-          btn.textContent = t.discussBtn;
-          btn.addEventListener("click", () => {
-            switchTab("chat");
-            sendQuestion(entry.title);
-          });
-
-          card.appendChild(head);
-          card.appendChild(ref);
-          card.appendChild(joke);
-          if (entry.moral) card.appendChild(moral);
-          card.appendChild(btn);
-          listEl.appendChild(card);
-        });
-      }
-
-      function renderCustomNotes() {
-        const t = UI[lang];
-        const listEl = byId("customNotesList");
-        listEl.innerHTML = "";
-        const notes = getCombinedPastorNotes();
-
-        if (!notes.length) {
-          const p = document.createElement("div");
-          p.className = "panel-card";
-          p.style.color = "var(--muted)";
-          p.style.fontSize = "0.88rem";
-          p.textContent = t.noCustomNotes;
-          listEl.appendChild(p);
-          return;
-        }
-
-        notes.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "panel-card";
-
-          const h4 = document.createElement("h3");
-          h4.textContent = (item.isCloud ? "☁️ " : "") + item.title;
-          h4.style.marginBottom = "4px";
-
-          const ref = document.createElement("div");
-          ref.className = "topic-ref";
-          ref.textContent = item.ref || t.catLabels.custom;
-
-          const p = document.createElement("p");
-          p.className = "topic-joke";
-          p.textContent = item.joke;
-
-          const row = document.createElement("div");
-          row.className = "btn-row";
-
-          const chatBtn = document.createElement("button");
-          chatBtn.type = "button";
-          chatBtn.className = "btn btn-outline";
-          chatBtn.textContent = t.discussBtn;
-          chatBtn.addEventListener("click", () => {
-            switchTab("chat");
-            sendQuestion(item.title);
-          });
-          row.appendChild(chatBtn);
-
-          if (!item.isCloud || adminUnlocked) {
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "btn btn-danger";
-            delBtn.textContent = t.deleteBtn;
-            delBtn.addEventListener("click", async () => {
-              if (item.isCloud && adminUnlocked) {
-                try {
-                  const res = await fetch("/api/notes", {
-                    method: "POST",
-                    headers: {
-                      "Content-Type": "application/json",
-                      "x-admin-password": adminPassword
-                    },
-                    body: JSON.stringify({ action: "delete", id: item.id })
-                  });
-                  if (res.ok) {
-                    const data = await res.json();
-                    cloudNotes = (data.notes || []).map((n) => ({ ...n, isCloud: true }));
-                    byId("studioStatus").textContent = UI[lang].studioDeletedCloud;
-                    renderCustomNotes();
-                    renderLibrary();
-                    return;
-                  }
-                } catch (_) {}
-                byId("studioStatus").textContent = UI[lang].studioCloudError;
-                return;
-              }
-              customNotes = customNotes.filter((n) => n.id !== item.id);
-              store.set("nybc_custom_notes", customNotes);
-              renderCustomNotes();
-              renderLibrary();
-            });
-            row.appendChild(delBtn);
-          }
-
-          card.appendChild(h4);
-          card.appendChild(ref);
-          card.appendChild(p);
-          card.appendChild(row);
-          listEl.appendChild(card);
-        });
-      }
-
-      /* ==================== INTERACTIONS ==================== */
-      async function sendQuestion(rawText) {
-        const text = String(rawText || "").trim();
-        if (!text) return;
-
-        byId("chatInput").value = "";
-        byId("sendBtn").disabled = true;
-
-        chatHistory.push({
-          id: "u-" + Date.now(),
-          role: "user",
-          text
-        });
-        chatHistory.push({
-          id: "typing",
-          role: "bot",
-          text: UI[lang].typingText
-        });
-        renderChat();
-
-        const reply = await generateReply(text);
-        chatHistory = chatHistory.filter((m) => m.id !== "typing");
-        chatHistory.push({
-          id: "b-" + Date.now(),
-          role: "bot",
-          ref: reply.ref,
-          text: reply.text,
-          moral: reply.moral,
-          reactions: {}
-        });
-
-        if (chatHistory.length > 40) chatHistory = chatHistory.slice(-40);
-        store.set("nybc_chat", chatHistory);
-        renderChat();
-        byId("sendBtn").disabled = false;
-      }
-
-      function switchTab(tabName) {
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        const target = byId(`view-${tabName}`);
-        if (target) target.classList.add("active");
-
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.tab === tabName);
-        });
-
-        if (target) target.scrollTop = 0;
-        if (tabName === "chat") renderChat();
-        if (tabName === "library") renderLibrary();
-        if (tabName === "studio") renderCustomNotes();
-      }
-
-      function applyLanguage(newLang) {
-        lang = UI[newLang] ? newLang : "ro";
-        store.set("nybc_lang", lang);
-        document.documentElement.lang = lang;
-        const t = UI[lang];
-
-        byId("headerSubtitle").textContent = t.headerSub;
-        byId("dailyLabel").textContent = t.dailyLabel;
-        byId("btnNextDaily").textContent = t.btnNextDaily;
-        byId("chatInput").placeholder = t.chatPlaceholder;
-        byId("tabChat").textContent = t.tabChat;
-        byId("tabLibrary").textContent = t.tabLibrary;
-        byId("tabStudio").textContent = t.tabStudio;
-        byId("tabSettings").textContent = t.tabSettings;
-
-        byId("libTitle").textContent = t.libTitle;
-        byId("libSub").textContent = t.libSub;
-        byId("libSearch").placeholder = t.libSearchPh;
-        byId("fltAll").textContent = t.fltAll;
-        byId("fltOt").textContent = t.fltOt;
-        byId("fltNt").textContent = t.fltNt;
-        byId("fltDoc").textContent = t.fltDoc;
-        byId("fltCustom").textContent = t.fltCustom;
-
-        byId("studioTitle").textContent = t.studioTitle;
-        byId("studioSub").textContent = t.studioSub;
-        byId("lblStTitle").textContent = t.lblStTitle;
-        byId("lblStRef").textContent = t.lblStRef;
-        byId("lblStCat").textContent = t.lblStCat;
-        byId("lblStKeywords").textContent = t.lblStKeywords;
-        byId("lblStJoke").textContent = t.lblStJoke;
-        byId("lblStMoral").textContent = t.lblStMoral;
-        byId("btnSaveStudio").textContent = t.btnSaveStudio;
-        byId("btnExportStudio").textContent = t.btnExportStudio;
-        byId("myNotesHeading").textContent = t.myNotesHeading;
-
-        byId("setTitle").textContent = t.setTitle;
-        byId("setSub").textContent = t.setSub;
-        byId("installHeading").textContent = t.installHeading;
-        byId("installIntro").textContent = t.installIntro;
-        byId("btnInstallPwa").textContent = t.btnInstallPwa;
-        byId("inAppBannerText").textContent = t.inAppWarn;
-        byId("installIos").innerHTML = t.installIos;
-        byId("installAndroid").innerHTML = t.installAndroid;
-        byId("aiCardHeading").textContent = t.aiCardHeading;
-        byId("lblAiMode").textContent = t.lblAiMode;
-        byId("lblHumorLevel").textContent = t.lblHumorLevel;
-        byId("lblGeminiKey").textContent = t.lblGeminiKey;
-        byId("btnSaveSettings").textContent = t.btnSaveSettings;
-        byId("btnClearChat").textContent = t.btnClearChat;
-
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.lang === lang);
-        });
-
-        renderDailyPill();
-        renderStarterChips();
-        renderChat();
-        renderLibrary();
-        renderCustomNotes();
-        updateAdminUI();
-      }
-
-      /* ==================== EVENT BINDINGS ==================== */
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-      });
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-
-      byId("btnNextDaily").addEventListener("click", () => {
-        dailyIdx += 1;
-        renderDailyPill();
-      });
-
-      byId("chatForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        sendQuestion(byId("chatInput").value);
-      });
-
-      byId("libSearch").addEventListener("input", renderLibrary);
-      document.querySelectorAll("#libFilters .filter-pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          document.querySelectorAll("#libFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-          pill.classList.add("active");
-          libFilter = pill.dataset.cat;
-          renderLibrary();
-        });
-      });
-
-      byId("adminLoginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const pass = byId("adminPasswordInput").value.trim();
-        byId("adminPasswordInput").value = "";
-        await verifyAdminPass(pass, false);
-        renderCustomNotes();
-      });
-
-      byId("btnAdminLogout").addEventListener("click", () => {
-        adminUnlocked = false;
-        adminPassword = "";
-        store.set("nybc_admin_pass", "");
-        updateAdminUI();
-        byId("adminStatus").textContent = UI[lang].adminLoggedOut;
-        renderCustomNotes();
-      });
-
-      byId("studioForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const title = byId("stTitle").value.trim();
-        const joke = byId("stJoke").value.trim();
-        if (!title || !joke) return;
-
-        const payload = {
-          title,
-          ref: byId("stRef").value.trim(),
-          cat: byId("stCat").value,
-          keywords: byId("stKeywords").value.trim(),
-          joke,
-          moral: byId("stMoral").value.trim()
-        };
-
-        if (adminUnlocked && adminPassword) {
-          try {
-            const res = await fetch("/api/notes", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-admin-password": adminPassword
-              },
-              body: JSON.stringify({ action: "add", ...payload })
-            });
-            if (res.ok) {
-              const data = await res.json();
-              cloudNotes = (data.notes || []).map((n) => ({ ...n, isCloud: true }));
-              byId("studioForm").reset();
-              byId("studioStatus").textContent = UI[lang].studioSavedCloud;
-              renderCustomNotes();
-              renderLibrary();
-              return;
-            }
-          } catch (_) {}
-          byId("studioStatus").textContent = UI[lang].studioCloudError;
-          return;
-        }
-
-        customNotes.unshift({
-          id: "c-" + Date.now(),
-          ...payload
-        });
-        store.set("nybc_custom_notes", customNotes);
-        byId("studioForm").reset();
-        byId("studioStatus").textContent = UI[lang].studioSaved;
-        renderCustomNotes();
-        renderLibrary();
-      });
-
-      byId("btnExportStudio").addEventListener("click", async () => {
-        const json = JSON.stringify(getCombinedPastorNotes(), null, 2);
-        try {
-          await navigator.clipboard.writeText(json);
-          byId("studioStatus").textContent = UI[lang].studioExported;
-        } catch (_) {
-          byId("studioStatus").textContent = json;
-        }
-      });
-
-      // Settings init & save
-      byId("aiModeSelect").value = settings.aiMode;
-      byId("humorLevelSelect").value = settings.humor;
-      byId("geminiKeyInput").value = settings.geminiKey || "";
-
-      byId("btnSaveSettings").addEventListener("click", () => {
-        settings = {
-          aiMode: byId("aiModeSelect").value,
-          humor: byId("humorLevelSelect").value,
-          geminiKey: byId("geminiKeyInput").value.trim()
-        };
-        store.set("nybc_settings", settings);
-        byId("settingsStatus").textContent = UI[lang].settingsSaved;
-      });
-
-      byId("btnClearChat").addEventListener("click", () => {
-        chatHistory = [];
-        store.set("nybc_chat", []);
-        renderChat();
-        byId("settingsStatus").textContent = UI[lang].chatCleared;
-      });
-
-      // Mobile Environment Detection (Android / iOS / Standalone PWA / Social In-App Browser)
-      const ua = navigator.userAgent || "";
-      const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isAndroid = /Android/i.test(ua);
-      const isStandalone =
-        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-        window.navigator.standalone === true;
-      const isInAppBrowser = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|BytedanceWebview|musical_ly|TikTok|Snapchat/i.test(ua);
-
-      if (isStandalone) {
-        byId("btnInstallPwa").style.display = "none";
-      }
-
-      if (isInAppBrowser && !isStandalone) {
-        byId("inAppBanner").hidden = false;
-      }
-
-      byId("btnCloseInApp").addEventListener("click", () => {
-        byId("inAppBanner").hidden = true;
-      });
-
-      async function handleInstallAction() {
-        const t = UI[lang];
-        if (isStandalone) {
-          byId("installStatus").textContent = t.installAlready;
-          return;
-        }
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          if (choice && choice.outcome === "accepted") {
-            byId("btnInstallPwa").style.display = "none";
-            byId("installStatus").textContent = t.installAlready;
-          }
-          return;
-        }
-        switchTab("settings");
-        if (isInAppBrowser) {
-          byId("installStatus").textContent = t.installHintInApp;
-        } else if (isIOS) {
-          byId("installStatus").textContent = t.installHintIos;
-        } else {
-          byId("installStatus").textContent = t.installHintAndroid;
-        }
-      }
-
-      // PWA Install Prompt (Android Chrome / Desktop)
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        if (!isStandalone) {
-          byId("btnInstallPwa").style.display = "inline-block";
-        }
-      });
-
-      window.addEventListener("appinstalled", () => {
-        deferredInstallPrompt = null;
-        byId("btnInstallPwa").style.display = "none";
-        byId("installStatus").textContent = UI[lang].installAlready;
-      });
-
-      byId("btnInstallPwa").addEventListener("click", handleInstallAction);
-
-      // Mobile Virtual Keyboard & Viewport Height Handler (iOS Safari + Android Chrome)
-      const shellEl = document.querySelector(".app-shell");
-      function syncViewportHeight() {
-        if (window.innerWidth >= 600) {
-          document.documentElement.style.removeProperty("--app-h");
-          if (shellEl) shellEl.classList.remove("kb-open");
-          return;
-        }
-        if (window.visualViewport) {
-          const vh = Math.round(window.visualViewport.height);
-          document.documentElement.style.setProperty("--app-h", `${vh}px`);
-          const kbOpen = window.innerHeight - vh > 140;
-          if (shellEl) shellEl.classList.toggle("kb-open", kbOpen);
-          if (kbOpen) {
-            const box = byId("chatMessages");
-            if (box) box.scrollTop = box.scrollHeight;
-          }
-        }
-      }
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", syncViewportHeight);
-        window.visualViewport.addEventListener("scroll", syncViewportHeight);
-      }
-      window.addEventListener("resize", syncViewportHeight);
-      byId("chatInput").addEventListener("focus", () => {
-        setTimeout(() => {
-          syncViewportHeight();
-          const box = byId("chatMessages");
-          if (box) box.scrollTop = box.scrollHeight;
-        }, 250);
-      });
-      syncViewportHeight();
-
-      // Register Service Worker & ensure phones pick up fresh updates cleanly
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        let swReloaded = false;
-        navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (hadController && !swReloaded) {
-            swReloaded = true;
-            window.location.reload();
-          }
-        });
-        navigator.serviceWorker.register("/sw.js").then((reg) => {
-          reg.update().catch(() => {});
-        }).catch(() => {});
-      }
-
-      applyLanguage(lang);
-      const initialHash = (location.hash || "").replace("#", "");
-      if (["chat", "library", "studio", "settings"].includes(initialHash)) {
-        switchTab(initialHash);
-      }
-      loadCloudNotes();
-      if (adminPassword) {
-        verifyAdminPass(adminPassword, true).then(() => renderCustomNotes());
-      }
-    })();
-  </script>
+  <!-- MODAL (STUDY PLAN READER) -->
+  <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="eyebrow" id="modalPlanBadge"></span>
+          <h2 id="modalPlanTitle" style="font-size:1.45rem;margin-top:6px;"></h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseModal">✕</button>
+      </div>
+      <div id="modalPlanBody" style="display:grid;gap:14px;"></div>
+    </div>
+  </div>
+
+  <script src="/content.js?v=20261207"></script>
+  <script src="/app.js?v=20261207"></script>
 </body>
 </html>
