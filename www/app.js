@@ -92,6 +92,9 @@
   let cloudPlans = [];
   const DEFAULT_API_BASE = "https://not-your-bible-chat.vercel.app";
   const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
+  const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
+  // Optional: paste your Formspree URL (e.g. "https://formspree.io/f/xxxxxxx") to switch from Web3Forms
+  const FORMSPREE_ENDPOINT = "";
 
   function isNativeApp() {
     try {
@@ -1660,7 +1663,21 @@
       ["switchSaveText", t.switchSaveText],
       ["humanBannerTitle", t.humanBannerTitle],
       ["humanBannerDesc", t.humanBannerDesc],
-      ["humanBannerBtn", t.humanBannerBtn]
+      ["humanBannerBtn", t.humanBannerBtn],
+      ["humanWriteBtn", t.humanWriteBtn],
+      ["contactCardEyebrow", t.contactCardEyebrow],
+      ["contactCardTitle", t.contactCardTitle],
+      ["contactCardSub", t.contactCardSub],
+      ["contactLblName", t.contactLblName],
+      ["contactLblEmail", t.contactLblEmail],
+      ["contactLblTopic", t.contactLblTopic],
+      ["contactLblMsg", t.contactLblMsg],
+      ["contactOptIntro", t.contactOptIntro],
+      ["contactOptCircle", t.contactOptCircle],
+      ["contactOptOneOnOne", t.contactOptOneOnOne],
+      ["contactOptScholarship", t.contactOptScholarship],
+      ["contactOptFeedback", t.contactOptFeedback],
+      ["btnDirectContactSubmit", t.contactBtnSend]
     ];
 
     pairs.forEach(([id, val]) => {
@@ -1681,6 +1698,9 @@
     byId("libSearch").placeholder = t.searchPh;
     byId("journalInput").placeholder = t.journalPh;
     byId("redeemCodeInput").placeholder = t.redeemPh;
+    if (byId("directContactName")) byId("directContactName").placeholder = t.contactPhName || "";
+    if (byId("directContactEmail")) byId("directContactEmail").placeholder = t.contactPhEmail || "";
+    if (byId("directContactMessage")) byId("directContactMessage").placeholder = t.contactPhMsg || "";
 
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === lang);
@@ -2244,6 +2264,96 @@
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !isNativeApp()) {
     navigator.serviceWorker.register("./sw.js").then((r) => r.update().catch(() => {})).catch(() => {});
+  }
+
+  // Direct Contact Form (Web3Forms / Formspree — works on GitHub Pages without backend)
+  const directContactForm = byId("directContactForm");
+  if (directContactForm) {
+    directContactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = UI[lang];
+      const name = (byId("directContactName")?.value || "").trim();
+      const email = (byId("directContactEmail")?.value || "").trim();
+      const topic = byId("directContactTopic")?.value || "Question / Feedback";
+      const message = (byId("directContactMessage")?.value || "").trim();
+      const botcheck = byId("directContactBotcheck");
+      const statusEl = byId("directContactStatus");
+      const btn = byId("btnDirectContactSubmit");
+
+      statusEl.className = "status-note";
+
+      if (botcheck && botcheck.checked) {
+        directContactForm.reset();
+        statusEl.textContent = t.contactSuccess;
+        return;
+      }
+
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+        statusEl.className = "status-note error";
+        statusEl.textContent = t.contactInvalid;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t.contactBtnSending;
+      statusEl.textContent = "";
+
+      try {
+        const subject = `Not Your Bible Chat — ${topic} (${lang.toUpperCase()})`;
+        let res, data;
+        if (FORMSPREE_ENDPOINT) {
+          res = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              _subject: subject,
+              _replyto: email,
+              name,
+              email,
+              topic,
+              language: lang.toUpperCase(),
+              message,
+              source: "Not Your Bible Chat",
+              page_url: location.href
+            })
+          });
+          data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Formspree request failed");
+        } else {
+          res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject,
+              from_name: "Not Your Bible Chat App",
+              replyto: email,
+              botcheck: false,
+              name,
+              email,
+              topic,
+              language: lang.toUpperCase(),
+              message,
+              source: "Not Your Bible Chat",
+              page_url: location.href
+            })
+          });
+          data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms request failed");
+        }
+
+        directContactForm.reset();
+        statusEl.className = "status-note";
+        statusEl.textContent = t.contactSuccess;
+      } catch (err) {
+        console.error("[Not Your Bible Chat contact form]", err);
+        statusEl.className = "status-note error";
+        statusEl.textContent = t.contactError;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = UI[lang].contactBtnSend;
+      }
+    });
   }
 
   // Boot

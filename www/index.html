@@ -222,7 +222,46 @@
               <h3 id="humanBannerTitle">Ai nevoie să vorbești cu un om real, nu doar cu un AI?</h3>
               <p id="humanBannerDesc"></p>
             </div>
-            <a href="https://draghiciu75-svg.github.io/not-your-church/#connect" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="humanBannerBtn">Conectează-te pe Not Your Church ↗</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <a href="#directContactCard" class="btn btn-gold btn-sm" id="humanWriteBtn">Scrie-i direct lui Constantin ↓</a>
+              <a href="https://draghiciu75-svg.github.io/not-your-church/#contact" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" id="humanBannerBtn">Conectează-te pe Not Your Church ↗</a>
+            </div>
+          </div>
+
+          <!-- Direct Contact Form (Web3Forms / Formspree — works on GitHub Pages without backend) -->
+          <div class="card card-cream" id="directContactCard">
+            <span class="eyebrow" id="contactCardEyebrow">CONTACT DIRECT · RĂSPUNS PERSONAL</span>
+            <h2 id="contactCardTitle" style="font-size:1.35rem;margin:6px 0 4px;">Trimite un mesaj direct lui Constantin</h2>
+            <p id="contactCardSub" style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Pentru o discuție gratuită de 20 min, un cerc pe Zoom, o sesiune 1-la-1 sau un cod gratuit de bursă.</p>
+            <form id="directContactForm" novalidate>
+              <input type="checkbox" name="botcheck" id="directContactBotcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="grid-2">
+                <div class="field">
+                  <label for="directContactName" id="contactLblName">Numele tău</label>
+                  <input type="text" id="directContactName" name="name" autocomplete="name" required placeholder="Ex: Andrei Popescu" />
+                </div>
+                <div class="field">
+                  <label for="directContactEmail" id="contactLblEmail">Email</label>
+                  <input type="email" id="directContactEmail" name="email" autocomplete="email" required placeholder="nume@exemplu.ro" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="directContactTopic" id="contactLblTopic">Despre ce vrei să vorbim?</label>
+                <select id="directContactTopic" name="topic">
+                  <option value="Free 20-min intro call" id="contactOptIntro">Discuție introductivă gratuită (20 min)</option>
+                  <option value="Small Zoom Circle" id="contactOptCircle">Cerc mic pe Zoom (8–12 persoane)</option>
+                  <option value="One-on-One Conversation" id="contactOptOneOnOne">Conversație privată 1-la-1</option>
+                  <option value="Free Scholarship Code" id="contactOptScholarship">Cerere cod gratuit (bursă susținător)</option>
+                  <option value="Question / Feedback" id="contactOptFeedback">Întrebare sau feedback</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="directContactMessage" id="contactLblMsg">Mesajul tău</label>
+                <textarea id="directContactMessage" name="message" required placeholder="Scrie câteva rânduri despre ce ai pe suflet sau cu ce te pot ajuta..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-dark" id="btnDirectContactSubmit">Trimite mesajul →</button>
+              <div class="status-note" id="directContactStatus" role="status" aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </section>
@@ -473,7 +512,7 @@
             <div style="display:flex;gap:14px;flex-wrap:wrap;">
               <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy / Confidențialitate</a>
               <a href="./terms.html" target="_blank" rel="noopener noreferrer">Terms of Use / Termeni</a>
-              <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Support / Contact ↗</a>
+              <a href="https://draghiciu75-svg.github.io/not-your-church/#contact" target="_blank" rel="noopener noreferrer">Support / Contact ↗</a>
             </div>
           </div>
         </div>
