@@ -2328,7 +2328,6 @@
               subject,
               from_name: "Not Your Bible Chat App",
               replyto: email,
-              botcheck: false,
               name,
               email,
               topic,
