@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://draghiciu75-svg.github.io/not-your-bible-chat/sitemap.xml

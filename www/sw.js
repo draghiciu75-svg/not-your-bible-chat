@@ -1,10 +1,12 @@
-const CACHE_NAME = "nybc-cache-v15";
+const CACHE_NAME = "nybc-cache-v16";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./landing.css",
   "./content.js",
   "./app.js",
+  "./landing.js",
   "./privacy.html",
   "./terms.html",
   "./manifest.json",
@@ -12,7 +14,8 @@ const ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
-  "./pastor.jpg"
+  "./constantin-ziegler.jpg",
+  "./og-cover.jpg"
 ];
 
 self.addEventListener("install", (event) => {

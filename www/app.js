@@ -14,9 +14,9 @@
   const FREE_DAILY_AI_LIMIT = 5;
 
   const CURRENCIES = {
-    RON: { label: "5 lei / lună", short: "5 lei", free: "0 lei" },
-    EUR: { label: "1 € / lună", short: "1 €", free: "0 €" },
-    USD: { label: "1 $ / month", short: "$1", free: "$0" }
+    RON: { label: "149 RON / an", short: "Pro", free: "0 RON" },
+    EUR: { label: "39,99 € / Jahr", short: "Pro", free: "0 €" },
+    USD: { label: "$39.99 / yr", short: "Pro", free: "$0" }
   };
 
   const store = {
@@ -1863,10 +1863,11 @@
     };
 
     try {
+      const interval = localStorage.getItem("nybc_cycle") || "annual";
       const res = await fetch(apiEndpoint("/api/subscribe"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "checkout", currency: selectedCurrency, lang })
+        body: JSON.stringify({ action: "checkout", currency: selectedCurrency, interval, lang })
       });
       if (res.ok) {
         const data = await res.json();
@@ -1883,7 +1884,7 @@
     }
 
     st.textContent =
-      "Configurează linkurile Stripe (5 lei / 1 € / 1 $) direct în Admin Studio → ⚙️ AI & Plăți, sau activează cu un cod de susținător mai jos.";
+      "Configurează linkurile Stripe sau STRIPE_SECRET_KEY în panoul Founder Admin → ⚙️ AI & Plăți, sau activează cu un cod gratuit mai jos.";
   });
 
   byId("redeemForm").addEventListener("submit", async (e) => {
