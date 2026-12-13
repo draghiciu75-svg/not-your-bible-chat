@@ -10,15 +10,15 @@ const PRICES = {
 const T = {
   en: {
     title: "Ask the questions church never answered.",
-    sub: "A gentle Bible companion for doubters, seekers and the church-hurt. No judgment, no pressure.",
+    sub: "A Bible companion that laughs with you, never at you. Doubters, seekers and the church-hurt welcome — halo optional.",
     votd: "Verse of the day", explain: "Explain this verse →",
-    placeholder: "Ask about the Bible, faith or doubt…",
-    left: (n) => `${n} free ${n === 1 ? "message" : "messages"} left today`,
+    placeholder: "Ask anything. Heaven has seen weirder…",
+    left: (n) => `${n} free ${n === 1 ? "question" : "questions"} left today`,
     leftP: (n) => `Premium · ${n} messages left today`,
-    noneLeft: "Daily free limit reached.", unlock: "Go Premium",
-    disc: "AI can make mistakes. Read passages in context and talk to someone you trust for big questions.",
-    pwTitle: "Keep the conversation going",
-    pwSub: "You've used today's free messages. Premium removes the daily limit.",
+    noneLeft: "Out of free questions. Even oracles take breaks.", unlock: "Go Premium",
+    disc: "I’m an AI: confident, tireless and occasionally wrong. Double-check the big stuff with real humans.",
+    pwTitle: "Plot twist: you ran out of free messages",
+    pwSub: "Premium removes the daily limit. Unlimited questions, still zero sermons.",
     perks: ["Up to 100 messages a day", "Deeper, longer answers", "Support an independent, ad-free project", "Cancel anytime in two taps"],
     best: "BEST VALUE", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly", save: "Save 67%",
     restore: "Already subscribed? Restore with a code",
@@ -29,21 +29,23 @@ const T = {
     cdTitle: "You're Premium 🎉", cdBody: "Save this code. If you switch phones or clear your browser, enter it under “Restore access”.", copy: "Copy code", copied: "Copied ✓",
     enterCode: "Enter your restore code (NYBC-XXXX-XXXX-XXXX):", restored: "Premium restored ✓", badCode: "Code not found.",
     lgTitle: "Sign in to restore Premium", lgBody: "Enter the email you paid with. We’ll send a one-time link, no password.", lgPh: "you@email.com", lgSend: "Send me the link", lgSent: "Check your inbox (and spam) — the link works for 15 minutes.", lgNone: "No Premium subscription found for this email. Use the email you paid with.", lgCode: "Use a restore code instead", lgBad: "This link is invalid or expired. Request a new one.", lgMany: "Too many attempts. Try again later.",
-    errGeneric: "Something went wrong. Please try again.", errOffline: "You seem to be offline.",
+    thinking: ["Consulting the heavenly WiFi…", "Dusting off the concordance…", "Asking Moses to hold the tablets…", "Counting angels on the head of a pin…", "Reading the footnotes so you don’t have to…", "Praying the server doesn’t crash…"],
+    toneLabel: "Chat tone", toneOpts: ["Playful & witty", "Gentle & serious"],
+    errGeneric: "Even angels have bad WiFi days. Try again?", errOffline: "You seem offline. Even prayers need signal.",
     denoms: ["", "Catholic", "Orthodox", "Protestant", "Baptist", "Pentecostal", "Evangelical", "Not sure / none"],
     starters: ["Is it okay to doubt God?", "I was hurt by church. Where do I start?", "What does the Bible really say about hell?", "Help me understand Psalm 23", "How do I pray when I feel nothing?"],
   },
   ro: {
     title: "Întreabă ce nu ți-a răspuns biserica.",
-    sub: "Un însoțitor biblic blând pentru cei care se îndoiesc, caută sau au fost răniți de biserică. Fără judecată, fără presiune.",
+    sub: "Un însoțitor biblic care râde cu tine, nu de tine. Cei care se îndoiesc, caută sau au fost răniți de biserică sunt bineveniți — aureola e opțională.",
     votd: "Versetul zilei", explain: "Explică-mi versetul →",
-    placeholder: "Întreabă despre Biblie, credință, îndoială…",
-    left: (n) => `${n} ${n === 1 ? "mesaj gratuit rămas" : "mesaje gratuite rămase"} azi`,
+    placeholder: "Întreabă orice. Cerul a auzit și mai rele…",
+    left: (n) => `${n} ${n === 1 ? "întrebare gratuită rămasă" : "întrebări gratuite rămase"} azi`,
     leftP: (n) => `Premium · ${n} mesaje rămase azi`,
-    noneLeft: "Ai atins limita zilnică gratuită.", unlock: "Treci pe Premium",
-    disc: "AI-ul poate greși. Citește pasajele în context și vorbește cu cineva de încredere despre întrebările mari.",
-    pwTitle: "Continuă conversația",
-    pwSub: "Ai folosit mesajele gratuite de azi. Premium elimină limita zilnică.",
+    noneLeft: "Ai terminat întrebările gratuite. Până și oracolele fac pauză.", unlock: "Treci pe Premium",
+    disc: "Sunt un AI: sigur pe mine, neobosit și uneori greșit. Verifică lucrurile mari cu oameni reali.",
+    pwTitle: "Răsturnare de situație: ți-ai epuizat mesajele gratuite",
+    pwSub: "Premium scoate limita zilnică. Întrebări fără număr, predici tot zero.",
     perks: ["Până la 100 de mesaje pe zi", "Răspunsuri mai profunde și mai lungi", "Susții un proiect independent, fără reclame", "Anulezi oricând, în două atingeri"],
     best: "CEL MAI AVANTAJOS", weekly: "Săptămânal", monthly: "Lunar", yearly: "Anual", save: "Economisești 67%",
     restore: "Ai deja abonament? Restaurează cu un cod",
@@ -54,21 +56,23 @@ const T = {
     cdTitle: "Ești Premium 🎉", cdBody: "Salvează acest cod. Dacă schimbi telefonul sau ștergi datele browserului, îl introduci la „Restaurează accesul”.", copy: "Copiază codul", copied: "Copiat ✓",
     enterCode: "Introdu codul de restaurare (NYBC-XXXX-XXXX-XXXX):", restored: "Premium restaurat ✓", badCode: "Cod negăsit.",
     lgTitle: "Autentifică-te ca să recuperezi Premium", lgBody: "Introdu emailul cu care ai plătit. Îți trimitem un link de unică folosință, fără parolă.", lgPh: "tu@email.com", lgSend: "Trimite-mi linkul", lgSent: "Verifică inbox-ul (și spam) — linkul e valabil 15 minute.", lgNone: "Nu există abonament Premium pentru acest email. Folosește emailul cu care ai plătit.", lgCode: "Folosește un cod de restaurare", lgBad: "Linkul e invalid sau a expirat. Cere altul.", lgMany: "Prea multe încercări. Încearcă mai târziu.",
-    errGeneric: "Ceva nu a mers. Încearcă din nou.", errOffline: "Pari offline.",
+    thinking: ["Consult WiFi-ul ceresc…", "Șterg praful de pe concordanță…", "Îi cer lui Moise să țină tablele o clipă…", "Număr îngerii de pe vârful acului…", "Citesc notele de subsol în locul tău…", "Mă rog să nu pice serverul…"],
+    toneLabel: "Tonul chatului", toneOpts: ["Jucăuș și spiritual", "Blând și serios"],
+    errGeneric: "Până și îngerii au zile cu WiFi prost. Mai încerci?", errOffline: "Pari offline. Până și rugăciunile au nevoie de semnal.",
     denoms: ["", "Catolic", "Ortodox", "Protestant", "Baptist", "Penticostal", "Evanghelic", "Nu știu / niciuna"],
     starters: ["E în regulă să mă îndoiesc de Dumnezeu?", "Am fost rănit de biserică. De unde încep?", "Ce spune de fapt Biblia despre iad?", "Ajută-mă să înțeleg Psalmul 23", "Cum mă rog când nu simt nimic?"],
   },
   de: {
     title: "Stell die Fragen, die die Kirche offen ließ.",
-    sub: "Ein sanfter Bibel-Begleiter für Zweifelnde, Suchende und von der Kirche Verletzte. Ohne Urteil, ohne Druck.",
+    sub: "Ein Bibel-Begleiter, der mit dir lacht, nie über dich. Zweifler, Suchende und Kirchen-Verletzte willkommen — Heiligenschein optional.",
     votd: "Vers des Tages", explain: "Vers erklären →",
-    placeholder: "Frag zu Bibel, Glaube oder Zweifel…",
-    left: (n) => `${n} ${n === 1 ? "kostenlose Nachricht" : "kostenlose Nachrichten"} heute übrig`,
+    placeholder: "Frag alles. Der Himmel hat Schlimmeres gehört…",
+    left: (n) => `${n} ${n === 1 ? "kostenlose Frage" : "kostenlose Fragen"} heute übrig`,
     leftP: (n) => `Premium · ${n} Nachrichten heute übrig`,
-    noneLeft: "Tageslimit erreicht.", unlock: "Premium holen",
-    disc: "KI kann Fehler machen. Lies Texte im Zusammenhang und sprich bei großen Fragen mit vertrauten Menschen.",
-    pwTitle: "Führ das Gespräch weiter",
-    pwSub: "Du hast die kostenlosen Nachrichten von heute verbraucht. Premium hebt das Tageslimit auf.",
+    noneLeft: "Gratis-Fragen aufgebraucht. Auch Orakel machen Pause.", unlock: "Premium holen",
+    disc: "Ich bin eine KI: selbstsicher, unermüdlich und gelegentlich falsch. Große Fragen bitte mit echten Menschen prüfen.",
+    pwTitle: "Plot-Twist: Deine Gratis-Nachrichten sind weg",
+    pwSub: "Premium hebt das Tageslimit auf. Unbegrenzt fragen, weiterhin null Predigten.",
     perks: ["Bis zu 100 Nachrichten pro Tag", "Tiefere, längere Antworten", "Unterstütze ein unabhängiges, werbefreies Projekt", "Jederzeit mit zwei Taps kündbar"],
     best: "BESTER PREIS", weekly: "Wöchentlich", monthly: "Monatlich", yearly: "Jährlich", save: "67 % sparen",
     restore: "Schon abonniert? Mit Code wiederherstellen",
@@ -79,7 +83,9 @@ const T = {
     cdTitle: "Du bist Premium 🎉", cdBody: "Speichere diesen Code. Wenn du das Handy wechselst oder Browserdaten löschst, gib ihn unter „Zugang wiederherstellen“ ein.", copy: "Code kopieren", copied: "Kopiert ✓",
     enterCode: "Wiederherstellungscode eingeben (NYBC-XXXX-XXXX-XXXX):", restored: "Premium wiederhergestellt ✓", badCode: "Code nicht gefunden.",
     lgTitle: "Anmelden, um Premium wiederherzustellen", lgBody: "Gib die E-Mail ein, mit der du bezahlt hast. Wir senden einen Einmal-Link, kein Passwort.", lgPh: "du@email.de", lgSend: "Link senden", lgSent: "Prüfe dein Postfach (und Spam) — der Link gilt 15 Minuten.", lgNone: "Für diese E-Mail wurde kein Premium-Abo gefunden. Nutze die E-Mail der Zahlung.", lgCode: "Stattdessen Wiederherstellungscode nutzen", lgBad: "Der Link ist ungültig oder abgelaufen. Fordere einen neuen an.", lgMany: "Zu viele Versuche. Bitte später erneut.",
-    errGeneric: "Etwas ist schiefgelaufen. Bitte nochmal versuchen.", errOffline: "Du scheinst offline zu sein.",
+    thinking: ["Befrage das himmlische WLAN…", "Staube die Konkordanz ab…", "Bitte Mose, kurz die Tafeln zu halten…", "Zähle Engel auf einer Nadelspitze…", "Lese die Fußnoten, damit du es nicht musst…", "Bete, dass der Server nicht abstürzt…"],
+    toneLabel: "Ton des Chats", toneOpts: ["Verspielt & witzig", "Sanft & ernst"],
+    errGeneric: "Auch Engel haben schlechte WLAN-Tage. Nochmal versuchen?", errOffline: "Du bist offline. Auch Gebete brauchen Empfang.",
     denoms: ["", "Katholisch", "Orthodox", "Evangelisch", "Baptistisch", "Pfingstlich", "Freikirchlich", "Unsicher / keine"],
     starters: ["Darf ich an Gott zweifeln?", "Die Kirche hat mich verletzt. Wo fange ich an?", "Was sagt die Bibel wirklich über die Hölle?", "Hilf mir, Psalm 23 zu verstehen", "Wie bete ich, wenn ich nichts fühle?"],
   },
@@ -138,13 +144,15 @@ function applyLang() {
   $("tTitle").textContent = x.title; $("tSub").textContent = x.sub;
   $("input").placeholder = x.placeholder; $("disc").textContent = x.disc;
   $("langBtn").textContent = lang.toUpperCase();
-  $("mTitle").textContent = x.menu; $("lDenom").textContent = x.denomLabel; $("lTrans").textContent = x.transLabel;
+  $("lTone").textContent = x.toneLabel; $("mTitle").textContent = x.menu; $("lDenom").textContent = x.denomLabel; $("lTrans").textContent = x.transLabel;
   $("mNew").textContent = x.newChat; $("mUpgrade").textContent = x.upgrade; $("mManage").textContent = x.manage;
   $("mRestore").textContent = x.restoreBtn; $("lPrivacy").textContent = x.privacy; $("lTerms").textContent = x.terms;
   $("pwTitle").textContent = x.pwTitle; $("pwSub").textContent = x.pwSub; $("pwRestore").textContent = x.restore; $("pwFine").textContent = x.fine;
   $("pwList").replaceChildren(...x.perks.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
   const sel = $("denom"); const cur = store.get("denom", "");
   sel.replaceChildren(...x.denoms.map((d, i) => Object.assign(document.createElement("option"), { value: d, textContent: i ? d : "—", selected: d === cur })));
+  const tn = $("tone"); const curTone = store.get("tone", "playful");
+  tn.replaceChildren(...["playful", "gentle"].map((v, i) => Object.assign(document.createElement("option"), { value: v, textContent: x.toneOpts[i], selected: v === curTone })));
   const tr = $("trans"); const curT = store.get("trans", "");
   const translations = ["", "KJV", "NIV", "ESV", "Cornilescu", "Luther 1912", "Elberfelder"];
   tr.replaceChildren(...translations.map((d) => Object.assign(document.createElement("option"), { value: d, textContent: d || "—", selected: d === curT })));
@@ -218,10 +226,13 @@ async function send(text) {
   addMsg("user", text);
   const bubble = addMsg("bot", "", "typing");
   let acc = "";
+  const quips = t().thinking; let qi = Math.floor(Math.random() * quips.length);
+  bubble.textContent = quips[qi];
+  const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; bubble.textContent = quips[qi]; } }, 1700);
   try {
     const res = await api("/api/chat", {
       messages: history.slice(-14), lang,
-      denomination: store.get("denom", ""), translation: store.get("trans", ""),
+      denomination: store.get("denom", ""), translation: store.get("trans", ""), tone: store.get("tone", "playful"),
     });
     if (res.status === 429) {
       bubble.parentElement.remove(); history.pop(); await refreshStatus(); openPaywall(); return;
@@ -242,6 +253,7 @@ async function send(text) {
     bubble.textContent = navigator.onLine ? t().errGeneric : t().errOffline;
     bubble.parentElement.classList.add("err");
   } finally {
+    clearInterval(qTimer);
     bubble.parentElement?.classList.remove("typing"); busy = false; $("send").disabled = false; renderQuota();
   }
 }
@@ -345,6 +357,7 @@ $("menuBtn").onclick = () => {
   $("menu").showModal();
 };
 $("denom").onchange = (e) => store.set("denom", e.target.value);
+$("tone").onchange = (e) => store.set("tone", e.target.value);
 $("trans").onchange = (e) => store.set("trans", e.target.value);
 $("mNew").onclick = () => { history = []; store.set("history", []); location.reload(); };
 $("mUpgrade").onclick = openPaywall;
