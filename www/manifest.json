@@ -1,17 +1,24 @@
 {
   "id": "./",
   "name": "Not Your Bible Chat — Constantin Ziegler",
-  "short_name": "Bible Chat",
-  "description": "O alternativă corectă la instituțiile religioase — chat biblic 24/7, reflecții zilnice și planuri ghidate (RO / EN / DE).",
-  "start_url": "./",
+  "short_name": "Not Your Bible",
+  "description": "A thoughtful spiritual companion for honest questions, Scripture exploration and daily reflection. Available in Romanian, English and German.",
+  "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#152520",
   "lang": "ro",
-  "categories": ["lifestyle", "books", "education"],
+  "categories": [
+    "lifestyle",
+    "books",
+    "education"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
