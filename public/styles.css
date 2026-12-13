@@ -82,3 +82,112 @@ dialog::backdrop{background:rgba(10,15,13,.55)}
 .account{background:var(--sage-soft);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:.9rem}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:1.25rem;letter-spacing:.06em;text-align:center;background:var(--surface);border:1px dashed var(--accent);border-radius:14px;padding:16px;margin:14px 0;user-select:all}
 .field input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+
+
+/* ---------- Visual & interaction enhancements (content unchanged) ---------- */
+:root{
+  --motion-fast:160ms;
+  --motion-mid:280ms;
+  --shadow-soft:0 10px 30px rgba(27,39,34,.08);
+  --shadow-card:0 16px 42px rgba(27,39,34,.10);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb,var(--sage-soft) 72%,transparent), transparent 34rem),
+    radial-gradient(ellipse at 92% 88%, color-mix(in srgb,var(--accent-soft) 65%,transparent), transparent 30rem),
+    var(--bg);
+  transition:background-color var(--motion-mid),color var(--motion-mid);
+}
+.app{position:relative;isolation:isolate}
+.top{
+  position:relative;z-index:3;
+  box-shadow:0 4px 18px rgba(20,30,26,.035);
+  backdrop-filter:blur(16px);
+  transition:background-color var(--motion-mid),border-color var(--motion-mid);
+}
+.brand{transition:transform var(--motion-fast)}
+.brand:hover{transform:translateY(-1px)}
+.brand-mark{box-shadow:0 5px 14px rgba(44,91,76,.2);transition:transform var(--motion-mid)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
+.chip{
+  transition:transform var(--motion-fast),background var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-fast);
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-soft)}
+.chip:active,.btn:active,#send:active{transform:scale(.97)}
+.chat{overscroll-behavior:contain}
+.welcome h1{animation:nybc-rise .65s both}
+.welcome .sub{animation:nybc-rise .65s .08s both}
+.votd{
+  box-shadow:var(--shadow-soft);
+  transition:transform var(--motion-mid),box-shadow var(--motion-mid),border-color var(--motion-mid);
+  animation:nybc-rise .65s .14s both;
+}
+.votd:hover{transform:translateY(-3px);box-shadow:var(--shadow-card);border-color:color-mix(in srgb,var(--sage) 38%,var(--line))}
+.starters button{
+  position:relative;overflow:hidden;
+  transition:transform var(--motion-fast),border-color var(--motion-fast),background var(--motion-fast),box-shadow var(--motion-fast);
+  animation:nybc-rise .45s both;
+}
+.starters button:hover{transform:translateY(-3px);box-shadow:var(--shadow-soft)}
+.starters button:active{transform:translateY(-1px) scale(.985)}
+.msg{animation:nybc-message .28s ease both}
+.msg .bubble{box-shadow:0 4px 14px rgba(20,30,26,.045)}
+.msg.user .bubble{box-shadow:0 6px 16px rgba(44,91,76,.16)}
+.msg.bot .bubble{transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.msg.bot .bubble:hover{border-color:color-mix(in srgb,var(--sage) 45%,var(--line));box-shadow:var(--shadow-soft)}
+#input{transition:border-color var(--motion-fast),box-shadow var(--motion-fast),background var(--motion-mid)}
+#input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-soft) 80%,transparent)}
+#send{box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 25%,transparent);transition:transform var(--motion-fast),box-shadow var(--motion-fast),background var(--motion-fast)}
+#send:hover{transform:translateY(-2px);box-shadow:0 9px 22px color-mix(in srgb,var(--accent) 32%,transparent)}
+.btn,.plan{transition:transform var(--motion-fast),box-shadow var(--motion-fast),border-color var(--motion-fast),background var(--motion-fast)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.plan:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+dialog.sheet{animation:nybc-dialog-in .22s ease both}
+dialog::backdrop{backdrop-filter:blur(4px)}
+.field select,.field input{transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.field select:focus,.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+#themeBtn{min-width:42px;padding-inline:10px;font-size:1rem}
+.nybc-progress{
+  position:absolute;left:0;right:0;top:0;height:3px;z-index:5;pointer-events:none;
+  background:transparent;
+}
+.nybc-progress span{
+  display:block;width:0;height:100%;border-radius:0 99px 99px 0;
+  background:linear-gradient(90deg,var(--sage),var(--accent));
+  transition:width 100ms linear;
+}
+.nybc-jump{
+  position:absolute;right:18px;bottom:calc(112px + env(safe-area-inset-bottom));
+  z-index:4;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card);
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity var(--motion-fast),transform var(--motion-fast),visibility var(--motion-fast);
+}
+.nybc-jump.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.nybc-jump:hover{border-color:var(--accent);transform:translateY(-2px)}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#faf7f2;--bg-alt:#f3ede3;--surface:#fff;--ink:#1a2421;--ink-soft:#2e3b36;--muted:#586660;
+  --accent:#b84a2d;--accent-hover:#9a3b22;--accent-soft:#f7eae4;--sage:#2c5b4c;--sage-soft:#eaf1ee;--line:#e6dfd2;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141a18;--bg-alt:#1b2421;--surface:#1f2a26;--ink:#f2eee6;--ink-soft:#d9d3c7;--muted:#a3aea8;
+  --accent:#e0714f;--accent-hover:#ee8566;--accent-soft:#3a2620;--sage:#7fbba6;--sage-soft:#22332d;--line:#2d3a35;
+}
+@keyframes nybc-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nybc-message{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nybc-dialog-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:760px){
+  .app{max-width:780px}
+  .chat{padding:22px 24px}
+  .top{padding-left:22px;padding-right:22px}
+  .composer{padding-left:20px;padding-right:20px}
+  .welcome{padding-top:22px}
+  .welcome h1{font-size:clamp(2rem,4vw,2.7rem)}
+  .votd{padding:18px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

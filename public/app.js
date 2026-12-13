@@ -381,7 +381,71 @@ async function handleTopic() {
   }
 }
 
+/* ---------- Progressive UI enhancements; original copy and app flows are preserved ---------- */
+function initProgressiveUI() {
+  const topActions = document.querySelector(".top-actions");
+  if (!topActions || document.getElementById("themeBtn")) return;
+
+  // Explicit theme choice, while retaining the operating-system preference by default.
+  const themeKey = "nybc-theme";
+  const savedTheme = (() => { try { return localStorage.getItem(themeKey); } catch { return null; } })();
+  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    const button = document.getElementById("themeBtn");
+    if (button) {
+      button.textContent = theme === "dark" ? "☀" : "☾";
+      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      button.title = button.getAttribute("aria-label");
+    }
+  };
+
+  const themeButton = document.createElement("button");
+  themeButton.type = "button";
+  themeButton.id = "themeBtn";
+  themeButton.className = "chip";
+  themeButton.setAttribute("aria-label", "Toggle color theme");
+  topActions.insertBefore(themeButton, document.getElementById("menuBtn"));
+  applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemDark ? "dark" : "light");
+  themeButton.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(themeKey, next); } catch {}
+  });
+
+  // Reading position indicator for the scrollable conversation.
+  const app = document.getElementById("app");
+  const progress = document.createElement("div");
+  progress.className = "nybc-progress";
+  progress.setAttribute("aria-hidden", "true");
+  progress.innerHTML = "<span></span>";
+  app.prepend(progress);
+  const progressFill = progress.firstElementChild;
+
+  // Quick return to the newest messages when browsing a long conversation.
+  const jump = document.createElement("button");
+  jump.type = "button";
+  jump.className = "nybc-jump";
+  jump.textContent = "↓";
+  jump.setAttribute("aria-label", "Jump to latest message");
+  jump.title = "Jump to latest message";
+  app.append(jump);
+  const chat = document.getElementById("chat");
+  const updateScrollUI = () => {
+    const max = chat.scrollHeight - chat.clientHeight;
+    const pct = max > 0 ? (chat.scrollTop / max) * 100 : 0;
+    progressFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    jump.classList.toggle("visible", max > 80 && max - chat.scrollTop > 180);
+  };
+  chat.addEventListener("scroll", updateScrollUI, { passive: true });
+  jump.addEventListener("click", () => chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" }));
+  new MutationObserver(updateScrollUI).observe(chat, { childList: true, subtree: true });
+  window.addEventListener("resize", updateScrollUI, { passive: true });
+  updateScrollUI();
+}
+
 /* ---------- Pornire ---------- */
+initProgressiveUI();
 applyLang();
 restoreHistory();
 await refreshStatus();
