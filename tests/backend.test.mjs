@@ -274,3 +274,18 @@ test("login: limită de 5 cereri pe email/zi; fără token de dispozitiv → 401
   assert.equal((await loginReq(req("/api/login/request", { token: t, body: { email: "spam@example.com" } }))).status, 429);
   assert.equal((await loginReq(req("/api/login/request", { body: { email: "a@example.com" } }))).status, 401);
 });
+
+test("ton: implicit jucăuș, 'gentle' fără glume; prompt-ul păstrează limitele", async () => {
+  const { systemPrompt } = await import("../lib/safety.mjs");
+  assert.match(systemPrompt({}), /playful/i);
+  assert.match(systemPrompt({}), /never joke about suffering/i);
+  assert.match(systemPrompt({ tone: "gentle" }), /No jokes or sarcasm/);
+  assert.doesNotMatch(systemPrompt({ tone: "gentle" }), /witty/);
+  const token = await newDevice();
+  let body;
+  globalThis.fetch = async (u, init) => { body = JSON.parse(init.body); return new Response("data: {}\n\n", { status: 200 }); };
+  await (await chat(req("/api/chat", { token, body: { ...userMsg("hi"), tone: "gentle" } }))).text();
+  assert.match(body.system, /No jokes or sarcasm/);
+  await (await chat(req("/api/chat", { token, body: { ...userMsg("hi"), tone: "bogus" } }))).text();
+  assert.match(body.system, /playful/i);
+});
