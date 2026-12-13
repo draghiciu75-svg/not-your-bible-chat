@@ -75,334 +75,664 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213" />
-  <link rel="stylesheet" href="./landing.css?v=20261213" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-tbc" />
+  <link rel="stylesheet" href="./landing.css?v=20261213-tbc" />
 </head>
 <body class="mode-landing">
-  <!-- ==================== HIGH-CONVERTING "GET STARTED" LANDING SHELL ==================== -->
+  <!-- ==================== 14-SECTION LANDING MODELED ON THEBIBLECHAT.COM ==================== -->
   <div id="landingShell">
-    <header class="ld-topbar">
-      <div class="ld-nav-inner">
-        <a href="#ldTop" class="ld-brand">
-          <img src="constantin-ziegler.jpg" alt="Constantin Ziegler — Not Your Bible Chat" />
-          <div>
-            <span class="ld-brand-title">Not Your Bible Chat</span>
-            <span class="ld-brand-sub">Constantin Ziegler · RO · EN · DE</span>
-          </div>
+    <!-- 1. TWO-ROW STICKY NAVBAR -->
+    <header class="tbc-nav">
+      <div class="tbc-nav-row1">
+        <a href="#tbcHero" class="tbc-brand">
+          <img src="constantin-ziegler.jpg" alt="Constantin Ziegler — Not Your Bible Chat" class="tbc-brand-icon" />
+          <span class="tbc-brand-name">Not Your Bible Chat</span>
         </a>
 
-        <nav class="ld-nav-links" aria-label="Landing navigation">
-          <a href="#ldHow" id="ldNavHow">Cum funcționează</a>
-          <a href="#ldGuides" id="ldNavGuides">Ghiduri</a>
-          <a href="#ldPricing" id="ldNavPricing">Abonament</a>
-          <a href="#ldFaq" id="ldNavFaq">Întrebări</a>
-        </nav>
-
-        <div class="ld-nav-actions">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" data-ld-lang="ro">RO</button>
-            <button type="button" class="lang-btn" data-ld-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-ld-lang="de">DE</button>
+        <div class="tbc-nav-right">
+          <div class="tbc-lang-pill" role="group" aria-label="Language">
+            <button type="button" class="tbc-lang-btn active" data-ld-lang="ro">RO</button>
+            <button type="button" class="tbc-lang-btn" data-ld-lang="en">EN</button>
+            <button type="button" class="tbc-lang-btn" data-ld-lang="de">DE</button>
           </div>
-          <button type="button" class="ld-btn ld-btn-ghost ld-btn-sm" data-enter-app id="ldNavOpenApp">Intră în app</button>
-          <button type="button" class="ld-btn ld-btn-gold ld-btn-sm" data-open-onboarding id="ldNavCta">Începe gratuit →</button>
+          <button type="button" class="tbc-btn-ghost" data-enter-app id="tbc_navOpenApp">Intră în App</button>
+          <button type="button" class="tbc-btn-gold" data-open-onboarding id="tbc_navCta">Începe gratuit</button>
         </div>
+      </div>
+
+      <div class="tbc-nav-row2">
+        <nav class="tbc-nav-links" aria-label="Primary sections">
+          <a href="#tbcMission">Misiune</a>
+          <a href="#tbcHub">Ritm Zilnic</a>
+          <a href="#tbcFeatures">Funcții</a>
+          <a href="#tbcLessons">Lecții</a>
+          <a href="#tbcQa">Întrebări Tabu</a>
+          <a href="#tbcLenses">Lentile Tematice</a>
+          <a href="#tbcDirectory">Versete &amp; Ghiduri</a>
+          <a href="#tbcPricing">Abonament</a>
+          <a href="#tbcFaq">FAQ</a>
+          <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Not Your Church ↗</a>
+        </nav>
       </div>
     </header>
 
-    <!-- HERO -->
-    <section class="ld-hero" id="ldTop">
-      <div class="ld-container">
-        <div class="ld-hero-grid">
-          <div>
-            <span class="ld-pill" id="ldHeroPill">CONSTRUIT DE UN TEOLOG REAL · 20+ ANI DE CĂLĂUZIRE</span>
-            <h1 id="ldHeroTitle">Liniște sufletească și răspunsuri sincere — oricând ai nevoie, fără predici.</h1>
-            <p class="ld-hero-sub" id="ldHeroSub">
-              Anxietate la 2 noaptea, răni lăsate de biserică, îndoieli sau un verset greu. Reflecții zilnice de 3 minute, ghiduri pe stări și chat biblic 24/7 construite din 20+ ani de experiență reală.
-            </p>
-            <div class="ld-hero-cta-row">
-              <button type="button" class="ld-btn ld-btn-primary ld-btn-lg" data-open-onboarding id="ldHeroCta">Începe gratuit (60 sec) →</button>
-              <button type="button" class="ld-btn ld-btn-ghost" data-enter-app id="ldHeroSecondary">Deschide direct aplicația</button>
-            </div>
-            <div class="ld-hero-micro">
-              <span id="ldMicro1">✓ 7 zile gratuit · fără reclame</span>
-              <span id="ldMicro2">✓ Română, Engleză &amp; Germană</span>
-              <span id="ldMicro3">✓ Funcționează instant pe telefon &amp; desktop</span>
-            </div>
-          </div>
+    <!-- 2. HERO (HEADLINE + LAUREL CREDIBILITY + DARK CTA + PASTEL AURA + 3-COL SHOWCASE) -->
+    <section class="tbc-hero" id="tbcHero">
+      <div class="tbc-wrap">
+        <h1 id="tbc_heroH1">Liniște sufletească și răspunsuri sincere — la o atingere distanță.</h1>
+        <p class="tbc-hero-sub" id="tbc_heroSub">
+          Reflecții zilnice de 3 minute, versete pe stări și chat biblic 24/7 fără predici și fără vinovăție — construite din peste 20 de ani de consiliere reală.
+        </p>
 
-          <!-- Interactive App Preview -->
-          <div class="ld-phone-frame">
-            <div class="ld-phone-screen">
-              <div class="ld-phone-head">
-                <div class="ld-phone-founder">
+        <!-- Laurel Wreath Credentials Badge (Honest, Verified — Zero Fake Reviews) -->
+        <div class="tbc-laurel">
+          <svg class="tbc-laurel-svg" viewBox="0 0 32 52" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 6C12 12 8 22 10 34C11 40 15 45 22 48" stroke-linecap="round"/>
+            <path d="M12 16C7 15 5 11 7 8M9 26C4 25 3 21 5 18M11 36C6 36 4 32 6 29" stroke-linecap="round"/>
+          </svg>
+          <div class="tbc-laurel-body">
+            <div class="tbc-laurel-stars" aria-hidden="true">★★★★★</div>
+            <div class="tbc-laurel-main" id="tbc_laurelMain">20+ ani · M.A. Teologie</div>
+            <div class="tbc-laurel-sub" id="tbc_laurelSub">Constantin Ziegler · RO · EN · DE · Fără reclame</div>
+          </div>
+          <svg class="tbc-laurel-svg" viewBox="0 0 32 52" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="transform:scaleX(-1);">
+            <path d="M22 6C12 12 8 22 10 34C11 40 15 45 22 48" stroke-linecap="round"/>
+            <path d="M12 16C7 15 5 11 7 8M9 26C4 25 3 21 5 18M11 36C6 36 4 32 6 29" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <button type="button" class="tbc-btn-dark" data-open-onboarding id="tbc_heroCta">Începe gratuit →</button>
+        </div>
+
+        <!-- Pastel Aura + 3-Column App Showcase -->
+        <div class="tbc-hero-aura">
+          <div class="tbc-hero-showcase">
+            <!-- Left Floating Card -->
+            <div class="tbc-float-card">
+              <div class="tbc-float-head">
+                <div class="tbc-float-author">
                   <img src="constantin-ziegler.jpg" alt="Constantin Ziegler" />
                   <div>
-                    <div style="font-family:var(--font-serif);font-weight:700;font-size:0.9rem;">Not Your Bible Chat</div>
-                    <div style="font-size:0.7rem;color:#55645e;font-weight:600;">24/7 · RO · EN · DE</div>
+                    <strong style="font-size:0.86rem;display:block;">Constantin Ziegler</strong>
+                    <span style="font-size:0.72rem;color:#6b7280;">M.A. Teologie · Friedensau</span>
                   </div>
                 </div>
-                <span style="font-size:0.72rem;font-weight:800;color:#2b6e5d;background:#eaf2ef;padding:4px 9px;border-radius:999px;">LIVE</span>
+                <span style="font-size:0.74rem;font-weight:700;color:#f59e0b;">Zero-Guilt</span>
               </div>
+              <p>„<strong>Când biserica te-a rănit, nu-ți pedepsi propriul suflet.</strong> Nu trebuie să alegi între onestitate și apartenență.”</p>
+            </div>
 
-              <div class="ld-phone-verse">
-                <div class="ld-phone-verse-tag" id="ldPhoneTag">REFLECȚIA ZILEI · 2 MIN</div>
-                <blockquote id="ldPhoneQuote">„Când biserica te-a rănit, nu-ți pedepsi propriul suflet. Îndoiala nu e un defect — e dovada că ești onest.”</blockquote>
-                <span id="ldPhoneAuthor">Constantin Ziegler · M.A. Teologie</span>
-              </div>
-
-              <div class="ld-phone-prompts">
-                <button type="button" class="ld-phone-prompt" data-phone-topic="anxious"><span id="ldPhoneP1">💬 Simt anxietate și nu pot dormi</span><span>→</span></button>
-                <button type="button" class="ld-phone-prompt" data-phone-topic="doubt"><span id="ldPhoneP2">💬 De ce pare că Dumnezeu tace?</span><span>→</span></button>
-                <button type="button" class="ld-phone-prompt" data-phone-topic="church_hurt"><span id="ldPhoneP3">💬 M-a rănit biserica, cum merg mai departe?</span><span>→</span></button>
+            <!-- Center Dark iPhone Mockup -->
+            <div class="tbc-phone">
+              <div class="tbc-phone-inner">
+                <div class="tbc-phone-notch"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.7rem;font-weight:800;color:#fbbf24;letter-spacing:0.06em;">REFLECȚIA ZILEI</span>
+                  <span style="font-size:0.7rem;color:#9ca3af;">🔥 3 min/zi</span>
+                </div>
+                <div class="tbc-phone-card-dark">
+                  <div style="font-family:var(--font-serif);font-size:0.92rem;line-height:1.4;margin-bottom:5px;">„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.”</div>
+                  <div style="font-size:0.72rem;color:#fbbf24;">Matei 11:28 · + Audio &amp; Story PNG</div>
+                </div>
+                <button type="button" class="tbc-phone-mini-btn" data-ask-prompt="Simt anxietate și nu pot dormi. Ai un gând sincer și un verset?"><span>💬 Anxietate la 2 noaptea</span><span>→</span></button>
+                <button type="button" class="tbc-phone-mini-btn" data-ask-prompt="De ce pare uneori că Dumnezeu tace?"><span>💬 Când Dumnezeu tace</span><span>→</span></button>
+                <button type="button" class="tbc-phone-mini-btn" data-ask-prompt="Am fost rănit de oameni din biserică. Cum merg mai departe?"><span>💬 Răni lăsate de biserică</span><span>→</span></button>
               </div>
             </div>
+
+            <!-- Right Floating Card -->
+            <div class="tbc-float-card">
+              <div class="tbc-float-head">
+                <div class="tbc-float-author">
+                  <img src="constantin-ziegler.jpg" alt="Constantin Ziegler" />
+                  <div>
+                    <strong style="font-size:0.86rem;display:block;">Not Your Bible Chat</strong>
+                    <span style="font-size:0.72rem;color:#6b7280;">24/7 · Web, iOS &amp; Android</span>
+                  </div>
+                </div>
+                <span style="font-size:0.74rem;font-weight:700;color:#059669;">3 Moduri</span>
+              </div>
+              <p>„<strong>Îndoiala nu e un defect.</strong> E dovada că mintea ta încă funcționează. Aici poți pune orice întrebare fără predici.”</p>
+            </div>
           </div>
+
+          <p class="tbc-hero-micro" id="tbc_heroMicro">Fără reclame. Fără presiune. Fără vinovăție — doar conversații oneste, accesibile 24/7.</p>
         </div>
       </div>
     </section>
 
-    <!-- CREDIBILITY BAR -->
-    <div class="ld-proof-bar">
-      <div class="ld-container">
-        <div class="ld-proof-grid">
-          <div class="ld-proof-item"><strong id="ldProof1Top">20+ ani</strong><span id="ldProof1Sub">Experiență reală de consiliere</span></div>
-          <div class="ld-proof-item"><strong id="ldProof2Top">M.A. Teologie</strong><span id="ldProof2Sub">Friedensau, Germania</span></div>
-          <div class="ld-proof-item"><strong id="ldProof3Top">RO · EN · DE</strong><span id="ldProof3Sub">Web + iOS + Android PWA</span></div>
-          <div class="ld-proof-item"><strong id="ldProof4Top">0 reclame</strong><span id="ldProof4Sub">Fără vinovăție · Bursă gratuită</span></div>
+    <!-- 3. MISSION & CINEMA VIDEO SECTION -->
+    <section class="tbc-sec" id="tbcMission">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_missionTitle">Misiunea noastră — fără spectacol</h2>
+        <p class="tbc-sub" id="tbc_missionSub">
+          Am creat Not Your Bible Chat pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.
+        </p>
+
+        <div class="tbc-cinema-frame">
+          <video controls playsinline preload="metadata" poster="og-cover.jpg" src="https://draghiciu75-svg.github.io/not-your-church/videos/why-heaven-is-on-do-not-disturb.mp4"></video>
+        </div>
+
+        <button type="button" class="tbc-bridge-cta" data-open-onboarding id="tbc_missionBridge">Vezi Not Your Bible Chat în acțiune — începe gratuit →</button>
+      </div>
+    </section>
+
+    <!-- 4. ALL-IN-ONE HUB SHOWCASE (SPLIT CHECKLIST + MINT VERTICAL BARS) -->
+    <section class="tbc-sec" id="tbcHub">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_hubTitle">Crești în liniște și onestitate cu fiecare atingere</h2>
+        <p class="tbc-sub" id="tbc_hubSub">Tot ce ai nevoie pentru un ritm zilnic de 3 minute — într-o singură aplicație curată, fără zgomot.</p>
+
+        <div class="tbc-hub-split">
+          <div class="tbc-hub-col left">
+            <div class="tbc-hub-item warm">
+              <span class="tbc-check-circle">✓</span>
+              <div><strong>Reflecția &amp; Versetul zilei</strong><span>Text, Audio și Card PNG de distribuit</span></div>
+            </div>
+            <div class="tbc-hub-item">
+              <span class="tbc-check-circle">✓</span>
+              <div><strong>Chat Biblic 24/7 fără tabuuri</strong><span>Răspunsuri sincere pentru orice întrebare</span></div>
+            </div>
+            <div class="tbc-hub-item warm">
+              <span class="tbc-check-circle">✓</span>
+              <div><strong>Respirație ghidată 60s</strong><span>Calm rapid în momentele de anxietate</span></div>
+            </div>
+          </div>
+
+          <div class="tbc-phone">
+            <div class="tbc-phone-inner" style="background:#faf7f2;color:#131517;">
+              <div class="tbc-phone-notch"></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:800;">
+                <span>Ritm zilnic</span><span style="color:#d94426;">🔥 7 zile</span>
+              </div>
+              <div style="height:7px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:72%;height:100%;background:#131517;"></div></div>
+              <div style="background:#152520;color:#fff;border-radius:14px;padding:13px;">
+                <div style="font-size:0.66rem;color:#fbbf24;font-weight:800;margin-bottom:4px;">CHECK-IN INIMĂ</div>
+                <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">Cum îți simți inima astăzi?</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;font-size:0.7rem;">
+                  <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;">😟 Anxios</span>
+                  <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;">🕯️ Îndurerat</span>
+                  <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;">🤔 Îndoieli</span>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-size:0.78rem;font-weight:600;">
+                📓 Jurnalul tău spiritual privat (100% offline pe telefon)
+              </div>
+            </div>
+          </div>
+
+          <div class="tbc-hub-col right">
+            <div class="tbc-hub-item warm">
+              <span class="tbc-check-circle">✓</span>
+              <div><strong>Versete pe stări emoționale</strong><span>Căutare instant: pace, frică, doliu, har</span></div>
+            </div>
+            <div class="tbc-hub-item">
+              <span class="tbc-check-circle">✓</span>
+              <div><strong>Jurnal spiritual privat</strong><span>Gândurile tale rămân doar pe dispozitivul tău</span></div>
+            </div>
+            <div class="tbc-hub-item warm">
+              <span class="tbc-check-circle">✓</span>
+              <div><strong>Planuri ghidate de 3 zile</strong><span>Pași scurți pentru vindecare și claritate</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower 2-Column Mint-Teal Vertical Bar Grid -->
+        <div class="tbc-mint-grid">
+          <div class="tbc-mint-item left">3 tonuri: Consiliere, Autoironie, Stand-up teologic</div>
+          <div class="tbc-mint-item right">Disponibil în Română, Engleză &amp; Germană</div>
+          <div class="tbc-mint-item left">Funcționează instant pe Web, iOS &amp; Android (PWA)</div>
+          <div class="tbc-mint-item right">Audio integrat pentru fiecare reflecție zilnică</div>
+          <div class="tbc-mint-item left">Quiz Biblic interactiv fără întrebări plictisitoare</div>
+          <div class="tbc-mint-item right">Carduri Story PNG gata de distribuit pe Instagram</div>
+          <div class="tbc-mint-item left">0 reclame, 0 manipulare, 0 vinovăție</div>
+          <div class="tbc-mint-item right">Creat de Constantin Ziegler (20+ ani experiență)</div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- FEATURES -->
-    <section class="ld-sec" id="ldHow">
-      <div class="ld-container">
-        <div class="ld-head">
-          <h2 id="ldHowTitle">Cum te ajută Not Your Bible Chat în fiecare zi</h2>
-          <p id="ldHowSub">Simplitatea aplicațiilor moderne de Bible Chat, îmbinată cu onestitatea și căldura unui om real cu 20 de ani de experiență.</p>
+    <!-- 5. ALTERNATING FEATURE DEEP-DIVES (SIGNATURE NEO-BRUTALIST CARDS) -->
+    <section class="tbc-sec" id="tbcFeatures">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_featTitle">Descoperă funcțiile Not Your Bible Chat</h2>
+        <p class="tbc-sub" id="tbc_featSub">Combinăm simplitatea aplicațiilor moderne de Bible Chat cu vocea onestă și căldura unui teolog real.</p>
+
+        <div class="tbc-feat-stack">
+          <!-- Row 1 -->
+          <div class="tbc-feat-row">
+            <div class="tbc-feat-text">
+              <h3>Chat Biblic &amp; Versete pe Stări</h3>
+              <p>Când ești copleșit la 2 noaptea sau te lovești de un verset greu, nu primești predici reci — primești context teologic onest, versete potrivite și liniște practică în câteva secunde.</p>
+            </div>
+            <div class="tbc-feat-visual">
+              <div class="tbc-neo-card">
+                <div style="font-size:0.74rem;font-weight:800;color:#f59e0b;text-transform:uppercase;">Apasă o întrebare reală</div>
+                <button type="button" class="tbc-neo-pill" data-ask-prompt="Ce spune Biblia când simt anxietate și nu pot dormi?"><span>💬 Ce spune Biblia despre anxietate?</span><span>→</span></button>
+                <button type="button" class="tbc-neo-pill" data-ask-prompt="M-a rănit biserica. Cum îmi păstrez sufletul întreg?"><span>💬 M-a rănit biserica, ce fac?</span><span>→</span></button>
+                <button type="button" class="tbc-neo-pill" data-ask-prompt="De ce pare uneori că Dumnezeu tace?"><span>💬 De ce pare că Dumnezeu tace?</span><span>→</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 (Reversed) -->
+          <div class="tbc-feat-row reverse">
+            <div class="tbc-feat-text">
+              <h3>Quiz Biblic &amp; Biblioteca lui Constantin</h3>
+              <p>Descoperă Scriptura cu umor sănătos și curiozitate reală — zeci de lecții scurte din Vechiul și Noul Testament, doctrine explicate pe înțelesul tuturor și quiz-uri interactive.</p>
+            </div>
+            <div class="tbc-feat-visual">
+              <div class="tbc-neo-card">
+                <div style="font-size:0.74rem;font-weight:800;color:#059669;text-transform:uppercase;">Mini Quiz Live</div>
+                <div style="font-weight:800;font-size:0.96rem;margin-bottom:4px;">Care este cel mai scurt (și mai uman) verset din Noul Testament?</div>
+                <button type="button" class="tbc-neo-pill" data-quiz-opt="wrong"><span>A. „Nu te teme.”</span><span>○</span></button>
+                <button type="button" class="tbc-neo-pill" data-quiz-opt="correct"><span>B. „Isus plângea.” (Ioan 11:35)</span><span>○</span></button>
+                <button type="button" class="tbc-neo-pill" data-quiz-opt="wrong"><span>C. „Dumnezeu este iubire.”</span><span>○</span></button>
+                <div id="tbcQuizFeedback" style="font-size:0.82rem;font-weight:700;color:#059669;min-height:1.2em;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="tbc-feat-row">
+            <div class="tbc-feat-text">
+              <h3>Un om real în spate — nu doar un algoritm</h3>
+              <p>Fiecare reflecție și fiecare ton din aplicație poartă amprenta lui <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere). Fără vinovăție, fără presiune și cu legătură directă la comunitatea Not Your Church.</p>
+            </div>
+            <div class="tbc-feat-visual">
+              <div class="tbc-neo-card">
+                <img src="constantin-ziegler.jpg" alt="Constantin Ziegler" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:56% 15%;border-radius:12px;" />
+                <button type="button" class="tbc-neo-pill" data-open-onboarding><span>„Aici râdem de rigiditate și luăm oamenii în serios.”</span><span>→</span></button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="ld-grid-3">
-          <article class="ld-card">
-            <div class="ld-card-icon">💬</div>
-            <h3 id="ldFeat1Title">1. Întrebări fără tabuuri, 24/7</h3>
-            <p id="ldFeat1Desc">Adu-ți îndoielile, versetele complicate, durerea sau dilemele morale și primește răspunsuri clare, în 3 tonuri la alegere (Consiliere, Autoironie, Stand-up teologic).</p>
+
+        <button type="button" class="tbc-bridge-cta" data-open-onboarding id="tbc_featBridge">Primește răspunsuri la cele mai grele întrebări →</button>
+      </div>
+    </section>
+
+    <!-- 6. 4-CARD HORIZONTAL CAROUSEL (BIBLE LESSONS & SEO GUIDES) -->
+    <section class="tbc-sec" id="tbcLessons">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_lessonsTitle">Explorează lecțiile &amp; ghidurile lui Constantin</h2>
+        <p class="tbc-sub" id="tbc_lessonsSub">Ghiduri scurte, practice și fără limbaj de lemn pe temele care ne frământă cel mai des.</p>
+
+        <div class="tbc-carousel-wrap">
+          <button type="button" class="tbc-carousel-arrow" id="tbcCarouselPrev" aria-label="Previous">‹</button>
+          <div class="tbc-carousel-grid" id="tbcCarouselGrid"></div>
+          <button type="button" class="tbc-carousel-arrow" id="tbcCarouselNext" aria-label="Next">›</button>
+        </div>
+
+        <div style="margin-top:26px;">
+          <button type="button" class="tbc-btn-gold" data-enter-app data-jump-tab="explore" id="tbc_lessonsBtn">Deschide biblioteca completă</button>
+        </div>
+        <button type="button" class="tbc-bridge-cta" data-open-onboarding id="tbc_lessonsBridge">Dincolo de articole — pune propria ta întrebare →</button>
+      </div>
+    </section>
+
+    <!-- 7. COMMUNITY Q&A FEED -->
+    <section class="tbc-sec" id="tbcQa">
+      <div class="tbc-narrow">
+        <h2 class="tbc-h2" id="tbc_qaTitle">Întrebări reale din comunitate</h2>
+        <p class="tbc-sub" id="tbc_qaSub">Răspunsuri directe la întrebările pe care instituțiile religioase le ocolesc politicos.</p>
+
+        <div class="tbc-qa-feed">
+          <article class="tbc-qa-row">
+            <h3>Poți să-L iubești pe Isus și totuși să fii epuizat de biserică?</h3>
+            <p>Da. A pune la îndoială un sistem rigid sau o cultură a vinovăției nu înseamnă că ai renunțat la adevăr, la compasiune sau la sens.</p>
+            <div class="tbc-qa-meta">
+              <span>Actualizat: Decembrie 2026 · Constantin Ziegler</span>
+              <a href="./ghid/church-hurt.html" class="tbc-read-more">Citește tot →</a>
+            </div>
           </article>
-          <article class="ld-card">
-            <div class="ld-card-icon">☀️</div>
-            <h3 id="ldFeat2Title">2. Ritm zilnic de pace în 3 minute</h3>
-            <p id="ldFeat2Desc">Reflecția zilei (text + audio + card PNG), check-in emoțional, exercițiu ghidat de respirație 60s, planuri scurte de 3 zile și jurnalul tău privat.</p>
+
+          <article class="tbc-qa-row">
+            <h3>De ce pare uneori că Dumnezeu este pe modul „Nu deranja”?</h3>
+            <p>Dacă dovada ar fi la fel de copleșitoare ca gravitația, credința ar deveni un reflex de frică, nu o relație liberă.</p>
+            <div class="tbc-qa-meta">
+              <span>Actualizat: Decembrie 2026 · Constantin Ziegler</span>
+              <a href="./ghid/cand-dumnezeu-tace.html" class="tbc-read-more">Citește tot →</a>
+            </div>
           </article>
-          <article class="ld-card">
-            <div class="ld-card-icon">🤝</div>
-            <h3 id="ldFeat3Title">3. Om real în spate, nu doar un algoritm</h3>
-            <p id="ldFeat3Desc">Conținut scris de Constantin Ziegler, cu acces la comunitatea Not Your Church și cercuri umane pe Zoom atunci când ai nevoie de oameni reali.</p>
+
+          <article class="tbc-qa-row">
+            <h3>Este îndoiala un păcat sau dovada că mintea mea funcționează?</h3>
+            <p>De la Toma la Psalmi, Scriptura păstrează necosmetizat strigătul celor care pun întrebări grele. Îndoiala onestă nu e un defect.</p>
+            <div class="tbc-qa-meta">
+              <span>Actualizat: Decembrie 2026 · Constantin Ziegler</span>
+              <a href="./ghid/indoiala-si-credinta.html" class="tbc-read-more">Citește tot →</a>
+            </div>
+          </article>
+
+          <article class="tbc-qa-row">
+            <h3>Dacă iert pe cineva, trebuie să accept abuzul din nou?</h3>
+            <p>Nu. Iertarea eliberează inima ta de ranchiună, dar limitele sănătoase și responsabilitatea rămân esențiale.</p>
+            <div class="tbc-qa-meta">
+              <span>Actualizat: Decembrie 2026 · Constantin Ziegler</span>
+              <a href="./ghid/iertare-fara-vinovatie.html" class="tbc-read-more">Citește tot →</a>
+            </div>
+          </article>
+
+          <article class="tbc-qa-row">
+            <h3>Ce fac când mă cuprinde anxietatea la 2 noaptea?</h3>
+            <p>Nu ai nevoie de clișee — ai nevoie să încetinești respirația 60 de secunde, să lași jos grijile de mâine și să citești un cuvânt calm.</p>
+            <div class="tbc-qa-meta">
+              <span>Actualizat: Decembrie 2026 · Constantin Ziegler</span>
+              <a href="./ghid/anxietate-si-pace.html" class="tbc-read-more">Citește tot →</a>
+            </div>
           </article>
         </div>
 
-        <div style="margin-top:34px;">
-          <div class="ld-founder-box">
-            <img src="constantin-ziegler.jpg" alt="Constantin Ziegler — Founder &amp; Spiritual Counselor" />
+        <div>
+          <button type="button" class="tbc-btn-gold" data-enter-app data-jump-tab="explore" id="tbc_qaBtn">Vezi toate întrebările tabu</button>
+        </div>
+        <button type="button" class="tbc-bridge-cta" data-open-onboarding id="tbc_qaBridge">Ai o întrebare grea? Primește un răspuns sincer →</button>
+      </div>
+    </section>
+
+    <!-- 8. INTERACTIVE TOPIC LENSES (FULL-BLEED CYAN-TO-AMBER GRADIENT BAND) -->
+    <section class="tbc-lenses-band" id="tbcLenses">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_lensTitle" style="margin-bottom:24px;">Explorează orice temă prin <span class="accent">lentilele Scripturii și ale onestității</span></h2>
+
+        <div class="tbc-lens-tabs" id="tbcLensTabs" role="tablist"></div>
+
+        <div class="tbc-lens-stage">
+          <div class="tbc-phone">
+            <div class="tbc-phone-inner" style="background:#ffffff;color:#131517;min-height:240px;justify-content:space-between;">
+              <div class="tbc-phone-notch"></div>
+              <div style="font-size:0.72rem;font-weight:800;color:#f59e0b;letter-spacing:0.06em;">NOT YOUR BIBLE CHAT</div>
+              <div id="tbcLensVerse" style="font-family:var(--font-serif);font-size:0.96rem;line-height:1.45;color:#131517;"></div>
+              <button type="button" class="tbc-btn-dark" style="padding:10px 14px;font-size:0.82rem;width:100%;" data-open-onboarding>Deschide tema în Chat →</button>
+            </div>
+          </div>
+
+          <div class="tbc-lens-bubbles" id="tbcLensBubbles"></div>
+        </div>
+
+        <button type="button" class="tbc-bridge-cta" data-open-onboarding id="tbc_lensBridge">Explorează orice temă în aplicație →</button>
+      </div>
+    </section>
+
+    <!-- 9. 3x2 VISUAL TOPIC & VERSES DIRECTORY -->
+    <section class="tbc-sec" id="tbcDirectory">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_dirTitle">Explorează versete &amp; ghiduri pe stări</h2>
+        <p class="tbc-sub" id="tbc_dirSub">Găsește rapid cuvântul potrivit pentru exact ce trăiești în clipa asta.</p>
+
+        <div class="tbc-dir-grid">
+          <div class="tbc-dir-block">
+            <div class="tbc-dir-thumb" style="background:linear-gradient(135deg,#152520,#2b6e5d);">
+              <strong style="font-size:1.1rem;">Church-Hurt</strong>
+            </div>
+            <h3>Vindecare după răni religioase</h3>
+            <ul class="tbc-dir-links">
+              <li><a href="./ghid/church-hurt.html">Răni lăsate de biserică</a></li>
+              <li><a href="./ghid/iertare-fara-vinovatie.html">Iertare și limite sănătoase</a></li>
+              <li><a href="./?start=1&topic=church_hurt">Oboseală față de instituție</a></li>
+            </ul>
+            <a href="./ghid/church-hurt.html" class="tbc-dir-more">&gt; Descoperă mai mult</a>
+          </div>
+
+          <div class="tbc-dir-block">
+            <div class="tbc-dir-thumb" style="background:linear-gradient(135deg,#1e3a5f,#2563eb);">
+              <strong style="font-size:1.1rem;">Anxietate &amp; Pace</strong>
+            </div>
+            <h3>Liniște pentru nopți agitate</h3>
+            <ul class="tbc-dir-links">
+              <li><a href="./ghid/anxietate-si-pace.html">Anxietate la 2 noaptea</a></li>
+              <li><a href="./?start=1&topic=anxious">Respirație ghidată 60s</a></li>
+              <li><a href="./?app=1">Versete pentru stres &amp; frică</a></li>
+            </ul>
+            <a href="./ghid/anxietate-si-pace.html" class="tbc-dir-more">&gt; Descoperă mai mult</a>
+          </div>
+
+          <div class="tbc-dir-block">
+            <div class="tbc-dir-thumb" style="background:linear-gradient(135deg,#3b2619,#b84a2d);">
+              <strong style="font-size:1.1rem;">Întrebări Grele</strong>
+            </div>
+            <h3>Când răspunsurile nu vin ușor</h3>
+            <ul class="tbc-dir-links">
+              <li><a href="./ghid/cand-dumnezeu-tace.html">Când Dumnezeu pare tăcut</a></li>
+              <li><a href="./ghid/indoiala-si-credinta.html">Îndoiala nu este un păcat</a></li>
+              <li><a href="./?start=1&topic=doubt">Întreabă fără tabuuri</a></li>
+            </ul>
+            <a href="./ghid/cand-dumnezeu-tace.html" class="tbc-dir-more">&gt; Descoperă mai mult</a>
+          </div>
+
+          <div class="tbc-dir-block">
+            <div class="tbc-dir-thumb" style="background:linear-gradient(135deg,#1f2937,#4b5563);">
+              <strong style="font-size:1.1rem;">Doliu &amp; Pierdere</strong>
+            </div>
+            <h3>Când cuvintele nu mai ajung</h3>
+            <ul class="tbc-dir-links">
+              <li><a href="./ghid/doliu-si-pierdere.html">Doliu fără clișee dureroase</a></li>
+              <li><a href="./?start=1&topic=grief">Versete care chiar alină</a></li>
+              <li><a href="./?app=1">Jurnal privat pentru zile grele</a></li>
+            </ul>
+            <a href="./ghid/doliu-si-pierdere.html" class="tbc-dir-more">&gt; Descoperă mai mult</a>
+          </div>
+
+          <div class="tbc-dir-block">
+            <div class="tbc-dir-thumb" style="background:linear-gradient(135deg,#065f46,#10b981);">
+              <strong style="font-size:1.1rem;">Limite &amp; Iertare</strong>
+            </div>
+            <h3>Iertare matură, fără vinovăție</h3>
+            <ul class="tbc-dir-links">
+              <li><a href="./ghid/iertare-fara-vinovatie.html">Diferența dintre iertare și împăcare</a></li>
+              <li><a href="./?start=1&topic=forgiveness">Cum lași jos amărăciunea</a></li>
+              <li><a href="./?app=1">Lecții de Viață &amp; Counseling</a></li>
+            </ul>
+            <a href="./ghid/iertare-fara-vinovatie.html" class="tbc-dir-more">&gt; Descoperă mai mult</a>
+          </div>
+
+          <div class="tbc-dir-block">
+            <div class="tbc-dir-thumb" style="background:linear-gradient(135deg,#4c1d95,#7c3aed);">
+              <strong style="font-size:1.1rem;">Ritm Zilnic</strong>
+            </div>
+            <h3>3 minute de claritate pe zi</h3>
+            <ul class="tbc-dir-links">
+              <li><a href="./?app=1">Reflecția &amp; Versetul Zilei</a></li>
+              <li><a href="./?start=1&topic=purpose">Planuri ghidate de 3 zile</a></li>
+              <li><a href="./?app=1">Quiz Biblic &amp; Card Story PNG</a></li>
+            </ul>
+            <a href="./?start=1" class="tbc-dir-more">&gt; Începe acum</a>
+          </div>
+        </div>
+
+        <button type="button" class="tbc-bridge-cta" data-open-onboarding id="tbc_dirBridge">Găsește versetul potrivit pentru clipa asta →</button>
+      </div>
+    </section>
+
+    <!-- 10. RECURRING SUBSCRIPTION TIERS (WEEKLY / ANNUAL BEST VALUE / MONTHLY) -->
+    <section class="tbc-sec" id="tbcPricing" style="background:#f9fafb;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">
+      <div class="tbc-wrap">
+        <div class="tbc-laurel">
+          <div class="tbc-laurel-body">
+            <div class="tbc-laurel-stars" aria-hidden="true">★★★★★</div>
+            <div class="tbc-laurel-main">7 zile gratuit · Anulezi cu 1 clic</div>
+          </div>
+        </div>
+
+        <h2 class="tbc-h2" id="tbc_pricingTitle">Abonament corect — sub jumătate din prețul aplicațiilor de 13 $/lună</h2>
+        <p class="tbc-sub" id="tbc_pricingSub">Începi gratuit azi. Pentru acces nelimitat 24/7 la toate modurile și planurile ghidate, alege ritmul tău cu 7 zile gratuit (plus bursă gratuită pentru cine nu-și permite).</p>
+
+        <div class="tbc-curr-row" role="group" aria-label="Currency">
+          <button type="button" class="tbc-curr-btn active" data-ld-curr="RON">🇷🇴 RON</button>
+          <button type="button" class="tbc-curr-btn" data-ld-curr="EUR">🇪🇺 EUR (€)</button>
+          <button type="button" class="tbc-curr-btn" data-ld-curr="USD">🇺🇸 USD ($)</button>
+        </div>
+
+        <div class="tbc-tier-grid">
+          <article class="tbc-tier-card">
             <div>
-              <span class="ld-pill" id="ldFounderEyebrow" style="margin-bottom:10px;">OM REAL ÎN SPATELE APLICAȚIEI</span>
-              <h3 id="ldFounderTitle" style="font-size:1.45rem;margin-bottom:6px;">Constantin Ziegler — Founder &amp; Spiritual Counselor</h3>
-              <div class="ld-founder-badges">
-                <span class="ld-founder-badge">M.A. Teologie (Friedensau)</span>
-                <span class="ld-founder-badge">20+ ani experiență</span>
-                <span class="ld-founder-badge">RO · EN · DE</span>
-              </div>
-              <p id="ldFounderBio" style="font-size:0.95rem;color:#475650;line-height:1.65;margin-bottom:18px;">
-                Am construit Not Your Bible Chat după peste 20 de ani în care am ascultat oameni răniți de rigiditate religioasă, obosiți de vinovăție sau copleșiți de anxietate. Aici nu te judecă nimeni, nu primești predici prefabricate și poți pune orice întrebare cu sinceritate.
-              </p>
-              <button type="button" class="ld-btn ld-btn-primary" data-open-onboarding id="ldFounderCta">Începe gratuit planul tău →</button>
+              <div class="tbc-tier-name">Săptămânal</div>
+              <div class="tbc-tier-price" id="ldWeeklyPrice">15 RON <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">/ săpt.</span></div>
+              <div class="tbc-tier-sub" id="ldWeeklyNote">Anulezi oricând · Fără obligații</div>
+              <ul class="tbc-tier-list">
+                <li>Chat 24/7 nelimitat în toate cele 3 tonuri</li>
+                <li>Toate planurile ghidate &amp; biblioteca completă</li>
+                <li>Audio, Carduri PNG &amp; Jurnal privat offline</li>
+                <li>Fără reclame · Anulezi oricând</li>
+              </ul>
             </div>
+            <button type="button" class="tbc-btn-ghost" data-pick-tier="weekly" style="width:100%;padding:12px;">Alege săptămânal →</button>
+          </article>
+
+          <article class="tbc-tier-card best">
+            <span class="tbc-tier-badge">CEL MAI BUN PREȚ · -57%</span>
+            <div>
+              <div class="tbc-tier-name">Anual</div>
+              <div class="tbc-tier-price" id="ldAnnualPrice">149 RON <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">/ an</span></div>
+              <div class="tbc-tier-sub" id="ldAnnualNote">12,40 RON/lună · 7 zile gratuit · Economisești 57%</div>
+              <ul class="tbc-tier-list">
+                <li>Chat 24/7 nelimitat în toate cele 3 tonuri</li>
+                <li>Toate planurile ghidate &amp; biblioteca completă</li>
+                <li>Audio, Carduri PNG &amp; Jurnal privat offline</li>
+                <li>Fără reclame · 7 zile gratuit · Anulezi cu 1 clic</li>
+              </ul>
+            </div>
+            <button type="button" class="tbc-btn-dark" data-pick-tier="annual" style="width:100%;padding:13px;">Începe 7 zile gratuit →</button>
+          </article>
+
+          <article class="tbc-tier-card">
+            <div>
+              <div class="tbc-tier-name">Lunar</div>
+              <div class="tbc-tier-price" id="ldMonthlyPrice">29 RON <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">/ lună</span></div>
+              <div class="tbc-tier-sub" id="ldMonthlyNote">7 zile gratuit · Cel mai flexibil</div>
+              <ul class="tbc-tier-list">
+                <li>Chat 24/7 nelimitat în toate cele 3 tonuri</li>
+                <li>Toate planurile ghidate &amp; biblioteca completă</li>
+                <li>Audio, Carduri PNG &amp; Jurnal privat offline</li>
+                <li>Fără reclame · Anulezi cu 1 clic oricând</li>
+              </ul>
+            </div>
+            <button type="button" class="tbc-btn-gold" data-pick-tier="monthly" style="width:100%;padding:12px;">Începe 7 zile gratuit →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FULL-BLEED FINAL CONVERSION BANNER -->
+    <section class="tbc-final-banner">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_finalTitle">Gata să ai un spațiu sincer de liniște în buzunar?</h2>
+        <p class="tbc-sub" id="tbc_finalSub" style="margin-bottom:24px;">Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.</p>
+        <button type="button" class="tbc-btn-dark" data-open-onboarding id="tbc_finalCta">Începe gratuit →</button>
+      </div>
+    </section>
+
+    <!-- 12. UNCOLLAPSED EDITORIAL FAQ -->
+    <section class="tbc-sec" id="tbcFaq">
+      <div class="tbc-wrap">
+        <h2 class="tbc-h2" id="tbc_faqTitle" style="margin-bottom:34px;">Întrebări frecvente — Not Your Bible Chat</h2>
+        <div class="tbc-faq-editorial">
+          <div class="tbc-faq-block">
+            <h3>Cum diferă Not Your Bible Chat de aplicațiile clasice de Bible Chat?</h3>
+            <p>Aplicațiile mari de Bible Chat sunt construite de studiouri comerciale cu un ton evanghelic standard și costă ~12,99 $/lună. Not Your Bible Chat este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Not Your Church</a>.</p>
+          </div>
+          <div class="tbc-faq-block">
+            <h3>Pot folosi aplicația gratuit?</h3>
+            <p>Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și 5 conversații AI live în fiecare zi sunt gratuite mereu, fără reclame.</p>
+          </div>
+          <div class="tbc-faq-block">
+            <h3>Cum funcționează perioada de probă de 7 zile și anularea?</h3>
+            <p>La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.</p>
+          </div>
+          <div class="tbc-faq-block">
+            <h3>Funcționează pe iPhone, Android și calculator?</h3>
+            <p>Da — funcționează instant în browser pe orice dispozitiv și poate fi instalată pe ecranul principal al telefonului (PWA) exact ca o aplicație nativă, în Română, Engleză și Germană.</p>
+          </div>
+          <div class="tbc-faq-block">
+            <h3>Este aplicația un înlocuitor pentru psihoterapie sau ajutor medical?</h3>
+            <p>Nu. Not Your Bible Chat oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. Dacă treci printr-o criză acută, apelează imediat serviciile de urgență: 112 (RO/UE), 988 (SUA/Canada) sau 0800 111 0 111 (Germania).</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EMAIL CAPTURE BAND -->
-    <section class="ld-sec" style="padding-top:0;">
-      <div class="ld-container">
-        <div class="ld-email-band">
-          <div>
-            <h2 id="ldEmailTitle">Primește zilnic 1 gând sincer de 2 minute pe email</h2>
-            <p id="ldEmailSub">Gratuit, fără spam, dezabonare cu 1 clic. Include ghidul nostru de 7 zile pentru liniște fără vinovăție.</p>
-          </div>
-          <form class="ld-email-form" id="ldEmailForm" novalidate>
-            <input type="email" id="ldEmailInput" required placeholder="adresa.ta@email.ro" aria-label="Email" />
-            <button type="submit" class="ld-btn ld-btn-gold" id="ldEmailBtn">Trimite-mi gândul zilnic →</button>
-            <div class="ld-email-status" id="ldEmailStatus" role="status" aria-live="polite"></div>
+    <!-- 13. FLOATING NEWSLETTER CARD -->
+    <section class="tbc-sec-tight" style="padding-top:0;">
+      <div class="tbc-wrap">
+        <div class="tbc-news-card">
+          <h2 class="tbc-h2" id="tbc_newsTitle" style="font-size:1.6rem;">Primește zilnic 1 gând sincer de 2 minute pe email</h2>
+          <p class="tbc-sub" id="tbc_newsSub" style="margin-bottom:0;">Gratuit, fără spam. Include ghidul nostru de 7 zile pentru liniște fără vinovăție.</p>
+          <form class="tbc-news-form" id="tbcNewsForm" novalidate>
+            <input type="email" id="tbcNewsEmail" required placeholder="adresa.ta@email.ro" aria-label="Email" />
+            <button type="submit" class="tbc-btn-gold" id="tbc_newsBtn">✉ Abonează-te</button>
           </form>
+          <div id="tbcNewsStatus" style="font-size:0.84rem;font-weight:700;min-height:1.2em;margin-top:6px;"></div>
+          <p id="tbc_newsNote" style="font-size:0.78rem;color:#9ca3af;margin-top:4px;">*Te poți dezabona oricând cu 1 clic.</p>
         </div>
       </div>
     </section>
 
-    <!-- RECURRING SUBSCRIPTION TIERS (WEEKLY / MONTHLY / ANNUAL) -->
-    <section class="ld-sec ld-sec-alt" id="ldPricing">
-      <div class="ld-container">
-        <div class="ld-head">
-          <h2 id="ldPricingTitle">Un abonament corect — mai accesibil decât aplicațiile de 13 $/lună</h2>
-          <p id="ldPricingSub">Începi gratuit azi. Pentru acces nelimitat 24/7 la toate modurile, planurile ghidate și biblioteca completă, alege ritmul care ți se potrivește (plus bursă gratuită pentru cine nu-și permite).</p>
+    <!-- 14. 4-COLUMN WHITE FOOTER -->
+    <footer class="tbc-footer">
+      <div class="tbc-wrap">
+        <div class="tbc-footer-top">
+          <div>
+            <a href="#tbcHero" class="tbc-brand" style="margin-bottom:6px;">
+              <img src="constantin-ziegler.jpg" alt="Not Your Bible Chat" class="tbc-brand-icon" />
+              <span class="tbc-brand-name">Not Your Bible Chat</span>
+            </a>
+            <p style="font-size:0.84rem;max-width:420px;margin-top:6px;">Reflecții zilnice de 3 minute, versete pe stări și chat biblic 24/7 fără predici — creat de Constantin Ziegler (M.A. Teologie · 20+ ani experiență).</p>
+          </div>
+
+          <div class="tbc-footer-socials">
+            <a href="https://www.instagram.com/not.your.church/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.tiktok.com/@notyourchurch" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a href="https://www.facebook.com/NotYourChurch" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Not Your Church ↗</a>
+          </div>
         </div>
 
-        <div class="ld-curr-row" role="group" aria-label="Currency">
-          <button type="button" class="ld-curr-btn active" data-ld-curr="RON">🇷🇴 RON</button>
-          <button type="button" class="ld-curr-btn" data-ld-curr="EUR">🇪🇺 EUR (€)</button>
-          <button type="button" class="ld-curr-btn" data-ld-curr="USD">🇺🇸 USD ($)</button>
+        <div class="tbc-footer-cols">
+          <div>
+            <h4>Aplicație</h4>
+            <ul>
+              <li><a href="./?start=1">Începe gratuit (Onboarding)</a></li>
+              <li><a href="./?app=1">Deschide aplicația</a></li>
+              <li><a href="#tbcFeatures">Funcții &amp; Quiz Biblic</a></li>
+              <li><a href="#tbcLenses">Lentile Tematice</a></li>
+              <li><a href="#tbcPricing">Abonamente Pro (7 zile gratuit)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ghiduri SEO</h4>
+            <ul>
+              <li><a href="./ghid/church-hurt.html">Răni lăsate de biserică</a></li>
+              <li><a href="./ghid/anxietate-si-pace.html">Anxietate la 2 noaptea</a></li>
+              <li><a href="./ghid/cand-dumnezeu-tace.html">Când Dumnezeu pare tăcut</a></li>
+              <li><a href="./ghid/indoiala-si-credinta.html">Îndoiala nu este un păcat</a></li>
+              <li><a href="./ghid/doliu-si-pierdere.html">Doliu și pierdere</a></li>
+              <li><a href="./ghid/iertare-fara-vinovatie.html">Iertare fără vinovăție</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Comunitate</h4>
+            <ul>
+              <li><a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Not Your Church ↗</a></li>
+              <li><a href="https://www.instagram.com/not.your.church/" target="_blank" rel="noopener noreferrer">Instagram @not.your.church</a></li>
+              <li><a href="https://www.tiktok.com/@notyourchurch" target="_blank" rel="noopener noreferrer">TikTok @notyourchurch</a></li>
+              <li><a href="https://www.facebook.com/NotYourChurch" target="_blank" rel="noopener noreferrer">Facebook NotYourChurch</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal &amp; Suport</h4>
+            <ul>
+              <li><a href="./privacy.html">Privacy Policy / Confidențialitate</a></li>
+              <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="./sitemap.xml">Sitemap SEO</a></li>
+              <li><a href="./?admin=1">Founder Admin</a></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="ld-tier-grid">
-          <!-- Weekly -->
-          <article class="ld-tier-card">
-            <div>
-              <div class="ld-tier-name" id="ldTierWeeklyName">Săptămânal</div>
-              <div class="ld-tier-price" id="ldWeeklyPrice">15 RON <span style="font-size:0.95rem;font-weight:500;">/ săpt.</span></div>
-              <div class="ld-tier-sub" id="ldWeeklyNote">Anulezi oricând · Fără obligații</div>
-              <ul class="ld-tier-list">
-                <li class="ld-tier-f1">Chat 24/7 nelimitat în toate cele 3 moduri</li>
-                <li class="ld-tier-f2">Toate planurile ghidate &amp; biblioteca completă</li>
-                <li class="ld-tier-f3">Reflecții audio, Carduri PNG &amp; Jurnal privat</li>
-                <li class="ld-tier-f4">Fără reclame · Anulezi cu 1 click oricând</li>
-              </ul>
-            </div>
-            <button type="button" class="ld-btn ld-btn-ghost" data-pick-tier="weekly" id="ldWeeklyCta" style="width:100%;">Alege săptămânal →</button>
-          </article>
-
-          <!-- Annual (Best Value) -->
-          <article class="ld-tier-card best">
-            <span class="ld-tier-badge" id="ldTierBestBadge">CEL MAI BUN PREȚ · -57%</span>
-            <div>
-              <div class="ld-tier-name" id="ldTierAnnualName">Anual</div>
-              <div class="ld-tier-price" id="ldAnnualPrice">149 RON <span style="font-size:0.95rem;font-weight:500;">/ an</span></div>
-              <div class="ld-tier-sub" id="ldAnnualNote">12,40 RON/lună · 7 zile gratuit · Economisești 57%</div>
-              <ul class="ld-tier-list">
-                <li class="ld-tier-f1">Chat 24/7 nelimitat în toate cele 3 moduri</li>
-                <li class="ld-tier-f2">Toate planurile ghidate &amp; biblioteca completă</li>
-                <li class="ld-tier-f3">Reflecții audio, Carduri PNG &amp; Jurnal privat</li>
-                <li class="ld-tier-f4">Fără reclame · Anulezi cu 1 click oricând</li>
-              </ul>
-            </div>
-            <button type="button" class="ld-btn ld-btn-gold" data-pick-tier="annual" id="ldAnnualCta" style="width:100%;">Începe 7 zile gratuit →</button>
-          </article>
-
-          <!-- Monthly -->
-          <article class="ld-tier-card">
-            <div>
-              <div class="ld-tier-name" id="ldTierMonthlyName">Lunar</div>
-              <div class="ld-tier-price" id="ldMonthlyPrice">29 RON <span style="font-size:0.95rem;font-weight:500;">/ lună</span></div>
-              <div class="ld-tier-sub" id="ldMonthlyNote">7 zile gratuit · Cel mai flexibil</div>
-              <ul class="ld-tier-list">
-                <li class="ld-tier-f1">Chat 24/7 nelimitat în toate cele 3 moduri</li>
-                <li class="ld-tier-f2">Toate planurile ghidate &amp; biblioteca completă</li>
-                <li class="ld-tier-f3">Reflecții audio, Carduri PNG &amp; Jurnal privat</li>
-                <li class="ld-tier-f4">Fără reclame · Anulezi cu 1 click oricând</li>
-              </ul>
-            </div>
-            <button type="button" class="ld-btn ld-btn-primary" data-pick-tier="monthly" id="ldMonthlyCta" style="width:100%;">Începe 7 zile gratuit →</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEO QUESTION GUIDES HUB -->
-    <section class="ld-sec" id="ldGuides">
-      <div class="ld-container">
-        <div class="ld-head">
-          <h2 id="ldGuidesTitle">Ghiduri pe întrebările reale ale oamenilor</h2>
-          <p id="ldGuidesSub">Articole clare, fără limbaj de lemn, pe temele care ne frământă cel mai des.</p>
-        </div>
-
-        <div class="ld-seo-grid">
-          <a href="./ghid/church-hurt.html" class="ld-seo-card">
-            <span class="ld-seo-tag">Church-Hurt</span>
-            <h3>Răni lăsate de biserică: cum îți păstrezi sufletul întreg</h3>
-            <p>De ce oboseala față de instituție nu înseamnă falimentul credinței tale și cum te vindeci fără vinovăție.</p>
-            <span class="ld-seo-more">Citește ghidul →</span>
-          </a>
-
-          <a href="./ghid/anxietate-si-pace.html" class="ld-seo-card">
-            <span class="ld-seo-tag">Anxietate &amp; Pace</span>
-            <h3>Anxietate la 2 noaptea: versete și 3 pași reali de liniște</h3>
-            <p>Ce ajută cu adevărat când mintea nu se oprește — fără clișee de tipul „nu te mai îngrijora”.</p>
-            <span class="ld-seo-more">Citește ghidul →</span>
-          </a>
-
-          <a href="./ghid/cand-dumnezeu-tace.html" class="ld-seo-card">
-            <span class="ld-seo-tag">Întrebări grele</span>
-            <h3>Când Dumnezeu pare tăcut: de ce tăcerea nu e abandon</h3>
-            <p>De ce cerul pare uneori pe „Nu deranja” și ce spune Scriptura despre credința matură.</p>
-            <span class="ld-seo-more">Citește ghidul →</span>
-          </a>
-
-          <a href="./ghid/indoiala-si-credinta.html" class="ld-seo-card">
-            <span class="ld-seo-tag">Îndoială</span>
-            <h3>Îndoiala nu este un păcat: cum trăiești credința fără măști</h3>
-            <p>De ce îndoiala e dovada că mintea ta funcționează și cum au pus întrebări grele oamenii din Biblie.</p>
-            <span class="ld-seo-more">Citește ghidul →</span>
-          </a>
-
-          <a href="./ghid/doliu-si-pierdere.html" class="ld-seo-card">
-            <span class="ld-seo-tag">Doliu &amp; Pierdere</span>
-            <h3>Doliu și pierdere: ce ajută când cuvintele nu mai ajung</h3>
-            <p>Cum să treci prin durere fără să fii forțat să zâmbești și ce versete chiar alină.</p>
-            <span class="ld-seo-more">Citește ghidul →</span>
-          </a>
-
-          <a href="./ghid/iertare-fara-vinovatie.html" class="ld-seo-card">
-            <span class="ld-seo-tag">Limite &amp; Iertare</span>
-            <h3>Iertare fără vinovăție toxică: iertarea nu anulează limitele</h3>
-            <p>Diferența esențială dintre a elibera ura din inima ta și a accepta abuzul din nou.</p>
-            <span class="ld-seo-more">Citește ghidul →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="ld-sec ld-sec-alt" id="ldFaq">
-      <div class="ld-container">
-        <div class="ld-head">
-          <h2 id="ldFaqTitle">Întrebări frecvente</h2>
-        </div>
-        <div class="ld-faq-list">
-          <details class="ld-faq-item" open>
-            <summary id="ldFq1">Cum diferă Not Your Bible Chat de alte aplicații de Bible Chat?</summary>
-            <p id="ldFa1">Aplicațiile clasice de Bible Chat sunt construite de studiouri mari pe un ton evanghelic standard și costă ~13 $/lună. Not Your Bible Chat este construit direct de Constantin Ziegler (M.A. Teologie, 20+ ani de consiliere), cu loc sincer pentru îndoială, umor sănătos, zero vinovăție și legătură reală cu comunitatea umană.</p>
-          </details>
-          <details class="ld-faq-item">
-            <summary id="ldFq2">Pot folosi aplicația gratuit?</summary>
-            <p id="ldFa2">Da! Ai acces gratuit la reflecția zilnică, biblioteca de versete pe stări, quiz, respirația de 60s, jurnalul privat și 5 conversații AI pe zi. Pentru acces nelimitat poți activa oricând un abonament recurent (sau cere un cod de bursă gratuită).</p>
-          </details>
-          <details class="ld-faq-item">
-            <summary id="ldFq3">Pot anula abonamentul oricând?</summary>
-            <p id="ldFa3">Da, cu 1 singur clic, fără contract și fără întrebări incomode.</p>
-          </details>
-          <details class="ld-faq-item">
-            <summary id="ldFq4">Este psihoterapie sau consiliere medicală?</summary>
-            <p id="ldFa4">Nu. Aplicația oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. În caz de criză acută, apelează imediat 112 (RO/UE) sau 988 (SUA).</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL GET STARTED CTA -->
-    <section class="ld-sec ld-sec-dark" style="text-align:center;">
-      <div class="ld-container">
-        <div class="ld-head" style="margin-bottom:24px;">
-          <h2 id="ldFinalTitle">Gata să ai un spațiu sincer de liniște în buzunar?</h2>
-          <p id="ldFinalSub">Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.</p>
-        </div>
-        <button type="button" class="ld-btn ld-btn-gold ld-btn-lg" data-open-onboarding id="ldFinalCta">Începe gratuit acum →</button>
-      </div>
-    </section>
-
-    <footer class="ld-footer">
-      <div class="ld-container ld-footer-inner">
-        <span>&copy; 2026 Not Your Bible Chat · Constantin Ziegler</span>
-        <div class="ld-footer-links">
-          <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Not Your Church ↗</a>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
+        <div class="tbc-footer-bottom">
+          <span>&copy; 2026 Not Your Bible Chat · Constantin Ziegler</span>
+          <div><a href="./privacy.html" style="color:inherit;margin-right:14px;">Privacy Policy</a><a href="./terms.html" style="color:inherit;">Terms &amp; Conditions</a></div>
         </div>
       </div>
     </footer>
@@ -1243,8 +1573,8 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261213"></script>
-  <script src="./app.js?v=20261213"></script>
-  <script src="./landing.js?v=20261213"></script>
+  <script src="./content.js?v=20261213-tbc"></script>
+  <script src="./app.js?v=20261213-tbc"></script>
+  <script src="./landing.js?v=20261213-tbc"></script>
 </body>
 </html>

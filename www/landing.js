@@ -22,371 +22,440 @@
     }
   };
 
-  const LD_COPY = {
+  const LENS_DATA = {
+    anxious: {
+      ro: {
+        tab: "Anxietate",
+        verse: "„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.” — Matei 11:28",
+        pills: [
+          "Ce spune Biblia despre anxietate la 2 noaptea?",
+          "Cum mă liniștesc fără clișeul «nu te îngrijora»?",
+          "Vreau un exercițiu scurt de 60 secunde și un verset."
+        ]
+      },
+      en: {
+        tab: "Anxiety",
+        verse: "“Come to me, all you who are weary and burdened, and I will give you rest.” — Matthew 11:28",
+        pills: [
+          "What does the Bible say about 2 a.m. anxiety?",
+          "How do I find peace without cheap religious clichés?",
+          "Give me a 60-second grounding breath and one verse."
+        ]
+      },
+      de: {
+        tab: "Angst & Ruhe",
+        verse: "„Kommt her zu mir, alle, die ihr mühselig und beladen seid.“ — Matthäus 11,28",
+        pills: [
+          "Was sagt die Bibel bei Unruhe um 2 Uhr nachts?",
+          "Wie finde ich Frieden ohne fromme Floskeln?",
+          "Gib mir eine 60-Sekunden-Atempause und einen Vers."
+        ]
+      }
+    },
+    church_hurt: {
+      ro: {
+        tab: "Church-Hurt",
+        verse: "„Domnul este aproape de cei cu inima zdrobită.” — Psalmul 34:18",
+        pills: [
+          "M-a rănit biserica — e un păcat dacă iau o pauză?",
+          "Cum separ credința sinceră de abuzul de autoritate?",
+          "Pot să-L iubesc pe Isus fără să suport spectacolul?"
+        ]
+      },
+      en: {
+        tab: "Church-Hurt",
+        verse: "“The Lord is close to the brokenhearted.” — Psalm 34:18",
+        pills: [
+          "I was hurt by church — is it wrong to step away?",
+          "How do I separate real faith from religious control?",
+          "Can I love Jesus and still be tired of the institution?"
+        ]
+      },
+      de: {
+        tab: "Kirchenverletzung",
+        verse: "„Der Herr ist nahe denen, die zerbrochenen Herzens sind.“ — Psalm 34,19",
+        pills: [
+          "Die Kirche hat mich verletzt — darf ich Abstand nehmen?",
+          "Wie trenne ich echten Glauben von religiösem Druck?",
+          "Kann man Jesus lieben und von der Institution erschöpft sein?"
+        ]
+      }
+    },
+    doubt: {
+      ro: {
+        tab: "Îndoială",
+        verse: "„Cred, Doamne! Ajută necredinței mele!” — Marcu 9:24",
+        pills: [
+          "De ce pare uneori că Dumnezeu tace?",
+          "Este îndoiala un păcat sau semn de onestitate?",
+          "Cum rămân un om bun dacă nu am toate răspunsurile?"
+        ]
+      },
+      en: {
+        tab: "Doubt",
+        verse: "“I do believe; help me overcome my unbelief!” — Mark 9:24",
+        pills: [
+          "Why does Heaven sometimes feel on Do Not Disturb?",
+          "Is doubt a sin or proof that my mind is awake?",
+          "How do I live honestly without pretending certainty?"
+        ]
+      },
+      de: {
+        tab: "Zweifel",
+        verse: "„Ich glaube; hilf meinem Unglauben!“ — Markus 9,24",
+        pills: [
+          "Warum steht der Himmel manchmal auf «Nicht stören»?",
+          "Ist Zweifel Sünde oder ein Zeichen von Ehrlichkeit?",
+          "Wie lebe ich ehrlich, ohne Gewissheit vorzuspielen?"
+        ]
+      }
+    },
+    grief: {
+      ro: {
+        tab: "Doliu",
+        verse: "„Isus plângea.” — Ioan 11:35",
+        pills: [
+          "Trec prin doliu și frazele de consolare mă dor.",
+          "De ce nu pot să mă rog când pierd pe cineva drag?",
+          "Ce versete chiar alină fără să minimalizeze durerea?"
+        ]
+      },
+      en: {
+        tab: "Grief",
+        verse: "“Jesus wept.” — John 11:35",
+        pills: [
+          "I'm grieving and religious clichés make it worse.",
+          "Why can't I find words to pray after a loss?",
+          "Which verses comfort without minimizing real pain?"
+        ]
+      },
+      de: {
+        tab: "Trauer",
+        verse: "„Und Jesus weinte.“ — Johannes 11,35",
+        pills: [
+          "Ich trauere und fromme Floskeln schmerzen nur noch mehr.",
+          "Warum fehlen mir nach einem Verlust die Worte zum Beten?",
+          "Welche Verse trösten, ohne den Schmerz kleinzureden?"
+        ]
+      }
+    },
+    forgiveness: {
+      ro: {
+        tab: "Iertare",
+        verse: "„Păzește-ți inima mai mult decât orice.” — Proverbe 4:23",
+        pills: [
+          "Dacă iert pe cineva, trebuie să-l primesc înapoi?",
+          "Care e diferența dintre iertare și limite sănătoase?",
+          "Cum las jos amărăciunea fără să neg ce s-a întâmplat?"
+        ]
+      },
+      en: {
+        tab: "Forgiveness",
+        verse: "“Above all else, guard your heart.” — Proverbs 4:23",
+        pills: [
+          "If I forgive someone, do I have to let them back in?",
+          "What's the difference between forgiveness and boundaries?",
+          "How do I let go of bitterness without denying the harm?"
+        ]
+      },
+      de: {
+        tab: "Vergebung",
+        verse: "„Behüte dein Herz mit allem Fleiß.“ — Sprüche 4,23",
+        pills: [
+          "Muss ich jemanden wieder in mein Leben lassen, wenn ich vergebe?",
+          "Was unterscheidet echte Vergebung von gesunden Grenzen?",
+          "Wie lasse ich Bitterkeit los, ohne das Unrecht zu leugnen?"
+        ]
+      }
+    },
+    purpose: {
+      ro: {
+        tab: "Sens & Muncă",
+        verse: "„Adu-ți aminte de ziua de odihnă.” — Exodul 20:8",
+        pills: [
+          "Sunt în burnout — ce spune Biblia despre odihnă?",
+          "Cum iau o decizie grea fără frică de greșeală?",
+          "Cum îmi păstrez umorul într-o lume epuizată?"
+        ]
+      },
+      en: {
+        tab: "Purpose & Rest",
+        verse: "“Remember the Sabbath day.” — Exodus 20:8",
+        pills: [
+          "I'm burned out — what does Scripture say about real rest?",
+          "How do I make a hard life decision without guilt?",
+          "How do I keep humor and meaning in a noisy world?"
+        ]
+      },
+      de: {
+        tab: "Sinn & Ruhe",
+        verse: "„Gedenke des Sabbattags.“ — 2. Mose 20,8",
+        pills: [
+          "Ich bin im Burnout — was sagt die Bibel über echte Ruhe?",
+          "Wie treffe ich eine schwere Entscheidung ohne Angst?",
+          "Wie bewahre ich Humor und Sinn in einer lauten Welt?"
+        ]
+      }
+    }
+  };
+
+  const LESSONS_CAROUSEL = [
+    { href: "./ghid/church-hurt.html", tag: "Church-Hurt", bg: "linear-gradient(135deg,#152520,#2b6e5d)", title: "Răni lăsate de biserică: cum îți păstrezi sufletul întreg", desc: "De ce oboseala față de instituție nu înseamnă falimentul credinței tale și cum te vindeci fără vinovăție.", date: "Dec 2026", author: "Constantin Ziegler" },
+    { href: "./ghid/anxietate-si-pace.html", tag: "Anxietate & Pace", bg: "linear-gradient(135deg,#1e3a5f,#2563eb)", title: "Anxietate la 2 noaptea: versete și 3 pași reali de liniște", desc: "Ce ajută cu adevărat când mintea nu se oprește — fără clișeul «nu te mai îngrijora».", date: "Dec 2026", author: "Constantin Ziegler" },
+    { href: "./ghid/cand-dumnezeu-tace.html", tag: "Întrebări grele", bg: "linear-gradient(135deg,#3b2619,#b84a2d)", title: "Când Dumnezeu pare tăcut: de ce tăcerea nu e abandon", desc: "De ce cerul pare uneori pe modul «Nu deranja» și ce spune Scriptura despre credința liberă.", date: "Dec 2026", author: "Constantin Ziegler" },
+    { href: "./ghid/indoiala-si-credinta.html", tag: "Îndoială", bg: "linear-gradient(135deg,#312e81,#6366f1)", title: "Îndoiala nu este un păcat: cum trăiești credința fără măști", desc: "De ce îndoiala e dovada că mintea ta încă funcționează și cum au întrebat oamenii din Biblie.", date: "Dec 2026", author: "Constantin Ziegler" },
+    { href: "./ghid/doliu-si-pierdere.html", tag: "Doliu & Pierdere", bg: "linear-gradient(135deg,#1f2937,#4b5563)", title: "Doliu și pierdere: ce ajută când cuvintele nu mai ajung", desc: "Cum traversezi durerea fără clișee dureroase și ce versete chiar alină sufletul.", date: "Dec 2026", author: "Constantin Ziegler" },
+    { href: "./ghid/iertare-fara-vinovatie.html", tag: "Limite & Iertare", bg: "linear-gradient(135deg,#065f46,#10b981)", title: "Iertare fără vinovăție toxică: iertarea nu anulează limitele", desc: "Diferența esențială dintre a elibera ura din inimă și a accepta abuzul din nou.", date: "Dec 2026", author: "Constantin Ziegler" }
+  ];
+
+  const UI_TBC = {
     ro: {
-      navHow: "Cum funcționează",
-      navGuides: "Ghiduri",
-      navPricing: "Abonament",
-      navFaq: "Întrebări",
-      navOpenApp: "Intră în app",
-      navCta: "Începe gratuit →",
-      heroPill: "CONSTRUIT DE UN TEOLOG REAL · 20+ ANI DE CĂLĂUZIRE",
-      heroTitle: "Liniște sufletească și răspunsuri sincere — oricând ai nevoie, fără predici.",
-      heroSub: "Anxietate la 2 noaptea, răni lăsate de biserică, îndoieli sau un verset greu. Reflecții zilnice de 3 minute, ghiduri pe stări și chat biblic 24/7 construite din 20+ ani de experiență reală.",
-      heroCta: "Începe gratuit (60 sec) →",
-      heroSecondary: "Deschide direct aplicația",
-      heroMicro1: "✓ 7 zile gratuit · fără reclame",
-      heroMicro2: "✓ Română, Engleză & Germană",
-      heroMicro3: "✓ Funcționează instant pe telefon & desktop",
-      phoneTag: "REFLECȚIA ZILEI · 2 MIN",
-      phoneQuote: "„Când biserica te-a rănit, nu-ți pedepsi propriul suflet. Îndoiala nu e un defect — e dovada că ești onest.”",
-      phoneAuthor: "Constantin Ziegler · M.A. Teologie",
-      phoneP1: "💬 Simt anxietate și nu pot dormi",
-      phoneP2: "💬 De ce pare că Dumnezeu tace?",
-      phoneP3: "💬 M-a rănit biserica, cum merg mai departe?",
-      proof1Top: "20+ ani",
-      proof1Sub: "Experiență reală de consiliere",
-      proof2Top: "M.A. Teologie",
-      proof2Sub: "Friedensau, Germania",
-      proof3Top: "RO · EN · DE",
-      proof3Sub: "Web + iOS + Android PWA",
-      proof4Top: "0 reclame",
-      proof4Sub: "Fără vinovăție · Bursă gratuită",
-      howTitle: "Cum te ajută Not Your Bible Chat în fiecare zi",
-      howSub: "Simplitatea aplicațiilor moderne de Bible Chat, îmbinată cu onestitatea și căldura unui om real cu 20 de ani de experiență.",
-      feat1Title: "1. Întrebări fără tabuuri, 24/7",
-      feat1Desc: "Adu-ți îndoielile, versetele complicate, durerea sau dilemele morale și primește răspunsuri clare, în 3 tonuri la alegere (Consiliere, Autoironie, Stand-up teologic).",
-      feat2Title: "2. Ritm zilnic de pace în 3 minute",
-      feat2Desc: "Reflecția zilei (text + audio + card PNG), check-in emoțional, exercițiu ghidat de respirație 60s, planuri scurte de 3 zile și jurnalul tău privat.",
-      feat3Title: "3. Om real în spate, nu doar un algoritm",
-      feat3Desc: "Conținut scris de Constantin Ziegler, cu acces la comunitatea Not Your Church și cercuri umane pe Zoom atunci când ai nevoie de oameni reali.",
-      founderEyebrow: "OM REAL ÎN SPATELE APLICAȚIEI",
-      founderTitle: "Constantin Ziegler — Founder & Spiritual Counselor",
-      founderBio: "Am construit Not Your Bible Chat după peste 20 de ani în care am ascultat oameni răniți de rigiditate religioasă, obosiți de vinovăție sau copleșiți de anxietate. Aici nu te judecă nimeni, nu primești predici prefabricate și poți pune orice întrebare cu sinceritate.",
-      founderCta: "Începe gratuit planul tău →",
-      emailTitle: "Primește zilnic 1 gând sincer de 2 minute pe email",
-      emailSub: "Gratuit, fără spam, dezabonare cu 1 clic. Include ghidul nostru de 7 zile pentru liniște fără vinovăție.",
-      emailPlaceholder: "adresa.ta@email.ro",
-      emailBtn: "Trimite-mi gândul zilnic →",
-      emailOk: "✓ Mulțumesc! Ești înscris — verifică inbox-ul și intră liber în aplicație.",
-      emailErr: "Te rog introdu o adresă de email validă.",
-      pricingTitle: "Un abonament corect — mai accesibil decât aplicațiile de 13 $/lună",
-      pricingSub: "Începi gratuit azi. Pentru acces nelimitat 24/7 la toate modurile, planurile ghidate și biblioteca completă, alege ritmul care ți se potrivește (plus bursă gratuită pentru cine nu-și permite).",
-      tierWeeklyName: "Săptămânal",
-      tierMonthlyName: "Lunar",
-      tierAnnualName: "Anual",
-      tierBestBadge: "CEL MAI BUN PREȚ · -57%",
-      tierCta: "Începe 7 zile gratuit →",
-      tierCtaWeekly: "Alege săptămânal →",
-      tFeat1: "Chat 24/7 nelimitat în toate cele 3 moduri",
-      tFeat2: "Toate planurile ghidate & biblioteca completă",
-      tFeat3: "Reflecții audio, Carduri PNG & Jurnal privat",
-      tFeat4: "Fără reclame · Anulezi cu 1 click oricând",
-      guidesTitle: "Ghiduri pe întrebările reale ale oamenilor",
-      guidesSub: "Articole clare, fără limbaj de lemn, pe temele care ne frământă cel mai des.",
-      guideRead: "Citește ghidul →",
-      faqTitle: "Întrebări frecvente",
-      fq1: "Cum diferă Not Your Bible Chat de alte aplicații de Bible Chat?",
-      fa1: "Aplicațiile clasice de Bible Chat sunt construite de studiouri mari pe un ton evanghelic standard și costă ~13 $/lună. Not Your Bible Chat este construit direct de Constantin Ziegler (M.A. Teologie, 20+ ani de consiliere), cu loc sincer pentru îndoială, umor sănătos, zero vinovăție și legătură reală cu comunitatea umană.",
-      fq2: "Pot folosi aplicația gratuit?",
-      fa2: "Da! Ai acces gratuit la reflecția zilnică, biblioteca de versete pe stări, quiz, respirația de 60s, jurnalul privat și 5 conversații AI pe zi. Pentru acces nelimitat poți activa oricând un abonament recurent (sau cere un cod de bursă gratuită).",
-      fq3: "Pot anula abonamentul oricând?",
-      fa3: "Da, cu 1 singur clic, fără contract și fără întrebări incomode.",
-      fq4: "Este psihoterapie sau consiliere medicală?",
-      fa4: "Nu. Aplicația oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. În caz de criză acută, apelează imediat 112 (RO/UE) sau 988 (SUA).",
+      navOpenApp: "Intră în App",
+      navCta: "Începe gratuit",
+      heroH1: "Liniște sufletească și răspunsuri sincere — la o atingere distanță.",
+      heroSub: "Reflecții zilnice de 3 minute, versete pe stări și chat biblic 24/7 fără predici și fără vinovăție — construite din peste 20 de ani de consiliere reală.",
+      laurelMain: "20+ ani · M.A. Teologie",
+      laurelSub: "Constantin Ziegler · RO · EN · DE · Fără reclame",
+      heroCta: "Începe gratuit →",
+      heroMicro: "Fără reclame. Fără presiune. Fără vinovăție — doar conversații oneste, accesibile 24/7.",
+      missionTitle: "Misiunea noastră — fără spectacol",
+      missionSub: "Am creat Not Your Bible Chat pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.",
+      missionBridge: "Vezi Not Your Bible Chat în acțiune — începe gratuit →",
+      hubTitle: "Crești în liniște și onestitate cu fiecare atingere",
+      hubSub: "Tot ce ai nevoie pentru un ritm zilnic de 3 minute — într-o singură aplicație curată, fără zgomot.",
+      featTitle: "Descoperă funcțiile Not Your Bible Chat",
+      featSub: "Combinăm simplitatea aplicațiilor moderne de Bible Chat cu vocea onestă și căldura unui teolog real.",
+      featBridge: "Primește răspunsuri la cele mai grele întrebări →",
+      lessonsTitle: "Explorează lecțiile & ghidurile lui Constantin",
+      lessonsSub: "Ghiduri scurte, practice și fără limbaj de lemn pe temele care ne frământă cel mai des.",
+      lessonsBtn: "Deschide biblioteca completă",
+      lessonsBridge: "Dincolo de articole — pune propria ta întrebare →",
+      qaTitle: "Întrebări reale din comunitate",
+      qaSub: "Răspunsuri directe la întrebările pe care instituțiile religioase le ocolesc politicos.",
+      qaBtn: "Vezi toate întrebările tabu",
+      qaBridge: "Ai o întrebare grea? Primește un răspuns sincer →",
+      lensTitleA: "Explorează orice temă prin ",
+      lensTitleB: "lentilele Scripturii și ale onestității",
+      lensBridge: "Explorează orice temă în aplicație →",
+      dirTitle: "Explorează versete & ghiduri pe stări",
+      dirSub: "Găsește rapid cuvântul potrivit pentru exact ce trăiești în clipa asta.",
+      dirBridge: "Găsește versetul potrivit pentru clipa asta →",
+      pricingTitle: "Abonament corect — sub jumătate din prețul aplicațiilor de 13 $/lună",
+      pricingSub: "Începi gratuit azi. Pentru acces nelimitat 24/7 la toate modurile și planurile ghidate, alege ritmul tău cu 7 zile gratuit (plus bursă gratuită pentru cine nu-și permite).",
       finalTitle: "Gata să ai un spațiu sincer de liniște în buzunar?",
       finalSub: "Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.",
-      finalCta: "Începe gratuit acum →",
+      finalCta: "Începe gratuit →",
+      faqTitle: "Întrebări frecvente — Not Your Bible Chat",
+      newsTitle: "Primește zilnic 1 gând sincer de 2 minute pe email",
+      newsSub: "Gratuit, fără spam. Include ghidul nostru de 7 zile pentru liniște fără vinovăție.",
+      newsBtn: "Abonează-te",
+      newsNote: "*Te poți dezabona oricând cu 1 clic.",
+      newsOk: "✓ Mulțumesc! Ești abonat — verifică inbox-ul și intră liber în aplicație.",
+      newsErr: "Te rog introdu o adresă de email validă.",
       obStep1Title: "Ce te apasă cel mai mult azi?",
       obStep1Sub: "Personalizăm prima ta sesiune exact pe starea ta.",
-      obOpts1: [
-        { key: "anxious", label: "😟 Anxietate, stres sau gânduri care nu se opresc" },
-        { key: "church_hurt", label: "💔 Răni lăsate de biserică sau oboseală religioasă" },
-        { key: "doubt", label: "🤔 Îndoieli, întrebări tabu sau versete grele" },
-        { key: "grief", label: "🕯️ Doliu, pierdere sau o săptămână prea grea" },
-        { key: "peace", label: "☀️ Vreau doar un ritm zilnic de 3 minute de liniște" }
-      ],
       obStep2Title: "Ce ton ți se potrivește cel mai bine?",
       obStep2Sub: "Îl poți schimba oricând din interiorul aplicației.",
-      obOpts2: [
-        { key: "counseling", label: "🌿 Cald & profund (20+ ani de consiliere reală)" },
-        { key: "classic", label: "☕ Sincer cu autoironie și umor sănătos" },
-        { key: "standup", label: "⚡ Direct, viu și fără limbaj de lemn" }
-      ],
       obStep3Title: "Planul tău personalizat este gata!",
-      obStep3Sub: "Lasă emailul tău ca să primești gratuit gândul zilnic de 2 minute + acces instant în aplicație:",
+      obStep3Sub: "Lasă emailul pentru gândul zilnic gratuit de 2 minute + acces instant:",
       obEmailBtn: "Intră în aplicația mea personalizată →",
       obSkip: "Continuă direct fără email →"
     },
-
     en: {
-      navHow: "How it works",
-      navGuides: "Guides",
-      navPricing: "Pricing",
-      navFaq: "FAQ",
       navOpenApp: "Open App",
-      navCta: "Get Started Free →",
-      heroPill: "BUILT BY A REAL THEOLOGIAN · 20+ YRS COUNSELING",
-      heroTitle: "Honest answers and daily peace — anytime you need it, with zero guilt.",
-      heroSub: "2 a.m. anxiety, church-hurt, honest doubt, or a hard Bible verse. 3-minute daily reflections, emotion-based Scripture guides, and 24/7 conversation shaped by 20+ years of real human counseling.",
-      heroCta: "Get Started Free (60 sec) →",
-      heroSecondary: "Enter app directly",
-      heroMicro1: "✓ 7-day free trial · zero ads",
-      heroMicro2: "✓ English, Romanian & German",
-      heroMicro3: "✓ Works instantly on phone & desktop",
-      phoneTag: "TODAY'S REFLECTION · 2 MIN",
-      phoneQuote: "“When church hurt you, don’t punish your own soul. Doubt isn’t a defect — it’s proof you’re still honest.”",
-      phoneAuthor: "Constantin Ziegler · M.A. Theology",
-      phoneP1: "💬 I'm feeling anxious and can't sleep",
-      phoneP2: "💬 Why does God feel silent?",
-      phoneP3: "💬 I was hurt by church — how do I heal?",
-      proof1Top: "20+ yrs",
-      proof1Sub: "Real human counseling",
-      proof2Top: "M.A. Theology",
-      proof2Sub: "Friedensau, Germany",
-      proof3Top: "EN · RO · DE",
-      proof3Sub: "Web + iOS + Android PWA",
-      proof4Top: "Zero ads",
-      proof4Sub: "No guilt · Free scholarship",
-      howTitle: "How Not Your Bible Chat supports you every day",
-      howSub: "The effortless daily rhythm of modern Bible Chat apps, combined with the honesty and warmth of a real theologian.",
-      feat1Title: "1. Ask the taboo questions, 24/7",
-      feat1Desc: "Bring doubts, tough verses, grief, or moral dilemmas and get clear answers in 3 voices (Counseling, Warm Self-Irony, or Theological Stand-up).",
-      feat2Title: "2. Daily peace in 3 minutes",
-      feat2Desc: "Daily reflection (text + audio + shareable PNG card), emotional heart check-in, 60-second grounding breath, short guided plans, and private journal.",
-      feat3Title: "3. A real human behind the app",
-      feat3Desc: "Crafted by Constantin Ziegler (M.A. Theology, 20+ years counseling), connected to the open Not Your Church community and real Zoom circles.",
-      founderEyebrow: "REAL HUMAN BEHIND THE APP",
-      founderTitle: "Constantin Ziegler — Founder & Spiritual Counselor",
-      founderBio: "I built Not Your Bible Chat after two decades of sitting with thoughtful people bruised by rigid religious systems, tired of guilt, or carrying midnight anxiety. Here nobody lectures you, and every honest question is welcome.",
-      founderCta: "Get Started Free →",
-      emailTitle: "Get one honest 2-minute reflection by email each morning",
-      emailSub: "Free, zero spam, 1-click unsubscribe. Includes our 7-day calm & guilt-free starter guide.",
-      emailPlaceholder: "you@example.com",
-      emailBtn: "Send me the daily note →",
-      emailOk: "✓ You're in! Check your inbox and feel free to jump right into the app.",
-      emailErr: "Please enter a valid email address.",
+      navCta: "Get started",
+      heroH1: "Honest answers and daily peace — one tap away.",
+      heroSub: "3-minute daily reflections, emotion-based Scripture guides, and 24/7 Bible Chat with zero guilt and zero sermons — shaped by 20+ years of real counseling.",
+      laurelMain: "20+ yrs · M.A. Theology",
+      laurelSub: "Constantin Ziegler · EN · RO · DE · Zero ads",
+      heroCta: "Get started →",
+      heroMicro: "No ads. No pressure. No guilt — just honest conversations, available 24/7.",
+      missionTitle: "Our Mission — Without the Performance",
+      missionSub: "Not Your Bible Chat was built for thoughtful people who still care about meaning, peace, and truth — yet are done with rigid sermons and canned answers.",
+      missionBridge: "See Not Your Bible Chat in action — start free →",
+      hubTitle: "Grow in peace and honesty with every tap",
+      hubSub: "Everything you need for a calm 3-minute daily rhythm in one focused, ad-free app.",
+      featTitle: "Discover Not Your Bible Chat’s Top Features",
+      featSub: "Combining the effortless UX of modern Bible Chat apps with the warmth and honesty of a real theologian.",
+      featBridge: "Get answers to your deepest questions →",
+      lessonsTitle: "Explore Constantin’s Guides & Reflections",
+      lessonsSub: "Short, grounded reading on church-hurt, anxiety, doubt, grief, and real-life boundaries.",
+      lessonsBtn: "Explore Full Library",
+      lessonsBridge: "Go beyond the articles — ask your own question →",
+      qaTitle: "Top Questions from our Community",
+      qaSub: "Straight answers to the questions traditional institutions politely dodge.",
+      qaBtn: "Explore Taboo Questions",
+      qaBridge: "Have a hard question? Get an honest answer →",
+      lensTitleA: "Explore any topic through ",
+      lensTitleB: "the Lenses of Scripture & Honesty",
+      lensBridge: "Explore any topic in the app →",
+      dirTitle: "Explore Verses & Guides by Emotion",
+      dirSub: "Find grounded words for the exact moment you are walking through.",
+      dirBridge: "Find the verse for this moment →",
       pricingTitle: "Fair recurring plans — less than half the price of $12.99/mo apps",
-      pricingSub: "Start free today. Unlock unlimited 24/7 conversations, all voice modes, and every guided plan with a 7-day free trial (plus free scholarship codes for anyone in need).",
-      tierWeeklyName: "Weekly",
-      tierMonthlyName: "Monthly",
-      tierAnnualName: "Annual",
-      tierBestBadge: "BEST VALUE · SAVE 58%",
-      tierCta: "Start 7-day free trial →",
-      tierCtaWeekly: "Choose Weekly →",
-      tFeat1: "Unlimited 24/7 conversations in all 3 voice modes",
-      tFeat2: "All guided reflection plans & full Scripture library",
-      tFeat3: "Audio reflections, PNG Story Cards & private journal",
-      tFeat4: "Zero ads · Cancel in 1 click anytime",
-      guidesTitle: "Honest guides for life’s hardest questions",
-      guidesSub: "Clear, non-preachy reading on the exact topics people search at 2 a.m.",
-      guideRead: "Read guide →",
-      faqTitle: "Frequently asked questions",
-      fq1: "How is Not Your Bible Chat different from other Bible Chat apps?",
-      fa1: "Mainstream Bible Chat apps are built by big app studios with standard devotional scripts at ~$12.99/mo. Not Your Bible Chat is crafted by Constantin Ziegler (M.A. Theology, 20+ yrs counseling) with honest room for doubt, warm humor, zero guilt, and real community.",
-      fq2: "Can I use the app for free?",
-      fa2: "Yes! Daily reflections, the emotion-based verse finder, Bible quiz, 60-second calm breath, private journal, and 5 live chats per day are free forever. Upgrade only if you want unlimited 24/7 access.",
-      fq3: "Can I cancel anytime?",
-      fa3: "Yes — 1 click, zero contracts, zero guilt.",
-      fq4: "Is this psychotherapy or medical care?",
-      fa4: "No. This app offers spiritual reflection, biblical context, and daily encouragement — not licensed psychotherapy or medical treatment. In an acute crisis, please call 988 (US/Canada) or 112 (EU).",
+      pricingSub: "Start free today. Unlock unlimited 24/7 chat, all 3 voices, and every guided plan with a 7-day free trial (plus free scholarships if needed).",
       finalTitle: "Ready for an honest, guilt-free space of peace in your pocket?",
       finalSub: "Answer 2 quick questions and unlock your personalized daily plan right now.",
-      finalCta: "Get Started Free →",
+      finalCta: "Get started →",
+      faqTitle: "Not Your Bible Chat FAQ",
+      newsTitle: "Get one honest 2-minute reflection each morning",
+      newsSub: "Free, zero spam. Includes our 7-day guilt-free calm starter guide.",
+      newsBtn: "Subscribe",
+      newsNote: "*You can unsubscribe at any time.",
+      newsOk: "✓ You're subscribed! Check your inbox and jump right into the app.",
+      newsErr: "Please enter a valid email address.",
       obStep1Title: "What’s weighing on your heart most today?",
       obStep1Sub: "We’ll personalize your first session around what matters right now.",
-      obOpts1: [
-        { key: "anxious", label: "😟 Anxiety, stress, or racing 2 a.m. thoughts" },
-        { key: "church_hurt", label: "💔 Church-hurt or religious exhaustion" },
-        { key: "doubt", label: "🤔 Honest doubts, taboo questions, or tough verses" },
-        { key: "grief", label: "🕯️ Grief, loss, or a week that got too heavy" },
-        { key: "peace", label: "☀️ I just want a calm 3-minute daily rhythm" }
-      ],
       obStep2Title: "Which conversation voice fits you best?",
       obStep2Sub: "You can switch anytime inside the app.",
-      obOpts2: [
-        { key: "counseling", label: "🌿 Warm & grounded (20+ yrs counseling)" },
-        { key: "classic", label: "☕ Honest with warm self-irony" },
-        { key: "standup", label: "⚡ Direct, vivid & zero church-speak" }
-      ],
       obStep3Title: "Your personalized plan is ready!",
-      obStep3Sub: "Enter your email to receive the free 2-minute daily reflection + instant access:",
+      obStep3Sub: "Enter your email for the free 2-minute daily reflection + instant access:",
       obEmailBtn: "Open my personalized app →",
       obSkip: "Skip email & enter app →"
     },
-
     de: {
-      navHow: "So funktioniert's",
-      navGuides: "Ratgeber",
-      navPricing: "Abo",
-      navFaq: "FAQ",
       navOpenApp: "App öffnen",
-      navCta: "Kostenlos starten →",
-      heroPill: "VON EINEM ECHTEN THEOLOGEN · 20+ JAHRE BERATUNG",
-      heroTitle: "Ehrliche Antworten und tägliche Ruhe — jederzeit, ohne Schuldgefühle.",
-      heroSub: "Unruhe um 2 Uhr nachts, Kirchenverletzungen, echte Zweifel oder ein schwerer Bibelvers. Tägliche 3-Minuten-Impulse, Bibel-Guides nach Stimmung und 24/7 Gespräch aus über 20 Jahren echter Erfahrung.",
-      heroCta: "Kostenlos starten (60 Sek.) →",
-      heroSecondary: "Direkt in die App",
-      heroMicro1: "✓ 7 Tage kostenlos · keine Werbung",
-      heroMicro2: "✓ Deutsch, Englisch & Rumänisch",
-      heroMicro3: "✓ Sofort auf Handy & Desktop nutzbar",
-      phoneTag: "IMPULS DES TAGES · 2 MIN",
-      phoneQuote: "„Wenn die Kirche dich verletzt hat, bestrafe nicht deine eigene Seele. Zweifel ist kein Defekt — er zeigt, dass du ehrlich bist.“",
-      phoneAuthor: "Constantin Ziegler · M.A. Theologie",
-      phoneP1: "💬 Ich bin unruhig und kann nicht schlafen",
-      phoneP2: "💬 Warum fühlt sich Gott still an?",
-      phoneP3: "💬 Kirchenverletzung — wie geht es weiter?",
-      proof1Top: "20+ Jahre",
-      proof1Sub: "Echte Seelsorge-Erfahrung",
-      proof2Top: "M.A. Theologie",
-      proof2Sub: "Friedensau, Deutschland",
-      proof3Top: "DE · EN · RO",
-      proof3Sub: "Web + iOS + Android PWA",
-      proof4Top: "0 Werbung",
-      proof4Sub: "Ohne Schuld · Gratis-Stipendium",
-      howTitle: "Wie Not Your Bible Chat dich jeden Tag begleitet",
-      howSub: "Die Leichtigkeit moderner Bible-Chat-Apps, verbunden mit der Ehrlichkeit und Wärme eines echten Theologen.",
-      feat1Title: "1. Tabufreie Fragen, 24/7",
-      feat1Desc: "Bring Zweifel, schwere Verse, Trauer oder Lebensfragen mit — wähle aus 3 Stilen (Beratung 20+ J., Selbstironie oder Theologisches Stand-up).",
-      feat2Title: "2. Tägliche Ruhe in 3 Minuten",
-      feat2Desc: "Tagesimpuls (Text + Audio + PNG-Card), Herz-Check-in, 60-Sekunden-Atemübung, kurze 3-Tage-Pläne und dein privates Tagebuch.",
-      feat3Title: "3. Ein echter Mensch dahinter",
-      feat3Desc: "Entwickelt von Constantin Ziegler (M.A. Theologie, 20+ Jahre Beratung), verbunden mit der offenen Not Your Church-Community.",
-      founderEyebrow: "ECHTER MENSCH HINTER DER APP",
-      founderTitle: "Constantin Ziegler — Founder & Spiritual Counselor",
-      founderBio: "Ich habe Not Your Bible Chat nach zwei Jahrzehnten Gesprächen mit Menschen aufgebaut, die von starren Kirchensystemen verletzt oder erschöpft waren. Hier belehrt dich niemand — jede ehrliche Frage ist willkommen.",
-      founderCta: "Kostenlos starten →",
-      emailTitle: "Erhalte jeden Morgen 1 ehrlichen 2-Minuten-Impuls per E-Mail",
-      emailSub: "Kostenlos, kein Spam, mit 1 Klick abbestellbar. Inklusive 7-Tage-Ruhe-Guide.",
-      emailPlaceholder: "du@beispiel.de",
-      emailBtn: "Täglichen Impuls senden →",
-      emailOk: "✓ Danke! Du bist dabei — schau in dein Postfach und starte direkt in der App.",
-      emailErr: "Bitte gib eine gültige E-Mail-Adresse ein.",
-      pricingTitle: "Faire Abos — deutlich günstiger als 12,99 €/Monat Apps",
-      pricingSub: "Heute kostenlos starten. Für unbegrenzten 24/7 Zugang wähle dein passendes Abo mit 7 Tagen kostenloser Testphase (plus kostenlose Stipendien-Codes).",
-      tierWeeklyName: "Wöchentlich",
-      tierMonthlyName: "Monatlich",
-      tierAnnualName: "Jährlich",
-      tierBestBadge: "BESTER PREIS · -58 %",
-      tierCta: "7 Tage kostenlos testen →",
-      tierCtaWeekly: "Wöchentlich wählen →",
-      tFeat1: "Unbegrenzter 24/7 Chat in allen 3 Stilen",
-      tFeat2: "Alle geführten Pläne & komplette Bibliothek",
-      tFeat3: "Audio-Impulse, PNG-Cards & privates Tagebuch",
-      tFeat4: "Werbefrei · Jederzeit mit 1 Klick kündbar",
-      guidesTitle: "Ratgeber für die echten Fragen des Lebens",
-      guidesSub: "Klare Texte ohne Kirchenfloskeln zu den Themen, die Menschen wirklich beschäftigen.",
-      guideRead: "Ratgeber lesen →",
-      faqTitle: "Häufige Fragen",
-      fq1: "Wie unterscheidet sich Not Your Bible Chat von anderen Bible-Chat-Apps?",
-      fa1: "Klassische Bible-Chat-Apps kommen von großen App-Studios und kosten ~12,99 €/Monat. Not Your Bible Chat wurde von Constantin Ziegler (M.A. Theologie, 20+ Jahre Beratung) geschaffen — mit Raum für Zweifel, Humor, null Schuld und echter Gemeinschaft.",
-      fq2: "Kann ich die App kostenlos nutzen?",
-      fa2: "Ja! Tagesimpuls, Vers-Finder nach Stimmung, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch und 5 Live-Chats täglich sind dauerhaft kostenlos.",
-      fq3: "Kann ich jederzeit kündigen?",
-      fa3: "Ja — mit 1 Klick, ohne Laufzeitbindung.",
-      fq4: "Ist das Psychotherapie oder medizinische Behandlung?",
-      fa4: "Nein. Die App bietet spirituelle Reflexion und Orientierung — keine Psychotherapie. In akuten Krisen wende dich bitte sofort an 0800 111 0 111 (DE) oder 112 (EU).",
+      navCta: "Kostenlos starten",
+      heroH1: "Ehrliche Antworten und tägliche Ruhe — einen Fingertipp entfernt.",
+      heroSub: "3-Minuten-Tagesimpulse, Bibelverse nach Stimmung und 24/7 Bibel-Chat ohne Predigt und ohne Schuldgefühle — aus über 20 Jahren echter Beratung.",
+      laurelMain: "20+ J. · M.A. Theologie",
+      laurelSub: "Constantin Ziegler · DE · EN · RO · Werbefrei",
+      heroCta: "Kostenlos starten →",
+      heroMicro: "Keine Werbung. Kein Druck. Keine Schuld — nur ehrliche Gespräche rund um die Uhr.",
+      missionTitle: "Unsere Mission — ohne Inszenierung",
+      missionSub: "Not Your Bible Chat entstand für nachdenkliche Menschen, die Sinn und Frieden suchen, aber genug von starren Predigten haben.",
+      missionBridge: "Not Your Bible Chat in Aktion sehen — kostenlos starten →",
+      hubTitle: "Wachse in Ruhe und Ehrlichkeit mit jedem Klick",
+      hubSub: "Alles für deinen ruhigen 3-Minuten-Tagesrhythmus in einer klaren, werbefreien App.",
+      featTitle: "Entdecke die Top-Funktionen von Not Your Bible Chat",
+      featSub: "Moderne Bible-Chat-Einfachheit verbunden mit der Wärme eines echten Theologen.",
+      featBridge: "Erhalte Antworten auf deine tiefsten Fragen →",
+      lessonsTitle: "Entdecke Constantins Ratgeber & Impulse",
+      lessonsSub: "Klare Texte zu Kirchenverletzung, Angst, Zweifel, Trauer und gesunden Grenzen.",
+      lessonsBtn: "Komplette Bibliothek öffnen",
+      lessonsBridge: "Über die Artikel hinaus — stell deine eigene Frage →",
+      qaTitle: "Echte Fragen aus unserer Community",
+      qaSub: "Direkte Antworten auf Dinge, denen Institutionen höflich ausweichen.",
+      qaBtn: "Alle Tabufragen ansehen",
+      qaBridge: "Hast du eine schwere Frage? Hol dir eine ehrliche Antwort →",
+      lensTitleA: "Entdecke jedes Thema durch ",
+      lensTitleB: "die Linse von Bibel & Ehrlichkeit",
+      lensBridge: "Jedes Thema in der App entdecken →",
+      dirTitle: "Verse & Ratgeber nach Stimmung entdecken",
+      dirSub: "Finde genau das Wort, das dich in diesem Moment trägt.",
+      dirBridge: "Finde den Vers für diesen Moment →",
+      pricingTitle: "Faire Abos — weniger als halb so teuer wie 12,99 €/Monat Apps",
+      pricingSub: "Heute kostenlos starten. Unbegrenzter 24/7 Chat und alle Pläne mit 7 Tagen kostenloser Testphase (plus Gratis-Stipendien).",
       finalTitle: "Bereit für einen ehrlichen Ort der Ruhe in deiner Tasche?",
       finalSub: "Beantworte 2 kurze Fragen und starte sofort deinen persönlichen Plan.",
-      finalCta: "Jetzt kostenlos starten →",
+      finalCta: "Kostenlos starten →",
+      faqTitle: "Not Your Bible Chat FAQ",
+      newsTitle: "Erhalte jeden Morgen 1 ehrlichen 2-Minuten-Impuls",
+      newsSub: "Kostenlos, kein Spam. Inklusive 7-Tage-Ruhe-Guide.",
+      newsBtn: "Abonnieren",
+      newsNote: "*Du kannst dich jederzeit mit 1 Klick abmelden.",
+      newsOk: "✓ Danke! Du bist dabei — schau in dein Postfach und starte in der App.",
+      newsErr: "Bitte gib eine gültige E-Mail-Adresse ein.",
       obStep1Title: "Was bewegt dich heute am meisten?",
-      obStep1Sub: "Wir passen deinen Start direkt an deine aktuelle Situation an.",
-      obOpts1: [
-        { key: "anxious", label: "😟 Unruhe, Stress oder nächtliches Grübeln" },
-        { key: "church_hurt", label: "💔 Kirchenverletzungen oder religiöse Erschöpfung" },
-        { key: "doubt", label: "🤔 Zweifel, Tabufragen oder schwere Bibelstellen" },
-        { key: "grief", label: "🕯️ Trauer, Verlust oder eine zu schwere Woche" },
-        { key: "peace", label: "☀️ Ich wünsche mir einfach 3 ruhige Minuten am Tag" }
-      ],
+      obStep1Sub: "Wir passen deinen Start direkt an deine Situation an.",
       obStep2Title: "Welcher Gesprächsstil passt zu dir?",
       obStep2Sub: "Du kannst ihn jederzeit in der App wechseln.",
-      obOpts2: [
-        { key: "counseling", label: "🌿 Warm & tiefgehend (20+ Jahre Beratung)" },
-        { key: "classic", label: "☕ Ehrlich mit warmer Selbstironie" },
-        { key: "standup", label: "⚡ Direkt, lebendig & ohne Kirchenfloskeln" }
-      ],
       obStep3Title: "Dein persönlicher Plan ist bereit!",
-      obStep3Sub: "Trag deine E-Mail ein für den kostenlosen 2-Minuten-Tagesimpuls + sofortigen Start:",
+      obStep3Sub: "Trag deine E-Mail für den kostenlosen 2-Minuten-Tagesimpuls ein:",
       obEmailBtn: "Meine personalisierte App öffnen →",
       obSkip: "Ohne E-Mail direkt in die App →"
     }
   };
 
-  const TOPIC_TO_PROMPT = {
+  const OB_OPTS = {
     ro: {
-      anxious: "Simt multă anxietate și gânduri care nu se opresc. Ai un gând sincer și un verset care să mă liniștească acum?",
-      church_hurt: "Am fost rănit de oameni din biserică și simt oboseală față de instituție. Cum îmi păstrez sufletul întreg?",
-      doubt: "Am îndoieli reale despre credință și câteva întrebări grele. E în regulă să nu am certitudini?",
-      grief: "Trec prin doliu și o perioadă grea în care cuvintele par goale. Ce ajută cu adevărat?",
-      peace: "Vreau să încep un ritm simplu de 3 minute pe zi pentru liniște, fără vinovăție. De unde încep?"
+      s1: [
+        { key: "anxious", label: "😟 Anxietate, stres sau gânduri la 2 noaptea" },
+        { key: "church_hurt", label: "💔 Răni lăsate de biserică sau oboseală religioasă" },
+        { key: "doubt", label: "🤔 Îndoieli, întrebări tabu sau versete grele" },
+        { key: "grief", label: "🕯️ Doliu, pierdere sau o săptămână prea grea" },
+        { key: "purpose", label: "☀️ Vreau un ritm zilnic de 3 minute de liniște" }
+      ],
+      s2: [
+        { key: "counseling", label: "🌿 Cald & profund (20+ ani de consiliere reală)" },
+        { key: "classic", label: "☕ Sincer cu autoironie și umor sănătos" },
+        { key: "standup", label: "⚡ Direct, viu și fără limbaj de lemn" }
+      ]
     },
     en: {
-      anxious: "I'm feeling anxious and my mind won't slow down. Can you share an honest thought and a grounding verse?",
-      church_hurt: "I was hurt by church and feel exhausted by religious institutions. How do I heal without losing myself?",
-      doubt: "I have honest doubts and tough questions about faith. Is it okay not to have all the answers?",
-      grief: "I'm walking through grief and a really heavy week where clichés don't help. What actually helps?",
-      peace: "I'd love a simple 3-minute daily rhythm for peace without religious guilt. Where should I start?"
+      s1: [
+        { key: "anxious", label: "😟 Anxiety, stress, or racing 2 a.m. thoughts" },
+        { key: "church_hurt", label: "💔 Church-hurt or religious exhaustion" },
+        { key: "doubt", label: "🤔 Honest doubts, taboo questions, or tough verses" },
+        { key: "grief", label: "🕯️ Grief, loss, or a heavy week" },
+        { key: "purpose", label: "☀️ I want a calm 3-minute daily rhythm" }
+      ],
+      s2: [
+        { key: "counseling", label: "🌿 Warm & grounded (20+ yrs counseling)" },
+        { key: "classic", label: "☕ Honest with warm self-irony" },
+        { key: "standup", label: "⚡ Direct, vivid & zero church-speak" }
+      ]
     },
     de: {
-      anxious: "Ich fühle mich unruhig und meine Gedanken drehen sich im Kreis. Hast du einen ehrlichen Gedanken und einen ruhigen Vers?",
-      church_hurt: "Ich wurde von der Kirche verletzt und bin erschöpft von religiösen Institutionen. Wie finde ich wieder Frieden?",
-      doubt: "Ich habe echte Zweifel und schwere Fragen zum Glauben. Ist es okay, nicht alle Antworten zu haben?",
-      grief: "Ich gehe durch Trauer und eine sehr schwere Woche, in der Floskeln nicht helfen. Was trägt wirklich?",
-      peace: "Ich wünsche mir einen ruhigen 3-Minuten-Tagesrhythmus ohne Schuldgefühle. Wo fange ich an?"
+      s1: [
+        { key: "anxious", label: "😟 Unruhe, Stress oder nächtliches Grübeln" },
+        { key: "church_hurt", label: "💔 Kirchenverletzungen oder religiöse Erschöpfung" },
+        { key: "doubt", label: "🤔 Zweifel, Tabufragen oder schwere Bibelstellen" },
+        { key: "grief", label: "🕯️ Trauer, Verlust oder eine zu schwere Woche" },
+        { key: "purpose", label: "☀️ Ich wünsche mir 3 ruhige Minuten am Tag" }
+      ],
+      s2: [
+        { key: "counseling", label: "🌿 Warm & tiefgehend (20+ Jahre Beratung)" },
+        { key: "classic", label: "☕ Ehrlich mit warmer Selbstironie" },
+        { key: "standup", label: "⚡ Direkt, lebendig & ohne Kirchenfloskeln" }
+      ]
     }
   };
 
   const $ = (id) => document.getElementById(id);
-
-  function getLang() {
+  let ldLang = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("nybc_lang") || "null");
-      if (saved && LD_COPY[saved]) return saved;
+      const s = JSON.parse(localStorage.getItem("nybc_lang") || "null");
+      if (s && UI_TBC[s]) return s;
     } catch (_) {}
-    const urlL = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
-    if (LD_COPY[urlL]) return urlL;
+    const u = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+    if (UI_TBC[u]) return u;
     const nav = (navigator.language || "ro").toLowerCase();
     return nav.startsWith("de") ? "de" : nav.startsWith("en") ? "en" : "ro";
-  }
+  })();
 
-  function getCurrency() {
+  let ldCurr = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("nybc_curr") || "null");
-      if (saved && TIERS[saved]) return saved;
+      const s = JSON.parse(localStorage.getItem("nybc_curr") || "null");
+      if (s && TIERS[s]) return s;
     } catch (_) {}
-    const l = getLang();
-    return l === "ro" ? "RON" : l === "de" ? "EUR" : "USD";
-  }
+    return ldLang === "ro" ? "RON" : ldLang === "de" ? "EUR" : "USD";
+  })();
 
-  let ldLang = getLang();
-  let ldCurr = getCurrency();
-  let obStep = 1;
-  let obTopic = "peace";
+  let activeLens = "anxious";
+  let carouselIdx = 0;
+  let activeCycle = "annual";
+  let obTopic = "anxious";
   let obTone = "counseling";
 
   async function submitLeadEmail(email, source, extra) {
     const payload = Object.assign({ email, source, language: ldLang }, extra || {});
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const r = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
       });
-      if (res.ok) return true;
+      if (r.ok) return true;
     } catch (_) {}
     try {
-      const res2 = await fetch("https://api.web3forms.com/submit", {
+      const r2 = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Not Your Bible Chat — ${source}`,
-          email,
-          message: JSON.stringify(payload, null, 2)
-        })
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `Not Your Bible Chat — ${source}`, email, message: JSON.stringify(payload) })
       });
-      const d = await res2.json();
-      return Boolean(res2.ok && d.success);
+      const d = await r2.json();
+      return Boolean(r2.ok && d.success);
     } catch (_) {
       return false;
     }
@@ -401,409 +470,337 @@
     }
   }
 
-  function renderPricing() {
-    const t = LD_COPY[ldLang] || LD_COPY.ro;
-    const spec = TIERS[ldCurr] || TIERS.RON;
-
-    if ($("ldWeeklyPrice")) $("ldWeeklyPrice").innerHTML = `${spec.weekly.price} <span style="font-size:0.95rem;font-weight:500;">${spec.weekly.period}</span>`;
-    if ($("ldWeeklyNote")) $("ldWeeklyNote").textContent = spec.weekly.note;
-
-    if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${spec.monthly.price} <span style="font-size:0.95rem;font-weight:500;">${spec.monthly.period}</span>`;
-    if ($("ldMonthlyNote")) $("ldMonthlyNote").textContent = spec.monthly.note;
-
-    if ($("ldAnnualPrice")) $("ldAnnualPrice").innerHTML = `${spec.annual.price} <span style="font-size:0.95rem;font-weight:500;">${spec.annual.period}</span>`;
-    if ($("ldAnnualNote")) $("ldAnnualNote").textContent = spec.annual.note;
-
-    document.querySelectorAll(".ld-curr-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.ldCurr === ldCurr);
-    });
-
-    // Also sync in-app recurring billing cycle cards if present
-    updateInAppBillingDisplay();
-  }
-
-  let activeCycle = "annual";
-  function updateInAppBillingDisplay() {
-    const spec = TIERS[ldCurr] || TIERS.RON;
-    const plan = spec[activeCycle] || spec.annual;
-    const proBig = $("proPriceBig");
-    const proSub = $("proPriceSub");
-    const btnSub = $("btnSubscribeNow");
-    if (proBig) proBig.textContent = `${plan.price} ${plan.period}`;
-    if (proSub) proSub.textContent = plan.note;
-    if (btnSub) {
-      const ctaPrefix = ldLang === "ro" ? "Începe cu" : ldLang === "de" ? "Starten mit" : "Start with";
-      btnSub.textContent = `${ctaPrefix} ${plan.price} ${plan.period} →`;
-    }
-    const badge = $("sidePriceBadge");
-    if (badge) badge.textContent = ldLang === "ro" ? "7 zile gratuit" : ldLang === "de" ? "7 Tage gratis" : "7-day free trial";
-    const mobSub = $("mobNavSupporter");
-    if (mobSub) mobSub.textContent = "Pro";
-    document.querySelectorAll(".cycle-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.cycle === activeCycle);
-    });
-  }
-
-  function applyLandingCopy() {
-    const t = LD_COPY[ldLang] || LD_COPY.ro;
-    const map = {
-      ldNavHow: t.navHow,
-      ldNavGuides: t.navGuides,
-      ldNavPricing: t.navPricing,
-      ldNavFaq: t.navFaq,
-      ldNavOpenApp: t.navOpenApp,
-      ldNavCta: t.navCta,
-      ldHeroPill: t.heroPill,
-      ldHeroTitle: t.heroTitle,
-      ldHeroSub: t.heroSub,
-      ldHeroCta: t.heroCta,
-      ldHeroSecondary: t.heroSecondary,
-      ldMicro1: t.heroMicro1,
-      ldMicro2: t.heroMicro2,
-      ldMicro3: t.heroMicro3,
-      ldPhoneTag: t.phoneTag,
-      ldPhoneQuote: t.phoneQuote,
-      ldPhoneAuthor: t.phoneAuthor,
-      ldPhoneP1: t.phoneP1,
-      ldPhoneP2: t.phoneP2,
-      ldPhoneP3: t.phoneP3,
-      ldProof1Top: t.proof1Top, ldProof1Sub: t.proof1Sub,
-      ldProof2Top: t.proof2Top, ldProof2Sub: t.proof2Sub,
-      ldProof3Top: t.proof3Top, ldProof3Sub: t.proof3Sub,
-      ldProof4Top: t.proof4Top, ldProof4Sub: t.proof4Sub,
-      ldHowTitle: t.howTitle, ldHowSub: t.howSub,
-      ldFeat1Title: t.feat1Title, ldFeat1Desc: t.feat1Desc,
-      ldFeat2Title: t.feat2Title, ldFeat2Desc: t.feat2Desc,
-      ldFeat3Title: t.feat3Title, ldFeat3Desc: t.feat3Desc,
-      ldFounderEyebrow: t.founderEyebrow,
-      ldFounderTitle: t.founderTitle,
-      ldFounderBio: t.founderBio,
-      ldFounderCta: t.founderCta,
-      ldEmailTitle: t.emailTitle,
-      ldEmailSub: t.emailSub,
-      ldEmailBtn: t.emailBtn,
-      ldPricingTitle: t.pricingTitle,
-      ldPricingSub: t.pricingSub,
-      ldTierWeeklyName: t.tierWeeklyName,
-      ldTierMonthlyName: t.tierMonthlyName,
-      ldTierAnnualName: t.tierAnnualName,
-      ldTierBestBadge: t.tierBestBadge,
-      ldWeeklyCta: t.tierCtaWeekly,
-      ldMonthlyCta: t.tierCta,
-      ldAnnualCta: t.tierCta,
-      ldGuidesTitle: t.guidesTitle,
-      ldGuidesSub: t.guidesSub,
-      ldFaqTitle: t.faqTitle,
-      ldFq1: t.fq1, ldFa1: t.fa1,
-      ldFq2: t.fq2, ldFa2: t.fa2,
-      ldFq3: t.fq3, ldFa3: t.fa3,
-      ldFq4: t.fq4, ldFa4: t.fa4,
-      ldFinalTitle: t.finalTitle,
-      ldFinalSub: t.finalSub,
-      ldFinalCta: t.finalCta,
-      obStep1Title: t.obStep1Title, obStep1Sub: t.obStep1Sub,
-      obStep2Title: t.obStep2Title, obStep2Sub: t.obStep2Sub,
-      obStep3Title: t.obStep3Title, obStep3Sub: t.obStep3Sub,
-      obEmailBtn: t.obEmailBtn, obSkipBtn: t.obSkip
-    };
-
-    Object.entries(map).forEach(([id, val]) => {
-      const el = $(id);
-      if (el) el.textContent = val;
-    });
-
-    if ($("ldEmailInput")) $("ldEmailInput").placeholder = t.emailPlaceholder;
-    if ($("obEmailInput")) $("obEmailInput").placeholder = t.emailPlaceholder;
-
-    document.querySelectorAll(".ld-tier-f1").forEach((el) => (el.textContent = t.tFeat1));
-    document.querySelectorAll(".ld-tier-f2").forEach((el) => (el.textContent = t.tFeat2));
-    document.querySelectorAll(".ld-tier-f3").forEach((el) => (el.textContent = t.tFeat3));
-    document.querySelectorAll(".ld-tier-f4").forEach((el) => (el.textContent = t.tFeat4));
-    document.querySelectorAll(".ld-seo-more").forEach((el) => (el.textContent = t.guideRead));
-
-    // Render onboarding options
-    const o1 = $("obStep1Opts");
-    if (o1) {
-      o1.innerHTML = "";
-      t.obOpts1.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ob-opt";
-        btn.textContent = item.label;
-        btn.addEventListener("click", () => {
-          obTopic = item.key;
-          setObStep(2);
-        });
-        o1.appendChild(btn);
-      });
-    }
-
-    const o2 = $("obStep2Opts");
-    if (o2) {
-      o2.innerHTML = "";
-      t.obOpts2.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ob-opt";
-        btn.textContent = item.label;
-        btn.addEventListener("click", () => {
-          obTone = item.key;
-          setObStep(3);
-        });
-        o2.appendChild(btn);
-      });
-    }
-
-    document.querySelectorAll("[data-ld-lang]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.ldLang === ldLang);
-    });
-
-    renderPricing();
-  }
-
-  function setObStep(step) {
-    obStep = step;
-    [1, 2, 3].forEach((n) => {
-      const el = $(`obStep${n}`);
-      if (el) el.classList.toggle("active", n === step);
-    });
-    const fill = $("obProgressFill");
-    if (fill) fill.style.width = `${Math.round((step / 3) * 100)}%`;
-  }
-
-  function openOnboarding(preselectedTopic) {
-    if (preselectedTopic) {
-      obTopic = preselectedTopic;
-      setObStep(2);
-    } else {
-      setObStep(1);
-    }
-    const modal = $("obBackdrop");
-    if (modal) modal.classList.add("open");
-  }
-
-  function closeOnboarding() {
-    const modal = $("obBackdrop");
-    if (modal) modal.classList.remove("open");
-  }
-
-  function enterPersonalizedApp(goToChat, jumpTab) {
+  function enterAppWithPrompt(promptText, jumpTab) {
     closeOnboarding();
     try {
-      const curSettings = JSON.parse(localStorage.getItem("nybc_settings") || '{"aiMode":"hybrid","humor":"counseling","geminiKey":""}');
-      curSettings.humor = obTone;
-      localStorage.setItem("nybc_settings", JSON.stringify(curSettings));
+      const cur = JSON.parse(localStorage.getItem("nybc_settings") || '{"aiMode":"hybrid","humor":"counseling","geminiKey":""}');
+      cur.humor = obTone;
+      localStorage.setItem("nybc_settings", JSON.stringify(cur));
       localStorage.setItem("nybc_lang", JSON.stringify(ldLang));
       localStorage.setItem("nybc_curr", JSON.stringify(ldCurr));
     } catch (_) {}
 
     showMode("app");
-
-    // Sync language & tone inside running app
     const langBtn = document.querySelector(`.sidebar .lang-btn[data-lang="${ldLang}"]`);
     if (langBtn) langBtn.click();
     const toneBtn = document.querySelector(`.tone-pill[data-tone="${obTone}"]`);
     if (toneBtn) toneBtn.click();
 
     if (jumpTab) {
-      const navBtn = document.querySelector(`.side-nav-btn[data-tab="${jumpTab}"]`);
-      if (navBtn) navBtn.click();
+      const nb = document.querySelector(`.side-nav-btn[data-tab="${jumpTab}"]`);
+      if (nb) nb.click();
       return;
     }
-
-    if (goToChat) {
+    if (promptText) {
       const chatNav = document.querySelector('.side-nav-btn[data-tab="chat"]');
       if (chatNav) chatNav.click();
-      const prompt = (TOPIC_TO_PROMPT[ldLang] || TOPIC_TO_PROMPT.ro)[obTopic];
       const inp = $("chatInput");
-      if (inp && prompt) {
-        inp.value = prompt;
+      if (inp) {
+        inp.value = promptText;
         inp.focus();
       }
     }
   }
 
-  function setupAdminVisibility() {
-    const params = new URLSearchParams(location.search);
-    const hasAdminParam = params.get("admin") === "1";
-    let hasSavedPass = false;
-    try { hasSavedPass = Boolean(JSON.parse(localStorage.getItem("nybc_admin_pass") || '""')); } catch (_) {}
+  function renderCarousel() {
+    const grid = $("tbcCarouselGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    const total = LESSONS_CAROUSEL.length;
+    for (let i = 0; i < 4; i++) {
+      const item = LESSONS_CAROUSEL[(carouselIdx + i) % total];
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.className = "tbc-lesson-card";
+      a.innerHTML = `
+        <div class="tbc-lesson-thumb" style="background:${item.bg};">${item.tag}</div>
+        <div class="tbc-lesson-body">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="tbc-lesson-foot"><span>📅 ${item.date}</span><span>${item.author}</span></div>
+        </div>`;
+      grid.appendChild(a);
+    }
+  }
 
-    const adminBtns = document.querySelectorAll('[data-tab="admin"]');
-    if (!hasAdminParam && !hasSavedPass) {
-      adminBtns.forEach((b) => b.classList.add("admin-nav-hidden"));
+  function renderLenses() {
+    const tabsEl = $("tbcLensTabs");
+    const verseEl = $("tbcLensVerse");
+    const bubblesEl = $("tbcLensBubbles");
+    if (!tabsEl || !bubblesEl) return;
+
+    tabsEl.innerHTML = "";
+    Object.keys(LENS_DATA).forEach((key) => {
+      const d = LENS_DATA[key][ldLang] || LENS_DATA[key].ro;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `tbc-lens-tab${key === activeLens ? " active" : ""}`;
+      btn.textContent = d.tab;
+      btn.addEventListener("click", () => {
+        activeLens = key;
+        renderLenses();
+      });
+      tabsEl.appendChild(btn);
+    });
+
+    const cur = (LENS_DATA[activeLens] && LENS_DATA[activeLens][ldLang]) || LENS_DATA.anxious.ro;
+    if (verseEl) verseEl.textContent = cur.verse;
+    bubblesEl.innerHTML = "";
+    cur.pills.forEach((pText) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "tbc-neo-pill";
+      pill.innerHTML = `<span>${pText}</span><span>→</span>`;
+      pill.addEventListener("click", () => enterAppWithPrompt(pText, ""));
+      bubblesEl.appendChild(pill);
+    });
+  }
+
+  function renderPricing() {
+    const spec = TIERS[ldCurr] || TIERS.RON;
+    if ($("ldWeeklyPrice")) $("ldWeeklyPrice").innerHTML = `${spec.weekly.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${spec.weekly.period}</span>`;
+    if ($("ldWeeklyNote")) $("ldWeeklyNote").textContent = spec.weekly.note;
+    if ($("ldAnnualPrice")) $("ldAnnualPrice").innerHTML = `${spec.annual.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${spec.annual.period}</span>`;
+    if ($("ldAnnualNote")) $("ldAnnualNote").textContent = spec.annual.note;
+    if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${spec.monthly.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${spec.monthly.period}</span>`;
+    if ($("ldMonthlyNote")) $("ldMonthlyNote").textContent = spec.monthly.note;
+
+    document.querySelectorAll(".tbc-curr-btn").forEach((b) => b.classList.toggle("active", b.dataset.ldCurr === ldCurr));
+    updateInAppBillingDisplay();
+  }
+
+  function updateInAppBillingDisplay() {
+    const spec = TIERS[ldCurr] || TIERS.RON;
+    const plan = spec[activeCycle] || spec.annual;
+    if ($("proPriceBig")) $("proPriceBig").textContent = `${plan.price} ${plan.period}`;
+    if ($("proPriceSub")) $("proPriceSub").textContent = plan.note;
+    if ($("btnSubscribeNow")) {
+      const pfx = ldLang === "ro" ? "Începe cu" : ldLang === "de" ? "Starten mit" : "Start with";
+      $("btnSubscribeNow").textContent = `${pfx} ${plan.price} ${plan.period} →`;
+    }
+    if ($("sidePriceBadge")) $("sidePriceBadge").textContent = ldLang === "ro" ? "7 zile gratuit" : ldLang === "de" ? "7 Tage gratis" : "7-day free trial";
+    if ($("mobNavSupporter")) $("mobNavSupporter").textContent = "Pro";
+    document.querySelectorAll(".cycle-btn").forEach((b) => b.classList.toggle("active", b.dataset.cycle === activeCycle));
+  }
+
+  function applyCopy() {
+    const t = UI_TBC[ldLang] || UI_TBC.ro;
+    const ids = [
+      "navOpenApp", "navCta", "heroH1", "heroSub", "laurelMain", "laurelSub", "heroCta", "heroMicro",
+      "missionTitle", "missionSub", "missionBridge", "hubTitle", "hubSub",
+      "featTitle", "featSub", "featBridge", "lessonsTitle", "lessonsSub", "lessonsBtn", "lessonsBridge",
+      "qaTitle", "qaSub", "qaBtn", "qaBridge", "lensBridge",
+      "dirTitle", "dirSub", "dirBridge", "pricingTitle", "pricingSub",
+      "finalTitle", "finalSub", "finalCta", "faqTitle",
+      "newsTitle", "newsSub", "newsBtn", "newsNote",
+      "obStep1Title", "obStep1Sub", "obStep2Title", "obStep2Sub", "obStep3Title", "obStep3Sub", "obEmailBtn", "obSkipBtn"
+    ];
+    ids.forEach((k) => {
+      const el = $(`tbc_${k}`) || $(k);
+      if (el && t[k]) el.textContent = t[k];
+    });
+    if ($("tbc_lensTitle")) {
+      $("tbc_lensTitle").innerHTML = `${t.lensTitleA}<span class="accent">${t.lensTitleB}</span>`;
     }
 
-    const revealBtn = $("btnFounderAdminLink");
-    if (revealBtn) {
-      revealBtn.addEventListener("click", (e) => {
+    document.querySelectorAll("[data-ld-lang]").forEach((b) => b.classList.toggle("active", b.dataset.ldLang === ldLang));
+
+    // Onboarding options
+    const opts = OB_OPTS[ldLang] || OB_OPTS.ro;
+    if ($("obStep1Opts")) {
+      $("obStep1Opts").innerHTML = "";
+      opts.s1.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ob-opt";
+        b.textContent = o.label;
+        b.addEventListener("click", () => { obTopic = o.key; setObStep(2); });
+        $("obStep1Opts").appendChild(b);
+      });
+    }
+    if ($("obStep2Opts")) {
+      $("obStep2Opts").innerHTML = "";
+      opts.s2.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ob-opt";
+        b.textContent = o.label;
+        b.addEventListener("click", () => { obTone = o.key; setObStep(3); });
+        $("obStep2Opts").appendChild(b);
+      });
+    }
+
+    renderLenses();
+    renderPricing();
+  }
+
+  function setObStep(n) {
+    [1, 2, 3].forEach((i) => {
+      const el = $(`obStep${i}`);
+      if (el) el.classList.toggle("active", i === n);
+    });
+    if ($("obProgressFill")) $("obProgressFill").style.width = `${Math.round((n / 3) * 100)}%`;
+  }
+
+  function openOnboarding(topic) {
+    if (topic) { obTopic = topic; setObStep(2); } else { setObStep(1); }
+    if ($("obBackdrop")) $("obBackdrop").classList.add("open");
+  }
+
+  function closeOnboarding() {
+    if ($("obBackdrop")) $("obBackdrop").classList.remove("open");
+  }
+
+  function setupAdminVisibility() {
+    const params = new URLSearchParams(location.search);
+    const hasParam = params.get("admin") === "1";
+    let hasPass = false;
+    try { hasPass = Boolean(JSON.parse(localStorage.getItem("nybc_admin_pass") || '""')); } catch (_) {}
+    const adminBtns = document.querySelectorAll('[data-tab="admin"]');
+    if (!hasParam && !hasPass) adminBtns.forEach((b) => b.classList.add("admin-nav-hidden"));
+    if ($("btnFounderAdminLink")) {
+      $("btnFounderAdminLink").addEventListener("click", (e) => {
         e.preventDefault();
         adminBtns.forEach((b) => b.classList.remove("admin-nav-hidden"));
         showMode("app");
-        const sideAdmin = document.querySelector('.side-nav-btn[data-tab="admin"]');
-        if (sideAdmin) sideAdmin.click();
+        const sa = document.querySelector('.side-nav-btn[data-tab="admin"]');
+        if (sa) sa.click();
       });
     }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(location.search);
-    const onboarded = (() => {
-      try { return localStorage.getItem("nybc_onboarded") === "1"; } catch (_) { return false; }
-    })();
+    const onboarded = (() => { try { return localStorage.getItem("nybc_onboarded") === "1"; } catch (_) { return false; } })();
 
-    // Decide initial mode:
-    // - Always show app if ?app=1, ?admin=1, ?subscribed=1, or returning onboarded user (unless ?landing=1 or ?start=1)
-    if (params.get("landing") === "1") {
-      showMode("landing");
-    } else if (params.get("start") === "1") {
-      showMode("landing");
-      setTimeout(() => openOnboarding(params.get("topic") || ""), 120);
-    } else if (params.get("app") === "1" || params.get("admin") === "1" || params.get("subscribed") === "1" || onboarded) {
-      showMode("app");
-    } else {
-      showMode("landing");
-    }
+    if (params.get("landing") === "1") showMode("landing");
+    else if (params.get("start") === "1") { showMode("landing"); setTimeout(() => openOnboarding(params.get("topic") || ""), 120); }
+    else if (params.get("app") === "1" || params.get("admin") === "1" || params.get("subscribed") === "1" || onboarded) showMode("app");
+    else showMode("landing");
 
-    applyLandingCopy();
+    renderCarousel();
+    applyCopy();
     setupAdminVisibility();
 
-    // Language switch on landing
-    document.querySelectorAll("[data-ld-lang]").forEach((btn) => {
+    if ($("tbcCarouselPrev")) $("tbcCarouselPrev").addEventListener("click", () => { carouselIdx = (carouselIdx - 1 + LESSONS_CAROUSEL.length) % LESSONS_CAROUSEL.length; renderCarousel(); });
+    if ($("tbcCarouselNext")) $("tbcCarouselNext").addEventListener("click", () => { carouselIdx = (carouselIdx + 1) % LESSONS_CAROUSEL.length; renderCarousel(); });
+
+    // Interactive Bible Quiz preview
+    document.querySelectorAll("[data-quiz-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ldLang = btn.dataset.ldLang;
+        const correct = btn.dataset.quizOpt === "correct";
+        const fb = $("tbcQuizFeedback");
+        document.querySelectorAll("[data-quiz-opt]").forEach((x) => x.classList.remove("correct"));
+        if (correct) {
+          btn.classList.add("correct");
+          if (fb) fb.textContent = "✓ Corect! Ioan 11:35 — «Isus plângea.» Cel mai uman verset din Biblie.";
+        } else {
+          if (fb) fb.textContent = "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-ld-lang]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ldLang = b.dataset.ldLang;
         ldCurr = ldLang === "ro" ? "RON" : ldLang === "de" ? "EUR" : "USD";
-        try {
-          localStorage.setItem("nybc_lang", JSON.stringify(ldLang));
-          localStorage.setItem("nybc_curr", JSON.stringify(ldCurr));
-        } catch (_) {}
-        applyLandingCopy();
-        const appLangBtn = document.querySelector(`.sidebar .lang-btn[data-lang="${ldLang}"]`);
-        if (appLangBtn) appLangBtn.click();
+        try { localStorage.setItem("nybc_lang", JSON.stringify(ldLang)); localStorage.setItem("nybc_curr", JSON.stringify(ldCurr)); } catch (_) {}
+        applyCopy();
+        const ab = document.querySelector(`.sidebar .lang-btn[data-lang="${ldLang}"]`);
+        if (ab) ab.click();
       });
     });
 
-    // Keep landing synced when app language changes
-    document.querySelectorAll(".sidebar .lang-btn, .mobile-header .lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setTimeout(() => {
-          ldLang = btn.dataset.lang || ldLang;
-          applyLandingCopy();
-        }, 20);
-      });
-    });
-
-    // Currency switcher on landing
-    document.querySelectorAll(".ld-curr-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ldCurr = btn.dataset.ldCurr;
+    document.querySelectorAll(".tbc-curr-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        ldCurr = b.dataset.ldCurr;
         try { localStorage.setItem("nybc_curr", JSON.stringify(ldCurr)); } catch (_) {}
         renderPricing();
-        const appCurrBtn = document.querySelector(`.curr-btn[data-curr="${ldCurr}"]`);
-        if (appCurrBtn) appCurrBtn.click();
+        const ab = document.querySelector(`.curr-btn[data-curr="${ldCurr}"]`);
+        if (ab) ab.click();
       });
     });
 
-    // In-app currency & cycle switchers
-    document.querySelectorAll(".curr-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setTimeout(() => {
-          ldCurr = btn.dataset.curr || ldCurr;
-          renderPricing();
-        }, 20);
-      });
+    document.querySelectorAll(".curr-btn").forEach((b) => {
+      b.addEventListener("click", () => setTimeout(() => { ldCurr = b.dataset.curr || ldCurr; renderPricing(); }, 20));
     });
 
-    document.querySelectorAll(".cycle-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCycle = btn.dataset.cycle || "annual";
+    document.querySelectorAll(".cycle-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeCycle = b.dataset.cycle || "annual";
         try { localStorage.setItem("nybc_cycle", activeCycle); } catch (_) {}
         updateInAppBillingDisplay();
       });
     });
 
-    // All "Get Started" buttons open the 3-step onboarding quiz
-    document.querySelectorAll("[data-open-onboarding]").forEach((btn) => {
-      btn.addEventListener("click", () => openOnboarding(btn.dataset.topic || ""));
+    document.querySelectorAll("[data-open-onboarding]").forEach((b) => {
+      b.addEventListener("click", () => openOnboarding(b.dataset.topic || ""));
     });
 
-    // Direct "Open App" buttons
-    document.querySelectorAll("[data-enter-app]").forEach((btn) => {
-      btn.addEventListener("click", () => enterPersonalizedApp(false, btn.dataset.jumpTab || ""));
+    document.querySelectorAll("[data-enter-app]").forEach((b) => {
+      b.addEventListener("click", () => enterAppWithPrompt("", b.dataset.jumpTab || ""));
     });
 
-    // Pricing tier CTA buttons jump into app Supporter tab with exact cycle selected
-    document.querySelectorAll("[data-pick-tier]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCycle = btn.dataset.pickTier || "annual";
+    document.querySelectorAll("[data-ask-prompt]").forEach((b) => {
+      b.addEventListener("click", () => enterAppWithPrompt(b.dataset.askPrompt, ""));
+    });
+
+    document.querySelectorAll("[data-pick-tier]").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeCycle = b.dataset.pickTier || "annual";
         try { localStorage.setItem("nybc_cycle", activeCycle); } catch (_) {}
         updateInAppBillingDisplay();
-        enterPersonalizedApp(false, "supporter");
+        enterAppWithPrompt("", "supporter");
       });
     });
 
-    // Interactive phone mockup prompts jump straight into Chat with that prompt
-    document.querySelectorAll("[data-phone-topic]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        obTopic = btn.dataset.phoneTopic || "anxious";
-        enterPersonalizedApp(true, "");
-      });
-    });
-
-    // Return-to-landing button inside sidebar
-    const backLandingBtn = $("btnViewLanding");
-    if (backLandingBtn) {
-      backLandingBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        showMode("landing");
-        window.scrollTo(0, 0);
-      });
+    if ($("btnViewLanding")) {
+      $("btnViewLanding").addEventListener("click", (e) => { e.preventDefault(); showMode("landing"); window.scrollTo(0, 0); });
     }
 
-    // Onboarding modal close & form
     if ($("obCloseBtn")) $("obCloseBtn").addEventListener("click", closeOnboarding);
-    if ($("obBackdrop")) {
-      $("obBackdrop").addEventListener("click", (e) => {
-        if (e.target === $("obBackdrop")) closeOnboarding();
+    if ($("obBackdrop")) $("obBackdrop").addEventListener("click", (e) => { if (e.target === $("obBackdrop")) closeOnboarding(); });
+    if ($("obSkipBtn")) {
+      $("obSkipBtn").addEventListener("click", () => {
+        const d = (LENS_DATA[obTopic] && LENS_DATA[obTopic][ldLang]) || LENS_DATA.anxious.ro;
+        enterAppWithPrompt(d.pills[0], "");
       });
     }
-    if ($("obSkipBtn")) {
-      $("obSkipBtn").addEventListener("click", () => enterPersonalizedApp(true, ""));
-    }
+
     if ($("obEmailForm")) {
       $("obEmailForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const email = ($("obEmailInput")?.value || "").trim();
-        const statusEl = $("obEmailStatus");
         if (!email || !email.includes("@")) {
-          if (statusEl) statusEl.textContent = LD_COPY[ldLang].emailErr;
+          if ($("obEmailStatus")) $("obEmailStatus").textContent = UI_TBC[ldLang].newsErr;
           return;
         }
-        const btn = $("obEmailBtn");
-        if (btn) btn.disabled = true;
+        if ($("obEmailBtn")) $("obEmailBtn").disabled = true;
         await submitLeadEmail(email, "Onboarding 3-Step Funnel", { topic: obTopic, tone: obTone });
-        if (btn) btn.disabled = false;
-        enterPersonalizedApp(true, "");
+        if ($("obEmailBtn")) $("obEmailBtn").disabled = false;
+        const d = (LENS_DATA[obTopic] && LENS_DATA[obTopic][ldLang]) || LENS_DATA.anxious.ro;
+        enterAppWithPrompt(d.pills[0], "");
       });
     }
 
-    // Mid-page newsletter email capture
-    if ($("ldEmailForm")) {
-      $("ldEmailForm").addEventListener("submit", async (e) => {
+    if ($("tbcNewsForm")) {
+      $("tbcNewsForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const email = ($("ldEmailInput")?.value || "").trim();
-        const statusEl = $("ldEmailStatus");
-        const t = LD_COPY[ldLang];
+        const email = ($("tbcNewsEmail")?.value || "").trim();
+        const st = $("tbcNewsStatus");
+        const t = UI_TBC[ldLang] || UI_TBC.ro;
         if (!email || !email.includes("@")) {
-          if (statusEl) statusEl.textContent = t.emailErr;
+          if (st) { st.style.color = "#d94426"; st.textContent = t.newsErr; }
           return;
         }
-        const btn = $("ldEmailBtn");
-        if (btn) btn.disabled = true;
-        const ok = await submitLeadEmail(email, "Daily 2-Min Devotional Lead");
-        if (btn) btn.disabled = false;
-        if (statusEl) statusEl.textContent = ok ? t.emailOk : t.emailErr;
-        if (ok && $("ldEmailInput")) $("ldEmailInput").value = "";
+        if ($("tbc_newsBtn")) $("tbc_newsBtn").disabled = true;
+        const ok = await submitLeadEmail(email, "Floating Newsletter Card");
+        if ($("tbc_newsBtn")) $("tbc_newsBtn").disabled = false;
+        if (st) {
+          st.style.color = ok ? "#059669" : "#d94426";
+          st.textContent = ok ? t.newsOk : t.newsErr;
+        }
+        if (ok && $("tbcNewsEmail")) $("tbcNewsEmail").value = "";
       });
     }
   });
