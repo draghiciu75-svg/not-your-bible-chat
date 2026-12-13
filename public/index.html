@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Not Your Bible Chat — ask the questions church never answered</title>
+  <meta name="description" content="A gentle AI Bible companion for doubters, seekers and people hurt by church. Ask anything, get Scripture-grounded answers without judgment.">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">✝</span><span class="brand-name">Not Your <em>Bible Chat</em></span></div>
+      <div class="top-actions">
+        <button id="langBtn" class="chip" aria-label="Language">EN</button>
+        <button id="menuBtn" class="chip" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <section id="welcome" class="welcome">
+        <h1 id="tTitle"></h1>
+        <p id="tSub" class="sub"></p>
+        <div id="votd" class="votd"></div>
+        <div id="starters" class="starters"></div>
+      </section>
+    </main>
+
+    <footer class="composer">
+      <div id="quota" class="quota"></div>
+      <form id="form" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send"></textarea>
+        <button id="send" type="submit" aria-label="Send">➤</button>
+      </form>
+      <p id="disc" class="disc"></p>
+    </footer>
+  </div>
+
+  <!-- Paywall -->
+  <dialog id="paywall" class="sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="pwTitle"></h2>
+    <p id="pwSub" class="sub"></p>
+    <ul id="pwList" class="perks"></ul>
+    <div id="plans" class="plans"></div>
+    <button id="pwRestore" class="link"></button>
+    <p id="pwFine" class="fine"></p>
+  </dialog>
+
+  <!-- Meniu / setări -->
+  <dialog id="menu" class="sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="mTitle"></h2>
+    <label class="field"><span id="lDenom"></span>
+      <select id="denom"></select>
+    </label>
+    <label class="field"><span id="lTrans"></span>
+      <select id="trans"></select>
+    </label>
+    <div id="mAccount" class="account"></div>
+    <div class="row">
+      <button id="mNew" class="btn ghost"></button>
+      <button id="mUpgrade" class="btn"></button>
+    </div>
+    <div class="row">
+      <button id="mManage" class="btn ghost" hidden></button>
+      <button id="mRestore" class="btn ghost"></button>
+    </div>
+    <p class="fine"><a href="/privacy.html" id="lPrivacy"></a> · <a href="/terms.html" id="lTerms"></a></p>
+  </dialog>
+
+  <!-- Cod de restaurare -->
+  <dialog id="codeDlg" class="sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="cdTitle"></h2>
+    <p id="cdBody" class="sub"></p>
+    <div id="cdCode" class="code"></div>
+    <button id="cdCopy" class="btn"></button>
+  </dialog>
+
+  <!-- Autentificare prin email -->
+  <dialog id="loginDlg" class="sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="lgTitle"></h2>
+    <p id="lgBody" class="sub"></p>
+    <form id="lgForm">
+      <label class="field"><input id="lgEmail" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
+      <button id="lgSend" class="btn" type="submit" style="width:100%"></button>
+    </form>
+    <p id="lgMsg" class="fine" role="status"></p>
+    <button id="lgCode" class="link"></button>
+  </dialog>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
