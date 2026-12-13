@@ -6,19 +6,19 @@
 
   const TIERS = {
     RON: {
-      weekly: { price: "1 leu", period: "/ săpt.", note: "Anulezi oricând · Fără obligații" },
-      monthly: { price: "5 lei", period: "/ lună", note: "7 zile gratuit · Cel mai flexibil" },
-      annual: { price: "50 lei", period: "/ an", note: "2 luni gratuit · 7 zile gratuit · Anulezi cu 1 clic" }
+      weekly: { price: "25 lei", period: "/ săpt.", note: "Până la 100 mesaje/zi · Anulezi oricând" },
+      monthly: { price: "49 lei", period: "/ lună", note: "Până la 100 mesaje/zi · Cel mai flexibil" },
+      annual: { price: "199 lei", period: "/ an", note: "Cel mai avantajos · Până la 100 mesaje/zi · Anulezi oricând" }
     },
     EUR: {
-      weekly: { price: "1 €", period: "/ Wo.", note: "Jederzeit kündbar · Kein Risiko" },
-      monthly: { price: "5 €", period: "/ Mo.", note: "7 Tage kostenlos · Flexibel" },
-      annual: { price: "50 €", period: "/ Jahr", note: "2 Monate gratis · 7 Tage kostenlos · 1-Klick-Kündigung" }
+      weekly: { price: "4,99 €", period: "/ Wo.", note: "Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" },
+      monthly: { price: "9,99 €", period: "/ Mo.", note: "Bis zu 100 Nachrichten/Tag · Flexibel" },
+      annual: { price: "39,99 €", period: "/ Jahr", note: "Bestes Angebot · Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" }
     },
     USD: {
-      weekly: { price: "$1", period: "/ wk", note: "Cancel anytime · Zero commitment" },
-      monthly: { price: "$5", period: "/ mo", note: "7-day free trial · Most flexible" },
-      annual: { price: "$50", period: "/ yr", note: "2 months free · 7-day free trial · Cancel anytime" }
+      weekly: { price: "$4.99", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },
+      monthly: { price: "$9.99", period: "/ mo", note: "Up to 100 AI messages/day · Most flexible" },
+      annual: { price: "$39.99", period: "/ yr", note: "Best value · Up to 100 AI messages/day · Cancel anytime" }
     }
   };
 
@@ -242,8 +242,8 @@
       dirTitle: "Explorează versete & ghiduri pe stări",
       dirSub: "Găsește rapid cuvântul potrivit pentru exact ce trăiești în clipa asta.",
       dirBridge: "Găsește versetul potrivit pentru clipa asta →",
-      pricingTitle: "Abonament corect — sub jumătate din prețul aplicațiilor de 13 $/lună",
-      pricingSub: "Începi gratuit azi. Pentru acces nelimitat 24/7 la toate modurile și planurile ghidate, alege ritmul tău cu 7 zile gratuit (plus bursă gratuită pentru cine nu-și permite).",
+      pricingTitle: "Planuri transparente, fără vinovăție sau contracte ascunse",
+      pricingSub: "Începi gratuit zilnic, fără cont. Planul Premium oferă până la 100 de mesaje AI pe zi, toate vocile și planurile ghidate — cu bursă gratuită pentru cine nu-și permite.",
       finalTitle: "Gata să ai un spațiu sincer de liniște în buzunar?",
       finalSub: "Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.",
       finalCta: "Începe gratuit →",
@@ -296,8 +296,8 @@
       dirTitle: "Explore Verses & Guides by Emotion",
       dirSub: "Find grounded words for the exact moment you are walking through.",
       dirBridge: "Find the verse for this moment →",
-      pricingTitle: "Fair recurring plans — less than half the price of $12.99/mo apps",
-      pricingSub: "Start free today. Unlock unlimited 24/7 chat, all 3 voices, and every guided plan with a 7-day free trial (plus free scholarships if needed).",
+      pricingTitle: "Simple, transparent plans — start free, upgrade anytime",
+      pricingSub: "Start free daily with no sign-up. Premium unlocks up to 100 AI messages/day, all 3 voices, and every guided plan — plus free scholarships if needed.",
       finalTitle: "Ready for an honest, guilt-free space of peace in your pocket?",
       finalSub: "Answer 2 quick questions and unlock your personalized daily plan right now.",
       finalCta: "Get started →",
@@ -350,8 +350,8 @@
       dirTitle: "Verse & Ratgeber nach Stimmung entdecken",
       dirSub: "Finde genau das Wort, das dich in diesem Moment trägt.",
       dirBridge: "Finde den Vers für diesen Moment →",
-      pricingTitle: "Faire Abos — weniger als halb so teuer wie 12,99 €/Monat Apps",
-      pricingSub: "Heute kostenlos starten. Unbegrenzter 24/7 Chat und alle Pläne mit 7 Tagen kostenloser Testphase (plus Gratis-Stipendien).",
+      pricingTitle: "Klare, faire Pläne — kostenlos starten, jederzeit kündbar",
+      pricingSub: "Täglich kostenlos ohne Konto starten. Premium bietet bis zu 100 KI-Nachrichten/Tag, alle Stimmen und Pläne — plus Gratis-Stipendien bei Bedarf.",
       finalTitle: "Bereit für einen ehrlichen Ort der Ruhe in deiner Tasche?",
       finalSub: "Beantworte 2 kurze Fragen und starte sofort deinen persönlichen Plan.",
       finalCta: "Kostenlos starten →",
@@ -420,12 +420,15 @@
 
   const $ = (id) => document.getElementById(id);
   let ldLang = (() => {
+    const u = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+    if (UI_TBC[u]) {
+      try { localStorage.setItem("nybc_lang", JSON.stringify(u)); } catch (_) {}
+      return u;
+    }
     try {
       const s = JSON.parse(localStorage.getItem("nybc_lang") || "null");
       if (s && UI_TBC[s]) return s;
     } catch (_) {}
-    const u = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
-    if (UI_TBC[u]) return u;
     const nav = (navigator.language || "ro").toLowerCase();
     return nav.startsWith("de") ? "de" : nav.startsWith("en") ? "en" : "ro";
   })();
@@ -891,8 +894,19 @@
     const params = new URLSearchParams(location.search);
     const onboarded = (() => { try { return localStorage.getItem("nybc_onboarded") === "1"; } catch (_) { return false; } })();
 
+    const urlTopic = (params.get("topic") || "").toLowerCase().trim();
     if (params.get("landing") === "1") showMode("landing");
-    else if (params.get("start") === "1") { showMode("landing"); setTimeout(() => openOnboarding(params.get("topic") || ""), 120); }
+    else if (urlTopic) {
+      showMode("app");
+      setTimeout(() => {
+        if (typeof window.__NYBC_OPEN_TOPIC === "function") {
+          window.__NYBC_OPEN_TOPIC(urlTopic, ldLang);
+        } else {
+          openOnboarding(urlTopic);
+        }
+      }, 140);
+    }
+    else if (params.get("start") === "1") { showMode("landing"); setTimeout(() => openOnboarding(""), 120); }
     else if (params.get("app") === "1" || params.get("admin") === "1" || params.get("subscribed") === "1" || onboarded) showMode("app");
     else showMode("landing");
 

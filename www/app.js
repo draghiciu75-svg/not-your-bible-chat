@@ -1158,6 +1158,96 @@
     });
   }
 
+  const CRISIS_RE = /\b(suicid|kill\s+myself|end\s+my\s+life|want\s+to\s+die|don['’]?t\s+want\s+to\s+live|self[-\s]?harm|hurt\s+myself|sinucid|vreau\s+s[aă]\s+mor|nu\s+mai\s+vreau\s+s[aă]\s+tr[aă]iesc|s[aă]-mi\s+iau\s+via[tț]a|suizid|mich\s+umbringen|nicht\s+mehr\s+leben|selbstmord)\b/i;
+
+  function buildCrisisReply(code) {
+    if (code === "ro") {
+      return {
+        ref: "Resurse imediate de criză (gratuit & confidențial)",
+        text: "Îmi pare sincer rău că treci prin asta. Nu ești singur și meriți sprijin uman real chiar acum — nu un răspuns AI.\n\n• România & UE: sună la 112 (urgențe) sau 0800 801 200 (Alianța Română de Prevenție a Suicidului)\n• SUA & Canada: sună sau trimite SMS la 988 (24/7)\n• Germania: TelefonSeelsorge 0800 111 0 111 (gratuit, 24/7)\n\nTe rog sună una dintre aceste linii sau scrie unui om de încredere chiar acum.",
+        moral: "Acest mesaj nu a consumat din limita ta zilnică și nu a fost trimis către AI."
+      };
+    }
+    if (code === "de") {
+      return {
+        ref: "Sofortige Krisenhilfe (kostenlos & vertraulich)",
+        text: "Es tut mir sehr leid, dass du gerade so etwas Schweres durchmachst. Du bist nicht allein — bitte wende dich jetzt sofort an echte menschliche Hilfe, nicht an eine KI:\n\n• Deutschland: TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222 (kostenlos, 24/7)\n• EU / Notfall: 112\n• USA & Kanada: 988 anrufen oder SMS senden (24/7)\n\nBitte ruf jetzt dort an oder kontaktiere jemanden, dem du vertraust.",
+        moral: "Diese Nachricht wurde nicht an eine KI gesendet und zählt nicht zu deinem Limit."
+      };
+    }
+    return {
+      ref: "Immediate Crisis Support (Free & Confidential)",
+      text: "I’m deeply sorry you’re carrying this right now. You are not alone, and you deserve real human care immediately — not an AI response.\n\n• US & Canada: Call or text 988 (Suicide & Crisis Lifeline, 24/7)\n• EU & Romania: Call 112 (Emergency) or 0800 801 200 (Romania)\n• Germany: Call TelefonSeelsorge 0800 111 0 111 (24/7)\n\nPlease reach out to one of these lifelines or someone you trust right now.",
+      moral: "This message did not go to AI and did not use your daily quota."
+    };
+  }
+
+  function updateChatSafetyBar() {
+    const el = byId("chatSafetyNotice");
+    if (!el) return;
+    if (lang === "ro") {
+      el.innerHTML = 'AI-ul poate greși · Nu este psihoterapie sau act medical · Ajutor de criză: <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (RO/UE)</a> · <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (SUA/CA)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>';
+    } else if (lang === "de") {
+      el.innerHTML = 'KI kann Fehler machen · Keine Psychotherapie · Krisenhilfe: <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU)</a> · <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a>';
+    } else {
+      el.innerHTML = 'AI can make mistakes · Not psychotherapy or medical care · Crisis help: <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU/RO)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>';
+    }
+  }
+
+  const DEEP_LINK_PROMPTS = {
+    doubt: {
+      en: "Is it okay to doubt God? Why does God feel silent sometimes?",
+      ro: "E în regulă să mă îndoiesc de Dumnezeu? De ce pare Dumnezeu tăcut uneori?",
+      de: "Darf ich an Gott zweifeln? Warum fühlt sich Gott manchmal still an?"
+    },
+    church_hurt: {
+      en: "I was hurt by church. Where do I start without losing my soul?",
+      ro: "Am fost rănit de biserică. De unde încep fără să-mi pierd sufletul?",
+      de: "Die Kirche hat mich verletzt. Wo fange ich an, ohne mich selbst zu verlieren?"
+    },
+    anxious: {
+      en: "I’m feeling anxious tonight — what does the Bible actually say about fear and peace?",
+      ro: "Mă simt anxios în seara asta — ce spune de fapt Biblia despre frică și liniște?",
+      de: "Ich fühle mich heute ängstlich — was sagt die Bibel wirklich über Angst und Frieden?"
+    },
+    grief: {
+      en: "How do I pray when I feel nothing or I’m grieving?",
+      ro: "Cum mă rog când nu simt nimic sau trec prin durere?",
+      de: "Wie bete ich, wenn ich nichts fühle oder traure?"
+    },
+    purpose: {
+      en: "Help me understand a difficult Bible passage in its real historical context.",
+      ro: "Ajută-mă să înțeleg un pasaj greu din Biblie în contextul lui real.",
+      de: "Hilf mir, eine schwierige Bibelstelle in ihrem echten Zusammenhang zu verstehen."
+    },
+    forgiveness: {
+      en: "How do I forgive without pretending the hurt didn’t happen?",
+      ro: "Cum pot ierta fără să mă prefac că nu m-a durut?",
+      de: "Wie kann ich vergeben, ohne so zu tun, als hätte es nicht wehgetan?"
+    }
+  };
+  const TOPIC_ALIASES = { hurt: "church_hurt", hell: "anxious", pray: "grief", psalm: "purpose" };
+
+  window.__NYBC_OPEN_TOPIC = function (rawTopic, targetLang) {
+    if (targetLang && UI[targetLang]) {
+      lang = targetLang;
+      store.set("nybc_lang", lang);
+      if (typeof applyLanguage === "function") applyLanguage(targetLang);
+      updateChatSafetyBar();
+    }
+    const key = TOPIC_ALIASES[rawTopic] || rawTopic;
+    const chatBtn = document.querySelector('.side-nav-btn[data-tab="chat"], .m-tab-btn[data-tab="chat"]');
+    if (chatBtn) chatBtn.click();
+    const promptObj = DEEP_LINK_PROMPTS[key];
+    if (promptObj) {
+      const q = promptObj[lang] || promptObj.en;
+      const lastUser = [...chatHistory].reverse().find((m) => m.role === "user");
+      if (!lastUser || lastUser.text !== q) {
+        sendQuestion(q);
+      }
+    }
+  };
+
   async function sendQuestion(rawText) {
     const text = String(rawText || "").trim();
     if (!text) return;
@@ -1167,6 +1257,17 @@
     markDailyStep("chat");
 
     chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
+
+    // Instant client-side crisis safety guardrail (never sent to AI, never uses quota)
+    if (CRISIS_RE.test(text)) {
+      const crisis = buildCrisisReply(lang);
+      chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: crisis.ref, text: crisis.text, moral: crisis.moral, reactions: {} });
+      store.set("nybc_chat", chatHistory);
+      renderChat();
+      byId("sendBtn").disabled = false;
+      return;
+    }
+
     chatHistory.push({ id: "typing", role: "bot", text: UI[lang].typingText });
     renderChat();
 
@@ -1562,6 +1663,7 @@
     lang = UI[newLang] ? newLang : "ro";
     store.set("nybc_lang", lang);
     document.documentElement.lang = lang;
+    updateChatSafetyBar();
     const t = UI[lang];
 
     const pairs = [
