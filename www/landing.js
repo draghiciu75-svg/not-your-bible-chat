@@ -679,7 +679,7 @@
     if (params.get("landing") === "1") showMode("landing");
     else if (params.get("start") === "1") { showMode("landing"); setTimeout(() => openOnboarding(params.get("topic") || ""), 120); }
     else if (params.get("app") === "1" || params.get("admin") === "1" || params.get("subscribed") === "1" || onboarded) showMode("app");
-    else showMode("landing");
+    else showMode("app");
 
     renderCarousel();
     applyCopy();
