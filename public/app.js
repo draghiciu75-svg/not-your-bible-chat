@@ -2,9 +2,9 @@
 
 /* ---------- Config afișată (trebuie să corespundă prețurilor din Stripe) ---------- */
 const PRICES = {
-  weekly: { amount: "$4.99", per: { en: "/ week", ro: "/ săptămână", de: "/ Woche" } },
-  monthly: { amount: "$9.99", per: { en: "/ month", ro: "/ lună", de: "/ Monat" } },
-  yearly: { amount: "$39.99", per: { en: "/ year", ro: "/ an", de: "/ Jahr" } },
+  weekly: { amount: { en: "$5", ro: "5 lei", de: "5 €" }, per: { en: "/ week", ro: "/ săptămână", de: "/ Woche" } },
+  monthly: { amount: { en: "$20", ro: "20 lei", de: "20 €" }, per: { en: "/ month", ro: "/ lună", de: "/ Monat" } },
+  yearly: { amount: { en: "$200", ro: "200 lei", de: "200 €" }, per: { en: "/ year", ro: "/ an", de: "/ Jahr" } },
 };
 
 const T = {
@@ -20,7 +20,7 @@ const T = {
     pwTitle: "Plot twist: you ran out of free messages",
     pwSub: "Premium removes the daily limit. Unlimited questions, still zero sermons.",
     perks: ["Up to 100 messages a day", "Deeper, longer answers", "Support an independent, ad-free project", "Cancel anytime in two taps"],
-    best: "BEST VALUE", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly", save: "Save 67%",
+    best: "BEST VALUE", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly", save: "2 months free",
     restore: "Already subscribed? Restore with a code",
     fine: "Payments by Stripe. Subscriptions renew automatically until cancelled. Not a substitute for pastoral or professional care.",
     menu: "Settings", denomLabel: "Your tradition (optional)", transLabel: "Preferred translation",
@@ -47,7 +47,7 @@ const T = {
     pwTitle: "Răsturnare de situație: ți-ai epuizat mesajele gratuite",
     pwSub: "Premium scoate limita zilnică. Întrebări fără număr, predici tot zero.",
     perks: ["Până la 100 de mesaje pe zi", "Răspunsuri mai profunde și mai lungi", "Susții un proiect independent, fără reclame", "Anulezi oricând, în două atingeri"],
-    best: "CEL MAI AVANTAJOS", weekly: "Săptămânal", monthly: "Lunar", yearly: "Anual", save: "Economisești 67%",
+    best: "CEL MAI AVANTAJOS", weekly: "Săptămânal", monthly: "Lunar", yearly: "Anual", save: "2 luni gratuit",
     restore: "Ai deja abonament? Restaurează cu un cod",
     fine: "Plăți prin Stripe. Abonamentele se reînnoiesc automat până la anulare. Nu înlocuiește consilierea pastorală sau profesională.",
     menu: "Setări", denomLabel: "Tradiția ta (opțional)", transLabel: "Traducere preferată",
@@ -74,7 +74,7 @@ const T = {
     pwTitle: "Plot-Twist: Deine Gratis-Nachrichten sind weg",
     pwSub: "Premium hebt das Tageslimit auf. Unbegrenzt fragen, weiterhin null Predigten.",
     perks: ["Bis zu 100 Nachrichten pro Tag", "Tiefere, längere Antworten", "Unterstütze ein unabhängiges, werbefreies Projekt", "Jederzeit mit zwei Taps kündbar"],
-    best: "BESTER PREIS", weekly: "Wöchentlich", monthly: "Monatlich", yearly: "Jährlich", save: "67 % sparen",
+    best: "BESTER PREIS", weekly: "Wöchentlich", monthly: "Monatlich", yearly: "Jährlich", save: "2 Monate gratis",
     restore: "Schon abonniert? Mit Code wiederherstellen",
     fine: "Zahlung über Stripe. Abos verlängern sich automatisch bis zur Kündigung. Kein Ersatz für seelsorgerliche oder professionelle Hilfe.",
     menu: "Einstellungen", denomLabel: "Deine Tradition (optional)", transLabel: "Bevorzugte Übersetzung",
@@ -198,7 +198,7 @@ function renderPlans() {
     const s = Object.assign(document.createElement("strong"), { textContent: x[key] });
     left.append(s);
     if (best) left.append(Object.assign(document.createElement("small"), { textContent: x.save }));
-    const price = Object.assign(document.createElement("div"), { className: "price", textContent: `${p.amount} ${p.per[lang]}` });
+    const price = Object.assign(document.createElement("div"), { className: "price", textContent: `${p.amount[lang] || p.amount.en} ${p.per[lang]}` });
     b.append(left, price);
     if (best) b.append(Object.assign(document.createElement("span"), { className: "tag", textContent: x.best }));
     b.onclick = () => checkout(key);
