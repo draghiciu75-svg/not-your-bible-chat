@@ -445,7 +445,7 @@
   let carouselIdx = 0;
   let activeCycle = "annual";
   let obTopic = "anxious";
-  let obTone = "counseling";
+  let obTone = "classic";
 
   async function submitLeadEmail(email, source, extra) {
     const payload = Object.assign({ email, source, language: ldLang }, extra || {});

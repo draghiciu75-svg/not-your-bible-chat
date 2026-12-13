@@ -972,7 +972,7 @@
 
     if (settings.geminiKey) {
       const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
-      const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of "Not your church"). Reply in ${langName} with warmth, historical honesty, and zero dogma.`;
+      const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of "Not your church"). Reply in ${langName} with sparkling humor, warm self-irony, playful sarcasm at rigid religious pomp (never cruel to people), radical tolerance, optimism, and honest historical Bible context.`;
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
       const res = await fetch(endpoint, {
         method: "POST",
@@ -1001,7 +1001,7 @@
       try {
         const aiRes = await askLiveAI(question);
         if (aiRes?.limitHit) {
-          return { ref: "5 lei / 1 € / 1 $", text: UI[lang].quotaLimitTitle + "\n\n" + UI[lang].quotaLimitBody, moral: "" };
+          return { ref: "Premium", text: UI[lang].quotaLimitTitle + "\n\n" + UI[lang].quotaLimitBody, moral: "" };
         }
         if (aiRes) return aiRes;
       } catch (_) {}
@@ -1011,20 +1011,20 @@
       try {
         const aiRes = await askLiveAI(question);
         if (aiRes?.limitHit) {
-          return { ref: "5 lei / 1 € / 1 $", text: UI[lang].quotaLimitTitle + "\n\n" + UI[lang].quotaLimitBody, moral: "" };
+          return { ref: "Premium", text: UI[lang].quotaLimitTitle + "\n\n" + UI[lang].quotaLimitBody, moral: "" };
         }
         if (aiRes) return aiRes;
       } catch (_) {}
     }
 
     return {
-      ref: "\"Not your bible chat\"",
+      ref: "\"Not your bible chat\" · Humor & Grace",
       text:
         lang === "ro"
-          ? `Întrebare sinceră despre „${question}”. De 2.000 de ani oamenii dezbat astfel de teme, iar după 20 de ani de counseling am observat un lucru simplu: dacă o interpretare te face mai blând, mai liber și mai sincer, ești pe drumul bun.`
+          ? `Excelentă întrebare despre „${question}”! Teologii se ceartă de vreo 2.000 de ani pe detalii, uneori cu fețe mult prea încruntate, dar regula noastră de aur e simplă și optimistă: dacă un răspuns te face mai liber, mai tolerant, mai plin de dragoste și îți aduce un zâmbet — ești pe drumul bun (fără aprobare de la niciun comitet).`
           : lang === "de"
-          ? `Eine ehrliche Frage zu „${question}“. Nach 20 Jahren Beratung ist eines klar: Wenn eine Antwort dich ruhiger, ehrlicher und freundlicher macht, bist du auf dem richtigen Weg.`
-          : `An honest question about “${question}”. After 20 years of counseling, one thing stands out: if an answer makes you gentler, freer, and more honest with yourself and others, you're on solid ground.`,
+          ? `Großartige Frage zu „${question}“! Theologen streiten seit 2.000 Jahren mit viel zu ernsten Gesichtern darüber, aber unsere goldene Regel ist herrlich einfach: Wenn eine Antwort dich freier, liebevoller, toleranter macht und dir ein Lächeln schenkt, bist du goldrichtig — ganz ohne Kirchenstempel.`
+          : `Brilliant question about “${question}”! Theologians have argued about these things for 2,000 years with way too many furrowed brows, so here’s our joyful rule of thumb: if an answer leaves you freer, kinder, more tolerant, and smiling — you’re on the right track, no committee stamp required.`,
       moral: UI[lang].welcomeMoral
     };
   }
