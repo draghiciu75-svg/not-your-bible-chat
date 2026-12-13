@@ -521,27 +521,474 @@
     return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
   }
 
+  let activeLibCat = "all";
+  let activeDemoIdx = 0;
+  let activeDemoTone = "playful";
+
+  const FLAGSHIP_COPY = {
+    ro: {
+      heroSecondary: "Deschide direct Chat-ul ↗",
+      heroTrust: [
+        "3 tonuri: Autoironie · Blând · Consiliere",
+        "5 conversații AI gratuite zilnic · 0 reclame",
+        "Privat, fără vinovăție · Web, iOS & Android"
+      ],
+      deviceStatus: "Online 24/7 · Live Demo",
+      tonePlayful: "😏 Ironie",
+      toneGentle: "🤍 Blând",
+      devicePromptsLbl: "Testează o întrebare reală chiar aici:",
+      deviceOpenBtn: "Continuă această conversație în App →",
+      stagePill1: "🔥 Ritm zilnic 3 min",
+      stagePill2: "🛡️ Sigur în crize · 112 / 988",
+      aiTagPlayful: "MOD AUTOIRONIE CALDĂ",
+      aiTagGentle: "MOD CONSILIERE BLÂNDĂ",
+      featEyebrow: "Experiența completă",
+      f1Num: "01 · CHAT BIBLIC 24/7 FĂRĂ TABUURI",
+      f2Num: "02 · QUIZ INTERACTIV & CURIOZITATE",
+      f3Num: "03 · VERSETE & RITM ZILNIC DE 3 MINUTE",
+      f4Num: "04 · JURNAL PRIVAT & OM REAL ÎN SPATE",
+      f1Cta: "Deschide Chat-ul 24/7 →",
+      f2Cta: "Joacă Quiz-ul complet în App →",
+      f3Cta: "Vezi Reflecția Zilei →",
+      f4Cta: "Deschide Jurnalul Privat →",
+      f1Bullets: [
+        "Alegi tonul potrivit: Autoironie caldă, Consiliere blândă sau Stand-up teologic",
+        "Disponibil instant în Română, Engleză și Germană",
+        "Protecție automată în situații de criză cu numere reale de ajutor"
+      ],
+      f2Bullets: [
+        "Întrebări scurte, jucăușe, cu explicație imediată după fiecare răspuns",
+        "Fără rușine dacă nu știi — aici învățăm relaxat",
+        "Încearcă mini-quiz-ul live chiar aici în dreapta"
+      ],
+      f3Bullets: [
+        "Alegi starea ta și primești imediat un cuvânt fără clișee",
+        "Audio integrat + exercițiu de respirație 4s inspir · 6s expir",
+        "Carduri vizuale curate gata de salvat pe telefon"
+      ],
+      f4Bullets: [
+        "Jurnal privat salvat local pe telefon — nimeni altcineva nu îl citește",
+        "Întrebări blânde de reflecție zilnică pentru claritate emoțională",
+        "Opțiune reală de conversație umană 1-la-1 prin \"Not your church\""
+      ],
+      breathLabel: "🌬️ Exercițiu calm 60s inclus · + Audio",
+      breathBtn: "Deschide →",
+      journalLock: "🔒 Stocat doar local pe dispozitivul tău",
+      journalGo: "Continuă în Jurnal →",
+      journalPh: "Scrie un gând rapid de test — rămâne 100% privat pe dispozitivul tău...",
+      journalPrompts: [
+        "Ce port pe suflet azi?",
+        "Un motiv mic de recunoștință",
+        "Întrebarea pe care n-am pus-o nimănui"
+      ],
+      lensEyebrow: "Experiențe pe teme reale",
+      lensSub: "Alege o lentilă tematică, descoperă versetul ancoră și intră cu 1 clic în conversație direct pe întrebarea ta.",
+      lensBadge: "\"Not your bible chat\" · Lentilă activă",
+      libEyebrow: "Biblioteca editorială",
+      libReadTime: "4 min citire",
+      libReadLink: "Citește →",
+      libCats: [
+        { id: "all", label: "Toate (6)" },
+        { id: "healing", label: "Răni & Vindecare" },
+        { id: "doubt", label: "Îndoială & Sens" },
+        { id: "peace", label: "Pace zilnică" }
+      ],
+      videoTag: "De ce există această aplicație",
+      freeStripTitle: "🎁 Planul Gratuit — 0 lei mereu",
+      freeStripDesc: "Include 5 conversații AI zilnic, Reflecția Zilei, Versete pe stări, Quiz Biblic și Jurnalul privat offline. Fără reclame.",
+      freeStripBtn: "Începe gratuit →",
+      pricingSafety: "🛡️ AI-ul poate greși și nu înlocuiește psihoterapia. În crize acute apelează 112 (RO/UE), 988 (SUA/CA) sau 0800 111 0 111 (DE).",
+      demos: [
+        {
+          chip: "Când Dumnezeu tace",
+          prompt: "De ce pare uneori că Dumnezeu tace?",
+          playful: "Sincer, dacă Cerul ar ține conferințe de presă non-stop din nori, credința ar semăna cu un apel obligatoriu cu HR-ul, nu cu iubirea. Până și Psalmii strigă «Alo?! Mai ești acolo?» (Ps. 44) — ești în companie biblică bună.",
+          gentle: "Tăcerea lui Dumnezeu doare real și nu trebuie s-o maschezi cu zâmbete forțate. Psalmii păstrează exact aceste strigăte oneste — aici ai voie să spui sincer ce simți."
+        },
+        {
+          chip: "Anxietate la 2 noaptea",
+          prompt: "Simt anxietate și nu pot dormi. Ai un gând sincer și un verset?",
+          playful: "La 2 noaptea creierul are obiceiul să deschidă 17 dosare pe care nu le poate rezolva până dimineață. Respiră 4s inspir · 6s expir. Matei 6:34 spune simplu: «ajunge zilei necazul ei» — lasă ziua de mâine pe mâine.",
+          gentle: "Respiră încet: 4 secunde inspir, 6 secunde expir. «Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă» (Matei 11:28). Nu trebuie să rezolvi totul în noaptea asta."
+        },
+        {
+          chip: "Răni lăsate de biserică",
+          prompt: "Am fost rănit de oameni din biserică. Cum merg mai departe?",
+          playful: "Veste bună: să iei o pauză de la ședințe scorțoase și vinovăție de protocol nu te face «oaie rătăcită». Ai voie să iubești adevărul și oamenii fără să aplauzi spectacolul religios.",
+          gentle: "Rănile lăsate de o comunitate religioasă sunt reale și cer timp. A pune limite sănătoase față de control sau ipocrizie nu înseamnă că ai pierdut credința sau nevoia de sens."
+        }
+      ]
+    },
+    en: {
+      heroSecondary: "Open Chat Directly ↗",
+      heroTrust: [
+        "3 tones: Self-Irony · Gentle · Counseling",
+        "5 free AI chats daily · 0 ads",
+        "Private, guilt-free · Web, iOS & Android"
+      ],
+      deviceStatus: "Online 24/7 · Live Demo",
+      tonePlayful: "😏 Witty",
+      toneGentle: "🤍 Gentle",
+      devicePromptsLbl: "Tap a real question to test right here:",
+      deviceOpenBtn: "Continue this conversation in App →",
+      stagePill1: "🔥 3-min daily rhythm",
+      stagePill2: "🛡️ Crisis-safe · 988 / 112",
+      aiTagPlayful: "WITTY & SELF-IRONIC MODE",
+      aiTagGentle: "GENTLE COUNSELING MODE",
+      featEyebrow: "Complete product experience",
+      f1Num: "01 · 24/7 TABOO-FREE BIBLE CHAT",
+      f2Num: "02 · INTERACTIVE BIBLE QUIZ",
+      f3Num: "03 · MOOD VERSES & 3-MIN DAILY RHYTHM",
+      f4Num: "04 · PRIVATE JOURNAL & REAL THEOLOGIAN",
+      f1Cta: "Open 24/7 Chat →",
+      f2Cta: "Play Full Quiz in App →",
+      f3Cta: "Open Today's Reflection →",
+      f4Cta: "Open Private Journal →",
+      f1Bullets: [
+        "Pick your tone: Warm Self-Irony, Gentle Counseling, or Theological Stand-up",
+        "Available instantly in English, Romanian, and German",
+        "Automatic crisis safety detection with real emergency helplines"
+      ],
+      f2Bullets: [
+        "Short, curious questions with instant insight after every answer",
+        "Zero shame if you miss one — learning stays relaxed",
+        "Try the live mini-quiz right here on the right"
+      ],
+      f3Bullets: [
+        "Tap how your heart feels and get an honest verse with zero clichés",
+        "Built-in audio + 60-second calming breath exercise",
+        "Clean visual Story cards ready to save or share"
+      ],
+      f4Bullets: [
+        "100% private offline journal stored locally on your device",
+        "Gentle reflection prompts for emotional clarity",
+        "Optional real human 1-on-1 talks via \"Not your church\""
+      ],
+      breathLabel: "🌬️ 60s calming breath included · + Audio",
+      breathBtn: "Open →",
+      journalLock: "🔒 Stored privately on your device only",
+      journalGo: "Continue in Journal →",
+      journalPh: "Try typing a quick private thought — stays 100% local on your device...",
+      journalPrompts: [
+        "What's heavy on my heart today?",
+        "One small thing I'm grateful for",
+        "The question I haven't asked aloud"
+      ],
+      lensEyebrow: "Interactive topic lenses",
+      lensSub: "Choose a lens, read the anchor verse, and jump straight into an honest chat on your exact question.",
+      lensBadge: "\"Not your bible chat\" · Active Lens",
+      libEyebrow: "Editorial Library",
+      libReadTime: "4 min read",
+      libReadLink: "Read →",
+      libCats: [
+        { id: "all", label: "All Guides (6)" },
+        { id: "healing", label: "Church-Hurt & Healing" },
+        { id: "doubt", label: "Doubt & Meaning" },
+        { id: "peace", label: "Daily Peace" }
+      ],
+      videoTag: "Why this app exists",
+      freeStripTitle: "🎁 Free Plan — $0 Forever",
+      freeStripDesc: "Includes 5 AI chats every day, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.",
+      freeStripBtn: "Start Free →",
+      pricingSafety: "🛡️ AI can make mistakes and is not psychotherapy. In acute crisis call 988 (US/CA), 112 (EU/RO), or 0800 111 0 111 (DE).",
+      demos: [
+        {
+          chip: "When God feels silent",
+          prompt: "Why does Heaven sometimes feel on Do Not Disturb?",
+          playful: "Honestly, if Heaven ran a loud 24/7 press conference from the clouds, faith would feel like a mandatory Zoom call with HR rather than love. Even Psalm 44 yells 'Hello?! Are you awake?' — so your honesty is deeply biblical.",
+          gentle: "Spiritual silence can ache deeply, and you don't have to cover it with forced smiles. The Psalms keep those exact raw questions intact — you are welcome to be fully honest here."
+        },
+        {
+          chip: "2 a.m. anxiety",
+          prompt: "I'm feeling anxious and can't sleep. Any honest thought and verse?",
+          playful: "At 2 a.m. your brain loves opening 17 urgent tabs it cannot solve until morning. Slow breath: 4s in, 6s out. Matthew 6:34 puts it bluntly: today has enough trouble of its own — let tomorrow wait for tomorrow.",
+          gentle: "Take a slow breath: 4 seconds in, 6 seconds out. 'Come to me, all you who are weary and burdened, and I will give you rest' (Matthew 11:28). You do not have to solve everything tonight."
+        },
+        {
+          chip: "Church hurt",
+          prompt: "I was hurt by church people. How do I move forward?",
+          playful: "Good news: stepping out of stiff religious theater does not cancel God's grace or your humanity. You're allowed to love people, keep your sense of humor, and skip the guilt-trip committees.",
+          gentle: "Church wounds are real and take time to heal. Setting healthy boundaries against control or performance does not mean you failed spiritually — it means you're protecting your heart."
+        }
+      ]
+    },
+    de: {
+      heroSecondary: "Direkt in den Chat ↗",
+      heroTrust: [
+        "3 Töne: Selbstironie · Sanft · Seelsorge",
+        "5 kostenlose KI-Chats täglich · 0 Werbung",
+        "Privat & schuldfrei · Web, iOS & Android"
+      ],
+      deviceStatus: "Online 24/7 · Live-Demo",
+      tonePlayful: "😏 Ironie",
+      toneGentle: "🤍 Sanft",
+      devicePromptsLbl: "Tippe hier auf eine echte Frage:",
+      deviceOpenBtn: "Dieses Gespräch in der App fortsetzen →",
+      stagePill1: "🔥 3-Minuten-Tagesrhythmus",
+      stagePill2: "🛡️ Krisensicher · 0800 111 0 111",
+      aiTagPlayful: "WITZIG & SELBSTIRONISCH",
+      aiTagGentle: "SANFTE SEELSORGE",
+      featEyebrow: "Das komplette Produkt",
+      f1Num: "01 · 24/7 TABUFREIER BIBEL-CHAT",
+      f2Num: "02 · INTERAKTIVES BIBEL-QUIZ",
+      f3Num: "03 · VERSE & 3-MINUTEN-RHYTHMUS",
+      f4Num: "04 · PRIVATES JOURNAL & ECHTER THEOLOGE",
+      f1Cta: "24/7 Chat öffnen →",
+      f2Cta: "Komplettes Quiz in der App →",
+      f3Cta: "Tagesimpuls öffnen →",
+      f4Cta: "Privates Journal öffnen →",
+      f1Bullets: [
+        "Wähle deinen Ton: Selbstironie, Sanfte Seelsorge oder Theologischer Humor",
+        "Sofort verfügbar auf Deutsch, Englisch und Rumänisch",
+        "Automatischer Krisenschutz mit echten Notrufnummern"
+      ],
+      f2Bullets: [
+        "Kurze, überraschende Fragen mit sofortiger Erklärung",
+        "Null Scham bei Fehlern — entspannt entdecken",
+        "Probier das Live-Mini-Quiz direkt rechts aus"
+      ],
+      f3Bullets: [
+        "Wähl deine Stimmung und erhalte sofort einen klaren Vers ohne Floskeln",
+        "Integriertes Audio + 60-Sekunden-Atemübung",
+        "Saubere Story-Karten zum Speichern und Teilen"
+      ],
+      f4Bullets: [
+        "100 % privates Offline-Journal — bleibt nur auf deinem Gerät",
+        "Sanfte Reflexionsfragen für innere Klarheit",
+        "Optional echte 1:1-Gespräche über \"Not your church\""
+      ],
+      breathLabel: "🌬️ 60s Atemübung inklusive · + Audio",
+      breathBtn: "Öffnen →",
+      journalLock: "🔒 Nur lokal auf deinem Gerät gespeichert",
+      journalGo: "Im Journal weiterschreiben →",
+      journalPh: "Schreib kurz einen privaten Gedanken — bleibt 100 % lokal auf deinem Gerät...",
+      journalPrompts: [
+        "Was liegt mir heute auf dem Herzen?",
+        "Eine kleine Sache, für die ich dankbar bin",
+        "Die Frage, die ich noch niemandem gestellt habe"
+      ],
+      lensEyebrow: "Interaktive Themen-Linsen",
+      lensSub: "Wähle eine Linse, lies den Ankervers und starte mit 1 Klick direkt in den ehrlichen Chat.",
+      lensBadge: "\"Not your bible chat\" · Aktive Linse",
+      libEyebrow: "Redaktionelle Bibliothek",
+      libReadTime: "4 Min. Lesezeit",
+      libReadLink: "Lesen →",
+      libCats: [
+        { id: "all", label: "Alle Guides (6)" },
+        { id: "healing", label: "Verletzung & Heilung" },
+        { id: "doubt", label: "Zweifel & Sinn" },
+        { id: "peace", label: "Täglicher Frieden" }
+      ],
+      videoTag: "Warum es diese App gibt",
+      freeStripTitle: "🎁 Kostenlos-Plan — 0 € dauerhaft",
+      freeStripDesc: "Enthält 5 KI-Chats täglich, Tagesimpuls, Stimmungsverse, Bibel-Quiz und privates Offline-Journal. Ohne Werbung.",
+      freeStripBtn: "Kostenlos starten →",
+      pricingSafety: "🛡️ KI kann Fehler machen und ersetzt keine Psychotherapie. Bei akuten Krisen: 0800 111 0 111 (DE), 112 (EU) oder 988 (US).",
+      demos: [
+        {
+          chip: "Wenn Gott schweigt",
+          prompt: "Warum steht der Himmel manchmal auf «Nicht stören»?",
+          playful: "Ehrlich gesagt: Wenn der Himmel rund um die Uhr Pressekonferenzen aus den Wolken gäbe, wäre Glaube wie ein Pflicht-Zoom mit der Personalabteilung. Selbst Psalm 44 ruft ‚Hallo?! Wach auf!‘ — du bist in bester biblischer Gesellschaft.",
+          gentle: "Geistliche Stille kann tief schmerzen, und du musst sie nicht hinter einem Lächeln verstecken. Die Psalmen bewahren genau diese ehrlichen Fragen — hier darfst du ganz offen sein."
+        },
+        {
+          chip: "Unruhe um 2 Uhr nachts",
+          prompt: "Ich bin unruhig und kann nicht schlafen. Hast du einen ehrlichen Gedanken und Vers?",
+          playful: "Um 2 Uhr nachts öffnet der Kopf gern 17 dringende Tabs, die erst morgen lösbar sind. Atme ruhig: 4s ein, 6s aus. Matthäus 6,34 sagt schlicht: Jeder Tag hat genug eigene Sorgen — lass morgen warten.",
+          gentle: "Atme langsam: 4 Sekunden ein, 6 Sekunden aus. ‚Kommt her zu mir, alle, die ihr mühselig und beladen seid‘ (Matthäus 11,28). Du musst heute Nacht nicht alles lösen."
+        },
+        {
+          chip: "Kirchenverletzung",
+          prompt: "Die Kirche hat mich verletzt. Wie gehe ich weiter?",
+          playful: "Gute Nachricht: Abstand von steifem Kirchentheater kündigt weder Gottes Gnade noch deine Menschlichkeit. Du darfst Menschen lieben, Humor behalten und Schuldgefühle abbestellen.",
+          gentle: "Kirchenverletzungen sind real und brauchen Zeit. Gesunde Grenzen gegen Druck oder Kontrolle zu setzen bedeutet nicht, dass dein Glaube gescheitert ist."
+        }
+      ]
+    }
+  };
+
+  const GUIDE_CAT_MAP = {
+    "church-hurt": "healing",
+    "doliu-si-pierdere": "healing",
+    "iertare-fara-vinovatie": "healing",
+    "indoiala-si-credinta": "doubt",
+    "cand-dumnezeu-tace": "doubt",
+    "anxietate-si-pace": "peace"
+  };
+
+  function getGuideCat(href) {
+    const k = Object.keys(GUIDE_CAT_MAP).find((slug) => String(href || "").includes(slug));
+    return k ? GUIDE_CAT_MAP[k] : "peace";
+  }
+
   function renderCarousel() {
     const grid = $("tbcCarouselGrid");
+    const filtersEl = $("tbcLibFilters");
     if (!grid) return;
+    const fc = FLAGSHIP_COPY[ldLang] || FLAGSHIP_COPY.ro;
+
+    if (filtersEl) {
+      filtersEl.innerHTML = "";
+      fc.libCats.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `tbc-lib-filter${activeLibCat === cat.id ? " active" : ""}`;
+        b.textContent = cat.label;
+        b.addEventListener("click", () => {
+          activeLibCat = cat.id;
+          renderCarousel();
+        });
+        filtersEl.appendChild(b);
+      });
+    }
+
     grid.innerHTML = "";
     const full = getFullDict();
     const list = (full && Array.isArray(full.carousel) && full.carousel.length) ? full.carousel : LESSONS_CAROUSEL;
-    const total = list.length;
-    for (let i = 0; i < 4; i++) {
-      const item = list[(carouselIdx + i) % total];
+    const filtered = activeLibCat === "all" ? list : list.filter((it) => getGuideCat(it.href) === activeLibCat);
+
+    filtered.forEach((item) => {
       const a = document.createElement("a");
       a.href = item.href;
       a.className = "tbc-lesson-card";
       a.innerHTML = `
-        <div class="tbc-lesson-thumb" style="background:${item.bg};">${item.tag}</div>
+        <div class="tbc-lesson-thumb" style="background:${item.bg};">
+          <span>${item.tag}</span>
+          <span class="tbc-lesson-readtime">${fc.libReadTime}</span>
+        </div>
         <div class="tbc-lesson-body">
           <h3>${item.title}</h3>
           <p>${item.desc}</p>
-          <div class="tbc-lesson-foot"><span>📅 ${item.date}</span><span>${item.author}</span></div>
+          <div class="tbc-lesson-foot"><span>${item.author}</span><strong>${fc.libReadLink}</strong></div>
         </div>`;
       grid.appendChild(a);
+    });
+  }
+
+  function renderHeroDeviceDemo() {
+    const fc = FLAGSHIP_COPY[ldLang] || FLAGSHIP_COPY.ro;
+    const demo = fc.demos[activeDemoIdx] || fc.demos[0];
+    const chatBox = $("tbcDeviceChat");
+    const chipsBox = $("tbcDeviceChips");
+    const openBtn = $("tbcDeviceOpenBtn");
+
+    if ($("tbcDeviceStatus")) $("tbcDeviceStatus").textContent = fc.deviceStatus;
+    if ($("tbcTonePlayful")) $("tbcTonePlayful").textContent = fc.tonePlayful;
+    if ($("tbcToneGentle")) $("tbcToneGentle").textContent = fc.toneGentle;
+    if ($("tbcDevicePromptsLbl")) $("tbcDevicePromptsLbl").textContent = fc.devicePromptsLbl;
+    if ($("tbcStagePill1")) $("tbcStagePill1").textContent = fc.stagePill1;
+    if ($("tbcStagePill2")) $("tbcStagePill2").textContent = fc.stagePill2;
+    if (openBtn) {
+      openBtn.textContent = fc.deviceOpenBtn;
+      openBtn.onclick = () => enterAppWithPrompt(demo.prompt, "");
     }
+
+    document.querySelectorAll("[data-demo-tone]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.demoTone === activeDemoTone);
+    });
+
+    if (chipsBox) {
+      chipsBox.innerHTML = "";
+      fc.demos.forEach((d, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `tbc-device-chip${idx === activeDemoIdx ? " active" : ""}`;
+        b.textContent = d.chip;
+        b.addEventListener("click", () => {
+          activeDemoIdx = idx;
+          renderHeroDeviceDemo();
+        });
+        chipsBox.appendChild(b);
+      });
+    }
+
+    if (chatBox) {
+      const tag = activeDemoTone === "playful" ? fc.aiTagPlayful : fc.aiTagGentle;
+      const reply = activeDemoTone === "playful" ? demo.playful : demo.gentle;
+      chatBox.innerHTML = `
+        <div class="tbc-bubble tbc-bubble-user">${demo.prompt}</div>
+        <div class="tbc-bubble tbc-bubble-ai"><span class="tbc-bubble-tag">${tag}</span>${reply}</div>
+      `;
+    }
+  }
+
+  function renderJournalDemo() {
+    const fc = FLAGSHIP_COPY[ldLang] || FLAGSHIP_COPY.ro;
+    const promptsEl = $("tbcJournalPrompts");
+    const inputEl = $("tbcJournalDemo");
+    const goBtn = $("tbcJournalGoBtn");
+
+    if ($("tbcJournalLock")) $("tbcJournalLock").textContent = fc.journalLock;
+    if (inputEl) inputEl.placeholder = fc.journalPh;
+    if (goBtn) {
+      goBtn.textContent = fc.journalGo;
+      goBtn.onclick = () => {
+        const txt = (inputEl && inputEl.value || "").trim();
+        if (txt) {
+          try {
+            const cur = JSON.parse(localStorage.getItem("nybc_journal") || "[]");
+            if (Array.isArray(cur)) {
+              cur.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), text: txt });
+              localStorage.setItem("nybc_journal", JSON.stringify(cur.slice(0, 60)));
+            }
+          } catch (_) {}
+        }
+        enterAppWithPrompt("", "journal");
+      };
+    }
+
+    if (promptsEl) {
+      promptsEl.innerHTML = "";
+      fc.journalPrompts.forEach((pr) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tbc-journal-prompt-btn";
+        b.textContent = pr;
+        b.addEventListener("click", () => {
+          if (inputEl) {
+            inputEl.value = pr + " ";
+            inputEl.focus();
+          }
+        });
+        promptsEl.appendChild(b);
+      });
+    }
+  }
+
+  function applyFlagshipCopy() {
+    const fc = FLAGSHIP_COPY[ldLang] || FLAGSHIP_COPY.ro;
+    const t = UI_TBC[ldLang] || UI_TBC.ro;
+    const setTxt = (id, v) => { if ($(id) && v) $(id).textContent = v; };
+    setTxt("tbc_heroSecondary", fc.heroSecondary);
+    setTxt("tbc_mobOpenApp", t.navOpenApp);
+    setTxt("tbc_mobCta", t.navCta);
+    setTxt("tbc_featEyebrow", fc.featEyebrow);
+    setTxt("tbc_f1Num", fc.f1Num);
+    setTxt("tbc_f2Num", fc.f2Num);
+    setTxt("tbc_f3Num", fc.f3Num);
+    setTxt("tbc_f4Num", fc.f4Num);
+    setTxt("tbc_f1Cta", fc.f1Cta);
+    setTxt("tbc_f2Cta", fc.f2Cta);
+    setTxt("tbc_f3Cta", fc.f3Cta);
+    setTxt("tbc_f4Cta", fc.f4Cta);
+    setTxt("tbcBreathLabel", fc.breathLabel);
+    setTxt("tbcBreathBtn", fc.breathBtn);
+    setTxt("tbc_lensEyebrow", fc.lensEyebrow);
+    setTxt("tbc_lensSub", fc.lensSub);
+    setTxt("tbcLensBadge", fc.lensBadge);
+    setTxt("tbc_libEyebrow", fc.libEyebrow);
+    setTxt("tbc_videoTag", fc.videoTag);
+    setTxt("tbc_freeStripTitle", fc.freeStripTitle);
+    setTxt("tbc_freeStripDesc", fc.freeStripDesc);
+    setTxt("tbc_freeStripBtn", fc.freeStripBtn);
+    setTxt("tbc_pricingSafety", fc.pricingSafety);
+
+    if ($("tbcHeroTrust")) {
+      $("tbcHeroTrust").innerHTML = fc.heroTrust.map((li) => `<li>${li}</li>`).join("");
+    }
+    [["tbc_f1Bullets", fc.f1Bullets], ["tbc_f2Bullets", fc.f2Bullets], ["tbc_f3Bullets", fc.f3Bullets], ["tbc_f4Bullets", fc.f4Bullets]].forEach(([id, arr]) => {
+      if ($(id) && Array.isArray(arr)) $(id).innerHTML = arr.map((li) => `<li>${li}</li>`).join("");
+    });
   }
 
   function renderLenses() {
@@ -779,9 +1226,36 @@
     renderMarquee();
     renderHubMood();
     restartLiveTyping();
+    applyFlagshipCopy();
+    renderHeroDeviceDemo();
+    renderJournalDemo();
   }
 
   function initDynamicMotion() {
+    // Demo tone switch inside Hero iPhone
+    document.querySelectorAll("[data-demo-tone]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDemoTone = btn.dataset.demoTone || "playful";
+        renderHeroDeviceDemo();
+      });
+    });
+
+    // Mobile drawer toggle
+    const mobToggle = $("tbcMobToggle");
+    const mobDrawer = $("tbcMobDrawer");
+    if (mobToggle && mobDrawer) {
+      mobToggle.addEventListener("click", () => {
+        const open = mobDrawer.classList.toggle("open");
+        mobToggle.setAttribute("aria-expanded", String(open));
+      });
+      mobDrawer.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("click", () => {
+          mobDrawer.classList.remove("open");
+          mobToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
     // Interactive mood check-in inside Hub phone
     document.querySelectorAll("[data-hub-mood]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -845,12 +1319,12 @@
       });
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             entry.target.classList.add("in");
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+      }, { threshold: 0.01, rootMargin: "120px 0px 80px 0px" });
       revealTargets.forEach((el) => io.observe(el));
     }
   }
