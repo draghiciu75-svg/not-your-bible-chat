@@ -1495,3 +1495,199 @@ html.dark body.mode-app .m-tab-btn.active {
     animation-duration: .01ms !important;
   }
 }
+
+
+
+/* ==================== POLISHED PRODUCT UI — VISUAL LAYER ONLY ==================== */
+body.mode-app {
+  --app-canvas: #f3f5f0;
+  --app-paper: #ffffff;
+  --app-forest: #173d31;
+  --app-forest-2: #245846;
+  --app-gold: #d7b66e;
+  --app-hairline: rgba(26, 54, 42, .11);
+}
+body.mode-app .app-layout {
+  background:
+    radial-gradient(ellipse at 82% 2%, rgba(215,182,110,.12), transparent 30rem),
+    radial-gradient(ellipse at 5% 90%, rgba(128,169,143,.10), transparent 34rem),
+    var(--app-canvas);
+}
+body.mode-app .sidebar {
+  width: 286px;
+  padding: 26px 19px 20px;
+  background: rgba(251,252,248,.94);
+  border-right: 1px solid var(--app-hairline);
+  box-shadow: 10px 0 34px rgba(25,49,38,.035);
+}
+body.mode-app .brand-card { padding: 8px 8px 20px; gap: 13px; }
+body.mode-app .avatar-ring {
+  width: 48px; height: 48px;
+  border: 2px solid #d6b66f;
+  box-shadow: 0 3px 12px rgba(31,59,49,.12);
+}
+body.mode-app .brand-title { font-size: 1.12rem; }
+body.mode-app .side-nav { gap: 7px; }
+body.mode-app .side-nav-btn {
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: .9rem;
+  letter-spacing: -.01em;
+}
+body.mode-app .side-nav-btn.active {
+  background: linear-gradient(135deg,#173d31 0%,#2d624d 100%);
+  box-shadow: 0 8px 20px rgba(23,61,49,.17);
+}
+body.mode-app .side-footer { gap: 14px; }
+body.mode-app .supporter-mini {
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: 0 10px 24px rgba(19,47,36,.12);
+}
+body.mode-app .main-col { min-width: 0; }
+body.mode-app .container {
+  max-width: 1160px;
+  padding-top: clamp(26px,3.3vw,42px);
+  padding-bottom: 110px;
+  gap: 27px;
+}
+body.mode-app .today-hero {
+  border-radius: 28px;
+  padding: clamp(25px,3.6vw,42px);
+  box-shadow: 0 18px 48px rgba(26,58,43,.075);
+}
+body.mode-app .today-hero::after {
+  content: "";
+  position: absolute;
+  width: 260px; height: 260px;
+  right: -90px; bottom: -155px;
+  border: 1px solid rgba(43,91,69,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(43,91,69,.025),0 0 0 48px rgba(43,91,69,.02);
+  pointer-events: none;
+}
+body.mode-app .today-hero-top { position: relative; z-index: 1; }
+body.mode-app .today-hero h1 {
+  font-size: clamp(2rem,3.5vw,2.85rem);
+  line-height: 1.08;
+}
+body.mode-app .today-hero-sub { max-width: 620px; line-height: 1.75; }
+body.mode-app .streak-box {
+  min-width: 235px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(12px);
+}
+body.mode-app .daily-steps-grid { gap: 10px; margin-top: 23px; }
+body.mode-app .daily-step-pill {
+  min-height: 48px;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+body.mode-app .daily-step-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(43,110,93,.35);
+  box-shadow: 0 8px 20px rgba(31,59,49,.07);
+}
+body.mode-app .verse-card,
+body.mode-app .content-card,
+body.mode-app .feature-card,
+body.mode-app .lesson-card,
+body.mode-app .panel,
+body.mode-app .qa-card,
+body.mode-app .journal-card,
+body.mode-app .topic-card,
+body.mode-app .quiz-card {
+  border-radius: 21px;
+  box-shadow: 0 8px 28px rgba(24,49,37,.055);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+body.mode-app .verse-card:hover,
+body.mode-app .content-card:hover,
+body.mode-app .feature-card:hover,
+body.mode-app .lesson-card:hover,
+body.mode-app .panel:hover,
+body.mode-app .qa-card:hover,
+body.mode-app .journal-card:hover,
+body.mode-app .topic-card:hover,
+body.mode-app .quiz-card:hover {
+  box-shadow: 0 14px 34px rgba(24,49,37,.09);
+}
+body.mode-app .btn,
+body.mode-app .btn-primary,
+body.mode-app .btn-gold,
+body.mode-app .btn-outline {
+  border-radius: 12px;
+  font-weight: 750;
+  transition: transform .17s ease, box-shadow .17s ease, background .17s ease, border-color .17s ease;
+}
+body.mode-app .btn:not(:disabled):hover,
+body.mode-app .btn-primary:not(:disabled):hover,
+body.mode-app .btn-gold:not(:disabled):hover,
+body.mode-app .btn-outline:not(:disabled):hover { transform: translateY(-2px); }
+body.mode-app button:active:not(:disabled) { transform: scale(.985); }
+body.mode-app :is(input,textarea,select) {
+  border-radius: 12px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+body.mode-app :is(input,textarea,select):focus {
+  border-color: #5b8c72;
+  box-shadow: 0 0 0 4px rgba(91,140,114,.13);
+}
+body.mode-app .mobile-header {
+  min-height: 68px;
+  padding-inline: 18px;
+}
+body.mode-app .mobile-tabbar {
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom,0px));
+}
+body.mode-app .m-tab-btn {
+  min-height: 52px;
+  border-radius: 14px;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+body.mode-app .m-tab-btn:active { transform: scale(.96); }
+body.mode-app .view.active { animation: nybc-view-enter .32s ease both; }
+@keyframes nybc-view-enter {
+  from { opacity: .65; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.mode-app .inapp-banner { border-radius: 0 0 14px 14px; }
+body.mode-app dialog,
+body.mode-app .modal,
+body.mode-app .sheet {
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(8,24,17,.24);
+}
+body.mode-app dialog::backdrop { background: rgba(12,25,19,.48); backdrop-filter: blur(5px); }
+body.mode-app :is(.section-title,.view-title,h2) { letter-spacing: -.035em; }
+body.mode-app .eyebrow { font-size: .68rem; font-weight: 800; }
+body.mode-app .progress-track { overflow: hidden; border-radius: 999px; }
+body.mode-app .progress-fill { border-radius: inherit; transition: width .45s cubic-bezier(.22,1,.36,1); }
+html.dark body.mode-app .streak-box { background: rgba(255,255,255,.055); }
+html.dark body.mode-app .verse-card,
+html.dark body.mode-app .content-card,
+html.dark body.mode-app .feature-card,
+html.dark body.mode-app .lesson-card,
+html.dark body.mode-app .panel,
+html.dark body.mode-app .qa-card,
+html.dark body.mode-app .journal-card,
+html.dark body.mode-app .topic-card,
+html.dark body.mode-app .quiz-card {
+  box-shadow: 0 10px 30px rgba(0,0,0,.14);
+}
+@media (min-width: 1200px) {
+  body.mode-app .container { padding-left: 52px; padding-right: 52px; }
+}
+@media (max-width: 760px) {
+  body.mode-app .container { padding-top: 17px; }
+  body.mode-app .today-hero { padding: 22px 18px; }
+  body.mode-app .today-hero h1 { font-size: clamp(1.75rem,8vw,2.25rem); }
+  body.mode-app .streak-box { min-width: 0; width: 100%; }
+  body.mode-app .daily-steps-grid { grid-template-columns: 1fr; }
+  body.mode-app .daily-step-pill { min-height: 45px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.mode-app .view.active { animation: none !important; }
+}
