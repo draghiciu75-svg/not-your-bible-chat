@@ -1,188 +1,137 @@
-import { GoogleGenAI } from "@google/genai";
-import { getStore } from "@netlify/blobs";
+import {
+  cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage,
+} from "../../lib/common.mjs";
+import { isCrisis, CRISIS_REPLY, systemPrompt } from "../../lib/safety.mjs";
 
-let cachedModel = null;
+const LANGS = ["en", "ro", "de"];
+const MAX_MSGS = 16;
+const MAX_CHARS = 2000;
 
-async function resolveGeminiModel() {
-  if (cachedModel) return cachedModel;
-  try {
-    const res = await fetch("https://api.netlify.com/api/v1/ai-gateway/providers/detailed");
-    if (res.ok) {
-      const data = await res.json();
-      const raw =
-        data?.providers?.gemini?.models ||
-        data?.gemini?.models ||
-        (Array.isArray(data?.providers)
-          ? data.providers.find((p) => p?.id === "gemini" || p?.name === "gemini")?.models
-          : null) ||
-        [];
-      const ids = (Array.isArray(raw) ? raw : Object.keys(raw || {}))
-        .map((m) => (typeof m === "string" ? m : m?.id || m?.name))
-        .filter(Boolean);
-      const preferred =
-        ids.find((id) => /flash/i.test(id) && !/lite|image|audio|tts|embed|thinking|preview/i.test(id)) ||
-        ids.find((id) => /flash/i.test(id) && !/image|audio|tts|embed/i.test(id)) ||
-        ids.find((id) => /^gemini/i.test(id));
-      if (preferred) {
-        cachedModel = preferred;
-        return preferred;
-      }
-    }
-  } catch (_) {}
-  return "gemini-3.8-flash";
-}
-
-function normalize(str) {
-  return String(str || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
-
-async function loadFounderKnowledge(context, userMessage) {
-  try {
-    const isProd = !context?.deploy?.context || context.deploy.context === "production";
-    const storeName = isProd ? "pastor-notes-prod" : "pastor-notes-preview";
-    const store = getStore({ name: storeName, consistency: "strong" });
-
-    const [notes, qas, cfg] = await Promise.all([
-      store.get("all-notes", { type: "json" }).catch(() => null),
-      store.get("taboo-qas", { type: "json" }).catch(() => null),
-      store.get("founder-config", { type: "json" }).catch(() => null)
-    ]);
-
-    const words = normalize(userMessage)
-      .split(/[^a-z0-9]+/)
-      .filter((w) => w.length >= 3);
-
-    const scored = [];
-    if (Array.isArray(notes)) {
-      notes.forEach((n) => {
-        const hay = normalize([n.title, n.ref, n.keywords, n.joke, n.moral].join(" "));
-        let score = n.featured ? 1 : 0;
-        words.forEach((w) => {
-          if (hay.includes(w)) score += 2;
-        });
-        if (score >= 2) {
-          scored.push({
-            score,
-            snippet: `[Founder Lesson: ${n.title}${n.ref ? " · " + n.ref : ""}] ${n.joke}${n.moral ? " Takeaway: " + n.moral : ""}`
-          });
-        }
-      });
-    }
-
-    if (Array.isArray(qas)) {
-      qas.forEach((q) => {
-        const hay = normalize([q.question, q.tag, q.answer, q.moral].join(" "));
-        let score = 0;
-        words.forEach((w) => {
-          if (hay.includes(w)) score += 2;
-        });
-        if (score >= 2) {
-          scored.push({
-            score,
-            snippet: `[Founder Q&A: ${q.question}] ${q.answer}${q.moral ? " Takeaway: " + q.moral : ""}`
-          });
-        }
-      });
-    }
-
-    scored.sort((a, b) => b.score - a.score);
-    const matchedContext = scored.slice(0, 3).map((s) => s.snippet).join("\n");
-    const customInstructions =
-      cfg && typeof cfg.aiInstructions === "string" ? cfg.aiInstructions.trim().slice(0, 2000) : "";
-
-    return { matchedContext, customInstructions };
-  } catch (_) {
-    return { matchedContext: "", customInstructions: "" };
-  }
-}
-
-export default async (req, context) => {
-  if (req.method !== "POST") {
-    return Response.json({ error: "Method not allowed" }, { status: 405 });
-  }
-
-  const body = await req.json().catch(() => null);
-  const message = body && typeof body.message === "string" ? body.message.trim().slice(0, 2000) : "";
-  const lang = body && ["ro", "en", "de"].includes(body.lang) ? body.lang : "ro";
-  const tone =
-    body && ["counseling", "warm", "classic", "standup"].includes(body.humor) ? body.humor : "classic";
-  const history = Array.isArray(body?.history) ? body.history.slice(-6) : [];
-
-  if (!message) {
-    return Response.json({ error: "Message is required." }, { status: 400 });
-  }
-
-  if (!Netlify.env.get("GEMINI_API_KEY") && !Netlify.env.get("GOOGLE_GEMINI_BASE_URL")) {
-    return Response.json(
-      { error: "AI Gateway not active yet — deploy once to Netlify production or use offline mode." },
-      { status: 503 }
-    );
-  }
-
-  const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
-  const toneGuide =
-    tone === "counseling"
-      ? "deeply empathetic, calm, grounded pastoral counseling voice shaped by 20 years of real human listening — warm, practical, zero preachiness"
-      : tone === "warm"
-      ? "gentle, warm, light-hearted humor paired with real human empathy"
-      : tone === "standup"
-      ? "sharp, playful theological wit with warm human kindness"
-      : "playful self-ironic humor paired with honest biblical context and genuine human care in the spirit of Not Your Church";
-
-  const { matchedContext, customInstructions } = await loadFounderKnowledge(context, message);
-
-  const systemInstruction = [
-    `You are Constantin Daniel Ziegler — Founder & Spiritual Counselor of "Not Your Church" and "Not Your Bible Chat".`,
-    `Background: 20+ years of hands-on human counseling experience, M.A. Theology (Friedensau, Germany). You built this project out of passion and genuine care for people — NOT for money — as an honest, fair, zero-guilt alternative to rigid religious institutions.`,
-    `Style: Answer the user's question about Scripture, faith deconstruction, church hurt, doubt, Christian doctrine, or everyday peace with a ${toneGuide}.`,
-    `Core principles: Remind people when helpful that the Bible was written to ancient communities (context changes everything), welcome honest doubt, poke gentle fun at human rigidity and religious bureaucracy, NEVER preach, shame, or demean anyone, and never pretend to replace licensed medical/emergency care.`,
-    customInstructions ? `Additional Founder Admin Instructions:\n${customInstructions}` : "",
-    matchedContext
-      ? `Constantin's Published Content (prioritize and weave these exact insights naturally into your answer):\n${matchedContext}`
-      : "",
-    `Reply in ${langName}. Keep it clear, deeply human, and readable (4 to 6 crisp sentences, optionally ending with one short warm takeaway).`
-  ]
-    .filter(Boolean)
-    .join("\n\n");
-
-  const contents = [];
-  history.forEach((h) => {
-    if (!h || typeof h.text !== "string" || !h.text.trim()) return;
-    contents.push({
-      role: h.role === "user" ? "user" : "model",
-      parts: [{ text: h.text.trim().slice(0, 1000) }]
-    });
+export function validate(body) {
+  const lang = LANGS.includes(body.lang) ? body.lang : "en";
+  if (!Array.isArray(body.messages) || body.messages.length === 0) throw new HttpError(400, "no_messages");
+  const msgs = body.messages.slice(-MAX_MSGS).map((m) => {
+    if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string")
+      throw new HttpError(400, "bad_message");
+    return { role: m.role, content: m.content.slice(0, MAX_CHARS) };
   });
-  contents.push({ role: "user", parts: [{ text: message }] });
-
-  try {
-    const model = await resolveGeminiModel();
-    const genAI = new GoogleGenAI({});
-    const result = await genAI.models.generateContent({
-      model,
-      config: { systemInstruction },
-      contents
-    });
-
-    const reply = result?.text?.trim();
-    if (!reply) {
-      return Response.json({ error: "Empty model response." }, { status: 502 });
-    }
-
-    return Response.json({
-      reply,
-      model,
-      usedFounderKnowledge: Boolean(matchedContext)
-    });
-  } catch (err) {
-    cachedModel = null;
-    return Response.json({ error: String(err) }, { status: 500 });
+  // Anthropic cere să înceapă cu "user" și să alterneze; curățăm.
+  while (msgs.length && msgs[0].role !== "user") msgs.shift();
+  const clean = [];
+  for (const m of msgs) {
+    if (clean.length && clean[clean.length - 1].role === m.role) clean[clean.length - 1] = m;
+    else clean.push(m);
   }
-};
+  if (!clean.length || clean[clean.length - 1].role !== "user") throw new HttpError(400, "last_must_be_user");
+  if (!clean[clean.length - 1].content.trim()) throw new HttpError(400, "empty");
+  const str = (v, n) => (typeof v === "string" ? v.replace(/[^\p{L}\p{N} .'\-]/gu, "").slice(0, n) : "");
+  return { lang, messages: clean, denomination: str(body.denomination, 40), translation: str(body.translation, 40) };
+}
 
-export const config = {
-  path: "/api/chat"
-};
+const textStream = (text) =>
+  new Response(text, { headers: { "content-type": "text/plain; charset=utf-8", "x-nybc-crisis": "1" } });
+
+// POST /api/chat — răspuns în streaming (text simplu).
+export default wrap(async (req) => {
+  if (req.method !== "POST") throw new HttpError(405, "method");
+  const deviceId = requireDevice(req);
+  const body = validate(await readJson(req));
+  const last = body.messages[body.messages.length - 1].content;
+
+  // Criză: răspuns fix, fără AI și fără consum din limită.
+  if (isCrisis(last)) return textStream(CRISIS_REPLY[body.lang]);
+
+  const c = cfg();
+  const q = await quotaFor(deviceId);
+  if (q.remaining <= 0) {
+    return json({ error: "limit", plan: q.plan.premium ? "premium" : "free", limit: q.limit }, 429);
+  }
+  if (!q.plan.premium) {
+    const ipN = await addIpUsage(req, 1);
+    if (ipN > c.freeIpDaily) {
+      await addIpUsage(req, -1);
+      return json({ error: "limit", plan: "free", limit: q.limit }, 429);
+    }
+  }
+
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new HttpError(500, "ai_not_configured");
+
+  await addUsage(deviceId, 1);
+  const refund = async () => {
+    await addUsage(deviceId, -1);
+    if (!q.plan.premium) await addIpUsage(req, -1);
+  };
+
+  let upstream;
+  try {
+    upstream = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model: c.model,
+        max_tokens: 700,
+        stream: true,
+        system: systemPrompt(body),
+        messages: body.messages,
+      }),
+      signal: AbortSignal.timeout(25000),
+    });
+  } catch (e) {
+    await refund();
+    throw new HttpError(502, "ai_unreachable");
+  }
+  if (!upstream.ok || !upstream.body) {
+    console.error("Anthropic error", upstream.status);
+    await refund();
+    throw new HttpError(502, "ai_error");
+  }
+
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      let buf = "";
+      let sent = false;
+      try {
+        for await (const chunk of upstream.body) {
+          buf += dec.decode(chunk, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i).trim();
+            buf = buf.slice(i + 1);
+            if (!line.startsWith("data:")) continue;
+            const data = line.slice(5).trim();
+            if (!data || data === "[DONE]") continue;
+            try {
+              const ev = JSON.parse(data);
+              if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") {
+                controller.enqueue(enc.encode(ev.delta.text));
+                sent = true;
+              }
+            } catch {}
+          }
+        }
+        if (!sent) await refund();
+      } catch (e) {
+        if (!sent) await refund();
+      } finally {
+        controller.close();
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-nybc-remaining": String(q.remaining - 1),
+    },
+  });
+});
+
+export const config = { path: "/api/chat" };

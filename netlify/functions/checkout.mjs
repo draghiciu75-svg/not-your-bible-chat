@@ -1,0 +1,34 @@
+import { cfg, json, readJson, wrap, HttpError, requireDevice, stripe, getPlan } from "../../lib/common.mjs";
+
+const PRICE_ENV = { weekly: "PRICE_WEEKLY", monthly: "PRICE_MONTHLY", yearly: "PRICE_YEARLY" };
+const LOCALES = { en: "en", ro: "ro", de: "de" };
+
+// POST /api/checkout {plan, lang} -> {url}
+export default wrap(async (req) => {
+  if (req.method !== "POST") throw new HttpError(405, "method");
+  const deviceId = requireDevice(req);
+  const body = await readJson(req);
+  const priceId = process.env[PRICE_ENV[body.plan]];
+  if (!priceId) throw new HttpError(400, "bad_plan");
+
+  const { siteUrl } = cfg();
+  if (!siteUrl) throw new HttpError(500, "site_url_missing");
+
+  const plan = await getPlan(deviceId);
+  if (plan.premium) throw new HttpError(409, "already_premium");
+
+  const session = await stripe("checkout/sessions", {
+    mode: "subscription",
+    "line_items[0][price]": priceId,
+    "line_items[0][quantity]": "1",
+    client_reference_id: deviceId,
+    success_url: `${siteUrl}/?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${siteUrl}/?canceled=1`,
+    allow_promotion_codes: "true",
+    locale: LOCALES[body.lang] || "auto",
+    "subscription_data[metadata][device]": deviceId,
+  });
+  return json({ url: session.url });
+});
+
+export const config = { path: "/api/checkout" };
