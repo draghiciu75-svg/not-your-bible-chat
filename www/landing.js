@@ -774,7 +774,7 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
         try {
-          history.replaceState(null, "", location.pathname + location.search);
+          history.replaceState(null, "", location.pathname + "?landing=1");
         } catch (_) {}
       });
     });
