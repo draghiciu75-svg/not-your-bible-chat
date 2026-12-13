@@ -6,19 +6,19 @@
 
   const TIERS = {
     RON: {
-      weekly: { price: "15 RON", period: "/ săpt.", note: "Anulezi oricând · Fără obligații" },
-      monthly: { price: "29 RON", period: "/ lună", note: "7 zile gratuit · Cel mai flexibil" },
-      annual: { price: "149 RON", period: "/ an", note: "12,40 RON/lună · 7 zile gratuit · Economisești 57%" }
+      weekly: { price: "1 leu", period: "/ săpt.", note: "Anulezi oricând · Fără obligații" },
+      monthly: { price: "5 lei", period: "/ lună", note: "7 zile gratuit · Cel mai flexibil" },
+      annual: { price: "50 lei", period: "/ an", note: "2 luni gratuit · 7 zile gratuit · Anulezi cu 1 clic" }
     },
     EUR: {
-      weekly: { price: "3,99 €", period: "/ Wo.", note: "Jederzeit kündbar · Kein Risiko" },
-      monthly: { price: "7,99 €", period: "/ Mo.", note: "7 Tage kostenlos · Flexibel" },
-      annual: { price: "39,99 €", period: "/ Jahr", note: "3,33 €/Mo. · 7 Tage kostenlos · 58 % sparen" }
+      weekly: { price: "1 €", period: "/ Wo.", note: "Jederzeit kündbar · Kein Risiko" },
+      monthly: { price: "5 €", period: "/ Mo.", note: "7 Tage kostenlos · Flexibel" },
+      annual: { price: "50 €", period: "/ Jahr", note: "2 Monate gratis · 7 Tage kostenlos · 1-Klick-Kündigung" }
     },
     USD: {
-      weekly: { price: "$3.99", period: "/ wk", note: "Cancel anytime · Zero commitment" },
-      monthly: { price: "$7.99", period: "/ mo", note: "7-day free trial · Most flexible" },
-      annual: { price: "$39.99", period: "/ yr", note: "$3.33/mo · 7-day free trial · Save 58%" }
+      weekly: { price: "$1", period: "/ wk", note: "Cancel anytime · Zero commitment" },
+      monthly: { price: "$5", period: "/ mo", note: "7-day free trial · Most flexible" },
+      annual: { price: "$50", period: "/ yr", note: "2 months free · 7-day free trial · Cancel anytime" }
     }
   };
 
