@@ -12,10 +12,26 @@
   --tbc-amber-soft: #fef3c7;
 }
 
-body.mode-landing {
-  overflow-y: auto;
+html {
   height: auto;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body.mode-app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.mode-landing {
+  overflow-y: visible;
+  height: auto;
+  min-height: 100%;
   background: #ffffff;
+}
+
+#landingShell section[id] {
+  scroll-margin-top: 118px;
 }
 
 body.mode-landing #appLayout { display: none !important; }
@@ -62,12 +78,68 @@ body.mode-app #landingShell { display: none !important; }
   gap: 16px;
 }
 
+.tbc-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .tbc-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
   color: var(--tbc-ink);
+}
+
+.tbc-back-church {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--tbc-border);
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.tbc-back-church:hover {
+  background: #fef3c7;
+  border-color: var(--tbc-orange);
+  color: var(--tbc-ink);
+}
+
+.tbc-back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--tbc-ink);
+  background: var(--tbc-gold);
+  color: var(--tbc-ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tbc-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.tbc-back-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .tbc-brand-icon {
@@ -1090,7 +1162,18 @@ body.mode-app #landingShell { display: none !important; }
   .tbc-hub-col.left .tbc-hub-item { flex-direction: row; }
   .tbc-mint-grid { grid-template-columns: 1fr; }
   .tbc-mint-item.left { text-align: left; border-right: none; border-left: 2.5px solid var(--tbc-mint); }
-  .tbc-nav-row2 { display: none; }
+  .tbc-nav-row1 { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+  .tbc-nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 8px 14px;
+    gap: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tbc-nav-links::-webkit-scrollbar { display: none; }
+  .tbc-nav-links a { white-space: nowrap; flex-shrink: 0; }
 }
 
 @media (max-width: 600px) {

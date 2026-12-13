@@ -75,8 +75,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-p2" />
-  <link rel="stylesheet" href="./landing.css?v=20261213-p2" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-p3" />
+  <link rel="stylesheet" href="./landing.css?v=20261213-p3" />
 </head>
 <body class="mode-landing">
   <!-- ==================== 14-SECTION LANDING MODELED ON THEBIBLECHAT.COM ==================== -->
@@ -84,10 +84,13 @@
     <!-- 1. TWO-ROW STICKY NAVBAR -->
     <header class="tbc-nav">
       <div class="tbc-nav-row1">
-        <a href="#tbcHero" class="tbc-brand">
-          <img src="constantin-ziegler.jpg" alt="Constantin Ziegler — Not Your Bible Chat" class="tbc-brand-icon" />
-          <span class="tbc-brand-name">Not Your Bible Chat</span>
-        </a>
+        <div class="tbc-nav-left">
+          <a href="#tbcHero" class="tbc-brand" data-go-top>
+            <img src="constantin-ziegler.jpg" alt="Constantin Ziegler — Not Your Bible Chat" class="tbc-brand-icon" />
+            <span class="tbc-brand-name">Not Your Bible Chat</span>
+          </a>
+          <a href="https://draghiciu75-svg.github.io/not-your-church/" class="tbc-back-church">← Not Your Church</a>
+        </div>
 
         <div class="tbc-nav-right">
           <div class="tbc-lang-pill" role="group" aria-label="Language">
@@ -102,6 +105,7 @@
 
       <div class="tbc-nav-row2">
         <nav class="tbc-nav-links" aria-label="Primary sections">
+          <a href="#tbcHero" data-go-top id="tbc_navHome">Acasă</a>
           <a href="#tbcMission">Misiune</a>
           <a href="#tbcHub">Ritm Zilnic</a>
           <a href="#tbcFeatures">Funcții</a>
@@ -111,7 +115,7 @@
           <a href="#tbcDirectory">Versete &amp; Ghiduri</a>
           <a href="#tbcPricing">Abonament</a>
           <a href="#tbcFaq">FAQ</a>
-          <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">Not Your Church ↗</a>
+          <a href="https://draghiciu75-svg.github.io/not-your-church/">← Not Your Church</a>
         </nav>
       </div>
     </header>
@@ -736,6 +740,8 @@
         </div>
       </div>
     </footer>
+
+    <button type="button" class="tbc-back-top" id="tbcBackTop" data-go-top aria-label="Înapoi sus" title="Înapoi la început">↑</button>
   </div>
 
   <!-- 3-STEP PERSONALIZED ONBOARDING MODAL -->

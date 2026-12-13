@@ -210,6 +210,7 @@
 
   const UI_TBC = {
     ro: {
+      navHome: "Acasă",
       navOpenApp: "Intră în App",
       navCta: "Începe gratuit",
       heroH1: "Liniște sufletească și răspunsuri sincere — la o atingere distanță.",
@@ -262,6 +263,7 @@
       obSkip: "Continuă direct fără email →"
     },
     en: {
+      navHome: "Home",
       navOpenApp: "Open App",
       navCta: "Get started",
       heroH1: "Honest answers and daily peace — one tap away.",
@@ -314,6 +316,7 @@
       obSkip: "Skip email & enter app →"
     },
     de: {
+      navHome: "Start",
       navOpenApp: "App öffnen",
       navCta: "Kostenlos starten",
       heroH1: "Ehrliche Antworten und tägliche Ruhe — einen Fingertipp entfernt.",
@@ -586,7 +589,7 @@
   function applyCopy() {
     const t = UI_TBC[ldLang] || UI_TBC.ro;
     const ids = [
-      "navOpenApp", "navCta", "heroH1", "heroSub", "laurelMain", "laurelSub", "heroCta", "heroMicro",
+      "navHome", "navOpenApp", "navCta", "heroH1", "heroSub", "laurelMain", "laurelSub", "heroCta", "heroMicro",
       "missionTitle", "missionSub", "missionBridge", "hubTitle", "hubSub",
       "featTitle", "featSub", "featBridge", "lessonsTitle", "lessonsSub", "lessonsBtn", "lessonsBridge",
       "qaTitle", "qaSub", "qaBtn", "qaBridge", "lensBridge",
@@ -755,7 +758,35 @@
     });
 
     if ($("btnViewLanding")) {
-      $("btnViewLanding").addEventListener("click", (e) => { e.preventDefault(); showMode("landing"); window.scrollTo(0, 0); });
+      $("btnViewLanding").addEventListener("click", (e) => {
+        e.preventDefault();
+        showMode("landing");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        try { history.replaceState(null, "", location.pathname + "?landing=1"); } catch (_) {}
+      });
+    }
+
+    document.querySelectorAll("[data-go-top]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showMode("landing");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        try {
+          history.replaceState(null, "", location.pathname + location.search);
+        } catch (_) {}
+      });
+    });
+
+    const backTopBtn = $("tbcBackTop");
+    if (backTopBtn) {
+      const syncBackTop = () => {
+        const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        backTopBtn.classList.toggle("visible", y > 320);
+      };
+      window.addEventListener("scroll", syncBackTop, { passive: true });
+      syncBackTop();
     }
 
     if ($("obCloseBtn")) $("obCloseBtn").addEventListener("click", closeOnboarding);
