@@ -11,25 +11,25 @@ const ALLOWED_ORIGINS = [
 const PLANS = {
   RON: {
     currency: "ron",
-    weekly: { minorUnits: 1500, stripeInterval: "week", trialDays: 0, label: "15 RON / săpt." },
-    monthly: { minorUnits: 2900, stripeInterval: "month", trialDays: 7, label: "29 RON / lună" },
-    annual: { minorUnits: 14900, stripeInterval: "year", trialDays: 7, label: "149 RON / an" },
+    weekly: { minorUnits: 100, stripeInterval: "week", trialDays: 0, label: "1 leu / săpt." },
+    monthly: { minorUnits: 500, stripeInterval: "month", trialDays: 7, label: "5 lei / lună" },
+    annual: { minorUnits: 5000, stripeInterval: "year", trialDays: 7, label: "50 lei / an" },
     envPrice: "STRIPE_PRICE_RON",
     envLink: "STRIPE_LINK_RON"
   },
   EUR: {
     currency: "eur",
-    weekly: { minorUnits: 399, stripeInterval: "week", trialDays: 0, label: "3,99 € / Wo." },
-    monthly: { minorUnits: 799, stripeInterval: "month", trialDays: 7, label: "7,99 € / Mo." },
-    annual: { minorUnits: 3999, stripeInterval: "year", trialDays: 7, label: "39,99 € / Jahr" },
+    weekly: { minorUnits: 100, stripeInterval: "week", trialDays: 0, label: "1 € / Wo." },
+    monthly: { minorUnits: 500, stripeInterval: "month", trialDays: 7, label: "5 € / Mo." },
+    annual: { minorUnits: 5000, stripeInterval: "year", trialDays: 7, label: "50 € / Jahr" },
     envPrice: "STRIPE_PRICE_EUR",
     envLink: "STRIPE_LINK_EUR"
   },
   USD: {
     currency: "usd",
-    weekly: { minorUnits: 399, stripeInterval: "week", trialDays: 0, label: "$3.99 / wk" },
-    monthly: { minorUnits: 799, stripeInterval: "month", trialDays: 7, label: "$7.99 / mo" },
-    annual: { minorUnits: 3999, stripeInterval: "year", trialDays: 7, label: "$39.99 / yr" },
+    weekly: { minorUnits: 100, stripeInterval: "week", trialDays: 0, label: "$1 / wk" },
+    monthly: { minorUnits: 500, stripeInterval: "month", trialDays: 7, label: "$5 / mo" },
+    annual: { minorUnits: 5000, stripeInterval: "year", trialDays: 7, label: "$50 / yr" },
     envPrice: "STRIPE_PRICE_USD",
     envLink: "STRIPE_LINK_USD"
   }
@@ -56,9 +56,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       stripeApiReady: Boolean(stripeKey),
       plans: {
-        RON: { weekly: 15, monthly: 29, annual: 149, label: "149 RON / an" },
-        EUR: { weekly: 3.99, monthly: 7.99, annual: 39.99, label: "39,99 € / Jahr" },
-        USD: { weekly: 3.99, monthly: 7.99, annual: 39.99, label: "$39.99 / yr" }
+        RON: { weekly: 1, monthly: 5, annual: 50, label: "50 lei / an" },
+        EUR: { weekly: 1, monthly: 5, annual: 50, label: "50 € / Jahr" },
+        USD: { weekly: 1, monthly: 5, annual: 50, label: "$50 / yr" }
       }
     });
   }
