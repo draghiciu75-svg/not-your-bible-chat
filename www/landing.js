@@ -211,6 +211,7 @@
   const UI_TBC = {
     ro: {
       navHome: "Acasă",
+      mobAbout: "Despre",
       navOpenApp: "Intră în App",
       navCta: "Începe gratuit",
       heroH1: "Liniște sufletească și răspunsuri sincere — la o atingere distanță.",
@@ -264,6 +265,7 @@
     },
     en: {
       navHome: "Home",
+      mobAbout: "About",
       navOpenApp: "Open App",
       navCta: "Get started",
       heroH1: "Honest answers and daily peace — one tap away.",
@@ -317,6 +319,7 @@
     },
     de: {
       navHome: "Start",
+      mobAbout: "Über",
       navOpenApp: "App öffnen",
       navCta: "Kostenlos starten",
       heroH1: "Ehrliche Antworten und tägliche Ruhe — einen Fingertipp entfernt.",
@@ -605,6 +608,9 @@
     if ($("tbc_lensTitle")) {
       $("tbc_lensTitle").innerHTML = `${t.lensTitleA}<span class="accent">${t.lensTitleB}</span>`;
     }
+    if ($("btnMobAbout") && t.mobAbout) {
+      $("btnMobAbout").textContent = t.mobAbout;
+    }
 
     document.querySelectorAll("[data-ld-lang]").forEach((b) => b.classList.toggle("active", b.dataset.ldLang === ldLang));
 
@@ -724,6 +730,15 @@
       });
     });
 
+    document.querySelectorAll(".lang-btn[data-lang]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (b.dataset.lang && b.dataset.lang !== ldLang) {
+          ldLang = b.dataset.lang;
+          applyCopy();
+        }
+      });
+    });
+
     document.querySelectorAll(".curr-btn").forEach((b) => {
       b.addEventListener("click", () => setTimeout(() => { ldCurr = b.dataset.curr || ldCurr; renderPricing(); }, 20));
     });
@@ -774,7 +789,7 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
         try {
-          history.replaceState(null, "", location.pathname + location.search);
+          history.replaceState(null, "", location.pathname + "?landing=1");
         } catch (_) {}
       });
     });
