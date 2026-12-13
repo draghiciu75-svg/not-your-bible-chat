@@ -508,13 +508,25 @@
     }
   }
 
+  function getFullDict() {
+    const all = window.NYBC_FULL_I18N || {};
+    return all[ldLang] || all.ro || null;
+  }
+
+  function resolveKey(obj, path) {
+    if (!obj || !path) return undefined;
+    return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+  }
+
   function renderCarousel() {
     const grid = $("tbcCarouselGrid");
     if (!grid) return;
     grid.innerHTML = "";
-    const total = LESSONS_CAROUSEL.length;
+    const full = getFullDict();
+    const list = (full && Array.isArray(full.carousel) && full.carousel.length) ? full.carousel : LESSONS_CAROUSEL;
+    const total = list.length;
     for (let i = 0; i < 4; i++) {
-      const item = LESSONS_CAROUSEL[(carouselIdx + i) % total];
+      const item = list[(carouselIdx + i) % total];
       const a = document.createElement("a");
       a.href = item.href;
       a.className = "tbc-lesson-card";
@@ -562,22 +574,34 @@
     });
   }
 
-  function renderPricing() {
+  function getLocalizedTier(cycle) {
     const spec = TIERS[ldCurr] || TIERS.RON;
-    if ($("ldWeeklyPrice")) $("ldWeeklyPrice").innerHTML = `${spec.weekly.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${spec.weekly.period}</span>`;
-    if ($("ldWeeklyNote")) $("ldWeeklyNote").textContent = spec.weekly.note;
-    if ($("ldAnnualPrice")) $("ldAnnualPrice").innerHTML = `${spec.annual.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${spec.annual.period}</span>`;
-    if ($("ldAnnualNote")) $("ldAnnualNote").textContent = spec.annual.note;
-    if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${spec.monthly.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${spec.monthly.period}</span>`;
-    if ($("ldMonthlyNote")) $("ldMonthlyNote").textContent = spec.monthly.note;
+    const base = spec[cycle] || spec.annual;
+    const full = getFullDict();
+    const pr = full && full.pricing;
+    if (!pr) return base;
+    if (cycle === "weekly") return { price: base.price, period: pr.periodWeek, note: pr.noteWeek };
+    if (cycle === "monthly") return { price: base.price, period: pr.periodMonth, note: pr.noteMonth };
+    return { price: base.price, period: pr.periodYear, note: pr.noteYear };
+  }
+
+  function renderPricing() {
+    const wk = getLocalizedTier("weekly");
+    const an = getLocalizedTier("annual");
+    const mo = getLocalizedTier("monthly");
+    if ($("ldWeeklyPrice")) $("ldWeeklyPrice").innerHTML = `${wk.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${wk.period}</span>`;
+    if ($("ldWeeklyNote")) $("ldWeeklyNote").textContent = wk.note;
+    if ($("ldAnnualPrice")) $("ldAnnualPrice").innerHTML = `${an.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${an.period}</span>`;
+    if ($("ldAnnualNote")) $("ldAnnualNote").textContent = an.note;
+    if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${mo.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${mo.period}</span>`;
+    if ($("ldMonthlyNote")) $("ldMonthlyNote").textContent = mo.note;
 
     document.querySelectorAll(".tbc-curr-btn").forEach((b) => b.classList.toggle("active", b.dataset.ldCurr === ldCurr));
     updateInAppBillingDisplay();
   }
 
   function updateInAppBillingDisplay() {
-    const spec = TIERS[ldCurr] || TIERS.RON;
-    const plan = spec[activeCycle] || spec.annual;
+    const plan = getLocalizedTier(activeCycle);
     if ($("proPriceBig")) $("proPriceBig").textContent = `${plan.price} ${plan.period}`;
     if ($("proPriceSub")) $("proPriceSub").textContent = plan.note;
     if ($("btnSubscribeNow")) {
@@ -591,6 +615,10 @@
 
   function applyCopy() {
     const t = UI_TBC[ldLang] || UI_TBC.ro;
+    const full = getFullDict();
+    document.documentElement.lang = ldLang;
+    if (full && full.docTitle) document.title = full.docTitle;
+
     const ids = [
       "navHome", "navOpenApp", "navCta", "heroH1", "heroSub", "laurelMain", "laurelSub", "heroCta", "heroMicro",
       "missionTitle", "missionSub", "missionBridge", "hubTitle", "hubSub",
@@ -605,6 +633,7 @@
       const el = $(`tbc_${k}`) || $(k);
       if (el && t[k]) el.textContent = t[k];
     });
+    if ($("obSkipBtn") && t.obSkip) $("obSkipBtn").textContent = t.obSkip;
     if ($("tbc_lensTitle")) {
       $("tbc_lensTitle").innerHTML = `${t.lensTitleA}<span class="accent">${t.lensTitleB}</span>`;
     }
@@ -612,6 +641,30 @@
       $("btnMobAbout").textContent = t.mobAbout;
     }
 
+    if (full) {
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        const val = resolveKey(full, el.dataset.t);
+        if (typeof val === "string") el.textContent = val;
+      });
+      document.querySelectorAll("[data-t-html]").forEach((el) => {
+        const val = resolveKey(full, el.dataset.tHtml);
+        if (typeof val === "string") el.innerHTML = val;
+      });
+      document.querySelectorAll("[data-t-prompt]").forEach((el) => {
+        const val = resolveKey(full, el.dataset.tPrompt);
+        if (typeof val === "string") el.dataset.askPrompt = val;
+      });
+      if ($("tbcNewsEmail") && full.newsPh) $("tbcNewsEmail").placeholder = full.newsPh;
+      if ($("obEmailInput") && full.newsPh) $("obEmailInput").placeholder = full.newsPh;
+      if ($("tbc_newsBtn") && full.newsBtnIcon) $("tbc_newsBtn").textContent = full.newsBtnIcon;
+      if ($("tbcBackTop") && full.footer && full.footer.backTopTitle) {
+        $("tbcBackTop").title = full.footer.backTopTitle;
+        $("tbcBackTop").setAttribute("aria-label", full.footer.backTopTitle);
+      }
+    }
+
+    if ($("tbcQuizFeedback")) $("tbcQuizFeedback").textContent = "";
+    document.querySelectorAll("[data-quiz-opt]").forEach((x) => x.classList.remove("correct"));
     document.querySelectorAll("[data-ld-lang]").forEach((b) => b.classList.toggle("active", b.dataset.ldLang === ldLang));
 
     // Onboarding options
@@ -639,6 +692,7 @@
       });
     }
 
+    renderCarousel();
     renderLenses();
     renderPricing();
   }
@@ -699,12 +753,13 @@
       btn.addEventListener("click", () => {
         const correct = btn.dataset.quizOpt === "correct";
         const fb = $("tbcQuizFeedback");
+        const full = getFullDict();
         document.querySelectorAll("[data-quiz-opt]").forEach((x) => x.classList.remove("correct"));
         if (correct) {
           btn.classList.add("correct");
-          if (fb) fb.textContent = "✓ Corect! Ioan 11:35 — «Isus plângea.» Cel mai uman verset din Biblie.";
+          if (fb) fb.textContent = (full && full.features && full.features.quizCorrect) || "✓ Corect! Ioan 11:35 — «Isus plângea.»";
         } else {
-          if (fb) fb.textContent = "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.";
+          if (fb) fb.textContent = (full && full.features && full.features.quizWrong) || "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.";
         }
       });
     });
