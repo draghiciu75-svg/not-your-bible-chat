@@ -9,9 +9,30 @@ const ALLOWED_ORIGINS = [
 ];
 
 const PLANS = {
-  RON: { currency: "ron", minorUnits: 500, label: "5 lei / lună", envPrice: "STRIPE_PRICE_RON", envLink: "STRIPE_LINK_RON" },
-  EUR: { currency: "eur", minorUnits: 100, label: "1 € / lună", envPrice: "STRIPE_PRICE_EUR", envLink: "STRIPE_LINK_EUR" },
-  USD: { currency: "usd", minorUnits: 100, label: "$1 / month", envPrice: "STRIPE_PRICE_USD", envLink: "STRIPE_LINK_USD" }
+  RON: {
+    currency: "ron",
+    weekly: { minorUnits: 1500, stripeInterval: "week", trialDays: 0, label: "15 RON / săpt." },
+    monthly: { minorUnits: 2900, stripeInterval: "month", trialDays: 7, label: "29 RON / lună" },
+    annual: { minorUnits: 14900, stripeInterval: "year", trialDays: 7, label: "149 RON / an" },
+    envPrice: "STRIPE_PRICE_RON",
+    envLink: "STRIPE_LINK_RON"
+  },
+  EUR: {
+    currency: "eur",
+    weekly: { minorUnits: 399, stripeInterval: "week", trialDays: 0, label: "3,99 € / Wo." },
+    monthly: { minorUnits: 799, stripeInterval: "month", trialDays: 7, label: "7,99 € / Mo." },
+    annual: { minorUnits: 3999, stripeInterval: "year", trialDays: 7, label: "39,99 € / Jahr" },
+    envPrice: "STRIPE_PRICE_EUR",
+    envLink: "STRIPE_LINK_EUR"
+  },
+  USD: {
+    currency: "usd",
+    weekly: { minorUnits: 399, stripeInterval: "week", trialDays: 0, label: "$3.99 / wk" },
+    monthly: { minorUnits: 799, stripeInterval: "month", trialDays: 7, label: "$7.99 / mo" },
+    annual: { minorUnits: 3999, stripeInterval: "year", trialDays: 7, label: "$39.99 / yr" },
+    envPrice: "STRIPE_PRICE_USD",
+    envLink: "STRIPE_LINK_USD"
+  }
 };
 
 function setCors(req, res) {
@@ -35,9 +56,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       stripeApiReady: Boolean(stripeKey),
       plans: {
-        RON: { amount: 5, label: "5 lei / lună" },
-        EUR: { amount: 1, label: "1 € / lună" },
-        USD: { amount: 1, label: "$1 / month" }
+        RON: { weekly: 15, monthly: 29, annual: 149, label: "149 RON / an" },
+        EUR: { weekly: 3.99, monthly: 7.99, annual: 39.99, label: "39,99 € / Jahr" },
+        USD: { weekly: 3.99, monthly: 7.99, annual: 39.99, label: "$39.99 / yr" }
       }
     });
   }
@@ -65,28 +86,35 @@ export default async function handler(req, res) {
 
   const rawCurr = typeof body.currency === "string" ? body.currency.toUpperCase() : "RON";
   const code = rawCurr === "EUR" || rawCurr === "USD" ? rawCurr : "RON";
+  const rawInt = typeof body.interval === "string" ? body.interval.toLowerCase() : "annual";
+  const intervalKey = rawInt === "weekly" || rawInt === "monthly" ? rawInt : "annual";
   const plan = PLANS[code];
+  const tier = plan[intervalKey];
 
   if (stripeKey) {
     try {
       const returnBase = process.env.APP_PUBLIC_URL || "https://draghiciu75-svg.github.io/not-your-bible-chat";
       const params = new URLSearchParams();
       params.set("mode", "subscription");
-      params.set("success_url", `${returnBase}/?subscribed=1&currency=${code}&session_id={CHECKOUT_SESSION_ID}`);
-      params.set("cancel_url", `${returnBase}/#supporter`);
+      params.set("success_url", `${returnBase}/?subscribed=1&currency=${code}&interval=${intervalKey}&session_id={CHECKOUT_SESSION_ID}`);
+      params.set("cancel_url", `${returnBase}/?app=1#supporter`);
 
-      const priceId = process.env[plan.envPrice];
+      const priceEnvKey = `${plan.envPrice}_${intervalKey.toUpperCase()}`;
+      const priceId = process.env[priceEnvKey] || process.env[plan.envPrice];
       if (priceId) {
         params.set("line_items[0][price]", priceId);
       } else {
         params.set("line_items[0][price_data][currency]", plan.currency);
-        params.set("line_items[0][price_data][unit_amount]", String(plan.minorUnits));
-        params.set("line_items[0][price_data][recurring][interval]", "month");
-        params.set("line_items[0][price_data][product_data][name]", `Not Your Bible Chat Supporter (${plan.label})`);
+        params.set("line_items[0][price_data][unit_amount]", String(tier.minorUnits));
+        params.set("line_items[0][price_data][recurring][interval]", tier.stripeInterval);
+        params.set("line_items[0][price_data][product_data][name]", `Not Your Bible Chat Pro (${tier.label})`);
         params.set(
           "line_items[0][price_data][product_data][description]",
-          "Unlimited 24/7 AI chat — built out of passion & 20 years of counseling."
+          "Unlimited 24/7 Bible Chat, daily reflections & study plans — built by Constantin Ziegler (20+ years counseling)."
         );
+      }
+      if (tier.trialDays > 0) {
+        params.set("subscription_data[trial_period_days]", String(tier.trialDays));
       }
       params.set("line_items[0][quantity]", "1");
 
