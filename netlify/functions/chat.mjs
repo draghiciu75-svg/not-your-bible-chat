@@ -25,7 +25,7 @@ export function validate(body) {
   if (!clean.length || clean[clean.length - 1].role !== "user") throw new HttpError(400, "last_must_be_user");
   if (!clean[clean.length - 1].content.trim()) throw new HttpError(400, "empty");
   const str = (v, n) => (typeof v === "string" ? v.replace(/[^\p{L}\p{N} .'\-]/gu, "").slice(0, n) : "");
-  return { lang, messages: clean, denomination: str(body.denomination, 40), translation: str(body.translation, 40) };
+  return { lang, tone: body.tone === "gentle" ? "gentle" : "playful", messages: clean, denomination: str(body.denomination, 40), translation: str(body.translation, 40) };
 }
 
 const textStream = (text) =>
