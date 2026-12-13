@@ -204,6 +204,28 @@
         r5k: "Conexiune umană reală",
         r5o: "Doar aplicație solo",
         r5u: "✓ Cercuri live pe Zoom + Comunitate reală"
+      },
+      dynamic: {
+        typingPrompts: [
+          "De ce pare uneori că Dumnezeu tace?",
+          "Am anxietate la 2 noaptea — ai un gând sincer?",
+          "M-a rănit biserica. Cum merg mai departe?",
+          "Este îndoiala un păcat sau onestitate?"
+        ],
+        marqueeItems: [
+          "✦ 24/7 fără predici",
+          "✦ Zero vinovăție",
+          "✦ 3 minute de liniște zilnic",
+          "✦ \"Not your bible chat\"",
+          "✦ RO · EN · DE",
+          "✦ Creat de Constantin Ziegler (20+ ani)",
+          "✦ \"Not your church\""
+        ],
+        hubMoods: {
+          anxious: "Respiră 4s inspir · 6s expir. „Nu vă îngrijorați de ziua de mâine.” (Matei 6:34) — azi ajunge doar pasul de azi.",
+          grief: "„Isus plângea.” (Ioan 11:35) — nu trebuie să fii tare azi. Durerea ta nu cere explicații, cere prezență.",
+          doubt: "„Cred, Doamne! Ajută necredinței mele!” (Marcu 9:24) — îndoiala sinceră are loc la masă."
+        }
       }
     },
 
@@ -409,6 +431,28 @@
         r5k: "Real Human Connection",
         r5o: "Solo app only",
         r5u: "✓ Live Zoom Circles + Real Community"
+      },
+      dynamic: {
+        typingPrompts: [
+          "Why does God sometimes feel silent?",
+          "2 a.m. anxiety — give me one honest verse.",
+          "I was hurt by church. How do I heal?",
+          "Is doubt a sin or proof I’m awake?"
+        ],
+        marqueeItems: [
+          "✦ 24/7 zero sermons",
+          "✦ Zero guilt",
+          "✦ 3-minute daily peace",
+          "✦ \"Not your bible chat\"",
+          "✦ EN · RO · DE",
+          "✦ Crafted by Constantin Ziegler (20+ yrs)",
+          "✦ \"Not your church\""
+        ],
+        hubMoods: {
+          anxious: "Breathe 4s in · 6s out. “Do not worry about tomorrow.” (Matthew 6:34) — today only asks for today’s step.",
+          grief: "“Jesus wept.” (John 11:35) — you don’t have to pretend to be strong today. Grief asks for presence, not clichés.",
+          doubt: "“I do believe; help my unbelief!” (Mark 9:24) — honest doubt has a seat at the table."
+        }
       }
     },
 
@@ -614,6 +658,28 @@
         r5k: "Echte menschliche Verbindung",
         r5o: "Nur Solo-App",
         r5u: "✓ Live-Zoom-Runden + Echte Community"
+      },
+      dynamic: {
+        typingPrompts: [
+          "Warum scheint Gott manchmal zu schweigen?",
+          "Unruhe um 2 Uhr nachts — hast du einen Vers?",
+          "Die Kirche hat mich verletzt. Wie heile ich?",
+          "Ist Zweifel Sünde oder Ehrlichkeit?"
+        ],
+        marqueeItems: [
+          "✦ 24/7 ohne Predigt",
+          "✦ Null Schuldgefühle",
+          "✦ 3 Minuten Ruhe täglich",
+          "✦ \"Not your bible chat\"",
+          "✦ DE · EN · RO",
+          "✦ Von Constantin Ziegler (20+ Jahre)",
+          "✦ \"Not your church\""
+        ],
+        hubMoods: {
+          anxious: "Atme 4s ein · 6s aus. „Sorgt nicht für morgen.“ (Matthäus 6,34) — heute zählt nur der eine Schritt heute.",
+          grief: "„Jesus weinte.“ (Johannes 11,35) — du musst heute nicht stark wirken. Trauer braucht Nähe, keine Floskeln.",
+          doubt: "„Ich glaube; hilf meinem Unglauben!“ (Markus 9,24) — ehrlicher Zweifel gehört an diesen Tisch."
+        }
       }
     }
   };

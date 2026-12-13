@@ -75,8 +75,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-p4" />
-  <link rel="stylesheet" href="./landing.css?v=20261213-p4" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-p6" />
+  <link rel="stylesheet" href="./landing.css?v=20261213-p6" />
 </head>
 <body class="mode-landing">
   <!-- ==================== 14-SECTION LANDING MODELED ON THEBIBLECHAT.COM ==================== -->
@@ -118,6 +118,7 @@
           <a href="https://draghiciu75-svg.github.io/not-your-church/">← "Not your church"</a>
         </nav>
       </div>
+      <div class="tbc-scroll-progress" id="tbcScrollProgress" aria-hidden="true"></div>
     </header>
 
     <!-- 2. HERO (HEADLINE + LAUREL CREDIBILITY + DARK CTA + PASTEL AURA + 3-COL SHOWCASE) -->
@@ -179,6 +180,10 @@
                   <div style="font-family:var(--font-serif);font-size:0.92rem;line-height:1.4;margin-bottom:5px;" data-t="heroCards.phoneVerse">„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.”</div>
                   <div style="font-size:0.72rem;color:#fbbf24;" data-t="heroCards.phoneRef">Matei 11:28 · + Audio &amp; Story PNG</div>
                 </div>
+                <div class="tbc-live-typing" aria-live="polite">
+                  <span class="tbc-live-dot" aria-hidden="true"></span>
+                  <span id="tbcLiveTypingText">De ce pare uneori că Dumnezeu tace?</span><span class="tbc-cursor" aria-hidden="true">|</span>
+                </div>
                 <button type="button" class="tbc-phone-mini-btn" data-ask-prompt="Simt anxietate și nu pot dormi. Ai un gând sincer și un verset?" data-t-prompt="heroCards.phonePrompt1"><span data-t="heroCards.phoneBtn1">💬 Anxietate la 2 noaptea</span><span>→</span></button>
                 <button type="button" class="tbc-phone-mini-btn" data-ask-prompt="De ce pare uneori că Dumnezeu tace?" data-t-prompt="heroCards.phonePrompt2"><span data-t="heroCards.phoneBtn2">💬 Când Dumnezeu tace</span><span>→</span></button>
                 <button type="button" class="tbc-phone-mini-btn" data-ask-prompt="Am fost rănit de oameni din biserică. Cum merg mai departe?" data-t-prompt="heroCards.phonePrompt3"><span data-t="heroCards.phoneBtn3">💬 Răni lăsate de biserică</span><span>→</span></button>
@@ -205,6 +210,11 @@
         </div>
       </div>
     </section>
+
+    <!-- KINETIC MARQUEE RIBBON -->
+    <div class="tbc-marquee-strip" aria-hidden="true">
+      <div class="tbc-marquee-track" id="tbcMarqueeTrack"></div>
+    </div>
 
     <!-- 3. MISSION & CINEMA VIDEO SECTION -->
     <section class="tbc-sec" id="tbcMission">
@@ -254,11 +264,12 @@
               <div style="background:#152520;color:#fff;border-radius:14px;padding:13px;">
                 <div style="font-size:0.66rem;color:#fbbf24;font-weight:800;margin-bottom:4px;" data-t="hub.phoneTag">CHECK-IN INIMĂ</div>
                 <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;" data-t="hub.phoneQ">Cum îți simți inima astăzi?</div>
-                <div style="display:flex;flex-wrap:wrap;gap:5px;font-size:0.7rem;">
-                  <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;" data-t="hub.mood1">😟 Anxios</span>
-                  <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;" data-t="hub.mood2">🕯️ Îndurerat</span>
-                  <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;" data-t="hub.mood3">🤔 Îndoieli</span>
+                <div class="tbc-mood-row" role="group" aria-label="Heart check-in">
+                  <button type="button" class="tbc-mood-btn active" data-hub-mood="anxious" data-t="hub.mood1">😟 Anxios</button>
+                  <button type="button" class="tbc-mood-btn" data-hub-mood="grief" data-t="hub.mood2">🕯️ Îndurerat</button>
+                  <button type="button" class="tbc-mood-btn" data-hub-mood="doubt" data-t="hub.mood3">🤔 Îndoieli</button>
                 </div>
+                <div class="tbc-mood-reply" id="tbcHubMoodReply">Respiră 4s inspir · 6s expir. „Nu vă îngrijorați de ziua de mâine.” (Matei 6:34) — azi ajunge doar pasul de azi.</div>
               </div>
               <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-size:0.78rem;font-weight:600;" data-t="hub.phoneJournal">
                 📓 Jurnalul tău spiritual privat (100% offline pe telefon)
@@ -1580,9 +1591,9 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261213-p5"></script>
-  <script src="./app.js?v=20261213-p5"></script>
-  <script src="./landing-i18n.js?v=20261213-p5"></script>
-  <script src="./landing.js?v=20261213-p5"></script>
+  <script src="./content.js?v=20261213-p6"></script>
+  <script src="./app.js?v=20261213-p6"></script>
+  <script src="./landing-i18n.js?v=20261213-p6"></script>
+  <script src="./landing.js?v=20261213-p6"></script>
 </body>
 </html>

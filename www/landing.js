@@ -695,6 +695,161 @@
     renderCarousel();
     renderLenses();
     renderPricing();
+    renderDynamicExtras();
+  }
+
+  let activeHubMood = "anxious";
+  let typingTimer = null;
+  let typingIdx = 0;
+  let typingChar = 0;
+  let typingDeleting = false;
+
+  function renderHubMood() {
+    const full = getFullDict();
+    const moods = full && full.dynamic && full.dynamic.hubMoods;
+    const replyEl = $("tbcHubMoodReply");
+    if (replyEl && moods && moods[activeHubMood]) {
+      replyEl.style.animation = "none";
+      void replyEl.offsetWidth;
+      replyEl.style.animation = "";
+      replyEl.textContent = moods[activeHubMood];
+    }
+    document.querySelectorAll("[data-hub-mood]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.hubMood === activeHubMood);
+    });
+  }
+
+  function renderMarquee() {
+    const track = $("tbcMarqueeTrack");
+    if (!track) return;
+    const full = getFullDict();
+    const items = (full && full.dynamic && full.dynamic.marqueeItems) || [
+      "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"Not your church\""
+    ];
+    const doubled = items.concat(items, items, items);
+    track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${txt}</span>`).join("");
+  }
+
+  function restartLiveTyping() {
+    if (typingTimer) clearTimeout(typingTimer);
+    const el = $("tbcLiveTypingText");
+    if (!el) return;
+    const full = getFullDict();
+    const prompts = (full && full.dynamic && full.dynamic.typingPrompts) || [
+      "De ce pare uneori că Dumnezeu tace?"
+    ];
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = prompts[0];
+      return;
+    }
+    typingIdx = 0;
+    typingChar = 0;
+    typingDeleting = false;
+
+    const tick = () => {
+      const current = prompts[typingIdx % prompts.length] || "";
+      if (!typingDeleting) {
+        typingChar++;
+        el.textContent = current.slice(0, typingChar);
+        if (typingChar >= current.length) {
+          typingDeleting = true;
+          typingTimer = setTimeout(tick, 1900);
+          return;
+        }
+        typingTimer = setTimeout(tick, 44);
+      } else {
+        typingChar--;
+        el.textContent = current.slice(0, Math.max(0, typingChar));
+        if (typingChar <= 0) {
+          typingDeleting = false;
+          typingIdx = (typingIdx + 1) % prompts.length;
+          typingTimer = setTimeout(tick, 320);
+          return;
+        }
+        typingTimer = setTimeout(tick, 22);
+      }
+    };
+    tick();
+  }
+
+  function renderDynamicExtras() {
+    renderMarquee();
+    renderHubMood();
+    restartLiveTyping();
+  }
+
+  function initDynamicMotion() {
+    // Interactive mood check-in inside Hub phone
+    document.querySelectorAll("[data-hub-mood]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeHubMood = btn.dataset.hubMood || "anxious";
+        renderHubMood();
+      });
+    });
+
+    // Scroll progress bar & active section highlight
+    const progressEl = $("tbcScrollProgress");
+    const navAnchors = Array.from(document.querySelectorAll(".tbc-nav-links a[href^='#']"));
+    const trackedSections = navAnchors
+      .map((a) => ({ a, sec: document.querySelector(a.getAttribute("href")) }))
+      .filter((x) => x.sec);
+
+    const onScrollDynamic = () => {
+      if (!document.body.classList.contains("mode-landing")) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressEl) {
+        const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+        progressEl.style.width = `${pct.toFixed(1)}%`;
+      }
+      let currentId = "tbcHero";
+      for (const item of trackedSections) {
+        const top = item.sec.getBoundingClientRect().top;
+        if (top <= 170) currentId = item.sec.id;
+      }
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active-sec", a.getAttribute("href") === `#${currentId}`);
+      });
+    };
+    window.addEventListener("scroll", onScrollDynamic, { passive: true });
+    onScrollDynamic();
+
+    // Subtle 3D tilt on Hero phone (desktop pointer)
+    const heroShowcase = document.querySelector(".tbc-hero-showcase");
+    const heroPhone = document.querySelector(".tbc-hero-showcase .tbc-phone");
+    if (heroShowcase && heroPhone && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+      heroShowcase.addEventListener("mousemove", (e) => {
+        const r = heroShowcase.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        heroPhone.style.transform = `perspective(900px) rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg) translateY(-4px)`;
+      });
+      heroShowcase.addEventListener("mouseleave", () => {
+        heroPhone.style.transform = "";
+      });
+    }
+
+    // Scroll-reveal choreography with subtle stagger
+    const revealTargets = document.querySelectorAll(
+      "#landingShell .tbc-cinema-frame, #landingShell .tbc-hub-item, #landingShell .tbc-mint-item, " +
+      "#landingShell .tbc-feat-row, #landingShell .tbc-qa-row, #landingShell .tbc-dir-block, " +
+      "#landingShell .tbc-tier-card, #landingShell .tbc-faq-block, #landingShell .tbc-news-card"
+    );
+    if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      revealTargets.forEach((el, idx) => {
+        el.classList.add("tbc-reveal");
+        el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+      revealTargets.forEach((el) => io.observe(el));
+    }
   }
 
   function setObStep(n) {
@@ -744,6 +899,7 @@
     renderCarousel();
     applyCopy();
     setupAdminVisibility();
+    initDynamicMotion();
 
     if ($("tbcCarouselPrev")) $("tbcCarouselPrev").addEventListener("click", () => { carouselIdx = (carouselIdx - 1 + LESSONS_CAROUSEL.length) % LESSONS_CAROUSEL.length; renderCarousel(); });
     if ($("tbcCarouselNext")) $("tbcCarouselNext").addEventListener("click", () => { carouselIdx = (carouselIdx + 1) % LESSONS_CAROUSEL.length; renderCarousel(); });
