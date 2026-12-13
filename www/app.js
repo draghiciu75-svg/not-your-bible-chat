@@ -1268,7 +1268,14 @@
       return;
     }
 
-    chatHistory.push({ id: "typing", role: "bot", text: UI[lang].typingText });
+    const WITTY_THINKING = {
+      en: ["Consulting the heavenly WiFi…", "Dusting off the concordance…", "Asking Moses to hold the tablets…", "Counting angels on the head of a pin…", "Reading the footnotes so you don’t have to…", "Praying the server doesn’t crash…"],
+      ro: ["Consult WiFi-ul ceresc…", "Șterg praful de pe concordanță…", "Îi cer lui Moise să țină tablele o clipă…", "Număr îngerii de pe vârful acului…", "Citesc notele de subsol în locul tău…", "Mă rog să nu pice serverul…"],
+      de: ["Befrage das himmlische WLAN…", "Staube die Konkordanz ab…", "Bitte Mose kurz die Tafeln zu halten…", "Zähle Engel auf einer Nadelspitze…", "Lese die Fußnoten, damit du es nicht musst…", "Bete, dass der Server hält…"]
+    };
+    const wList = WITTY_THINKING[lang] || WITTY_THINKING.en;
+    const wittyWait = wList[Math.floor(Math.random() * wList.length)];
+    chatHistory.push({ id: "typing", role: "bot", text: wittyWait });
     renderChat();
 
     const reply = await generateReply(text);
