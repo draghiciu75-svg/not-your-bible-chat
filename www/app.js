@@ -477,7 +477,7 @@
     ctx.fillStyle = "#fbbf24";
     ctx.font = "700 26px monospace";
     ctx.textAlign = "left";
-    ctx.fillText("NOT YOUR BIBLE CHAT · " + String(refText || "").toUpperCase().slice(0, 38), 100, 145);
+    ctx.fillText("\"Not your bible chat\" · " + String(refText || "").toUpperCase().slice(0, 38), 100, 145);
 
     // Headline
     ctx.fillStyle = "#ffffff";
@@ -818,16 +818,16 @@
           nav: "Comunitate",
           mobNav: "Info",
           brandSub: "20+ ani Counseling · RO · EN · DE",
-          title: "Not Your Bible Chat — Despre & Setări",
+          title: "\"Not your bible chat\" — Despre & Setări",
           sub: "Construit din pasiune, nu pentru bani — 20+ ani de consiliere umană & teologie fără dogmatism.",
           mTitle: "Construit din pasiune & 20+ ani de consiliere umană",
-          mDesc: "Not Your Bible Chat a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
+          mDesc: "\"Not your bible chat\" a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
         },
         en: {
           nav: "Community",
           mobNav: "About",
           brandSub: "20+ yrs Counseling · RO · EN · DE",
-          title: "Not Your Bible Chat — About & Settings",
+          title: "\"Not your bible chat\" — About & Settings",
           sub: "Built out of passion, not for profit — 20+ years of hands-on counseling & honest theology.",
           mTitle: "Built out of passion & 20+ years of human counseling",
           mDesc: "Created by Constantin Daniel Ziegler (M.A. Theology, Friedensau · 20+ years counseling) as an honest, compassionate alternative to rigid religious institutions. This mobile edition gives you open access to 24/7 AI chat, daily reflections, guided plans, and your private journal — completely ad-free."
@@ -836,7 +836,7 @@
           nav: "Community",
           mobNav: "Info",
           brandSub: "20+ J. Beratung · RO · EN · DE",
-          title: "Not Your Bible Chat — Über & Einstellungen",
+          title: "\"Not your bible chat\" — Über & Einstellungen",
           sub: "Aus Leidenschaft gebaut, nicht für Geld — 20+ Jahre Beratung & ehrliche Theologie.",
           mTitle: "Aus Leidenschaft & 20+ Jahren Beratung gebaut",
           mDesc: "Erstellt von Constantin Daniel Ziegler (M.A. Theologie, Friedensau · 20+ Jahre Beratung) als ehrliche, warme Alternative zu starren kirchlichen Strukturen. Diese mobile Edition bietet offenen Zugang zu 24/7 AI-Chat, täglichen Impulsen, Plänen und deinem privaten Tagebuch — ganz ohne Werbung."
@@ -1018,7 +1018,7 @@
     }
 
     return {
-      ref: "Not Your Bible Chat",
+      ref: "\"Not your bible chat\"",
       text:
         lang === "ro"
           ? `Întrebare sinceră despre „${question}”. De 2.000 de ani oamenii dezbat astfel de teme, iar după 20 de ani de counseling am observat un lucru simplu: dacă o interpretare te face mai blând, mai liber și mai sincer, ești pe drumul bun.`
@@ -1138,7 +1138,7 @@
         share.className = "react-chip";
         share.textContent = t.shareBtn;
         share.addEventListener("click", async () => {
-          const txt = `${m.ref ? m.ref + "\n" : ""}${m.text}${m.moral ? "\n— " + m.moral : ""}\n(Not Your Bible Chat · Constantin Ziegler)`;
+          const txt = `${m.ref ? m.ref + "\n" : ""}${m.text}${m.moral ? "\n— " + m.moral : ""}\n("Not your bible chat" · Constantin Ziegler)`;
           try {
             await navigator.clipboard.writeText(txt);
             share.textContent = t.copiedBtn;
@@ -1774,7 +1774,7 @@
     sendQuestion(p);
   });
   byId("btnShareDaily").addEventListener("click", async () => {
-    const txt = `${byId("dailyVerseTitle").textContent}\n${byId("dailyVerseQuote").textContent}\n${byId("dailyVerseBody").textContent}\n(Not Your Bible Chat · Constantin Ziegler)`;
+    const txt = `${byId("dailyVerseTitle").textContent}\n${byId("dailyVerseQuote").textContent}\n${byId("dailyVerseBody").textContent}\n("Not your bible chat" · Constantin Ziegler)`;
     try {
       await navigator.clipboard.writeText(txt);
       byId("btnShareDaily").textContent = UI[lang].copiedBtn;
@@ -2300,7 +2300,7 @@
       statusEl.textContent = "";
 
       try {
-        const subject = `Not Your Bible Chat — ${topic} (${lang.toUpperCase()})`;
+        const subject = `"Not your bible chat" — ${topic} (${lang.toUpperCase()})`;
         let res, data;
         if (FORMSPREE_ENDPOINT) {
           res = await fetch(FORMSPREE_ENDPOINT, {
@@ -2314,7 +2314,7 @@
               topic,
               language: lang.toUpperCase(),
               message,
-              source: "Not Your Bible Chat",
+              source: "\"Not your bible chat\"",
               page_url: location.href
             })
           });
@@ -2327,14 +2327,14 @@
             body: JSON.stringify({
               access_key: WEB3FORMS_KEY,
               subject,
-              from_name: "Not Your Bible Chat App",
+              from_name: "\"Not your bible chat\" App",
               replyto: email,
               name,
               email,
               topic,
               language: lang.toUpperCase(),
               message,
-              source: "Not Your Bible Chat",
+              source: "\"Not your bible chat\"",
               page_url: location.href
             })
           });
@@ -2346,7 +2346,7 @@
         statusEl.className = "status-note";
         statusEl.textContent = t.contactSuccess;
       } catch (err) {
-        console.error("[Not Your Bible Chat contact form]", err);
+        console.error("[\"Not your bible chat\" contact form]", err);
         statusEl.className = "status-note error";
         statusEl.textContent = t.contactError;
       } finally {
