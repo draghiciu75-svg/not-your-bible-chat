@@ -14,9 +14,9 @@
   const FREE_DAILY_AI_LIMIT = 5;
 
   const CURRENCIES = {
-    RON: { label: "50 lei / an", short: "Pro", free: "0 lei" },
-    EUR: { label: "50 € / Jahr", short: "Pro", free: "0 €" },
-    USD: { label: "$50 / yr", short: "Pro", free: "$0" }
+    RON: { label: "200 lei / an", short: "Pro", free: "0 lei" },
+    EUR: { label: "200 € / Jahr", short: "Pro", free: "0 €" },
+    USD: { label: "$200 / yr", short: "Pro", free: "$0" }
   };
 
   const store = {

@@ -6,19 +6,19 @@
 
   const TIERS = {
     RON: {
-      weekly: { price: "25 lei", period: "/ săpt.", note: "Până la 100 mesaje/zi · Anulezi oricând" },
-      monthly: { price: "49 lei", period: "/ lună", note: "Până la 100 mesaje/zi · Cel mai flexibil" },
-      annual: { price: "199 lei", period: "/ an", note: "Cel mai avantajos · Până la 100 mesaje/zi · Anulezi oricând" }
+      weekly: { price: "5 lei", period: "/ săpt.", note: "Până la 100 mesaje/zi · Anulezi oricând" },
+      monthly: { price: "20 lei", period: "/ lună", note: "Până la 100 mesaje/zi · Cel mai flexibil" },
+      annual: { price: "200 lei", period: "/ an", note: "2 luni gratuit · Până la 100 mesaje/zi · Anulezi oricând" }
     },
     EUR: {
-      weekly: { price: "4,99 €", period: "/ Wo.", note: "Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" },
-      monthly: { price: "9,99 €", period: "/ Mo.", note: "Bis zu 100 Nachrichten/Tag · Flexibel" },
-      annual: { price: "39,99 €", period: "/ Jahr", note: "Bestes Angebot · Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" }
+      weekly: { price: "5 €", period: "/ Wo.", note: "Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" },
+      monthly: { price: "20 €", period: "/ Mo.", note: "Bis zu 100 Nachrichten/Tag · Flexibel" },
+      annual: { price: "200 €", period: "/ Jahr", note: "2 Monate gratis · Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" }
     },
     USD: {
-      weekly: { price: "$4.99", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },
-      monthly: { price: "$9.99", period: "/ mo", note: "Up to 100 AI messages/day · Most flexible" },
-      annual: { price: "$39.99", period: "/ yr", note: "Best value · Up to 100 AI messages/day · Cancel anytime" }
+      weekly: { price: "$5", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },
+      monthly: { price: "$20", period: "/ mo", note: "Up to 100 AI messages/day · Most flexible" },
+      annual: { price: "$200", period: "/ yr", note: "2 months free · Up to 100 AI messages/day · Cancel anytime" }
     }
   };
 
