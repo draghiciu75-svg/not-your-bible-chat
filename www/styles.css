@@ -1286,3 +1286,212 @@ html.native-app .mobile-tabbar {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+
+/* ================= PREMIUM APP EXPERIENCE — DEC 2026 ================= */
+body.mode-app {
+  background: #f4f6f2;
+}
+
+body.mode-app .app-layout {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(216, 187, 112, 0.10), transparent 34%),
+    #f6f7f3;
+}
+
+body.mode-app .sidebar {
+  width: 280px;
+  padding: 24px 18px;
+  background: rgba(250, 251, 247, 0.96);
+  border-right: 1px solid rgba(31, 59, 49, 0.10);
+  box-shadow: 8px 0 32px rgba(27, 47, 37, 0.035);
+}
+
+body.mode-app .brand-card {
+  padding: 9px 7px 17px;
+  border-bottom: 1px solid rgba(31, 59, 49, 0.10);
+}
+
+body.mode-app .brand-title {
+  color: #17372d;
+  letter-spacing: -0.035em;
+}
+
+body.mode-app .brand-sub {
+  color: #718078;
+}
+
+body.mode-app .side-nav {
+  gap: 5px;
+}
+
+body.mode-app .side-nav-btn {
+  min-height: 46px;
+  border-radius: 13px;
+  color: #4b5c53;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+body.mode-app .side-nav-btn:hover {
+  background: #edf2eb;
+  transform: translateX(2px);
+}
+
+body.mode-app .side-nav-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, #173b30, #285b49);
+  box-shadow: 0 7px 18px rgba(25, 62, 48, .16);
+}
+
+body.mode-app .side-nav-btn.active svg {
+  color: #e8c77d;
+}
+
+body.mode-app .main-col {
+  background: transparent;
+}
+
+body.mode-app .mobile-header {
+  background: rgba(250, 251, 247, .94);
+  backdrop-filter: blur(18px);
+  border-bottom-color: rgba(31, 59, 49, .10);
+}
+
+body.mode-app .container {
+  max-width: 1080px;
+  padding: 34px clamp(18px, 3.2vw, 42px) 104px;
+  gap: 25px;
+}
+
+body.mode-app .today-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(31, 59, 49, .12);
+  border-radius: 26px;
+  padding: clamp(24px, 3.4vw, 38px);
+  background:
+    radial-gradient(ellipse 52% 90% at 100% 0%, rgba(229, 198, 129, .28), transparent 72%),
+    radial-gradient(ellipse 55% 80% at 0% 100%, rgba(160, 194, 169, .25), transparent 70%),
+    linear-gradient(135deg, #fbfcf8 0%, #f0f4ed 100%);
+  box-shadow: 0 14px 40px rgba(31, 59, 49, .055);
+}
+
+body.mode-app .today-hero h1 {
+  color: #193b30;
+  letter-spacing: -.045em;
+}
+
+body.mode-app .eyebrow {
+  color: #75866f;
+  letter-spacing: .14em;
+}
+
+body.mode-app .streak-box,
+body.mode-app .daily-step-pill {
+  border-color: rgba(31, 59, 49, .12);
+  box-shadow: 0 5px 16px rgba(31, 59, 49, .035);
+}
+
+body.mode-app .btn-primary,
+body.mode-app .btn.btn-primary {
+  background: linear-gradient(135deg, #1d4939, #2d6a50);
+  box-shadow: 0 7px 18px rgba(29, 73, 57, .16);
+}
+
+body.mode-app .btn-primary:hover,
+body.mode-app .btn.btn-primary:hover {
+  background: #173b30;
+  box-shadow: 0 10px 24px rgba(29, 73, 57, .20);
+}
+
+body.mode-app .mobile-tabbar {
+  background: rgba(250, 251, 247, .96);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(31, 59, 49, .12);
+  box-shadow: 0 -8px 24px rgba(31, 59, 49, .045);
+}
+
+body.mode-app .m-tab-btn.active {
+  color: #1d4939;
+  background: #eaf0e8;
+}
+
+body.mode-app :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid rgba(185, 145, 66, .72);
+  outline-offset: 3px;
+}
+
+html.dark body.mode-app,
+html.dark body.mode-app .app-layout {
+  background: #111a16;
+}
+
+html.dark body.mode-app .sidebar {
+  background: #17231d;
+  border-right-color: rgba(220, 230, 219, .10);
+}
+
+html.dark body.mode-app .brand-title,
+html.dark body.mode-app .today-hero h1 {
+  color: #edf3e9;
+}
+
+html.dark body.mode-app .brand-sub {
+  color: #a4b3a8;
+}
+
+html.dark body.mode-app .side-nav-btn {
+  color: #c1cec4;
+}
+
+html.dark body.mode-app .side-nav-btn:hover {
+  background: #22352a;
+}
+
+html.dark body.mode-app .side-nav-btn.active {
+  background: linear-gradient(135deg, #285b49, #34745a);
+  color: #fff;
+}
+
+html.dark body.mode-app .today-hero {
+  background:
+    radial-gradient(ellipse 55% 85% at 100% 0%, rgba(190, 155, 83, .14), transparent 72%),
+    linear-gradient(135deg, #1b2b22, #1c3027);
+  border-color: rgba(220, 230, 219, .12);
+}
+
+html.dark body.mode-app .mobile-header,
+html.dark body.mode-app .mobile-tabbar {
+  background: rgba(23, 35, 29, .96);
+  border-color: rgba(220, 230, 219, .12);
+}
+
+html.dark body.mode-app .m-tab-btn.active {
+  color: #e8d29b;
+  background: #263b2e;
+}
+
+@media (max-width: 760px) {
+  body.mode-app .sidebar { display: none; }
+  body.mode-app .container {
+    padding: 20px 15px calc(92px + env(safe-area-inset-bottom, 0px));
+    gap: 18px;
+  }
+  body.mode-app .today-hero {
+    border-radius: 21px;
+    padding: 22px 18px;
+  }
+  body.mode-app .mobile-header {
+    min-height: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.mode-app *,
+  body.mode-app *::before,
+  body.mode-app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
