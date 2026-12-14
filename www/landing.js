@@ -1535,7 +1535,7 @@
         }
       }, 140);
     }
-    else if (params.get("start") === "1") { showMode("landing"); setTimeout(() => openOnboarding(""), 120); }
+    else if (params.get("start") === "1") { const questionPrompt = params.get("question") || ""; showMode("landing"); setTimeout(() => { if (questionPrompt) enterAppWithPrompt(questionPrompt, ""); else openOnboarding(""); }, 120); }
     else if (params.get("app") === "1" || params.get("admin") === "1" || params.get("subscribed") === "1" || onboarded) showMode("app");
     else showMode("landing");
 
