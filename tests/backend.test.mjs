@@ -707,4 +707,10 @@ test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și link
   assert.match(offers, /20 lei/);
   assert.match(offers, /200 lei/);
   assert.match(offers, /\/api\/subscribe/);
+
+  const styles = fs.readFileSync(new URL("../www/styles.css", import.meta.url), "utf8");
+  assert.match(styles, /\.admin-nav-hidden\s*\{/);
+  assert.match(styles, /\.cycle-btn\.active\s*\{/);
+  assert.match(idx, /tbc-hero-platforms/);
+  assert.match(idx, /id="btnFounderAdminLink"/);
 });

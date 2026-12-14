@@ -555,6 +555,7 @@ body.mode-app #landingShell {
   gap: 5px;
   font-size: 0.68rem;
   color: #cbd5e1;
+  white-space: nowrap;
 }
 
 .tbc-online-dot {
@@ -1177,7 +1178,9 @@ body.mode-app #landingShell {
 }
 
 .tbc-lesson-thumb {
-  height: 118px;
+  position: relative;
+  overflow: hidden;
+  height: 132px;
   padding: 16px 18px;
   display: flex;
   align-items: flex-end;
@@ -1185,8 +1188,36 @@ body.mode-app #landingShell {
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.tbc-lesson-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(240, 207, 136, 0.28), transparent 46%),
+    linear-gradient(to top, rgba(10, 24, 19, 0.56) 0%, rgba(10, 24, 19, 0.08) 65%);
+  pointer-events: none;
+}
+
+.tbc-lesson-thumb::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  top: -34px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.tbc-lesson-thumb > * {
+  position: relative;
+  z-index: 1;
 }
 
 .tbc-lesson-readtime {
@@ -1812,9 +1843,13 @@ body.mode-app #landingShell {
   .tbc-hero-trust {
     justify-content: center;
   }
-  .tbc-lib-grid,
-  .tbc-tier-grid {
+  .tbc-lib-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tbc-tier-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
   }
   .tbc-tier-card.best {
     transform: none;
@@ -1895,6 +1930,60 @@ body.mode-app #landingShell {
   background: transparent;
 }
 
+.tbc-eyebrow {
+  background: var(--tbc-gold-soft);
+  color: #4a3200;
+  border: 1px solid rgba(183, 130, 29, 0.26);
+}
+
+.tbc-cred-pill {
+  background: var(--tbc-paper);
+  border: 1px solid var(--tbc-border-strong);
+  box-shadow: var(--tbc-shadow-sm);
+}
+
+.tbc-hero-platforms {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--tbc-paper);
+  border: 1px solid var(--tbc-border);
+  box-shadow: var(--tbc-shadow-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tbc-ink);
+}
+
+.tbc-hero-platforms a {
+  text-decoration: none;
+  color: var(--tbc-obsidian);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.16s ease;
+}
+
+.tbc-hero-platforms a:hover {
+  color: var(--tbc-emerald);
+  text-decoration: underline;
+}
+
+.tbc-hero-platforms .sep {
+  opacity: 0.35;
+}
+
+.tbc-sec {
+  background: #ffffff;
+}
+
+.tbc-sec-warm {
+  background: var(--tbc-bg);
+}
+
 .tbc-demo-card,
 .tbc-tier-card,
 .tbc-free-strip,
@@ -1902,6 +1991,23 @@ body.mode-app #landingShell {
 .tbc-video-card {
   background: var(--tbc-paper);
   border-color: var(--tbc-border);
+}
+
+@media (max-width: 680px) {
+  .tbc-hero {
+    padding-top: 22px;
+    padding-bottom: 34px;
+  }
+  .tbc-cred-pill {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    gap: 5px;
+  }
+  .tbc-hero-platforms {
+    justify-content: center;
+    border-radius: 16px;
+    width: 100%;
+  }
 }
 
 .tbc-lenses-band,

@@ -1786,3 +1786,59 @@ html.dark body.mode-app .quiz-card {
 @media (prefers-reduced-motion: reduce) {
   body.mode-app .view.active { animation: none !important; }
 }
+
+/* ==================== COMMERCIAL POLISH: ADMIN GATE, BILLING SWITCH & CHAT FADE ==================== */
+.admin-nav-hidden {
+  display: none !important;
+}
+
+.billing-cycle-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.cycle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cycle-btn:hover {
+  color: var(--ink);
+}
+
+.cycle-btn.active {
+  background: linear-gradient(155deg, var(--forest-mid), var(--forest));
+  color: #ffffff;
+  box-shadow: 0 6px 14px -6px rgba(16, 46, 37, 0.55);
+}
+
+html.dark .billing-cycle-switch {
+  background: var(--surface-warm);
+  border-color: var(--border-strong);
+}
+
+html.dark .cycle-btn.active {
+  background: linear-gradient(135deg, #e6b24a 0%, #d9a441 100%);
+  color: #2a1c00;
+  box-shadow: none;
+}
+
+.chips-bar {
+  padding-right: 34px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+}
