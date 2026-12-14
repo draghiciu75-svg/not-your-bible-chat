@@ -1484,6 +1484,41 @@
     }
   }
 
+  function initLivingMotion() {
+    const notes = document.querySelector("[data-floating-notes]");
+    if (notes && !notes.dataset.ready) {
+      const copy = {
+        ro: ["Curiozitate fără teamă", "3 minute pentru tine", "Întrebări fără tabuuri"],
+        en: ["Curiosity without fear", "3 minutes for yourself", "Questions without taboos"],
+        de: ["Neugier ohne Angst", "3 Minuten für dich", "Fragen ohne Tabus"]
+      };
+      (copy[ldLang] || copy.ro).forEach((label) => {
+        const card = document.createElement("span");
+        card.className = "tbc-float-card";
+        card.textContent = label;
+        notes.appendChild(card);
+      });
+      notes.dataset.ready = "1";
+    }
+
+    const hero = document.querySelector("#landingShell .tbc-hero");
+    const device = document.querySelector("#landingShell .tbc-device-frame");
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (!reduced && finePointer && hero && device && !device.dataset.tiltReady) {
+      hero.addEventListener("pointermove", (event) => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const y = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        device.style.transform = "perspective(1100px) rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg) translateY(-3px)";
+        hero.style.setProperty("--tbc-pointer-x", (event.clientX - rect.left) + "px");
+        hero.style.setProperty("--tbc-pointer-y", (event.clientY - rect.top) + "px");
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => { device.style.transform = ""; }, { passive: true });
+      device.dataset.tiltReady = "1";
+    }
+  }
+
   function setObStep(n) {
     [1, 2, 3].forEach((i) => {
       const el = $(`obStep${i}`);
@@ -1545,6 +1580,7 @@
     if (questionSearch) questionSearch.addEventListener("input", renderCommunityQuestions);
     setupAdminVisibility();
     initDynamicMotion();
+    initLivingMotion();
 
     if ($("tbcCarouselPrev")) $("tbcCarouselPrev").addEventListener("click", () => { carouselIdx = (carouselIdx - 1 + LESSONS_CAROUSEL.length) % LESSONS_CAROUSEL.length; renderCarousel(); });
     if ($("tbcCarouselNext")) $("tbcCarouselNext").addEventListener("click", () => { carouselIdx = (carouselIdx + 1) % LESSONS_CAROUSEL.length; renderCarousel(); });

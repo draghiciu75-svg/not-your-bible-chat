@@ -2463,3 +2463,158 @@ body.mode-app #landingShell {
 @media(max-width:680px){.tbc-question-item summary{padding:15px}.tbc-question-answer{padding:0 15px 16px}.tbc-questions-cta{align-items:flex-start;flex-direction:column;padding:21px 18px}.tbc-questions-cta .tbc-btn-gold{width:100%;text-align:center}}
 
 .tbc-question-full-link{display:inline-flex;margin-top:8px;color:#a16207;font-size:.88rem;font-weight:800;text-decoration:none}.tbc-question-full-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+
+/* =========================================================
+   LIVING EDITORIAL MOTION — pastel atmosphere & micro-interactions
+   Added without removing the existing landing/app styles.
+   ========================================================= */
+#landingShell .tbc-hero {
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 9% 18%, rgba(245, 220, 196, .34), transparent 34%),
+    radial-gradient(ellipse at 88% 22%, rgba(208, 225, 238, .48), transparent 32%),
+    linear-gradient(180deg, #fffdfa 0%, #fbfaf7 56%, #fff 100%);
+}
+#landingShell .tbc-hero::before,
+#landingShell .tbc-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: .7;
+}
+#landingShell .tbc-hero::before {
+  width: min(42vw, 560px); aspect-ratio: 1;
+  top: 4%; left: -13%;
+  background: radial-gradient(circle, rgba(247, 220, 197, .42), rgba(247, 220, 197, 0) 68%);
+  animation: tbcGlowDrift 16s ease-in-out infinite alternate;
+}
+#landingShell .tbc-hero::after {
+  width: min(48vw, 620px); aspect-ratio: 1;
+  right: -15%; bottom: -8%;
+  background: radial-gradient(circle, rgba(207, 225, 238, .48), rgba(207, 225, 238, 0) 68%);
+  animation: tbcGlowDrift 19s ease-in-out infinite alternate-reverse;
+}
+#landingShell .tbc-motion-scene { position: relative; }
+#landingShell .tbc-phone-aura {
+  animation: tbcAuraPulse 7s ease-in-out infinite;
+  transform-origin: center;
+}
+#landingShell .tbc-device-frame {
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease;
+  will-change: transform;
+}
+#landingShell .tbc-device-frame:hover {
+  box-shadow: 0 34px 90px rgba(34, 29, 24, .20), 0 0 0 1px rgba(255,255,255,.82);
+}
+#landingShell .tbc-floating-notes {
+  position: absolute;
+  inset: 5% -5% 8%;
+  z-index: 4;
+  pointer-events: none;
+}
+#landingShell .tbc-float-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 210px;
+  padding: 11px 15px;
+  border: 1px solid rgba(255,255,255,.86);
+  border-radius: 16px;
+  background: rgba(255,255,255,.78);
+  color: #29251f;
+  box-shadow: 0 14px 36px rgba(43, 38, 31, .10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  animation: tbcFloat 6.5s ease-in-out infinite;
+}
+#landingShell .tbc-float-card::before {
+  content: "";
+  width: 8px; height: 8px; flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--tbc-float-dot, #c59b5b);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tbc-float-dot, #c59b5b) 14%, transparent);
+}
+#landingShell .tbc-float-card:nth-child(1) { top: 13%; left: -4%; --tbc-float-dot: #c59b5b; }
+#landingShell .tbc-float-card:nth-child(2) { top: 48%; right: -7%; --tbc-float-dot: #8aa9bd; animation-delay: -2.1s; }
+#landingShell .tbc-float-card:nth-child(3) { bottom: 8%; left: -1%; --tbc-float-dot: #b89ab9; animation-delay: -4s; }
+#landingShell .tbc-btn-gold,
+#landingShell .tbc-btn-dark,
+#landingShell .tbc-btn-ghost,
+#landingShell button.tbc-neo-pill,
+#landingShell .tbc-nav-links a,
+#landingShell .tbc-demo-card,
+#landingShell .tbc-news-card,
+#landingShell .tbc-tier-card,
+#landingShell .tbc-qa-row {
+  transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease, border-color .24s ease;
+}
+#landingShell .tbc-btn-gold:hover,
+#landingShell .tbc-btn-dark:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(49, 39, 26, .18);
+}
+#landingShell .tbc-btn-ghost:hover,
+#landingShell .tbc-neo-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(40, 35, 29, .09);
+}
+#landingShell .tbc-nav-links a:hover { transform: translateY(-2px); }
+#landingShell .tbc-demo-card:hover,
+#landingShell .tbc-news-card:hover,
+#landingShell .tbc-tier-card:hover,
+#landingShell .tbc-qa-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 42px rgba(40, 35, 29, .10);
+}
+#landingShell .tbc-stage-pill {
+  animation: tbcFloat 7s ease-in-out infinite;
+}
+#landingShell .tbc-stage-pill:nth-child(2) { animation-delay: -3.2s; }
+#landingShell :focus-visible {
+  outline: 3px solid rgba(188, 145, 83, .55);
+  outline-offset: 3px;
+}
+@keyframes tbcFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(-.6deg); }
+}
+@keyframes tbcAuraPulse {
+  0%, 100% { opacity: .72; transform: scale(.98); }
+  50% { opacity: 1; transform: scale(1.045); }
+}
+@keyframes tbcGlowDrift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(.96); }
+  to { transform: translate3d(2%, 2.5%, 0) scale(1.06); }
+}
+@media (max-width: 760px) {
+  #landingShell .tbc-floating-notes { inset: 0 -2% 5%; }
+  #landingShell .tbc-float-card { max-width: 164px; padding: 9px 11px; font-size: 10px; }
+  #landingShell .tbc-float-card:nth-child(1) { top: 7%; left: -2%; }
+  #landingShell .tbc-float-card:nth-child(2) { top: 42%; right: -2%; }
+  #landingShell .tbc-float-card:nth-child(3) { bottom: 4%; left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #landingShell .tbc-hero::before,
+  #landingShell .tbc-hero::after,
+  #landingShell .tbc-phone-aura,
+  #landingShell .tbc-float-card,
+  #landingShell .tbc-stage-pill { animation: none !important; }
+  #landingShell .tbc-device-frame,
+  #landingShell .tbc-btn-gold,
+  #landingShell .tbc-btn-dark,
+  #landingShell .tbc-btn-ghost,
+  #landingShell .tbc-demo-card,
+  #landingShell .tbc-news-card,
+  #landingShell .tbc-tier-card,
+  #landingShell .tbc-qa-row { transition: none !important; }
+}
