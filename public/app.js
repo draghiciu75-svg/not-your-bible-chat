@@ -486,29 +486,41 @@ function renderHome() {
   }
   $("hStreak").replaceChildren(top, dots);
 
-  // Verse of the day
+  // Verse of the day — widget-style
   const v = VERSES[verseIdx % VERSES.length];
   const vHead = document.createElement("div");
   vHead.className = "votd-head";
   const vTools = document.createElement("div");
   vTools.className = "votd-tools";
   const listenBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: `🔊 ${x.listen}` });
-  listenBtn.onclick = () => speakText(`${v[lang]} ${v.ref[lang]}`);
+  listenBtn.onclick = () => speakText(`${v[lang]}. ${v.ref[lang]}. ${v.note?.[lang] || ""}`);
   const copyBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: x.copy });
-  copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(`“${v[lang]}” — ${v.ref[lang]}`); toast(x.copied, "ok", 1800); } catch {} };
+  copyBtn.onclick = async () => {
+    const share = `“${v[lang]}” — ${v.ref[lang]}${v.note?.[lang] ? `\n\n${v.note[lang]}` : ""}\n\nNot Your Bible Chat`;
+    try { await navigator.clipboard.writeText(share); toast(x.copied, "ok", 1800); } catch {}
+  };
   const nextBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: `↻ ${x.nextVerse}` });
   nextBtn.onclick = () => { verseIdx = (verseIdx + 1) % VERSES.length; renderHome(); };
   vTools.append(listenBtn, copyBtn, nextBtn);
-  vHead.append(Object.assign(document.createElement("small"), { textContent: x.votd }), vTools);
+  const label = Object.assign(document.createElement("small"), { textContent: x.votd });
+  if (v.cat?.[lang]) label.title = v.cat[lang];
+  vHead.append(label, vTools);
 
   const q = Object.assign(document.createElement("q"), { textContent: v[lang] });
+  const kids = [vHead, q];
+  if (v.note?.[lang]) {
+    kids.push(Object.assign(document.createElement("p"), { className: "votd-note", textContent: v.note[lang] }));
+  }
   const vFoot = document.createElement("div");
   vFoot.className = "votd-foot";
-  const cite = Object.assign(document.createElement("cite"), { textContent: v.ref[lang] });
+  const cite = Object.assign(document.createElement("cite"), {
+    textContent: v.cat?.[lang] ? `${v.ref[lang]} · ${v.cat[lang]}` : v.ref[lang],
+  });
   const explainBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
-  explainBtn.onclick = () => askInChat(`${v.ref[lang]}: "${v[lang]}"\n\n${lang === "ro" ? "Explică-mi acest verset în context." : lang === "de" ? "Erkläre mir diesen Vers im Kontext." : "Explain this verse in context."}`);
+  explainBtn.onclick = () => askInChat(`${v.ref[lang]}: "${v[lang]}"\n\n${lang === "ro" ? "Explică-mi acest verset în context, cu blândețe și fără vinovăție." : lang === "de" ? "Erkläre mir diesen Vers im Kontext — warm und ohne Schuldgefühle." : "Explain this verse in context — warm, no guilt."}`);
   vFoot.append(cite, explainBtn);
-  $("votd").replaceChildren(vHead, q, vFoot);
+  kids.push(vFoot);
+  $("votd").replaceChildren(...kids);
 
   // Mood rail
   $("moodRail").replaceChildren(...MOODS.map((m) => {

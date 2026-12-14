@@ -1,6 +1,277 @@
 {
   "notes": [],
-  "daily": [],
+  "daily": [
+    {
+      "id": "d01",
+      "ref": "Matei 5:9",
+      "title": "Nu-ți pedepsi sufletul pentru ego-ul altora",
+      "body": "Când oameni din biserică te rănesc, tentația e să arunci la coș și liniștea ta interioară. Să separi ego-ul omenesc de pacea spirituală reală e unul dintre cele mai sănătoase gesturi pe care le poți face.",
+      "prompt": "Ce vinovăție religioasă veche pot lăsa jos chiar azi?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d02",
+      "ref": "Eclesiastul 3:1",
+      "title": "Liniștea interioară nu este de vânzare",
+      "body": "Într-o lume care vinde epuizarea drept succes, să respiri liniștit fără vinovăție e un act real de libertate. Nu trebuie să termini tot în seara asta ca să meriți odihnă.",
+      "prompt": "Ce lucru neterminat pot lăsa conștient pe masă în seara asta fără vinovăție?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d03",
+      "ref": "Marcu 9:24",
+      "title": "Îndoiala nu e opusul credinței — prefăcătoria este",
+      "body": "O viață spirituală matură încape cu tot cu întrebări nerezolvate și tăceri sincere. Nimeni nu crește repetând mecanic răspunsuri în care nu crede.",
+      "prompt": "Ce întrebare sinceră am evitat s-o pun cu voce tare?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d04",
+      "ref": "Mica 6:8",
+      "title": "Trei verbe care bat orice regulament",
+      "body": "Ori de câte ori disputele religioase devin zgomotoase și obositoare, Mica 6:8 aduce totul cu picioarele pe pământ: fii corect, iubește bunătatea și umblă fără aroganță.",
+      "prompt": "Unde pot alege azi bunătatea în locul nevoii de a avea ultimul cuvânt?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d05",
+      "ref": "Isaia 42:3",
+      "title": "Protejează scânteia mică",
+      "body": "Nu ai nevoie de artificii spirituale ca să fii bine. În zilele grele, să protejezi o mică scânteie de curiozitate, blândețe sau odihnă e mai mult decât suficient.",
+      "prompt": "Ce limită mică îmi protejează liniștea azi?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d06",
+      "ref": "Matei 11:28",
+      "title": "Odihna nu se câștigă prin epuizare",
+      "body": "Uneori cea mai spirituală alegere a zilei e să te oprești. Isus nu îi cheamă pe cei productivi, ci pe cei obosiți — și le oferă odihnă înainte să le ceară ceva.",
+      "prompt": "Unde am nevoie azi de odihnă, nu de încă un efort?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d07",
+      "ref": "Psalmul 34:18",
+      "title": "Zdrobirea nu înseamnă abandon",
+      "body": "Scriptura nu îți cere zâmbete false când ai fost rănit în biserică. Apropierea începe cu sinceritatea — și Dumnezeu rămâne aproape de cei cu inima înfrântă, nu de cei care joacă perfect.",
+      "prompt": "Ce durere încă ascund în loc să o aduc la lumină?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d08",
+      "ref": "Ioan 8:32",
+      "title": "Adevărul care eliberează rar e confortabil la început",
+      "body": "Libertatea rar vine ca o pernă moale. Uneori adevărul care te eliberează destabilizează mai întâi povestea pe care ți-o spuneai despre tine, Dumnezeu sau biserică.",
+      "prompt": "Ce adevăr incomod ar putea să mă elibereze de fapt?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d09",
+      "ref": "Romani 8:1",
+      "title": "Nicio osândă nu e slogan — e o postură",
+      "body": "Dacă vocea interioară încă sună a procuror, nu asculți Evanghelia. Harul nu e o reducere pentru bun-comportament; e încheierea procesului împotriva ta.",
+      "prompt": "Unde încă mă osândesc pe mine în numele lui Dumnezeu?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d10",
+      "ref": "Psalmul 23:4",
+      "title": "Valea nu e dovada că ai părăsit calea",
+      "body": "Să umbli printr-o vale întunecată nu înseamnă că ai eșuat spiritual. Uneori prezența cea mai adâncă se simte exact acolo unde harta pare goală.",
+      "prompt": "Ce teamă din vale pot numi fără să pretind că sunt bine?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d11",
+      "ref": "Luca 15:20",
+      "title": "Nu trebuie să meriți alergarea spre tine",
+      "body": "Tatăl aleargă înainte ca discursul să fie gata, înainte ca scuzele să fie șlefuite. Întoarcerea e permisă să fie dezordonată. Dragostea se mișcă prima.",
+      "prompt": "Cum ar arăta să mă întorc acasă fără un discurs perfect?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d12",
+      "ref": "1 Ioan 4:18",
+      "title": "Frica e un director spiritual slab",
+      "body": "Frica poate părea evlavioasă: mai multe reguli, mai multă vigilență, mai multă autosuspectare. Dragostea desăvârșită nu angajează frica în staff. O alungă.",
+      "prompt": "Unde a condus frica viața mea spirituală în locul iubirii?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d13",
+      "ref": "Matei 23:4",
+      "title": "Sarcinile grele n-au fost niciodată ideea",
+      "body": "Unele sisteme religioase excelează la a lega sarcini grele și a le numi sfințenie. Isus numește tiparul: leagă poveri grele și nu mișcă un deget. Ai voie să lași greutatea în plus jos.",
+      "prompt": "Ce povară am ridicat pe care Dumnezeu nu mi-a cerut-o?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d14",
+      "ref": "Filipeni 4:6-7",
+      "title": "Pace care păzește, nu pace care joacă teatru",
+      "body": "Pacea nu e absența întrebărilor grele. E o pază în jurul inimii cât timp întrebările rămân. Poți fi tulburat și ținut în același timp.",
+      "prompt": "Ce anxietate pot numi în rugăciune fără să o repar mai întâi?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d15",
+      "ref": "Galateni 5:1",
+      "title": "Libertatea nu e o portiță — e ideea",
+      "body": "Hristos eliberează pentru libertate, nu pentru o captivitate mai sofisticată. Dacă credința ta se simte mai ales ca supraveghere, ceva esențial a fost schimbat pe altceva.",
+      "prompt": "Unde am schimbat libertatea pe siguranța controlului?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d16",
+      "ref": "Psalmul 46:10",
+      "title": "Oprește-te e o invitație, nu o poruncă de îngheț",
+      "body": "Liniștea nu e paralizie spirituală. E curajul de a nu mai performa suficient de mult ca să observi că tu nu ții universul laolaltă.",
+      "prompt": "Unde pot practica un minut de liniște fără agendă?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d17",
+      "ref": "Iacov 1:19",
+      "title": "Încet la vorbă e un dar spiritual într-o epocă zgomotoasă",
+      "body": "Nu orice gând are nevoie de predică, postare sau verdict. Uneori cel mai credincios răspuns e o respirație mai lungă și o părere mai scurtă.",
+      "prompt": "Unde pot asculta mai mult înainte să răspund azi?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d18",
+      "ref": "Isaia 43:1",
+      "title": "Ești chemat pe nume, nu pe performanță",
+      "body": "Înainte de metrici, înainte de CV-ul de slujire, există un nume. Apartenența nu e un premiu pentru productivitate spirituală.",
+      "prompt": "Ce nume am nevoie să aud din nou sub toate rolurile pe care le joc?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d19",
+      "ref": "Matei 6:34",
+      "title": "Grija de mâine nu primește oxigenul de azi",
+      "body": "Anxietatea iubește să colonizeze prezentul cu viitoruri imaginate. Isus nu rușinează pe cei îngrijorați — îi invită înapoi în singura zi pe care o au cu adevărat.",
+      "prompt": "Ce scenariu de viitor pot elibera blând pentru următoarea oră?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d20",
+      "ref": "2 Corinteni 12:9",
+      "title": "Puterea care are nevoie de slăbiciunea ta tot putere e",
+      "body": "Harul nu așteaptă să devii impresionant. Puterea se desăvârșește în slăbiciune — deci limitele tale nu sunt o întrerupere a poveștii.",
+      "prompt": "Ce slăbiciune încă ascund de har?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d21",
+      "ref": "Ioan 11:35",
+      "title": "Chiar și lacrimile scurte contează ca teologie",
+      "body": "Isus a plâns. Nu o predică mai întâi — o lacrimă. Dacă Cuvântul întrupat poate jeli pe față, durerea ta nu are nevoie de prefață dogmatică ca să fie validă.",
+      "prompt": "Ce doliu spiritualizez în loc să-l simt pur și simplu?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d22",
+      "ref": "Proverbe 4:23",
+      "title": "Păzește inima fără să o transformi în buncăr",
+      "body": "A-ți proteja viața interioară e înțelepciune. A o izola până nu mai intră nimic e frică. Diferența e dacă iubirea mai are o ușă.",
+      "prompt": "Unde e limita mea sănătoasă și unde a devenit zid?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d23",
+      "ref": "Coloseni 3:12",
+      "title": "Compasiunea nu e echipament opțional",
+      "body": "Îmbrăcați-vă cu milă nu e o sugestie moale pentru oameni drăguți. E garderoba celor care știu că au fost aleși, nu pentru că erau deja blânzi.",
+      "prompt": "Cine are nevoie azi de un gest mic de compasiune din partea mea?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d24",
+      "ref": "Psalmul 139:14",
+      "title": "Uimirea are voie să includă propria viață",
+      "body": "Creat în chip minunat nu e doar despre galaxii îndepărtate. Include trupul, povestea și personalitatea pentru care tot îți ceri scuze.",
+      "prompt": "Ce parte din mine tratez ca pe o eroare de design?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d25",
+      "ref": "Evrei 4:15-16",
+      "title": "Apropie-te de tron fără costum",
+      "body": "Nu avem un mare preot care nu poate simți împreună cu noi. Așa că vino așa cum ești, nu ca persoana pe care crezi că o preferă rugăciunea. Mila întâlnește varianta ta fără costum.",
+      "prompt": "Ce mască pot da jos în rugăciune azi?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d26",
+      "ref": "Matei 5:37",
+      "title": "Da-ul tău să fie da — inclusiv pentru odihnă",
+      "body": "Integritatea nu e doar despre a nu minți pe alții. E și despre a nu te minți pe tine despre capacitate. Un nu clar poate fi o formă de onestitate înaintea lui Dumnezeu.",
+      "prompt": "Unde am nevoie de un da mai clar sau de un nu mai curajos?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d27",
+      "ref": "Isaia 40:31",
+      "title": "Așteptarea nu e la fel cu risipa",
+      "body": "Cei care așteaptă își înnoiesc puterea — nu cei care forțează calendarul. Uneori cea mai credincioasă mișcare e să rămâi pe loc până pașul următor e cu adevărat clar.",
+      "prompt": "Ce forțez acum și ar putea avea nevoie de așteptare răbdătoare?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d28",
+      "ref": "Efeseni 2:8-9",
+      "title": "Harul nu e un trofeu de participare pe care l-ai meritat",
+      "body": "Prin har ați fost mântuiți, prin credință — și aceasta nu de la voi. În momentul în care începi să strângi chitanțe spirituale, ai schimbat moneda.",
+      "prompt": "Unde încă încerc să plătesc pentru ce a fost deja dăruit?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d29",
+      "ref": "Psalmul 51:17",
+      "title": "Un duh zdrobit nu e un proiect eșuat",
+      "body": "Jertfele lui Dumnezeu sunt un duh zdrobit. Nu un dosar perfect. Nu o mărturie șlefuită. Onestitatea care nu se preface e deja închinare.",
+      "prompt": "Unde poate onestitatea înlocui performanța în viața mea spirituală?",
+      "verse": "",
+      "lang": "ro"
+    },
+    {
+      "id": "d30",
+      "ref": "Apocalipsa 21:5",
+      "title": "Iată, Eu fac toate lucrurile noi — inclusiv vindecarea lungă",
+      "body": "Nou nu înseamnă întotdeauna brusc. Uneori înseamnă o continuare liniștită a vindecării care refuză să renunțe. Cel care face toate lucrurile noi nu se grăbește să abandoneze lucrarea.",
+      "prompt": "Ce vindecare lentă am nevoie să onorez în loc să o grăbesc?",
+      "verse": "",
+      "lang": "ro"
+    }
+  ],
   "qas": [],
   "plans": [],
   "publicConfig": {
@@ -13,5 +284,5 @@
     },
     "supporterCodeHashes": []
   },
-  "updatedAt": "2026-12-13T17:27:00Z"
+  "updatedAt": "2026-12-14T08:30:00Z"
 }

@@ -470,8 +470,10 @@ test("public dashboard: conține toate 6 secțiunile și date trilingve valide",
   const data = await import("../public/dashboard-data.js");
   assert.ok(data.VERSES.length >= 10);
   assert.ok(data.MOODS.length >= 5);
-  assert.ok(data.DAILY_REFLECTIONS.length >= 5);
+  assert.ok(data.DAILY_REFLECTIONS.length >= 30);
   assert.ok(data.PLANS.length >= 3);
   assert.ok(data.TABOO_QAS.length >= 4);
   assert.ok(data.TRIVIA.length >= 7);
+  const cloud = JSON.parse(fs.readFileSync(new URL("../www/cloud-content.json", import.meta.url), "utf8"));
+  assert.ok(Array.isArray(cloud.daily) && cloud.daily.length >= 30);
 });

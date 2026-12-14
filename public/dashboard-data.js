@@ -183,7 +183,7 @@ export const MOODS = [
 
 export const DAILY_REFLECTIONS = [
   {
-    id: "d1",
+    id: "d01",
     ref: { en: "Matthew 5:9", ro: "Matei 5:9", de: "Matthäus 5,9" },
     title: {
       en: "Don't punish your own soul for someone else's ego",
@@ -202,7 +202,7 @@ export const DAILY_REFLECTIONS = [
     }
   },
   {
-    id: "d2",
+    id: "d02",
     ref: { en: "Ecclesiastes 3:1", ro: "Eclesiastul 3:1", de: "Prediger 3,1" },
     title: {
       en: "Inner peace is not for sale",
@@ -221,7 +221,7 @@ export const DAILY_REFLECTIONS = [
     }
   },
   {
-    id: "d3",
+    id: "d03",
     ref: { en: "Mark 9:24", ro: "Marcu 9:24", de: "Markus 9,24" },
     title: {
       en: "Doubt isn't the opposite of faith — pretending is",
@@ -240,7 +240,7 @@ export const DAILY_REFLECTIONS = [
     }
   },
   {
-    id: "d4",
+    id: "d04",
     ref: { en: "Micah 6:8", ro: "Mica 6:8", de: "Micha 6,8" },
     title: {
       en: "Three verbs that outlive every rulebook",
@@ -259,7 +259,7 @@ export const DAILY_REFLECTIONS = [
     }
   },
   {
-    id: "d5",
+    id: "d05",
     ref: { en: "Isaiah 42:3", ro: "Isaia 42:3", de: "Jesaja 42,3" },
     title: {
       en: "Protect the small spark",
@@ -276,7 +276,482 @@ export const DAILY_REFLECTIONS = [
       ro: "Ce limită mică îmi protejează liniștea azi?",
       de: "Welche kleine Grenze schützt heute meine Ruhe?"
     }
-  }
+  },
+  {
+    id: "d06",
+    ref: { en: "Matthew 11:28", ro: "Matei 11:28", de: "Matthäus 11,28" },
+    title: {
+      en: "Rest is not a reward for finishing everything",
+      ro: "Odihna nu se câștigă prin epuizare",
+      de: "Ruhe ist kein Preis für Erschöpfung"
+    },
+    body: {
+      en: "Sometimes the most spiritual choice of the day is to stop. Jesus does not invite the highly productive first — he invites the tired, and offers rest before demanding anything.",
+      ro: "Uneori cea mai spirituală alegere a zilei e să te oprești. Isus nu îi cheamă pe cei productivi, ci pe cei obosiți — și le oferă odihnă înainte să le ceară ceva.",
+      de: "Manchmal ist Innehalten die geistlichste Entscheidung. Jesus lädt nicht zuerst die Leistungsstarken ein, sondern die Müden — und schenkt Ruhe, bevor er etwas verlangt."
+    },
+    prompt: {
+      en: "Where do I need rest more than another push today?",
+      ro: "Unde am nevoie azi de odihnă, nu de încă un efort?",
+      de: "Wo brauche ich heute mehr Ruhe als noch einen Anlauf?"
+    }
+  },
+  {
+    id: "d07",
+    ref: { en: "Psalm 34:18", ro: "Psalmul 34:18", de: "Psalm 34,19" },
+    title: {
+      en: "Broken is not the same as abandoned",
+      ro: "Zdrobirea nu înseamnă abandon",
+      de: "Zerbrochen ist nicht verlassen"
+    },
+    body: {
+      en: "Scripture does not ask you to fake a smile when religious spaces hurt you. Closeness begins with honesty — and God stays near the brokenhearted, not the polished ones.",
+      ro: "Scriptura nu îți cere zâmbete false când ai fost rănit în biserică. Apropierea începe cu sinceritatea — și Dumnezeu rămâne aproape de cei cu inima înfrântă, nu de cei care joacă perfect.",
+      de: "Die Bibel verlangt kein aufgesetztes Lächeln nach Verletzungen. Nähe beginnt mit Ehrlichkeit — und Gott bleibt den Zerbrochenen nahe, nicht den Geschliffenen."
+    },
+    prompt: {
+      en: "What pain am I still trying to hide instead of bring into the light?",
+      ro: "Ce durere încă ascund în loc să o aduc la lumină?",
+      de: "Welchen Schmerz verstecke ich noch, statt ihn ans Licht zu bringen?"
+    }
+  },
+  {
+    id: "d08",
+    ref: { en: "John 8:32", ro: "Ioan 8:32", de: "Johannes 8,32" },
+    title: {
+      en: "Truth that frees is rarely comfortable first",
+      ro: "Adevărul care eliberează rar e confortabil la început",
+      de: "Wahrheit, die befreit, ist selten zuerst bequem"
+    },
+    body: {
+      en: "Freedom rarely arrives as a soft pillow. Sometimes the truth that sets you free first unsettles the story you used to tell about yourself, God, or the church.",
+      ro: "Libertatea rar vine ca o pernă moale. Uneori adevărul care te eliberează destabilizează mai întâi povestea pe care ți-o spuneai despre tine, Dumnezeu sau biserică.",
+      de: "Freiheit kommt selten als weiches Kissen. Manchmal erschüttert die befreiende Wahrheit zuerst die Geschichte, die du über dich, Gott oder die Kirche erzählt hast."
+    },
+    prompt: {
+      en: "What uncomfortable truth might actually be freeing me?",
+      ro: "Ce adevăr incomod ar putea să mă elibereze de fapt?",
+      de: "Welche unbequeme Wahrheit könnte mich tatsächlich befreien?"
+    }
+  },
+  {
+    id: "d09",
+    ref: { en: "Romans 8:1", ro: "Romani 8:1", de: "Römer 8,1" },
+    title: {
+      en: "No condemnation is not a slogan — it's a posture",
+      ro: "Nicio osândă nu e slogan — e o postură",
+      de: "Keine Verdammnis ist keine Floskel — sondern Haltung"
+    },
+    body: {
+      en: "If your inner voice still sounds like a prosecutor, you are not hearing the gospel. Grace is not a discount for good behaviour; it is the end of the trial against you.",
+      ro: "Dacă vocea interioară încă sună a procuror, nu asculți Evanghelia. Harul nu e o reducere pentru bun-comportament; e încheierea procesului împotriva ta.",
+      de: "Wenn deine innere Stimme noch wie ein Ankläger klingt, hörst du das Evangelium nicht. Gnade ist kein Rabatt für gutes Benehmen — sie beendet den Prozess gegen dich."
+    },
+    prompt: {
+      en: "Where am I still condemning myself in God's name?",
+      ro: "Unde încă mă osândesc pe mine în numele lui Dumnezeu?",
+      de: "Wo verurteile ich mich noch im Namen Gottes?"
+    }
+  },
+  {
+    id: "d10",
+    ref: { en: "Psalm 23:4", ro: "Psalmul 23:4", de: "Psalm 23,4" },
+    title: {
+      en: "The valley is not proof that you left the path",
+      ro: "Valea nu e dovada că ai părăsit calea",
+      de: "Das Tal ist kein Beweis, dass du den Weg verlassen hast"
+    },
+    body: {
+      en: "Walking through a dark valley does not mean you failed spiritually. Sometimes the deepest presence is felt exactly where the map looks empty.",
+      ro: "Să umbli printr-o vale întunecată nu înseamnă că ai eșuat spiritual. Uneori prezența cea mai adâncă se simte exact acolo unde harta pare goală.",
+      de: "Durch ein dunkles Tal zu gehen heißt nicht, dass du geistlich gescheitert bist. Manchmal spürt man die tiefste Nähe genau dort, wo die Landkarte leer wirkt."
+    },
+    prompt: {
+      en: "What fear in the valley can I name without pretending I'm fine?",
+      ro: "Ce teamă din vale pot numi fără să pretind că sunt bine?",
+      de: "Welche Angst im Tal darf ich benennen, ohne so zu tun, als wäre alles in Ordnung?"
+    }
+  },
+  {
+    id: "d11",
+    ref: { en: "Luke 15:20", ro: "Luca 15:20", de: "Lukas 15,20" },
+    title: {
+      en: "You don't have to earn the run toward you",
+      ro: "Nu trebuie să meriți alergarea spre tine",
+      de: "Du musst das Entgegenlaufen nicht verdienen"
+    },
+    body: {
+      en: "The father runs before the speech is finished, before the apology is polished. Return is allowed to be messy. Love moves first.",
+      ro: "Tatăl aleargă înainte ca discursul să fie gata, înainte ca scuzele să fie șlefuite. Întoarcerea e permisă să fie dezordonată. Dragostea se mișcă prima.",
+      de: "Der Vater läuft, bevor die Rede fertig ist, bevor die Entschuldigung poliert ist. Rückkehr darf unordentlich sein. Liebe bewegt sich zuerst."
+    },
+    prompt: {
+      en: "What would it look like to come home without a perfect speech?",
+      ro: "Cum ar arăta să mă întorc acasă fără un discurs perfect?",
+      de: "Wie würde es aussehen, heimzukommen ohne perfekte Rede?"
+    }
+  },
+  {
+    id: "d12",
+    ref: { en: "1 John 4:18", ro: "1 Ioan 4:18", de: "1. Johannes 4,18" },
+    title: {
+      en: "Fear is a poor spiritual director",
+      ro: "Frica e un director spiritual slab",
+      de: "Angst ist ein schlechter geistlicher Begleiter"
+    },
+    body: {
+      en: "Fear can look devout: more rules, more vigilance, more self-suspicion. Perfect love does not recruit fear as a staff member. It casts it out.",
+      ro: "Frica poate părea evlavioasă: mai multe reguli, mai multă vigilență, mai multă autosuspectare. Dragostea desăvârșită nu angajează frica în staff. O alungă.",
+      de: "Angst kann fromm wirken: mehr Regeln, mehr Wachsamkeit, mehr Selbstverdacht. Vollkommene Liebe stellt Angst nicht ein — sie treibt sie aus."
+    },
+    prompt: {
+      en: "Where has fear been running my spiritual life instead of love?",
+      ro: "Unde a condus frica viața mea spirituală în locul iubirii?",
+      de: "Wo hat Angst mein geistliches Leben geführt statt Liebe?"
+    }
+  },
+  {
+    id: "d13",
+    ref: { en: "Matthew 23:4", ro: "Matei 23:4", de: "Matthäus 23,4" },
+    title: {
+      en: "Heavy loads were never the point",
+      ro: "Sarcinile grele n-au fost niciodată ideea",
+      de: "Schwere Lasten waren nie der Punkt"
+    },
+    body: {
+      en: "Some religious systems excel at stacking burdens and calling it holiness. Jesus names the pattern: they tie up heavy loads and will not lift a finger. You are allowed to put the extra weight down.",
+      ro: "Unele sisteme religioase excelează la a lega sarcini grele și a le numi sfințenie. Isus numește tiparul: leagă poveri grele și nu mișcă un deget. Ai voie să lași greutatea în plus jos.",
+      de: "Manche religiösen Systeme sind Meister darin, Lasten zu schnüren und es Heiligkeit zu nennen. Jesus benennt das Muster. Du darfst die Extra-Last ablegen."
+    },
+    prompt: {
+      en: "What burden did I pick up that God never asked me to carry?",
+      ro: "Ce povară am ridicat pe care Dumnezeu nu mi-a cerut-o?",
+      de: "Welche Last habe ich aufgenommen, die Gott nie von mir verlangt hat?"
+    }
+  },
+  {
+    id: "d14",
+    ref: { en: "Philippians 4:6-7", ro: "Filipeni 4:6-7", de: "Philipper 4,6-7" },
+    title: {
+      en: "Peace that guards, not peace that performs",
+      ro: "Pace care păzește, nu pace care joacă teatru",
+      de: "Frieden, der bewacht — nicht Frieden, der performt"
+    },
+    body: {
+      en: "Peace is not the absence of hard questions. It is a guard around the heart while the questions remain. You can be unsettled and held at the same time.",
+      ro: "Pacea nu e absența întrebărilor grele. E o pază în jurul inimii cât timp întrebările rămân. Poți fi tulburat și ținut în același timp.",
+      de: "Frieden ist nicht die Abwesenheit schwerer Fragen. Er ist eine Wache ums Herz, während die Fragen bleiben. Du kannst unruhig und zugleich gehalten sein."
+    },
+    prompt: {
+      en: "What anxiety can I name in prayer without fixing it first?",
+      ro: "Ce anxietate pot numi în rugăciune fără să o repar mai întâi?",
+      de: "Welche Angst darf ich im Gebet benennen, ohne sie zuerst zu lösen?"
+    }
+  },
+  {
+    id: "d15",
+    ref: { en: "Galatians 5:1", ro: "Galateni 5:1", de: "Galater 5,1" },
+    title: {
+      en: "Freedom is not a loophole — it's the point",
+      ro: "Libertatea nu e o portiță — e ideea",
+      de: "Freiheit ist keine Hintertür — sie ist der Punkt"
+    },
+    body: {
+      en: "Christ sets free for freedom, not for a more sophisticated captivity. If your faith mostly feels like surveillance, something essential has been traded away.",
+      ro: "Hristos eliberează pentru libertate, nu pentru o captivitate mai sofisticată. Dacă credința ta se simte mai ales ca supraveghere, ceva esențial a fost schimbat pe altceva.",
+      de: "Christus befreit zur Freiheit, nicht zu einer raffinierteren Gefangenschaft. Wenn dein Glaube vor allem wie Überwachung wirkt, wurde etwas Wesentliches vertauscht."
+    },
+    prompt: {
+      en: "Where have I traded freedom for the safety of control?",
+      ro: "Unde am schimbat libertatea pe siguranța controlului?",
+      de: "Wo habe ich Freiheit gegen die Sicherheit von Kontrolle getauscht?"
+    }
+  },
+  {
+    id: "d16",
+    ref: { en: "Psalm 46:10", ro: "Psalmul 46:10", de: "Psalm 46,11" },
+    title: {
+      en: "Be still is an invitation, not a command to freeze",
+      ro: "Oprește-te e o invitație, nu o poruncă de îngheț",
+      de: "Seid still ist eine Einladung, kein Einfrieren"
+    },
+    body: {
+      en: "Stillness is not spiritual paralysis. It is the courage to stop performing long enough to notice that you are not holding the universe together.",
+      ro: "Liniștea nu e paralizie spirituală. E curajul de a nu mai performa suficient de mult ca să observi că tu nu ții universul laolaltă.",
+      de: "Stille ist keine geistliche Lähmung. Sie ist der Mut, lange genug nicht zu performen, um zu merken: Du hältst das Universum nicht zusammen."
+    },
+    prompt: {
+      en: "Where can I practice one minute of stillness without an agenda?",
+      ro: "Unde pot practica un minut de liniște fără agendă?",
+      de: "Wo kann ich eine Minute Stille ohne Agenda üben?"
+    }
+  },
+  {
+    id: "d17",
+    ref: { en: "James 1:19", ro: "Iacov 1:19", de: "Jakobus 1,19" },
+    title: {
+      en: "Slow to speak is a spiritual gift in a loud age",
+      ro: "Încet la vorbă e un dar spiritual într-o epocă zgomotoasă",
+      de: "Langsam zum Reden ist ein geistliches Geschenk"
+    },
+    body: {
+      en: "Not every thought needs a sermon, a post, or a verdict. Sometimes the most faithful response is a longer breath and a shorter opinion.",
+      ro: "Nu orice gând are nevoie de predică, postare sau verdict. Uneori cel mai credincios răspuns e o respirație mai lungă și o părere mai scurtă.",
+      de: "Nicht jeder Gedanke braucht eine Predigt, einen Post oder ein Urteil. Manchmal ist die treueste Antwort ein längerer Atem und eine kürzere Meinung."
+    },
+    prompt: {
+      en: "Where can I listen longer before I answer today?",
+      ro: "Unde pot asculta mai mult înainte să răspund azi?",
+      de: "Wo kann ich heute länger zuhören, bevor ich antworte?"
+    }
+  },
+  {
+    id: "d18",
+    ref: { en: "Isaiah 43:1", ro: "Isaia 43:1", de: "Jesaja 43,1" },
+    title: {
+      en: "You are called by name, not by performance",
+      ro: "Ești chemat pe nume, nu pe performanță",
+      de: "Du wirst beim Namen gerufen, nicht nach Leistung"
+    },
+    body: {
+      en: "Before the metrics, before the ministry résumé, there is a name. Belonging is not a prize for spiritual productivity.",
+      ro: "Înainte de metrici, înainte de CV-ul de slujire, există un nume. Apartenența nu e un premiu pentru productivitate spirituală.",
+      de: "Vor den Kennzahlen, vor dem Dienst-Lebenslauf steht ein Name. Zugehörigkeit ist kein Preis für geistliche Produktivität."
+    },
+    prompt: {
+      en: "What name do I need to hear again beneath all the roles I play?",
+      ro: "Ce nume am nevoie să aud din nou sub toate rolurile pe care le joc?",
+      de: "Welchen Namen brauche ich wieder unter all den Rollen, die ich spiele?"
+    }
+  },
+  {
+    id: "d19",
+    ref: { en: "Matthew 6:34", ro: "Matei 6:34", de: "Matthäus 6,34" },
+    title: {
+      en: "Tomorrow's trouble does not get today's oxygen",
+      ro: "Grija de mâine nu primește oxigenul de azi",
+      de: "Die Sorge von morgen bekommt nicht den Sauerstoff von heute"
+    },
+    body: {
+      en: "Anxiety loves to colonize the present with imagined futures. Jesus does not shame the worried — he invites them back into the only day they actually have.",
+      ro: "Anxietatea iubește să colonizeze prezentul cu viitoruri imaginate. Isus nu rușinează pe cei îngrijorați — îi invită înapoi în singura zi pe care o au cu adevărat.",
+      de: "Angst kolonisiert gern die Gegenwart mit erdachten Zukünften. Jesus beschämt die Besorgten nicht — er lädt sie in den einzigen Tag ein, den sie wirklich haben."
+    },
+    prompt: {
+      en: "What future scenario can I gently release for the next hour?",
+      ro: "Ce scenariu de viitor pot elibera blând pentru următoarea oră?",
+      de: "Welches Zukunftsszenario darf ich für die nächste Stunde sanft loslassen?"
+    }
+  },
+  {
+    id: "d20",
+    ref: { en: "2 Corinthians 12:9", ro: "2 Corinteni 12:9", de: "2. Korinther 12,9" },
+    title: {
+      en: "Strength that needs your weakness is still strength",
+      ro: "Puterea care are nevoie de slăbiciunea ta tot putere e",
+      de: "Kraft, die deine Schwäche braucht, ist trotzdem Kraft"
+    },
+    body: {
+      en: "Grace does not wait for you to become impressive. Power is made perfect in weakness — which means your limits are not an interruption to the story.",
+      ro: "Harul nu așteaptă să devii impresionant. Puterea se desăvârșește în slăbiciune — deci limitele tale nu sunt o întrerupere a poveștii.",
+      de: "Gnade wartet nicht, bis du beeindruckend wirst. Kraft vollendet sich in Schwachheit — deine Grenzen sind keine Unterbrechung der Geschichte."
+    },
+    prompt: {
+      en: "What weakness am I still trying to hide from grace?",
+      ro: "Ce slăbiciune încă ascund de har?",
+      de: "Welche Schwäche verstecke ich noch vor der Gnade?"
+    }
+  },
+  {
+    id: "d21",
+    ref: { en: "John 11:35", ro: "Ioan 11:35", de: "Johannes 11,35" },
+    title: {
+      en: "Even short tears count as theology",
+      ro: "Chiar și lacrimile scurte contează ca teologie",
+      de: "Auch kurze Tränen zählen als Theologie"
+    },
+    body: {
+      en: "Jesus wept. Not a lecture first — a tear. If the incarnate Word can grieve openly, your sorrow does not need a doctrinal preface to be valid.",
+      ro: "Isus a plâns. Nu o predică mai întâi — o lacrimă. Dacă Cuvântul întrupat poate jeli pe față, durerea ta nu are nevoie de prefață dogmatică ca să fie validă.",
+      de: "Jesus weinte. Nicht zuerst ein Vortrag — eine Träne. Wenn das fleischgewordene Wort offen trauern kann, braucht dein Schmerz keine dogmatische Vorrede."
+    },
+    prompt: {
+      en: "What grief have I been spiritualizing instead of simply feeling?",
+      ro: "Ce doliu spiritualizez în loc să-l simt pur și simplu?",
+      de: "Welche Trauer spiritualisiere ich, statt sie einfach zu fühlen?"
+    }
+  },
+  {
+    id: "d22",
+    ref: { en: "Proverbs 4:23", ro: "Proverbe 4:23", de: "Sprüche 4,23" },
+    title: {
+      en: "Guard the heart without turning it into a bunker",
+      ro: "Păzește inima fără să o transformi în buncăr",
+      de: "Bewache das Herz, ohne es zur Festung zu machen"
+    },
+    body: {
+      en: "Protecting your inner life is wisdom. Isolating it until nothing can enter is fear. The difference is whether love still has a door.",
+      ro: "A-ți proteja viața interioară e înțelepciune. A o izola până nu mai intră nimic e frică. Diferența e dacă iubirea mai are o ușă.",
+      de: "Das innere Leben zu schützen ist Weisheit. Es so abzuschotten, dass nichts mehr hinein darf, ist Angst. Der Unterschied: Hat die Liebe noch eine Tür?"
+    },
+    prompt: {
+      en: "Where is my boundary healthy, and where has it become a wall?",
+      ro: "Unde e limita mea sănătoasă și unde a devenit zid?",
+      de: "Wo ist meine Grenze gesund — und wo ist sie zur Mauer geworden?"
+    }
+  },
+  {
+    id: "d23",
+    ref: { en: "Colossians 3:12", ro: "Coloseni 3:12", de: "Kolosser 3,12" },
+    title: {
+      en: "Compassion is not optional equipment",
+      ro: "Compasiunea nu e echipament opțional",
+      de: "Mitgefühl ist keine optionale Ausstattung"
+    },
+    body: {
+      en: "Clothe yourselves with compassion is not a soft suggestion for nice people. It is the wardrobe of people who know they have been chosen, not because they were already kind.",
+      ro: "Îmbrăcați-vă cu milă nu e o sugestie moale pentru oameni drăguți. E garderoba celor care știu că au fost aleși, nu pentru că erau deja blânzi.",
+      de: "Zieht Mitgefühl an ist kein weicher Tipp für nette Leute. Es ist die Garderobe derer, die wissen: Sie sind erwählt — nicht weil sie schon sanft waren."
+    },
+    prompt: {
+      en: "Who needs one small act of compassion from me today?",
+      ro: "Cine are nevoie azi de un gest mic de compasiune din partea mea?",
+      de: "Wer braucht heute eine kleine Geste des Mitgefühls von mir?"
+    }
+  },
+  {
+    id: "d24",
+    ref: { en: "Psalm 139:14", ro: "Psalmul 139:14", de: "Psalm 139,14" },
+    title: {
+      en: "Wonder is allowed to include your own life",
+      ro: "Uimirea are voie să includă propria viață",
+      de: "Staunen darf dein eigenes Leben einschließen"
+    },
+    body: {
+      en: "Fearfully and wonderfully made is not only about distant galaxies. It includes the body, the story, and the personality you keep apologizing for.",
+      ro: "Creat în chip minunat nu e doar despre galaxii îndepărtate. Include trupul, povestea și personalitatea pentru care tot îți ceri scuze.",
+      de: "Wunderbar gemacht gilt nicht nur für ferne Galaxien. Es gilt für den Körper, die Geschichte und die Persönlichkeit, für die du dich ständig entschuldigst."
+    },
+    prompt: {
+      en: "What part of myself have I been treating as a design error?",
+      ro: "Ce parte din mine tratez ca pe o eroare de design?",
+      de: "Welchen Teil von mir behandle ich wie einen Designfehler?"
+    }
+  },
+  {
+    id: "d25",
+    ref: { en: "Hebrews 4:15-16", ro: "Evrei 4:15-16", de: "Hebräer 4,15-16" },
+    title: {
+      en: "Approach the throne without the costume",
+      ro: "Apropie-te de tron fără costum",
+      de: "Tritt zum Thron — ohne Kostüm"
+    },
+    body: {
+      en: "We do not have a high priest who cannot sympathize. So come as you are, not as the person you think prayer prefers. Mercy meets the uncostumed version of you.",
+      ro: "Nu avem un mare preot care nu poate simți împreună cu noi. Așa că vino așa cum ești, nu ca persoana pe care crezi că o preferă rugăciunea. Mila întâlnește varianta ta fără costum.",
+      de: "Wir haben keinen Hohenpriester, der nicht mitempfinden kann. Komm also, wie du bist — nicht als die Version, die das Gebet angeblich bevorzugt."
+    },
+    prompt: {
+      en: "What mask can I take off in prayer today?",
+      ro: "Ce mască pot da jos în rugăciune azi?",
+      de: "Welche Maske darf ich heute im Gebet ablegen?"
+    }
+  },
+  {
+    id: "d26",
+    ref: { en: "Matthew 5:37", ro: "Matei 5:37", de: "Matthäus 5,37" },
+    title: {
+      en: "Let your yes be yes — including to rest",
+      ro: "Da-ul tău să fie da — inclusiv pentru odihnă",
+      de: "Dein Ja sei Ja — auch zur Ruhe"
+    },
+    body: {
+      en: "Integrity is not only about not lying to others. It is also about not lying to yourself about capacity. A clear no can be a form of honesty before God.",
+      ro: "Integritatea nu e doar despre a nu minți pe alții. E și despre a nu te minți pe tine despre capacitate. Un nu clar poate fi o formă de onestitate înaintea lui Dumnezeu.",
+      de: "Integrität heißt nicht nur, andere nicht zu belügen. Es heißt auch, sich selbst über die eigenen Grenzen nicht zu belügen. Ein klares Nein kann Ehrlichkeit vor Gott sein."
+    },
+    prompt: {
+      en: "Where do I need a clearer yes or a braver no?",
+      ro: "Unde am nevoie de un da mai clar sau de un nu mai curajos?",
+      de: "Wo brauche ich ein klareres Ja oder ein mutigeres Nein?"
+    }
+  },
+  {
+    id: "d27",
+    ref: { en: "Isaiah 40:31", ro: "Isaia 40:31", de: "Jesaja 40,31" },
+    title: {
+      en: "Waiting is not the same as wasting",
+      ro: "Așteptarea nu e la fel cu risipa",
+      de: "Warten ist nicht dasselbe wie Verschwenden"
+    },
+    body: {
+      en: "Those who wait renew their strength — not those who force the timeline. Sometimes the most faithful movement is staying put until the next step is actually clear.",
+      ro: "Cei care așteaptă își înnoiesc puterea — nu cei care forțează calendarul. Uneori cea mai credincioasă mișcare e să rămâi pe loc până pașul următor e cu adevărat clar.",
+      de: "Die Wartenden erneuern ihre Kraft — nicht die, die den Zeitplan erzwingen. Manchmal ist Stillhalten der treueste Schritt, bis der nächste klar ist."
+    },
+    prompt: {
+      en: "What am I forcing that might need patient waiting instead?",
+      ro: "Ce forțez acum și ar putea avea nevoie de așteptare răbdătoare?",
+      de: "Was erzwinge ich gerade, das vielleicht geduldiges Warten bräuchte?"
+    }
+  },
+  {
+    id: "d28",
+    ref: { en: "Ephesians 2:8-9", ro: "Efeseni 2:8-9", de: "Epheser 2,8-9" },
+    title: {
+      en: "Grace is not a participation trophy you earned",
+      ro: "Harul nu e un trofeu de participare pe care l-ai meritat",
+      de: "Gnade ist keine Mitmach-Trophäe, die du verdient hast"
+    },
+    body: {
+      en: "By grace you have been saved through faith — and this is not from yourselves. The moment you start collecting spiritual receipts, you have shifted the currency.",
+      ro: "Prin har ați fost mântuiți, prin credință — și aceasta nu de la voi. În momentul în care începi să strângi chitanțe spirituale, ai schimbat moneda.",
+      de: "Aus Gnade seid ihr gerettet durch Glauben — und das nicht aus euch. Sobald du geistliche Quittungen sammelst, hast du die Währung gewechselt."
+    },
+    prompt: {
+      en: "Where am I still trying to pay for what was already given?",
+      ro: "Unde încă încerc să plătesc pentru ce a fost deja dăruit?",
+      de: "Wo versuche ich noch zu bezahlen, was schon geschenkt wurde?"
+    }
+  },
+  {
+    id: "d29",
+    ref: { en: "Psalm 51:17", ro: "Psalmul 51:17", de: "Psalm 51,19" },
+    title: {
+      en: "A broken spirit is not a failed project",
+      ro: "Un duh zdrobit nu e un proiect eșuat",
+      de: "Ein zerbrochener Geist ist kein gescheitertes Projekt"
+    },
+    body: {
+      en: "The sacrifices of God are a broken spirit. Not a perfect record. Not a polished testimony. Honesty that does not pretend is already worship.",
+      ro: "Jertfele lui Dumnezeu sunt un duh zdrobit. Nu un dosar perfect. Nu o mărturie șlefuită. Onestitatea care nu se preface e deja închinare.",
+      de: "Die Opfer Gottes sind ein zerbrochener Geist. Keine perfekte Bilanz. Kein poliertes Zeugnis. Ehrlichkeit ohne Vorspiegelung ist schon Anbetung."
+    },
+    prompt: {
+      en: "Where can honesty replace performance in my spiritual life?",
+      ro: "Unde poate onestitatea înlocui performanța în viața mea spirituală?",
+      de: "Wo darf Ehrlichkeit in meinem geistlichen Leben die Performance ersetzen?"
+    }
+  },
+  {
+    id: "d30",
+    ref: { en: "Revelation 21:5", ro: "Apocalipsa 21:5", de: "Offenbarung 21,5" },
+    title: {
+      en: "Behold, I make all things new — including the long recovery",
+      ro: "Iată, Eu fac toate lucrurile noi — inclusiv vindecarea lungă",
+      de: "Siehe, ich mache alles neu — auch die lange Heilung"
+    },
+    body: {
+      en: "New does not always mean sudden. Sometimes it means a quiet continuation of healing that refuses to quit. The One who makes all things new is not in a hurry to abandon the work.",
+      ro: "Nou nu înseamnă întotdeauna brusc. Uneori înseamnă o continuare liniștită a vindecării care refuză să renunțe. Cel care face toate lucrurile noi nu se grăbește să abandoneze lucrarea.",
+      de: "Neu heißt nicht immer plötzlich. Manchmal heißt es: stille Fortsetzung einer Heilung, die nicht aufgibt. Der, der alles neu macht, gibt die Arbeit nicht auf."
+    },
+    prompt: {
+      en: "What slow healing do I need to honor instead of rush?",
+      ro: "Ce vindecare lentă am nevoie să onorez în loc să o grăbesc?",
+      de: "Welche langsame Heilung darf ich ehren, statt sie zu hetzen?"
+    }
+  },
 ];
 
 export const PLANS = [
