@@ -208,7 +208,95 @@
     { href: "./ghid/iertare-fara-vinovatie.html", tag: "Limite & Iertare", bg: "linear-gradient(135deg,#065f46,#10b981)", title: "Iertare fără vinovăție toxică: iertarea nu anulează limitele", desc: "Diferența esențială dintre a elibera ura din inimă și a accepta abuzul din nou.", date: "Dec 2026", author: "Constantin Ziegler" }
   ];
 
-  const UI_TBC = {
+
+  const BLOG_HUB = {
+    ro: {
+      nav:"Blog", eyebrow:"Blogul „Not your bible chat”",
+      title:"Noutăți, ghiduri și idei pentru o credință trăită cu onestitate",
+      sub:"Din culisele proiectului, explicații despre aplicație și reflecții despre întrebările care ne însoțesc în viața de zi cu zi. Fără predici prefabricate. Cu loc pentru curiozitate.",
+      all:"Toate", categories:[{id:"updates",label:"Noutăți"},{id:"guides",label:"Ghiduri de utilizare"},{id:"ideas",label:"Idei & reflecții"},{id:"community",label:"Comunitate"}],
+      author:"Constantin Ziegler", read:"Citește mai mult →",
+      ctaEyebrow:"Rămânem în conversație",ctaTitle:"Idei bune, fără zgomot în inbox.",ctaSub:"Primește reflecții scurte și noutăți despre proiect. Te poți dezabona oricând.",ctaLink:"Abonează-te la newsletter →",
+      posts:[
+        {cat:"updates",tag:"Din culisele proiectului",date:"14 decembrie 2026",title:"De ce am creat „Not your bible chat”",desc:"Un spațiu pentru cei care încă mai caută, dar nu se mai regăsesc în răspunsuri rigide. Credința, întrebările și umorul pot sta la aceeași masă.",href:"#tbcHero",bg:"linear-gradient(135deg,#183d34,#5b927b)"},
+        {cat:"guides",tag:"Ghid de utilizare",date:"14 decembrie 2026",title:"Cum începi o conversație sinceră cu asistentul AI",desc:"Nu ai nevoie de întrebări perfecte. Spune ce te preocupă, cere context, explorează perspective și verifică răspunsurile fără să renunți la propria judecată.",href:"#tbcFeatures",bg:"linear-gradient(135deg,#1d3557,#4d86c6)"},
+        {cat:"guides",tag:"Ghid de utilizare",date:"14 decembrie 2026",title:"Lentilele tematice: aceeași întrebare, mai multe perspective",desc:"Explorează teme precum anxietatea, îndoiala, doliul, iertarea și sensul. Lentilele te ajută să pornești conversația dintr-un punct mai clar.",href:"#tbcLenses",bg:"linear-gradient(135deg,#312e81,#7772cf)"},
+        {cat:"ideas",tag:"Idei & reflecții",date:"14 decembrie 2026",title:"Un verset nu trebuie să închidă o conversație",desc:"Textele biblice pot deschide întrebări despre istorie, context, traducere și experiență. Lectura atentă începe uneori cu un simplu «de ce?»",href:"#tbcLessons",bg:"linear-gradient(135deg,#45251d,#b76543)"},
+        {cat:"community",tag:"Comunitate",date:"14 decembrie 2026",title:"Un loc pentru cei care nu se simt în largul lor în bancă",desc:"Poți fi curios, spiritual, sceptic sau pur și simplu obosit. Nu trebuie să-ți ascunzi întrebările ca să faci parte din conversație.",href:"#tbcFaq",bg:"linear-gradient(135deg,#28313d,#788493)"},
+        {cat:"updates",tag:"Noutăți",date:"14 decembrie 2026",title:"Ce construim mai departe: o experiență, nu doar un chat",desc:"Bibliotecă de ghiduri, reflecții zilnice și instrumente de explorare spirituală — reunite într-un produs care respectă timpul și inteligența utilizatorului.",href:"#tbcPricing",bg:"linear-gradient(135deg,#075344,#36a58a)"}
+      ]
+    },
+    en: {
+      nav:"Blog", eyebrow:"The “Not your bible chat” Blog",
+      title:"Updates, practical guides, and ideas for an honest spiritual life",
+      sub:"Notes from behind the project, app walkthroughs, and reflections on the questions that follow us through everyday life. No ready-made sermons. Room for curiosity.",
+      all:"All posts", categories:[{id:"updates",label:"Updates"},{id:"guides",label:"App guides"},{id:"ideas",label:"Ideas & reflections"},{id:"community",label:"Community"}],
+      author:"Constantin Ziegler", read:"Read more →",
+      ctaEyebrow:"Stay in the conversation",ctaTitle:"Good ideas, without inbox noise.",ctaSub:"Get short reflections and project updates. Unsubscribe whenever you like.",ctaLink:"Join the newsletter →",
+      posts:[
+        {cat:"updates",tag:"Behind the project",date:"December 14, 2026",title:"Why I created “Not your bible chat”",desc:"A space for people who are still searching but no longer connect with rigid answers. Faith, questions, and humor can sit at the same table.",href:"#tbcHero",bg:"linear-gradient(135deg,#183d34,#5b927b)"},
+        {cat:"guides",tag:"App guide",date:"December 14, 2026",title:"How to start an honest conversation with the AI companion",desc:"You do not need a perfect question. Share what is on your mind, ask for context, explore perspectives, and keep your own judgment switched on.",href:"#tbcFeatures",bg:"linear-gradient(135deg,#1d3557,#4d86c6)"},
+        {cat:"guides",tag:"App guide",date:"December 14, 2026",title:"Thematic lenses: one question, several perspectives",desc:"Explore anxiety, doubt, grief, forgiveness, and meaning. The lenses help you begin from a clearer place.",href:"#tbcLenses",bg:"linear-gradient(135deg,#312e81,#7772cf)"},
+        {cat:"ideas",tag:"Ideas & reflections",date:"December 14, 2026",title:"A Bible verse does not have to end the conversation",desc:"Scripture can open questions about history, context, translation, and lived experience. Careful reading sometimes begins with a simple “why?”",href:"#tbcLessons",bg:"linear-gradient(135deg,#45251d,#b76543)"},
+        {cat:"community",tag:"Community",date:"December 14, 2026",title:"A place for people who do not feel at home in the pews",desc:"You can be curious, spiritual, skeptical, or simply tired. You do not have to hide your questions to join the conversation.",href:"#tbcFaq",bg:"linear-gradient(135deg,#28313d,#788493)"},
+        {cat:"updates",tag:"Project updates",date:"December 14, 2026",title:"What we are building next: an experience, not just a chat",desc:"A guide library, daily reflections, and tools for spiritual exploration—brought together in a product that respects your time and intelligence.",href:"#tbcPricing",bg:"linear-gradient(135deg,#075344,#36a58a)"}
+      ]
+    },
+    de: {
+      nav:"Blog", eyebrow:"Der Blog von „Not your bible chat”",
+      title:"Neuigkeiten, praktische Leitfäden und Gedanken für einen ehrlichen Glauben",
+      sub:"Einblicke in das Projekt, Erklärungen zur App und Gedanken zu Fragen, die uns im Alltag begleiten. Keine fertigen Predigten. Raum für Neugier.",
+      all:"Alle Beiträge", categories:[{id:"updates",label:"Neuigkeiten"},{id:"guides",label:"App-Leitfäden"},{id:"ideas",label:"Gedanken & Reflexionen"},{id:"community",label:"Community"}],
+      author:"Constantin Ziegler", read:"Weiterlesen →",
+      ctaEyebrow:"Wir bleiben im Gespräch",ctaTitle:"Gute Gedanken, ohne Postfach-Lärm.",ctaSub:"Erhalte kurze Impulse und Neuigkeiten zum Projekt. Du kannst dich jederzeit abmelden.",ctaLink:"Zum Newsletter →",
+      posts:[
+        {cat:"updates",tag:"Hinter dem Projekt",date:"14. Dezember 2026",title:"Warum ich „Not your bible chat” gegründet habe",desc:"Ein Ort für Menschen, die weiter suchen, aber mit starren Antworten nichts mehr anfangen können. Glaube, Fragen und Humor dürfen am selben Tisch sitzen.",href:"#tbcHero",bg:"linear-gradient(135deg,#183d34,#5b927b)"},
+        {cat:"guides",tag:"App-Leitfaden",date:"14. Dezember 2026",title:"So beginnst du ein ehrliches Gespräch mit dem KI-Begleiter",desc:"Du brauchst keine perfekte Frage. Teile, was dich beschäftigt, frage nach Kontext, erkunde Perspektiven und behalte dein eigenes Urteilsvermögen.",href:"#tbcFeatures",bg:"linear-gradient(135deg,#1d3557,#4d86c6)"},
+        {cat:"guides",tag:"App-Leitfaden",date:"14. Dezember 2026",title:"Thematische Perspektiven: eine Frage, mehrere Blickwinkel",desc:"Erkunde Angst, Zweifel, Trauer, Vergebung und Sinn. Die Themen helfen dir, an einem klareren Punkt zu beginnen.",href:"#tbcLenses",bg:"linear-gradient(135deg,#312e81,#7772cf)"},
+        {cat:"ideas",tag:"Gedanken & Reflexionen",date:"14. Dezember 2026",title:"Ein Bibelvers muss ein Gespräch nicht beenden",desc:"Biblische Texte können Fragen zu Geschichte, Kontext, Übersetzung und Erfahrung öffnen. Sorgfältiges Lesen beginnt manchmal mit einem einfachen „Warum?“",href:"#tbcLessons",bg:"linear-gradient(135deg,#45251d,#b76543)"},
+        {cat:"community",tag:"Community",date:"14. Dezember 2026",title:"Ein Ort für Menschen, die sich in Kirchenbänken nicht zu Hause fühlen",desc:"Du kannst neugierig, spirituell, skeptisch oder einfach müde sein. Du musst deine Fragen nicht verstecken, um Teil des Gesprächs zu sein.",href:"#tbcFaq",bg:"linear-gradient(135deg,#28313d,#788493)"},
+        {cat:"updates",tag:"Projektneuigkeiten",date:"14. Dezember 2026",title:"Was wir als Nächstes entwickeln: ein Erlebnis, nicht nur einen Chat",desc:"Eine Bibliothek mit Leitfäden, tägliche Impulse und Werkzeuge zur spirituellen Erkundung – in einem Produkt, das deine Zeit und Intelligenz respektiert.",href:"#tbcPricing",bg:"linear-gradient(135deg,#075344,#36a58a)"}
+      ]
+    }
+  };
+  let activeBlogCategory = "all";
+
+  function renderBlogHub() {
+    const filters = $("tbcBlogFilters"), grid = $("tbcBlogGrid");
+    if (!filters || !grid) return;
+    const c = BLOG_HUB[ldLang] || BLOG_HUB.ro;
+    const set = (id, value) => { if ($(id)) $(id).textContent = value; };
+    set("tbc_blogEyebrow", c.eyebrow); set("tbc_blogTitle", c.title); set("tbc_blogSub", c.sub);
+    set("tbc_blogCtaEyebrow", c.ctaEyebrow); set("tbc_blogCtaTitle", c.ctaTitle); set("tbc_blogCtaSub", c.ctaSub); set("tbc_blogCtaLink", c.ctaLink);
+    document.querySelectorAll("[data-blog-nav]").forEach((el) => { el.textContent = c.nav; });
+    filters.innerHTML = "";
+    [{id:"all",label:c.all}, ...c.categories].forEach((cat) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tbc-blog-filter" + (activeBlogCategory === cat.id ? " active" : "");
+      button.textContent = cat.label;
+      button.setAttribute("aria-pressed", String(activeBlogCategory === cat.id));
+      button.addEventListener("click", () => { activeBlogCategory = cat.id; renderBlogHub(); });
+      filters.appendChild(button);
+    });
+    grid.innerHTML = "";
+    c.posts.filter((post) => activeBlogCategory === "all" || post.cat === activeBlogCategory).forEach((post) => {
+      const card = document.createElement("article"); card.className = "tbc-blog-card";
+      const art = document.createElement("div"); art.className = "tbc-blog-art"; art.style.background = post.bg;
+      const tag = document.createElement("span"); tag.textContent = post.tag;
+      const date = document.createElement("time"); date.textContent = post.date;
+      art.append(tag, date);
+      const body = document.createElement("div"); body.className = "tbc-blog-body";
+      const title = document.createElement("h3"); title.textContent = post.title;
+      const desc = document.createElement("p"); desc.textContent = post.desc;
+      const meta = document.createElement("div"); meta.className = "tbc-blog-meta";
+      const author = document.createElement("span"); author.textContent = c.author;
+      const link = document.createElement("a"); link.href = post.href; link.textContent = c.read;
+      meta.append(author, link); body.append(title, desc, meta); card.append(art, body); grid.appendChild(card);
+    });
+  }
+
+  const UI_TBC = {  const UI_TBC = {
     ro: {
       navHome: "Acasă",
       mobAbout: "Despre",
@@ -1147,6 +1235,8 @@
     }
 
     renderCarousel();
+    renderBlogHub();
+    renderLenses();    renderCarousel();
     renderLenses();
     renderPricing();
     renderDynamicExtras();
