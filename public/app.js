@@ -930,10 +930,10 @@ function createMsgActions(getText) {
   return bar;
 }
 
-function addMsg(role, text, cls = "", crisis = false) {
+function addMsg(role, text, cls = "", crisis = false, animate = true) {
   $("welcome").hidden = true;
   const wrap = document.createElement("div");
-  wrap.className = `msg ${role} ${cls} ${crisis ? "crisis" : ""}`.trim();
+  wrap.className = `msg ${role} ${cls} ${crisis ? "crisis" : ""} ${animate ? "enter" : ""}`.trim();
   const b = document.createElement("div");
   b.className = "bubble";
   if (role === "bot" && cls !== "typing" && cls !== "err") {
@@ -949,12 +949,28 @@ function addMsg(role, text, cls = "", crisis = false) {
   return b;
 }
 
+function renderTypingBubble(bubble, text) {
+  const dots = document.createElement("span");
+  dots.className = "typing-dots";
+  dots.setAttribute("aria-hidden", "true");
+  dots.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+  bubble.replaceChildren(document.createTextNode(text), dots);
+}
+
+function syncSendReady() {
+  const btn = $("send");
+  const inp = $("input");
+  if (!btn || !inp) return;
+  btn.classList.toggle("is-ready", !busy && inp.value.trim().length > 0);
+}
+
 function setBusy(on) {
   busy = on;
   const btn = $("send");
   btn.classList.toggle("stop", on);
   btn.textContent = on ? "■" : "➤";
   btn.disabled = false;
+  syncSendReady();
 }
 
 function normSearch(s) {
@@ -1013,7 +1029,7 @@ async function send(text) {
   if (!text || busy) return;
   if (navigator.onLine && st.plan !== "premium" && (st.remaining ?? 1) <= 0) return openPaywall();
   setBusy(true);
-  $("input").value = ""; autoGrow(); updateCharCount();
+  $("input").value = ""; autoGrow(); updateCharCount(); syncSendReady();
   history.push({ role: "user", content: text });
   addMsg("user", text);
   const bubble = addMsg("bot", "", "typing");
@@ -1024,8 +1040,8 @@ async function send(text) {
   activeAbort = ac;
   const quips = t().thinking;
   let qi = Math.floor(Math.random() * quips.length);
-  bubble.textContent = quips[qi];
-  const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; bubble.textContent = quips[qi]; } }, 1700);
+  renderTypingBubble(bubble, quips[qi]);
+  const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; renderTypingBubble(bubble, quips[qi]); } }, 1700);
 
   const deliverOffline = () => {
     const localReply = findOfflineAnswer(text);
@@ -1107,7 +1123,7 @@ async function send(text) {
 }
 
 function restoreHistory() {
-  for (const m of history) addMsg(m.role === "user" ? "user" : "bot", m.content, "", !!m.crisis);
+  for (const m of history) addMsg(m.role === "user" ? "user" : "bot", m.content, m.offline ? "offline" : "", !!m.crisis, false);
 }
 function autoGrow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 140) + "px"; }
 function updateCharCount() {
@@ -2263,7 +2279,7 @@ $("form").addEventListener("submit", (e) => {
   if (busy) { activeAbort?.abort(); return; }
   send($("input").value);
 });
-$("input").addEventListener("input", () => { autoGrow(); updateCharCount(); });
+$("input").addEventListener("input", () => { autoGrow(); updateCharCount(); syncSendReady(); });
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!busy) send($("input").value); } });
 $("chat").addEventListener("scroll", updateScrollUI, { passive: true });
 document.querySelectorAll(".view").forEach((el) => {

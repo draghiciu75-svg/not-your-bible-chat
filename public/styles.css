@@ -1203,3 +1203,70 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
   .explore-toolbar .btn { width: 100%; }
   .journal-composer-top { flex-direction: column; align-items: stretch; }
 }
+
+/* Chat Dynamic & Engaging Refinement (ambient canvas, fresh-only arrivals, typing dots, ready send) */
+.chat {
+  scroll-behavior: smooth;
+  background:
+    radial-gradient(80% 42% at 100% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    radial-gradient(70% 48% at 0% 100%, color-mix(in srgb, var(--sage) 8%, transparent), transparent 72%);
+}
+
+@keyframes nybc-rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg.enter {
+  animation: nybc-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.msg.bot .bubble { border-bottom-left-radius: 7px; }
+.msg.user .bubble { border-bottom-right-radius: 7px; }
+
+.msg.typing .bubble {
+  animation: nybc-breathe 1.7s ease-in-out infinite;
+}
+@keyframes nybc-breathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+.typing-dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.typing-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.45;
+  animation: nybc-dot 1.1s ease-in-out infinite;
+}
+.typing-dots i:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots i:nth-child(3) { animation-delay: 0.30s; }
+@keyframes nybc-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+.composer form:focus-within textarea {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage) 18%, transparent);
+}
+#send.is-ready {
+  animation: nybc-ready 2.1s ease-out infinite;
+}
+@keyframes nybc-ready {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg.enter,
+  .msg.typing .bubble,
+  .typing-dots i,
+  #send.is-ready { animation: none !important; }
+  .chat { scroll-behavior: auto; }
+}

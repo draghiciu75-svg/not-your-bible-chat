@@ -1308,6 +1308,8 @@
     });
   }
 
+  const seenChatIds = new Set();
+
   function renderChat() {
     const box = byId("chatMessages");
     box.innerHTML = "";
@@ -1317,9 +1319,19 @@
       ? chatHistory
       : [{ id: "welcome", role: "bot", ref: "Constantin Ziegler · 20+ yrs counseling", text: t.welcomeMsg, moral: t.welcomeMoral, reactions: {} }];
 
+    let enterIdx = 0;
     msgs.forEach((m) => {
       const row = document.createElement("div");
       row.className = `msg-row ${m.role}`;
+
+      // Animate only freshly added messages so re-renders (reactions, etc.) stay calm.
+      const isTyping = m.id === "typing";
+      if (isTyping) row.classList.add("typing");
+      if (isTyping || !seenChatIds.has(m.id)) {
+        row.classList.add("enter");
+        row.style.setProperty("--i", enterIdx++);
+        if (!isTyping) seenChatIds.add(m.id);
+      }
 
       if (m.role === "bot") {
         const av = document.createElement("img");
@@ -1341,6 +1353,13 @@
       bodyEl.className = "bubble-body";
       bodyEl.textContent = m.text;
       bubble.appendChild(bodyEl);
+
+      if (isTyping) {
+        const dots = document.createElement("span");
+        dots.className = "typing-dots";
+        dots.innerHTML = "<i></i><i></i><i></i>";
+        bubble.appendChild(dots);
+      }
 
       if (m.moral) {
         const moralEl = document.createElement("div");
@@ -1531,6 +1550,7 @@
     if (!text) return;
 
     byId("chatInput").value = "";
+    byId("sendBtn").classList.remove("is-ready");
     byId("sendBtn").disabled = true;
     markDailyStep("chat");
 
@@ -2453,6 +2473,16 @@
     sendQuestion(byId("chatInput").value);
   });
 
+  // Composer micro-interaction: highlight the send button as soon as there is text.
+  (function chatComposerFeedback() {
+    const inputEl = byId("chatInput");
+    const btnEl = byId("sendBtn");
+    if (!inputEl || !btnEl) return;
+    const sync = () => btnEl.classList.toggle("is-ready", inputEl.value.trim().length > 0);
+    inputEl.addEventListener("input", sync);
+    sync();
+  })();
+
   // Explore subtabs & filters
   function activateExploreSubtab(name) {
     document.querySelectorAll("#exploreSubtabs .subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.sub === name));
@@ -2807,6 +2837,7 @@
   byId("btnClearChat").addEventListener("click", () => {
     chatHistory = [];
     store.set("nybc_chat", []);
+    seenChatIds.clear();
     renderChat();
     byId("settingsStatus").textContent = "Istoricul chat a fost șters.";
   });

@@ -801,3 +801,22 @@ test("SEO hreflang, Search/Cmd+K modal, clickable tel: crisis pills, sticky bar 
     assert.match(pubApp, new RegExp(`\\b${k}:`), `public/app.js trebuie să mapeze topic=${k}`);
   }
 });
+
+test("Chat dynamic polish: fresh-only animations, typing-dots & is-ready composer across www/ and public/", async () => {
+  const fs = await import("node:fs");
+  const wwwApp = fs.readFileSync(new URL("../www/app.js", import.meta.url), "utf8");
+  const wwwCss = fs.readFileSync(new URL("../www/styles.css", import.meta.url), "utf8");
+  const pubApp = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  const pubCss = fs.readFileSync(new URL("../public/styles.css", import.meta.url), "utf8");
+
+  assert.match(wwwApp, /\bseenChatIds\b/);
+  assert.match(wwwApp, /typing-dots/);
+  assert.match(wwwApp, /is-ready/);
+  assert.match(wwwCss, /@keyframes nybc-rise/);
+  assert.match(wwwCss, /\.typing-dots\b/);
+
+  assert.match(pubApp, /\brenderTypingBubble\b/);
+  assert.match(pubApp, /\bsyncSendReady\b/);
+  assert.match(pubCss, /@keyframes nybc-rise/);
+  assert.match(pubCss, /\.typing-dots\b/);
+});
