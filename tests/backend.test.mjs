@@ -417,3 +417,45 @@ test("api/chat.js: interceptează mesajele de criză fără apel la Gemini", asy
   assert.equal(payload.crisis, true);
   assert.match(payload.reply, /0800 801 200/);
 });
+
+
+test("api/subscribe.js: redeem_code validează codul și NU cade în Stripe checkout", async () => {
+  const subscribeHandler = (await import("../api/subscribe.js")).default;
+  process.env.SUPPORTER_CODES = "NYBC-VIP-2026,BURSA-GRATUITA";
+  globalThis.fetch = async () => assert.fail("Stripe nu trebuie apelat pentru redeem_code");
+  const mockRes = () => {
+    const headers = {};
+    let statusCode = 200;
+    let payload = null;
+    return {
+      setHeader(k, v) { headers[k.toLowerCase()] = v; },
+      status(c) { statusCode = c; return this; },
+      json(o) { payload = o; return this; },
+      end() { return this; },
+      get result() { return { statusCode, headers, payload }; },
+    };
+  };
+
+  const okRes = mockRes();
+  await subscribeHandler({ method: "POST", headers: {}, body: { action: "redeem_code", code: " nybc-vip-2026 " } }, okRes);
+  assert.equal(okRes.result.statusCode, 200);
+  assert.deepEqual(okRes.result.payload, { ok: true, active: true });
+
+  const badRes = mockRes();
+  await subscribeHandler({ method: "POST", headers: {}, body: { action: "redeem_code", code: "WRONG-CODE" } }, badRes);
+  assert.equal(badRes.result.statusCode, 200);
+  assert.deepEqual(badRes.result.payload, { ok: false, active: false });
+  delete process.env.SUPPORTER_CODES;
+});
+
+test("mobile: content.js este sincronizat cu www/content.js și are 7+ reflecții și 9+ trivia", async () => {
+  const fs = await import("node:fs");
+  const vm = await import("node:vm");
+  const wwwContent = fs.readFileSync(new URL("../www/content.js", import.meta.url), "utf8");
+  const mobContent = fs.readFileSync(new URL("../mobile/js/content.js", import.meta.url), "utf8");
+  assert.equal(mobContent, wwwContent, "Rulează npm run mobile:sync-content");
+  const ctx = { window: {} };
+  vm.runInNewContext(mobContent, ctx);
+  assert.ok(ctx.window.NYBC_DAILY.length >= 7);
+  assert.ok(ctx.window.NYBC_TRIVIA.length >= 9);
+});

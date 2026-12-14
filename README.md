@@ -6,15 +6,18 @@ Aplicație web (PWA, se instalează pe telefon) în EN / RO / DE. Funcționează
 - **Premium:** abonament săptămânal / lunar / anual prin Stripe, până la 100 de mesaje pe zi.
 - **Fără parole:** fiecare telefon primește un ID anonim semnat. Accesul Premium se recuperează pe alt telefon prin **link pe email** (magic link, valabil o dată, 15 minute) sau, ca rezervă, prin **cod de restaurare** (`NYBC-XXXX-XXXX-XXXX`) afișat după plată.
 - **Siguranță:** mesajele despre suicid/autovătămare **nu ajung la AI**; se afișează resurse de ajutor și nu se consumă din limită.
-- **Costuri sub control:** limită zilnică per dispozitiv + per adresă IP (hash) pe planul gratuit, plafon pe răspuns (700 tokeni).
+- **Costuri sub control:** limită zilnică per dispozitiv + per adresă IP (hash) pe planul gratuit, plafon diferențiat pe răspuns (650 tokeni gratuit / 1400 tokeni Premium).
 
 ## Structura
 
 ```
-public/                  interfața (index.html, app.js, styles.css, PWA, privacy/terms)
-netlify/functions/       status, chat (streaming), checkout, claim, webhook, portal, restore
-lib/                     common.mjs (limite, token, Stripe) · safety.mjs (criză + prompt AI)
-tests/                   backend.test.mjs (14 teste) · dev-server.mjs (rulare locală cu AI simulat)
+public/                  interfața PWA Netlify (index.html, app.js, styles.css, sw.js, privacy/terms)
+www/                     landing page 7-pillar + app web (GitHub Pages)
+mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA offline)
+api/                     endpoint-uri serverless Vercel (chat.js cu detecție criză, subscribe.js cu 5/20/200 + redeem_code)
+netlify/functions/       status, chat (streaming), checkout, claim, webhook, portal, restore, login-request, login-verify
+lib/                     common.mjs (limite, token, Stripe) · safety.mjs (criză RO/EN/DE + prompt AI)
+tests/                   backend.test.mjs (23 teste) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
 ```
 
 ## Lansare (≈ 30–40 min)
@@ -23,10 +26,10 @@ tests/                   backend.test.mjs (14 teste) · dev-server.mjs (rulare l
 Creează cont pe console.anthropic.com → API Keys. **Setează o limită lunară de cheltuieli** (Billing → Limits) înainte de lansare. Modelul implicit e `claude-haiku-5-5` (ieftin și rapid); îl poți schimba cu `ANTHROPIC_MODEL`. Verifică prețul curent pe pagina de prețuri și calculează costul/mesaj înainte să fixezi prețurile.
 
 ### 2. Stripe
-1. dashboard.stripe.com → **Product catalog** → creează un produs „Premium” cu **3 prețuri recurente**: săptămânal, lunar, anual. Prețurile de pornire din interfață: **$4.99 / $9.99 / $39.99**. Dacă folosești alte sume, schimbă-le în `public/app.js` (constanta `PRICES`) ca să coincidă.
+1. dashboard.stripe.com → **Product catalog** → creează un produs „Premium” cu **3 prețuri recurente**: săptămânal, lunar, anual. Prețurile curente din interfață și `api/subscribe.js`: **5 / 20 / 200** (RON / EUR / USD). Pentru coduri de susținător/bursă în `api/subscribe.js`, setează `SUPPORTER_CODES` sau `SUPPORTER_CODE_HASHES` (SHA-256).
 2. Copiază cele 3 ID-uri de preț (`price_...`).
 3. **Settings → Billing → Customer portal** → activează (anulare abonament). Obligatoriu pentru butonul „Gestionează abonamentul”.
-4. **Developers → Webhooks → Add endpoint**: `https://SITE-UL-TAU/api/webhook`, evenimente: `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`. Copiază „Signing secret” (`whsec_...`).
+4. **Developers → Webhooks → Add endpoint**: `https://SITE-UL-TAU/api/webhook`, evenimente: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copiază „Signing secret” (`whsec_...`).
 5. Activează **Stripe Tax** (TVA pentru servicii digitale în UE) și completează datele firmei.
 6. Începe în **Test mode** (card `4242 4242 4242 4242`) și treci pe Live abia după ce ai testat tot fluxul.
 
@@ -71,8 +74,10 @@ Redeploy după ce adaugi variabilele. Datele (utilizare, abonamente) se salveaz�
 ## Rulare locală
 ```
 npm install
-npm test                      # 14 teste backend
-node tests/dev-server.mjs     # http://localhost:8899 cu AI și Stripe simulate
+npm test                      # 23 teste backend + sincronizare mobile/content.js
+npm run dev:mock              # http://localhost:8899 cu AI și Stripe simulate
+npm run mobile:serve          # http://localhost:8124 (previzualizare aplicație mobilă)
+npm run mobile:sync-content   # sincronizează www/content.js → mobile/js/content.js
 ```
 
 ## Limite cunoscute (spune-le sincer clienților dacă întreabă)

@@ -3,16 +3,25 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Chat AI biblic cu abonament Premium (Stripe) - Netlify",
+  "description": "Chat AI biblic cu abonament Premium + aplicație mobilă (Capacitor)",
   "scripts": {
     "test": "NYBC_MEMORY=1 TOKEN_SECRET=test-secret-test-secret node --test tests/backend.test.mjs",
     "dev": "netlify dev",
-    "dev:mock": "node tests/dev-server.mjs"
+    "dev:mock": "node tests/dev-server.mjs",
+    "mobile:serve": "npx --yes serve mobile -l 8124",
+    "mobile:sync-content": "cp www/content.js mobile/js/content.js",
+    "mobile:sync": "npm run mobile:sync-content && cap sync"
   },
   "dependencies": {
-    "@netlify/blobs": "^8.1.0"
+    "@netlify/blobs": "^8.1.0",
+    "@capacitor/core": "^7.6.11"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/ios": "^7.6.11"
   }
 }

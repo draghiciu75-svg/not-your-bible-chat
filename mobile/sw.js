@@ -1,0 +1,54 @@
+// Offline shell for the web/PWA build (the store apps bundle these files already).
+// Never caches /api, external origins, non-2xx responses, or URLs with sensitive query strings.
+const V = "nybc-m2-2";
+const SHELL = [
+  "./",
+  "index.html",
+  "privacy.html",
+  "terms.html",
+  "css/app.css",
+  "js/app.js",
+  "js/i18n.js",
+  "js/content.js",
+  "manifest.json",
+  "img/ziegler.jpg",
+  "fonts/fraunces-latin-wght-normal.woff2",
+  "fonts/fraunces-latin-ext-wght-normal.woff2",
+  "fonts/fraunces-latin-wght-italic.woff2",
+  "fonts/fraunces-latin-ext-wght-italic.woff2",
+  "fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  "fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2",
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  const u = new URL(e.request.url);
+  if (
+    e.request.method !== "GET" ||
+    u.origin !== location.origin ||
+    u.pathname.startsWith("/api/") ||
+    u.search.length > 0
+  ) {
+    return;
+  }
+  e.respondWith(
+    fetch(e.request)
+      .then((r) => {
+        if (r && r.ok && r.type === "basic") {
+          const c = r.clone();
+          caches.open(V).then((x) => x.put(e.request, c));
+        }
+        return r;
+      })
+      .catch(() => caches.match(e.request))
+  );
+});

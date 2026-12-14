@@ -1,20 +1,21 @@
 {
   "appId": "app.notyourchurch.biblechat",
   "appName": "Not Your Bible Chat",
-  "webDir": "www",
+  "webDir": "mobile",
   "bundledWebRuntime": false,
-  "backgroundColor": "#faf7f2",
+  "backgroundColor": "#f5f0e6",
   "server": {
     "androidScheme": "https",
     "iosScheme": "capacitor"
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#faf7f2"
+    "backgroundColor": "#f5f0e6"
   },
   "ios": {
-    "contentInset": "automatic",
+    "contentInset": "never",
     "allowsLinkPreview": false,
-    "backgroundColor": "#faf7f2"
+    "backgroundColor": "#f5f0e6",
+    "scrollEnabled": false
   }
 }

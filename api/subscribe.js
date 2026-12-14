@@ -1,3 +1,5 @@
+import crypto from "node:crypto";
+
 const ALLOWED_ORIGINS = [
   "https://draghiciu75-svg.github.io",
   "https://localhost",
@@ -72,6 +74,28 @@ export default async function handler(req, res) {
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const action = typeof body.action === "string" ? body.action : "checkout";
+
+  if (action === "redeem_code") {
+    const rawCode = typeof body.code === "string" ? body.code.trim().toUpperCase() : "";
+    if (rawCode.length < 4 || rawCode.length > 48) {
+      return res.status(200).json({ ok: false, active: false });
+    }
+    const digest = crypto.createHash("sha256").update(rawCode).digest("hex");
+    const envHashes = String(process.env.SUPPORTER_CODE_HASHES || "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter((s) => /^[a-f0-9]{64}$/.test(s));
+    const envCodes = String(process.env.SUPPORTER_CODES || "")
+      .split(",")
+      .map((s) => s.trim().toUpperCase())
+      .filter(Boolean)
+      .map((c) => crypto.createHash("sha256").update(c).digest("hex"));
+    const allHashes = [...envHashes, ...envCodes];
+    const matched = allHashes.some((h) =>
+      crypto.timingSafeEqual(Buffer.from(digest, "utf8"), Buffer.from(h, "utf8"))
+    );
+    return res.status(200).json({ ok: matched, active: matched });
+  }
 
   if (action === "verify_session") {
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";

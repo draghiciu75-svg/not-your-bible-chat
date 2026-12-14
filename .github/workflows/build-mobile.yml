@@ -43,10 +43,10 @@ jobs:
         run: |
           npx --yes @capacitor/assets generate \
             --android \
-            --iconBackgroundColor '#d94e1f' \
-            --iconBackgroundColorDark '#152520' \
-            --splashBackgroundColor '#faf7f2' \
-            --splashBackgroundColorDark '#152520'
+            --iconBackgroundColor '#14302a' \
+            --iconBackgroundColorDark '#0e211b' \
+            --splashBackgroundColor '#f5f0e6' \
+            --splashBackgroundColorDark '#0e211b'
 
       - name: Set Android versionCode and versionName
         env:
@@ -120,10 +120,10 @@ jobs:
         run: |
           npx --yes @capacitor/assets generate \
             --ios \
-            --iconBackgroundColor '#d94e1f' \
-            --iconBackgroundColorDark '#152520' \
-            --splashBackgroundColor '#faf7f2' \
-            --splashBackgroundColorDark '#152520'
+            --iconBackgroundColor '#14302a' \
+            --iconBackgroundColorDark '#0e211b' \
+            --splashBackgroundColor '#f5f0e6' \
+            --splashBackgroundColorDark '#0e211b'
 
       - name: Configure iOS version & Export Compliance in Info.plist
         env:

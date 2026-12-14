@@ -77,7 +77,7 @@ window.NYBC_UI = {
     redeemBtn: "Activează codul",
     scholarshipNote: "Nu îți permiți abonamentul luna aceasta? Nicio problemă — scrie-mi prin \"Not your church\" și primești un cod de bursă gratuit, fără întrebări.",
     adminTitle: "Admin Studio — Panou Fondator & Administrator",
-    adminSub: "Publică live lecții, reflecții zilnice, întrebări tabu, planuri de studiu, instrucțiuni pentru AI și linkurile Stripe (1 / 5 / 50 RON · € · $).",
+    adminSub: "Publică live lecții, reflecții zilnice, întrebări tabu, planuri de studiu, instrucțiuni pentru AI și linkurile Stripe (5 / 20 / 200 RON · € · $).",
     adminLocked: "Introdu parola de Admin configurată pe Netlify pentru a publica live la toți utilizatorii.",
     adminUnlocked: "☁️ Conectat ca Fondator & Admin — tot ce publici aici apare instant la toți utilizatorii și antrenează chat-ul AI!",
     adminBtnUnlock: "Deblochează Admin",
@@ -573,6 +573,131 @@ window.NYBC_DAILY = [
       body: "In einer Welt, die Erschöpfung als Erfolg verkauft, ist kostenlose innere Ruhe ein leiser Akt der Freiheit. Verpfände nicht deine besten Jahre für einen Bonus, der kaum die Therapie deckt.",
       prompt: "Welche Aufgabe darfst du heute Abend bewusst ohne Schuldgefühl liegen lassen?"
     }
+  },
+  {
+    id: "builtin-daily-3",
+    date: "2026-12-08",
+    ro: {
+      ref: "Marcu 9:24 · Îndoiala sinceră",
+      verse: "„Cred, Doamne! Ajută necredinței mele!”",
+      title: "Îndoiala nu este opusul credinței — prefăcătoria este",
+      body: "Cel mai sincer om din Evanghelii nu a spus «am 100% certitudine teologică», ci «cred, ajută-mă unde nu pot». O credință matură încape cu tot cu întrebări, fără să-și pună mască la intrare.",
+      prompt: "Ce întrebare sinceră despre credință ai evitat s-o spui cu voce tare?"
+    },
+    en: {
+      ref: "Mark 9:24 · Honest Doubt",
+      verse: "“I do believe; help me overcome my unbelief!”",
+      title: "Doubt isn't the opposite of faith — pretending is",
+      body: "One of the most honest voices in the Gospels didn't claim 100% doctrinal certainty — he admitted faith and doubt in the exact same breath, and was met with kindness instead of a quiz.",
+      prompt: "What honest question about faith have you been hesitant to say out loud?"
+    },
+    de: {
+      ref: "Markus 9,24 · Ehrlicher Zweifel",
+      verse: "„Ich glaube; hilf meinem Unglauben!“",
+      title: "Zweifel ist nicht das Gegenteil von Glaube — Heuchelei ist es",
+      body: "Eine der ehrlichsten Stimmen im Evangelium behauptet keine 100-prozentige Gewissheit, sondern nennt Glaube und Zweifel im selben Satz — und begegnet Wärme statt Prüfung.",
+      prompt: "Welche ehrliche Frage hast du dich bisher kaum getraut laut auszusprechen?"
+    }
+  },
+  {
+    id: "builtin-daily-4",
+    date: "2026-12-09",
+    ro: {
+      ref: "Matei 11:28 · Odihnă fără vinovăție",
+      verse: "„Veniți la Mine toți cei trudiți și împovărați, și Eu vă voi da odihnă.”",
+      title: "Nu trebuie să-ți meriți pauza prin epuizare",
+      body: "Religia rigidă transformă adesea chiar și harul într-o listă interminabilă de sarcini. Dar odihna nu e premiul de după ce ai fost perfect — e punctul de pornire ca să rămâi om.",
+      prompt: "Cum arată 15 minute de odihnă reală pentru tine astăzi?"
+    },
+    en: {
+      ref: "Matthew 11:28 · Guilt-Free Rest",
+      verse: "“Come to me, all you who are weary and burdened, and I will give you rest.”",
+      title: "You don't have to earn rest through burnout",
+      body: "Rigid religion turns even grace into an endless to-do list. Real rest isn't a trophy handed out after perfection — it's the starting line for staying human.",
+      prompt: "What would 15 minutes of genuine, guilt-free rest look like for you today?"
+    },
+    de: {
+      ref: "Matthäus 11,28 · Ruhe ohne Schuld",
+      verse: "„Kommt her zu mir, alle, die ihr mühselig und beladen seid; ich will euch erquicken.“",
+      title: "Du musst dir Ruhe nicht durch Erschöpfung verdienen",
+      body: "Starre Religion macht selbst aus Gnade eine endlose Aufgabenliste. Echte Ruhe ist keine Belohnung für Perfektion, sondern die Grundlage, um menschlich zu bleiben.",
+      prompt: "Wie sähen heute 15 Minuten echte Ruhe ohne schlechtes Gewissen für dich aus?"
+    }
+  },
+  {
+    id: "builtin-daily-5",
+    date: "2026-12-10",
+    ro: {
+      ref: "Mica 6:8 · Simplitate",
+      verse: "„Să faci dreptate, să iubești mila și să umbli smerit.”",
+      title: "Un rând antic care bate un regulament de 800 de pagini",
+      body: "Când te simți sufocat de dezbateri interminabile despre reguli mărunte, întoarce-te la trei verbe simple: fii corect, fii bun și nu te lua prea în serios.",
+      prompt: "Unde poți alege azi blândețea în locul unei dispute inutile?"
+    },
+    en: {
+      ref: "Micah 6:8 · Simplicity",
+      verse: "“Act justly, love mercy, and walk humbly.”",
+      title: "One ancient sentence that beats an 800-page rulebook",
+      body: "Whenever endless debates over minor religious rules start draining your joy, come back to three clear verbs: be fair, be kind, and don't take yourself too seriously.",
+      prompt: "Where could you choose gentleness over an unnecessary argument today?"
+    },
+    de: {
+      ref: "Micha 6,8 · Einfachheit",
+      verse: "„Gerechtigkeit üben, Güte lieben und demütig wandeln.“",
+      title: "Ein antiker Satz, der jedes 800-Seiten-Regelwerk schlägt",
+      body: "Wenn endlose Debatten über Kleinigkeiten deine Kraft rauben, helfen drei einfache Dinge: fair handeln, gütig bleiben und sich selbst nicht zu wichtig nehmen.",
+      prompt: "Wo kannst du heute Sanftmut statt einer unnötigen Diskussion wählen?"
+    }
+  },
+  {
+    id: "builtin-daily-6",
+    date: "2026-12-11",
+    ro: {
+      ref: "Psalmul 23:4 · Prezență",
+      verse: "„Chiar dacă ar fi să umblu prin valea umbrei morții, nu mă tem de niciun rău.”",
+      title: "Curajul nu înseamnă să nu ai văi întunecate",
+      body: "Psalmul 23 nu promite o viață fără zile grele sau fără incertitudine — promite că nu trebuie să traversezi valea complet singur și fără lumină.",
+      prompt: "Cine este un om real căruia îi poți scrie azi un simplu «cum ești?»?"
+    },
+    en: {
+      ref: "Psalm 23:4 · Presence",
+      verse: "“Even though I walk through the darkest valley, I will fear no evil.”",
+      title: "Courage doesn't mean never walking through dark valleys",
+      body: "Psalm 23 never promises a life without hard seasons or unanswered questions — it promises presence right inside the valley so you don't have to walk it alone.",
+      prompt: "Who is one real person you could text a simple 'how are you?' today?"
+    },
+    de: {
+      ref: "Psalm 23,4 · Gegenwart",
+      verse: "„Und ob ich schon wanderte im finstern Tal, fürchte ich kein Unglück.“",
+      title: "Mut heißt nicht, dass es keine dunklen Täler gibt",
+      body: "Psalm 23 verspricht kein Leben ohne schwere Tage — er verspricht Begleitung mitten im Tal, damit niemand allein durchs Dunkel gehen muss.",
+      prompt: "Welchem echten Menschen könntest du heute einfach kurz schreiben?"
+    }
+  },
+  {
+    id: "builtin-daily-7",
+    date: "2026-12-12",
+    ro: {
+      ref: "Isaia 42:3 · Blândețe",
+      verse: "„Trestia frântă n-o va zdrobi și mucul care mai arde încă nu-l va stinge.”",
+      title: "Când mai ai doar o scânteie, ai nevoie de grijă, nu de predică",
+      body: "După perioade lungi de stres sau dezamăgire, nu ai nevoie de cineva care să-ți țină morală că nu arzi destul de tare — ai nevoie de un spațiu care protejează flacăra mică.",
+      prompt: "Ce lucru mic îți protejează azi liniștea și energia?"
+    },
+    en: {
+      ref: "Isaiah 42:3 · Gentleness",
+      verse: "“A bruised reed he will not break, and a smoldering wick he will not snuff out.”",
+      title: "When you only have a tiny spark left, you need care, not a lecture",
+      body: "After long seasons of stress or disappointment, nobody heals by being scolded for burning too dimly — we heal in spaces gentle enough to protect the spark.",
+      prompt: "What small boundary protects your peace and energy today?"
+    },
+    de: {
+      ref: "Jesaja 42,3 · Behutsamkeit",
+      verse: "„Das geknickte Rohr wird er nicht zerbrechen, und den glimmenden Docht wird er nicht auslöschen.“",
+      title: "Wenn nur noch ein Funke glimmt, hilft Wärme statt Belehrung",
+      body: "Nach langen Zeiten voller Druck heilt niemand durch Vorwürfe, nicht hell genug zu brennen — sondern durch Räume, die den kleinen Funken schützen.",
+      prompt: "Welche kleine Grenze schützt heute deine Ruhe und Kraft?"
+    }
   }
 ];
 
@@ -877,6 +1002,132 @@ window.NYBC_TRIVIA = [
       opts: ["VIP-Pass für den Himmel kaufen", "Allein aus Gnade — dein Wert ist keine Stempelkarte", "40 Tage Pflichtfasten", "Man muss Latein sprechen"],
       correct: 1,
       explain: "Sola Gratia heißt: Gnade ist das Einzige im Universum ohne versteckte Gebühren."
+    }
+  },
+  {
+    id: "tr-4",
+    ro: {
+      q: "Ce a făcut David când i s-a oferit armura regelui Saul înainte de lupta cu Goliat?",
+      opts: ["A făcut upgrade la versiunea Pro", "A dat-o jos pentru că nu i se potrivea", "A vândut-o la licitație", "A purtat două armuri"],
+      correct: 1,
+      explain: "1 Samuel 17:39 — nu trebuie să porți armura altcuiva ca să ai curaj; folosește ce e autentic al tău."
+    },
+    en: {
+      q: "What did David do when King Saul offered him his royal armor before facing Goliath?",
+      opts: ["Upgraded to Pro Max armor", "Took it off because it didn't fit him", "Auctioned it off", "Wore two sets"],
+      correct: 1,
+      explain: "1 Samuel 17:39 — you don't need someone else's armor to be brave; use what is genuinely yours."
+    },
+    de: {
+      q: "Was tat David, als König Saul ihm vor dem Kampf gegen Goliat seine Rüstung gab?",
+      opts: ["Auf Pro Max aufgerüstet", "Sie abgelegt, weil sie nicht passte", "Sie versteigert", "Zwei Rüstungen getragen"],
+      correct: 1,
+      explain: "1. Samuel 17,39 — du musst keine fremde Rüstung tragen, um mutig zu sein."
+    }
+  },
+  {
+    id: "tr-5",
+    ro: {
+      q: "Cum a reacționat Isus când apostolul Toma a cerut dovezi concrete după Înviere?",
+      opts: ["L-a exclus din grup", "L-a certat public o oră", "L-a întâlnit direct cu blândețe, fără umilire", "I-a dat temă de casă"],
+      correct: 2,
+      explain: "Ioan 20:24–29 — întrebările sincere nu sunt respinse, ci întâmpinate cu onestitate."
+    },
+    en: {
+      q: "How did Jesus respond when Thomas asked for concrete evidence after the Resurrection?",
+      opts: ["Removed him from the group chat", "Lectured him for an hour", "Met him directly with patience and zero shaming", "Assigned extra homework"],
+      correct: 2,
+      explain: "John 20:24–29 — honest questions aren't punished; they're met directly and kindly."
+    },
+    de: {
+      q: "Wie reagierte Jesus, als Thomas nach der Auferstehung greifbare Beweise wollte?",
+      opts: ["Aus der Gruppe geworfen", "Eine Stunde lang belehrt", "Ihm direkt und ohne Beschämung begegnet", "Hausaufgaben gegeben"],
+      correct: 2,
+      explain: "Johannes 20,24–29 — ehrliche Fragen werden nicht bestraft, sondern ernst genommen."
+    }
+  },
+  {
+    id: "tr-6",
+    ro: {
+      q: "Ce spune celebra pildă a Fiului Risipitor despre atitudinea tatălui la întoarcere?",
+      opts: ["A cerut o prezentare cu scuze în 10 puncte", "A alergat în întâmpinare și a dat o sărbătoare", "L-a pus în perioadă de probă 6 luni", "A încuiat ușa"],
+      correct: 1,
+      explain: "Luca 15:20 — harul strică mereu calculele celor care țin scorul cu pixul."
+    },
+    en: {
+      q: "In the Prodigal Son parable, how does the father react when the younger son walks home?",
+      opts: ["Requests a 10-slide apology deck", "Runs out to meet him and throws a feast", "Puts him on a 6-month probation", "Locks the front gate"],
+      correct: 1,
+      explain: "Luke 15:20 — real grace always ruins the spreadsheet for anyone keeping score."
+    },
+    de: {
+      q: "Wie reagiert der Vater im Gleichnis vom verlorenen Sohn bei der Rückkehr?",
+      opts: ["Verlangt eine 10-Folien-Entschuldigung", "Läuft ihm entgegen und feiert ein Fest", "Setzt 6 Monate Probezeit an", "Schließt das Tor ab"],
+      correct: 1,
+      explain: "Lukas 15,20 — echte Gnade sprengt jede kleinkarierte Punkterechnung."
+    }
+  },
+  {
+    id: "tr-7",
+    ro: {
+      q: "Care carte din Vechiul Testament conține cel mai lung și onest protest al unui om în suferință?",
+      opts: ["Cartea lui Iov", "Cartea Rut", "Cartea Estera", "Cartea lui Obadia"],
+      correct: 0,
+      explain: "Cartea lui Iov arată că Biblia nu cere zâmbete false — ai voie să vorbești sincer când doare."
+    },
+    en: {
+      q: "Which Old Testament book contains the longest, most raw protest of a suffering person?",
+      opts: ["The Book of Job", "The Book of Ruth", "The Book of Esther", "The Book of Obadiah"],
+      correct: 0,
+      explain: "The Book of Job shows Scripture never demands fake smiles — honest lament belongs in the text."
+    },
+    de: {
+      q: "Welches Buch im Alten Testament enthält den offensten Protest eines leidenden Menschen?",
+      opts: ["Das Buch Hiob", "Das Buch Rut", "Das Buch Ester", "Das Buch Obadja"],
+      correct: 0,
+      explain: "Das Buch Hiob zeigt: Die Bibel verlangt kein künstliches Lächeln — ehrliche Klage hat ihren Platz."
+    }
+  },
+  {
+    id: "tr-8",
+    ro: {
+      q: "În ce condiții a scris apostolul Pavel celebrele rânduri despre pace din Filipeni 4?",
+      opts: ["Dintr-o vacanță pe insula Creta", "Din arest / detenție", "De la o conferință VIP", "După ce a câștigat la loterie"],
+      correct: 1,
+      explain: "Filipeni 1:13 — pacea despre care vorbește nu e absența problemelor, ci liniștea interioară în mijlocul lor."
+    },
+    en: {
+      q: "Under what circumstances did Paul write his famous lines about peace in Philippians 4?",
+      opts: ["A resort holiday in Crete", "While under arrest / imprisonment", "At a VIP leadership summit", "After retiring early"],
+      correct: 1,
+      explain: "Philippians 1:13 — biblical peace isn't pretending life is easy; it's refusing to let panic steer your soul."
+    },
+    de: {
+      q: "Unter welchen Umständen schrieb Paulus seine bekannten Zeilen über Frieden in Philipper 4?",
+      opts: ["Im Urlaub auf Kreta", "In Gefangenschaft / Haft", "Auf einer VIP-Konferenz", "Im frühen Ruhestand"],
+      correct: 1,
+      explain: "Philipper 1,13 — Frieden bedeutet nicht, Probleme zu leugnen, sondern der Panik das Steuer zu entziehen."
+    }
+  },
+  {
+    id: "tr-9",
+    ro: {
+      q: "Care dintre următoarele rezumă cel mai exact cerința din Mica 6:8?",
+      opts: ["Să memorezi 100 de reguli", "Să faci dreptate, să iubești mila și să umbli smerit", "Să nu zâmbești niciodată", "Să câștigi orice dezbatere online"],
+      correct: 1,
+      explain: "Mica 6:8 rezumă întreaga etică biblică în trei lucruri simple: dreptate, bunătate și smerenie."
+    },
+    en: {
+      q: "Which option best summarizes Micah 6:8?",
+      opts: ["Memorize 100 strict rules", "Act justly, love mercy, and walk humbly", "Never smile in public", "Win every online argument"],
+      correct: 1,
+      explain: "Micah 6:8 condenses an entire library of rules into fairness, kindness, and humility."
+    },
+    de: {
+      q: "Was fasst Micha 6,8 am treffendsten zusammen?",
+      opts: ["100 strenge Regeln auswendig lernen", "Gerecht handeln, Güte lieben, demütig wandeln", "Niemals lächeln", "Jede Online-Debatte gewinnen"],
+      correct: 1,
+      explain: "Micha 6,8 bringt alles auf drei einfache Punkte: Fairness, Güte und Bescheidenheit."
     }
   }
 ];
