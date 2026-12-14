@@ -48,7 +48,7 @@ const T = {
     jSearch: "Search your notes…", jEmpty: "No journal entries yet. Your first honest thought belongs here.",
     jEdit: "Edit", jDel: "Delete", jDelTitle: "Delete note?", jDelBody: "This removes the note permanently from this browser.",
     saveToJournal: "Save to journal", savedToJournal: "Saved to journal ✓",
-    prEyebrow: "Account & Preferences", prTitle: "Profile", prPrefs: "Study & Appearance", prData: "Your Data & Privacy",
+    prEyebrow: "Account & Preferences", prTitle: "Profile", prPrefs: "Study & Appearance", prData: "Your Data & Privacy", prDataNote: "Your chat history and journal are stored only in this browser. Export them before clearing browser data or switching devices.", installApp: "Install app", installed: "App installed.",
     prHelp: "Need real human support?", prHelpBody: "If you are in acute pain or thinking of harming yourself, please contact a real person right now:",
     resetBtn: "Reset all local data", resetTitle: "Reset local data?", resetBody: "This clears your chat history, journal, plan progress, and preferences on this browser.",
     denomLabel: "Your tradition (optional)", transLabel: "Preferred translation", langLabel: "Language", themeLabel: "Theme",
@@ -105,7 +105,7 @@ const T = {
     jSearch: "Caută în jurnal…", jEmpty: "Încă nu ai note în jurnal. Primul gând sincer merită salvat aici.",
     jEdit: "Editează", jDel: "Șterge", jDelTitle: "Ștergi nota?", jDelBody: "Nota va fi ștearsă definitiv din acest browser.",
     saveToJournal: "Salvează în jurnal", savedToJournal: "Salvat în jurnal ✓",
-    prEyebrow: "Cont & Preferințe", prTitle: "Profil", prPrefs: "Studiu & Aspect", prData: "Date & Confidențialitate",
+    prEyebrow: "Cont & Preferințe", prTitle: "Profil", prPrefs: "Studiu & Aspect", prData: "Date & Confidențialitate", prDataNote: "Istoricul conversațiilor și jurnalul sunt păstrate numai în acest browser. Exportă-le înainte să ștergi datele browserului sau să schimbi dispozitivul.", installApp: "Instalează aplicația", installed: "Aplicația a fost instalată.",
     prHelp: "Ai nevoie de sprijin uman real?", prHelpBody: "Dacă treci printr-o criză sau te gândești să-ți faci rău, vorbește cu un om real chiar acum:",
     resetBtn: "Șterge datele locale", resetTitle: "Ștergi toate datele locale?", resetBody: "Șterge istoricul chat, jurnalul, progresul planurilor și preferințele din acest browser.",
     denomLabel: "Tradiția ta (opțional)", transLabel: "Traducere preferată", langLabel: "Limbă", themeLabel: "Temă",
@@ -162,7 +162,7 @@ const T = {
     jSearch: "Notizen durchsuchen…", jEmpty: "Noch keine Einträge. Dein erster ehrlicher Gedanke gehört hierher.",
     jEdit: "Bearbeiten", jDel: "Löschen", jDelTitle: "Notiz löschen?", jDelBody: "Die Notiz wird dauerhaft aus diesem Browser entfernt.",
     saveToJournal: "Im Tagebuch speichern", savedToJournal: "Im Tagebuch gespeichert ✓",
-    prEyebrow: "Konto & Einstellungen", prTitle: "Profil", prPrefs: "Studium & Darstellung", prData: "Daten & Datenschutz",
+    prEyebrow: "Konto & Einstellungen", prTitle: "Profil", prPrefs: "Studium & Darstellung", prData: "Daten & Datenschutz", prDataNote: "Dein Chatverlauf und Tagebuch werden nur in diesem Browser gespeichert. Exportiere sie, bevor du Browserdaten löschst oder das Gerät wechselst.", installApp: "App installieren", installed: "App installiert.",
     prHelp: "Brauchst du echte menschliche Hilfe?", prHelpBody: "Wenn du in akuter Not bist, wende dich bitte sofort an echte Hilfe:",
     resetBtn: "Lokale Daten löschen", resetTitle: "Alle lokalen Daten löschen?", resetBody: "Löscht Chatverlauf, Tagebuch, Planfortschritt und Einstellungen in diesem Browser.",
     denomLabel: "Deine Tradition (optional)", transLabel: "Bevorzugte Übersetzung", langLabel: "Sprache", themeLabel: "Design",
@@ -224,6 +224,7 @@ let quiz = null;
 let editingNoteId = null;
 let journalQuery = "";
 let busy = false;
+let deferredInstallPrompt = null;
 let activeAbort = null;
 let confirmCb = null;
 
@@ -1084,6 +1085,8 @@ function renderProfile() {
   $("prTitle").textContent = x.prTitle;
   $("prPrefsTitle").textContent = x.prPrefs;
   $("prDataTitle").textContent = x.prData;
+  $("prDataNote").textContent = x.prDataNote;
+  $("installApp").textContent = x.installApp;
   $("prHelpTitle").textContent = x.prHelp;
   $("prHelpBody").textContent = x.prHelpBody;
   $("lTone").textContent = x.toneLabel;
@@ -1376,6 +1379,17 @@ $("jSearch").addEventListener("input", (e) => { journalQuery = e.target.value; r
 $("jExport").onclick = exportJournal;
 
 // Profile events
+$("installApp").onclick = async () => {
+  if (!deferredInstallPrompt) return;
+  const promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  try {
+    await promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    if (choice?.outcome === "accepted") toast(t().installed, "ok", 2200);
+  } catch {}
+  $("installApp").hidden = true;
+};
 $("tone").onchange = (e) => { store.set("tone", e.target.value); renderChatBar(); };
 $("denom").onchange = (e) => store.set("denom", e.target.value);
 $("trans").onchange = (e) => store.set("trans", e.target.value);
@@ -1403,6 +1417,18 @@ $("cfOk").onclick = () => { $("confirmDlg").close(); const fn = confirmCb; confi
 document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
 document.querySelectorAll("dialog.sheet").forEach((dlg) => {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+});
+
+/* ---------- PWA installation ---------- */
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  $("installApp").hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  $("installApp").hidden = true;
+  toast(t().installed, "ok", 2200);
 });
 
 /* ---------- Boot ---------- */
