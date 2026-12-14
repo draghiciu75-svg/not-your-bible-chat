@@ -5,26 +5,27 @@
    ========================================================================== */
 
 :root {
-  --tbc-bg: #ffffff;
-  --tbc-bg-warm: #faf8f4;
-  --tbc-bg-soft: #f4f1ea;
-  --tbc-obsidian: #111318;
-  --tbc-obsidian-2: #1a1d24;
-  --tbc-ink: #141518;
-  --tbc-muted: #575b66;
-  --tbc-subtle: #7c818d;
-  --tbc-gold: #d97706;
-  --tbc-gold-bright: #f59e0b;
-  --tbc-gold-soft: #fef3c7;
-  --tbc-gold-ink: #78350f;
-  --tbc-emerald: #059669;
-  --tbc-border: rgba(20, 21, 24, 0.1);
-  --tbc-border-strong: rgba(20, 21, 24, 0.16);
-  --tbc-radius: 20px;
-  --tbc-radius-sm: 13px;
-  --tbc-shadow-sm: 0 2px 8px rgba(17, 19, 24, 0.04), 0 1px 2px rgba(17, 19, 24, 0.03);
-  --tbc-shadow-md: 0 12px 32px -12px rgba(17, 19, 24, 0.12), 0 2px 6px rgba(17, 19, 24, 0.04);
-  --tbc-shadow-lg: 0 28px 64px -20px rgba(17, 19, 24, 0.22), 0 6px 18px -6px rgba(17, 19, 24, 0.08);
+  --tbc-bg: #f8f4ec;
+  --tbc-bg-warm: #f2ebdd;
+  --tbc-bg-soft: #ebe2d0;
+  --tbc-paper: #fffdf9;
+  --tbc-obsidian: #16342b;
+  --tbc-obsidian-2: #215044;
+  --tbc-ink: #1b261f;
+  --tbc-muted: #5a6a61;
+  --tbc-subtle: #6c7a72;
+  --tbc-gold: #d9a441;
+  --tbc-gold-bright: #f0cf88;
+  --tbc-gold-soft: #f6ead0;
+  --tbc-gold-ink: #5a3d05;
+  --tbc-emerald: #2f7a63;
+  --tbc-border: rgba(27, 38, 31, 0.1);
+  --tbc-border-strong: rgba(27, 38, 31, 0.18);
+  --tbc-radius: 22px;
+  --tbc-radius-sm: 14px;
+  --tbc-shadow-sm: 0 1px 2px rgba(20, 30, 24, 0.05), 0 6px 18px rgba(20, 30, 24, 0.05);
+  --tbc-shadow-md: 0 14px 36px -14px rgba(20, 30, 24, 0.14), 0 2px 6px rgba(20, 30, 24, 0.05);
+  --tbc-shadow-lg: 0 28px 64px -20px rgba(12, 28, 22, 0.28), 0 6px 18px -6px rgba(20, 30, 24, 0.08);
   --tbc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
@@ -91,35 +92,35 @@ body.mode-app #landingShell {
 }
 
 .tbc-btn-dark {
-  background: var(--tbc-obsidian);
+  background: linear-gradient(155deg, var(--tbc-obsidian-2) 0%, var(--tbc-obsidian) 100%);
   color: #ffffff;
-  border: 1.5px solid var(--tbc-obsidian);
+  border: 1.5px solid transparent;
   padding: 13px 26px;
   font-size: 0.96rem;
-  box-shadow: 0 10px 24px -10px rgba(17, 19, 24, 0.55);
+  box-shadow: 0 12px 26px -10px rgba(16, 46, 37, 0.55);
 }
 .tbc-btn-dark:hover {
-  background: #232730;
+  background: linear-gradient(155deg, #275c4e 0%, #112a22 100%);
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px -12px rgba(17, 19, 24, 0.65);
+  box-shadow: 0 16px 34px -12px rgba(16, 46, 37, 0.65);
 }
 
 .tbc-btn-gold {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #141518;
+  background: linear-gradient(135deg, var(--tbc-gold-bright) 0%, var(--tbc-gold) 100%);
+  color: #2a1c00;
   border: 1.5px solid transparent;
   padding: 11px 22px;
   font-size: 0.9rem;
-  box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.55);
+  box-shadow: 0 10px 24px -8px rgba(183, 130, 29, 0.52);
 }
 .tbc-btn-gold:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.04);
   transform: translateY(-1.5px);
-  box-shadow: 0 12px 26px -8px rgba(217, 119, 6, 0.65);
+  box-shadow: 0 14px 28px -8px rgba(183, 130, 29, 0.62);
 }
 
 .tbc-btn-ghost {
-  background: #ffffff;
+  background: var(--tbc-paper);
   color: var(--tbc-ink);
   border: 1.5px solid var(--tbc-border-strong);
   padding: 11px 20px;
@@ -136,9 +137,9 @@ body.mode-app #landingShell {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  background: rgba(248, 244, 236, 0.88);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
   border-bottom: 1px solid var(--tbc-border);
 }
 
@@ -1879,5 +1880,127 @@ body.mode-app #landingShell {
     transform: none !important;
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- UNIFIED FOREST-GOLD VISUAL LAYER & ANDROID/IOS STORE BADGES ---------- */
+#landingShell {
+  background:
+    radial-gradient(110% 45% at 96% -4%, rgba(217, 164, 65, 0.16), transparent 58%),
+    radial-gradient(100% 45% at 0% 100%, rgba(47, 122, 99, 0.12), transparent 60%),
+    var(--tbc-bg);
+}
+
+.tbc-hero {
+  background: transparent;
+}
+
+.tbc-demo-card,
+.tbc-tier-card,
+.tbc-free-strip,
+.tbc-qa-acc,
+.tbc-video-card {
+  background: var(--tbc-paper);
+  border-color: var(--tbc-border);
+}
+
+.tbc-lenses-band,
+.tbc-tier-card.best,
+.tbc-news-card {
+  background:
+    radial-gradient(ellipse 65% 80% at 94% -10%, rgba(240, 207, 136, 0.24), transparent 58%),
+    linear-gradient(155deg, #1a3d33 0%, #122820 58%, #0c1c16 100%);
+  border-color: rgba(240, 207, 136, 0.22);
+}
+
+.tbc-final-banner {
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, rgba(240, 207, 136, 0.28), transparent 65%),
+    linear-gradient(135deg, #f5eee2 0%, #ebe2d0 100%);
+  border-top: 1px solid var(--tbc-border);
+  border-bottom: 1px solid var(--tbc-border);
+}
+
+.tbc-store-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tbc-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #16342b;
+  color: #ffffff;
+  border: 1px solid rgba(240, 207, 136, 0.26);
+  text-decoration: none;
+  box-shadow: 0 10px 22px -12px rgba(12, 28, 22, 0.55);
+  transition: transform 0.18s var(--tbc-ease), background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tbc-store-badge:hover {
+  background: #215044;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(12, 28, 22, 0.65);
+}
+
+.tbc-store-badge svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--tbc-gold-bright);
+}
+
+.tbc-store-badge span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.tbc-store-badge small {
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.78;
+  letter-spacing: 0.02em;
+}
+
+.tbc-store-badge strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tbc-store-badge.alt {
+  background: var(--tbc-paper);
+  color: var(--tbc-ink);
+  border-color: var(--tbc-border-strong);
+  box-shadow: var(--tbc-shadow-sm);
+}
+
+.tbc-store-badge.alt svg {
+  color: var(--tbc-emerald);
+}
+
+.tbc-store-badge.alt:hover {
+  background: var(--tbc-bg-warm);
+  border-color: var(--tbc-obsidian);
+}
+
+@media (max-width: 980px) {
+  .tbc-store-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .tbc-store-badge {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
   }
 }

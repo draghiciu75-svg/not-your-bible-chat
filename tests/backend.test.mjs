@@ -693,3 +693,18 @@ test("Not your church integration: deep-links (church_hurt/hell_fear/prayer_mute
     }
   }
 });
+
+test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și linkuită din www/index.html", async () => {
+  const fs = await import("node:fs");
+  const offers = fs.readFileSync(new URL("../www/offers.html", import.meta.url), "utf8");
+  const idx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  assert.match(idx, /offers\.html/);
+  assert.doesNotMatch(idx, /1\/săpt · 5\/lună · 50\/an/);
+  for (const id of ["ios", "android", "plans", "compare", "faq"]) {
+    assert.match(offers, new RegExp(`id="${id}"`), `Lipsește #${id} în www/offers.html`);
+  }
+  assert.match(offers, /5 lei/);
+  assert.match(offers, /20 lei/);
+  assert.match(offers, /200 lei/);
+  assert.match(offers, /\/api\/subscribe/);
+});

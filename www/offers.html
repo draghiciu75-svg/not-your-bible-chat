@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#16342b" />
+  <title>"Not your bible chat" — Android, iPhone &amp; Oferte</title>
+  <meta name="description" content="Descarcă și instalează Not your bible chat pe iPhone, Android sau Web. Începe gratuit sau alege planul Săptămânal, Lunar ori Anual — fără reclame." />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --bg2: #efe8da;
+      --paper: #fffdf9;
+      --ink: #1b261f;
+      --ink2: #33413a;
+      --muted: #5d6d64;
+      --forest: #16342b;
+      --forest2: #215044;
+      --sage: #2f7a63;
+      --sage-soft: #e6efe7;
+      --gold: #d9a441;
+      --gold2: #f0cf88;
+      --gold-soft: #f6ead0;
+      --gold-ink: #5a3d05;
+      --on-gold: #2a1c00;
+      --line: rgba(27, 38, 31, 0.11);
+      --line-strong: rgba(27, 38, 31, 0.18);
+      --shadow-sm: 0 2px 10px rgba(20, 30, 24, 0.05);
+      --shadow-md: 0 14px 36px -14px rgba(20, 30, 24, 0.15);
+      --shadow-lg: 0 28px 64px -20px rgba(12, 28, 22, 0.28);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html.dark {
+      --bg: #0c1512;
+      --bg2: #12201b;
+      --paper: #152420;
+      --ink: #eef3ee;
+      --ink2: #cdd9d1;
+      --muted: #93a79d;
+      --gold-soft: rgba(217, 164, 65, 0.18);
+      --gold-ink: #f3d489;
+      --sage-soft: rgba(47, 122, 99, 0.26);
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.20);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.56);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(110% 42% at 96% -4%, rgba(217, 164, 65, 0.15), transparent 58%),
+        radial-gradient(100% 45% at 0% 100%, rgba(47, 122, 99, 0.13), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: var(--serif); letter-spacing: -0.025em; margin: 0; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .narrow { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+    /* Topbar */
+    .nav {
+      position: sticky; top: 0; z-index: 80;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in {
+      max-width: 1160px; margin: 0 auto; height: 68px; padding: 0 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: var(--shadow-sm); }
+    .brand strong { font-family: var(--serif); font-size: 1.06rem; display: block; line-height: 1.1; }
+    .brand small { font-size: 0.68rem; font-weight: 700; color: var(--sage); display: block; }
+    html.dark .brand small { color: var(--gold2); }
+
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--muted);
+      padding: 7px 12px; border-radius: 999px; transition: background .16s, color .16s;
+    }
+    .nav-links a:hover { background: var(--bg2); color: var(--ink); }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: var(--bg2); border: 1px solid var(--line);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 0.74rem; font-weight: 700; padding: 5px 9px; border-radius: 999px;
+    }
+    .seg button.active { background: var(--forest); color: #fff; }
+    html.dark .seg button.active { background: var(--gold); color: var(--on-gold); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--ink); display: grid; place-items: center;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; border: 1.5px solid transparent;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .btn:hover { transform: translateY(-1.5px); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(155deg, var(--forest2), var(--forest)); color: #fff;
+      box-shadow: 0 12px 26px -10px rgba(16, 46, 37, 0.55);
+    }
+    html.dark .btn-primary { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: var(--on-gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold2), var(--gold)); color: var(--on-gold);
+      box-shadow: 0 10px 24px -8px rgba(183, 130, 29, 0.5);
+    }
+    .btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--forest); background: var(--bg2); }
+    .btn-sm { padding: 8px 15px; font-size: 0.82rem; }
+
+    /* Hero */
+    .hero { padding: clamp(44px, 6vw, 84px) 0 48px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 5vw, 56px); align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold-ink);
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.35rem); line-height: 1.08; margin: 14px 0 16px; }
+    .hero-sub { font-size: 1.04rem; color: var(--muted); max-width: 560px; margin: 0 0 22px; }
+
+    .store-grid { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 18px; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 11px;
+      padding: 12px 18px; border-radius: 16px; text-decoration: none;
+      background: linear-gradient(155deg, var(--forest2), var(--forest)); color: #fff;
+      border: 1px solid rgba(240, 207, 136, 0.28);
+      box-shadow: var(--shadow-md); transition: transform .18s, box-shadow .18s;
+    }
+    .store-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .store-btn svg { width: 24px; height: 24px; color: var(--gold2); flex: none; }
+    .store-btn span { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+    .store-btn small { font-size: 0.67rem; opacity: 0.8; font-weight: 600; }
+    .store-btn strong { font-size: 0.94rem; font-weight: 800; }
+
+    .trust-list {
+      list-style: none; padding: 0; margin: 14px 0 0;
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-size: 0.84rem; font-weight: 600; color: var(--ink2);
+    }
+    .trust-list li::before { content: "✓ "; color: var(--sage); font-weight: 800; }
+    html.dark .trust-list li::before { color: var(--gold2); }
+
+    /* Dual Device Showcase (iPhone + Android) */
+    .devices {
+      position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 16px;
+      padding: 16px 0;
+    }
+    .phone {
+      width: 248px; border-radius: 34px; padding: 10px;
+      background: linear-gradient(160deg, #1d3a30, #0c1a15);
+      border: 2px solid rgba(240, 207, 136, 0.28);
+      box-shadow: var(--shadow-lg); color: #fff;
+    }
+    .phone.android {
+      width: 224px; border-radius: 26px; transform: translateY(14px);
+      background: linear-gradient(160deg, #1a2824, #0d1613);
+    }
+    .phone-screen {
+      border-radius: 25px; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      padding: 14px 12px; display: flex; flex-direction: column; gap: 10px;
+      min-height: 368px;
+    }
+    .phone.android .phone-screen { border-radius: 18px; min-height: 340px; }
+    .phone-notch {
+      width: 72px; height: 14px; border-radius: 99px; background: #0c1a15; margin: 0 auto 4px;
+    }
+    .phone.android .phone-notch { width: 12px; height: 12px; border-radius: 50%; }
+    .p-badge {
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--sage); text-align: center;
+    }
+    .p-verse {
+      border-radius: 18px; padding: 14px; color: #fff;
+      background: radial-gradient(120% 90% at 100% 0%, rgba(240,207,136,.35), transparent 55%), linear-gradient(160deg, #1a3d33, #0e211b);
+    }
+    .p-verse small { display: block; font-size: 0.62rem; color: var(--gold2); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .p-verse blockquote { font-family: var(--serif); font-size: 0.9rem; line-height: 1.38; margin: 6px 0; }
+    .p-verse span { font-size: 0.68rem; color: var(--gold2); font-weight: 700; }
+    .p-bub {
+      border-radius: 14px; padding: 10px 11px; font-size: 0.76rem; line-height: 1.45;
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .p-bub.me {
+      background: linear-gradient(145deg, var(--forest2), var(--forest)); color: #fff;
+      border-color: transparent; align-self: flex-end; max-width: 88%;
+    }
+    .p-tabs {
+      margin-top: auto; display: flex; justify-content: space-around; padding: 7px 6px;
+      border-radius: 99px; background: var(--paper); border: 1px solid var(--line);
+      font-size: 0.64rem; font-weight: 700; color: var(--muted);
+    }
+    .p-tabs b { color: var(--forest); }
+    html.dark .p-tabs b { color: var(--gold2); }
+
+    /* Sections */
+    section.sec { padding: 52px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 30px; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin: 10px 0 8px; }
+    .sec-head p { color: var(--muted); margin: 0; font-size: 0.98rem; }
+
+    /* Platform cards */
+    .plat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .plat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .plat-ic {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(155deg, var(--forest2), var(--forest)); color: var(--gold2); flex: none;
+    }
+    .plat-ic svg { width: 24px; height: 24px; }
+    .plat-steps { padding-left: 18px; margin: 12px 0 18px; color: var(--ink2); font-size: 0.92rem; }
+    .plat-steps li { margin: 6px 0; }
+    .plat-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Offers / Pricing */
+    .free-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
+      padding: 20px 24px; margin-bottom: 22px; box-shadow: var(--shadow-sm);
+    }
+    .free-strip p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .curr-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .curr-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--paper); color: var(--ink); font-weight: 700; font-size: 0.84rem;
+    }
+    .curr-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    html.dark .curr-btn.active { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+
+    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .tier {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
+      padding: 26px 22px; box-shadow: var(--shadow-sm);
+    }
+    .tier.best {
+      background: radial-gradient(ellipse 70% 80% at 95% 0%, rgba(240,207,136,.24), transparent 58%), linear-gradient(155deg, #1a3d33 0%, #0e211b 100%);
+      color: #fff; border: 2px solid var(--gold); box-shadow: var(--shadow-lg);
+    }
+    .tier-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold2), var(--gold)); color: var(--on-gold);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; padding: 4px 12px;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .tier-name { font-size: 0.92rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sage); }
+    .tier.best .tier-name { color: var(--gold2); }
+    .tier-price { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; margin: 8px 0 4px; }
+    .tier-price span { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; opacity: 0.72; }
+    .tier-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .tier.best .tier-sub { color: rgba(255,255,255,0.78); }
+    .tier-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 0.88rem; }
+    .tier-list li::before { content: "✓ "; color: var(--sage); font-weight: 800; }
+    .tier.best .tier-list li::before { color: var(--gold2); }
+    .tier-status { text-align: center; font-size: 0.86rem; font-weight: 700; color: var(--sage); margin-top: 14px; min-height: 1.3em; }
+
+    /* Comparison table */
+    .cmp-wrap { overflow-x: auto; border-radius: 22px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow-sm); }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.cmp th, table.cmp td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; }
+    table.cmp th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg2); }
+    table.cmp th:nth-child(2), table.cmp td:nth-child(2),
+    table.cmp th:nth-child(3), table.cmp td:nth-child(3) { text-align: center; width: 170px; font-weight: 700; }
+    table.cmp tr:last-child td { border-bottom: 0; }
+    .ok-pro { color: var(--sage); }
+    html.dark .ok-pro { color: var(--gold2); }
+
+    /* Code redeem & Safety */
+    .redeem-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-top: 22px; padding: 18px 22px; border-radius: 20px;
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .redeem-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .redeem-form input {
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line-strong);
+      background: var(--bg); color: var(--ink); font: inherit; font-size: 0.88rem; min-width: 210px;
+    }
+    .safety {
+      margin-top: 24px; padding: 16px 20px; border-radius: 18px;
+      background: var(--sage-soft); border: 1px solid var(--line);
+      font-size: 0.88rem; color: var(--ink2); text-align: center;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px;
+    }
+    details.faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.faq summary::after { content: "+"; font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line); padding: 34px 0 48px; margin-top: 28px;
+      font-size: 0.86rem; color: var(--muted);
+    }
+    .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a { text-decoration: none; font-weight: 600; }
+    .foot-links a:hover { color: var(--ink); }
+
+    @media (max-width: 920px) {
+      .hero-grid, .plat-grid, .tier-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .devices { margin-top: 8px; }
+    }
+    @media (max-width: 540px) {
+      .phone.android { display: none; }
+      .store-btn { flex: 1 1 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a href="./index.html" class="brand">
+        <img src="./icon.svg" alt="Not your bible chat" />
+        <span>
+          <strong>"Not your bible chat"</strong>
+          <small id="navSub">Android · iPhone · Web</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Offers navigation">
+        <a href="#platforms" data-i="navPlat">Android &amp; iPhone</a>
+        <a href="#plans" data-i="navPlans">Oferte</a>
+        <a href="#compare" data-i="navCompare">Gratuit vs. Pro</a>
+        <a href="#faq" data-i="navFaq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" class="active" data-lang="ro">RO</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="de">DE</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+        <a href="./index.html?app=1" class="btn btn-gold btn-sm" data-i="navOpen">Deschide App →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO + DUAL iPHONE & ANDROID SHOWCASE -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow" data-i="eyebrow">iOS · Android · Web · RO · EN · DE</span>
+            <h1 data-i="heroTitle">Liniște sufletească și răspunsuri sincere — pe iPhone, Android și Web.</h1>
+            <p class="hero-sub" data-i="heroSub">
+              Chat biblic 24/7 cu umor sănătos, reflecții de 3 minute, quiz interactiv și jurnal privat — construite din peste 20 de ani de consiliere reală de Constantin Ziegler.
+            </p>
+            <div class="store-grid">
+              <a href="#ios" id="heroIosBtn" class="store-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.02-2.1 1.72-3.12 1.8-3.17-1-1.45-2.54-1.64-3.09-1.66-1.31-.13-2.56.78-3.22.78-.67 0-1.69-.76-2.79-.74-1.43.02-2.76.84-3.5 2.13-1.5 2.6-.38 6.45 1.07 8.56.71 1.03 1.56 2.18 2.68 2.14 1.07-.04 1.48-.69 2.78-.69 1.3 0 1.67.69 2.8.67 1.16-.02 1.89-1.05 2.6-2.08.82-1.2 1.15-2.36 1.17-2.42-.03-.01-2.27-.87-2.3-3.52zM14.24 6.26c.59-.72.99-1.71.88-2.7-.85.03-1.88.57-2.49 1.28-.55.63-1.02 1.64-.89 2.61.95.07 1.91-.48 2.5-1.19z"/></svg>
+                <span><small data-i="iosSmall">iPhone &amp; iPad</small><strong>Apple App (iOS)</strong></span>
+              </a>
+              <a href="#android" id="heroAndroidBtn" class="store-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.508.248-.955.61-1.22zm1.584-.862l11.466 6.53-2.452 2.452L5.194.952zm12.95 7.376l2.62 1.492c.83.473.83 1.667 0 2.14l-2.62 1.492-2.677-2.562 2.677-2.562zM14.208 14.066l2.452 2.452-11.466 6.53 9.014-8.982z"/></svg>
+                <span><small data-i="andSmall">Android App</small><strong>Google Play / Android</strong></span>
+              </a>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="#plans" class="btn btn-gold" data-i="heroOffersCta">Vezi ofertele (5 / 20 / 200) →</a>
+              <a href="./index.html?start=1" class="btn btn-ghost" data-i="heroWebCta">Începe gratuit în Web App ↗</a>
+            </div>
+            <ul class="trust-list">
+              <li data-i="t1">5 conversații AI gratuite zilnic · 0 reclame</li>
+              <li data-i="t2">3 tonuri: Autoironie · Blând · Consiliere</li>
+              <li data-i="t3">Privat, fără vinovăție · iOS, Android &amp; Web</li>
+            </ul>
+          </div>
+
+          <div class="devices" aria-hidden="true">
+            <div class="phone ios">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="p-badge">iPhone · iOS</div>
+                <div class="p-verse">
+                  <small data-i="pVerseTag">Versetul zilei</small>
+                  <blockquote data-i="pVerseQ">„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.”</blockquote>
+                  <span>Matei 11:28 · + Audio</span>
+                </div>
+                <div class="p-bub me" data-i="pUserQ">De ce pare uneori că Dumnezeu tace?</div>
+                <div class="p-bub" data-i="pBotA">Psalmii pun exact această întrebare — onestitatea ta are loc deplin în Scriptură.</div>
+                <div class="p-tabs"><b>Acasă</b><span>Chat</span><span>Planuri</span><span>Jurnal</span></div>
+              </div>
+            </div>
+            <div class="phone android">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="p-badge">Android</div>
+                <div class="p-bub me" data-i="pAndQ">M-a rănit biserica, ce fac?</div>
+                <div class="p-bub" data-i="pAndA">Să fii epuizat de rigiditate nu înseamnă că ai renunțat la adevăr sau la pace.</div>
+                <div class="p-verse">
+                  <small data-i="pPlanTag">Plan 3 zile · 3 min/zi</small>
+                  <blockquote data-i="pPlanTitle">Liniște fără vinovăție</blockquote>
+                  <span>✓ Offline Journal</span>
+                </div>
+                <div class="p-tabs"><span>Acasă</span><b>Chat</b><span>Quiz</span><span>Profil</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ANDROID & APPLE INSTALLATION / STORE CARDS -->
+    <section class="sec" id="platforms">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i="platEyebrow">Aplicația pe telefonul tău</span>
+          <h2 data-i="platTitle">Funcționează pe Apple iPhone și Android</h2>
+          <p data-i="platSub">Instalează direct pe ecranul principal chiar azi (PWA nativ, zero reclame) sau descarcă din magazinele oficiale imediat ce sunt active.</p>
+        </div>
+
+        <div class="plat-grid">
+          <article class="card" id="ios">
+            <div class="plat-head">
+              <div class="plat-ic">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.02-2.1 1.72-3.12 1.8-3.17-1-1.45-2.54-1.64-3.09-1.66-1.31-.13-2.56.78-3.22.78-.67 0-1.69-.76-2.79-.74-1.43.02-2.76.84-3.5 2.13-1.5 2.6-.38 6.45 1.07 8.56.71 1.03 1.56 2.18 2.68 2.14 1.07-.04 1.48-.69 2.78-.69 1.3 0 1.67.69 2.8.67 1.16-.02 1.89-1.05 2.6-2.08.82-1.2 1.15-2.36 1.17-2.42-.03-.01-2.27-.87-2.3-3.52zM14.24 6.26c.59-.72.99-1.71.88-2.7-.85.03-1.88.57-2.49 1.28-.55.63-1.02 1.64-.89 2.61.95.07 1.91-.48 2.5-1.19z"/></svg>
+              </div>
+              <div>
+                <h3>Apple iPhone &amp; iPad (iOS)</h3>
+                <div style="font-size:0.84rem;color:var(--muted);" data-i="iosMeta">Safari / iOS App · Instalare în 10 secunde</div>
+              </div>
+            </div>
+            <ol class="plat-steps">
+              <li data-i="iosS1">Deschide aplicația în <strong>Safari</strong> pe iPhone sau iPad.</li>
+              <li data-i="iosS2">Apasă butonul <strong>Share (↑)</strong> din bara de jos.</li>
+              <li data-i="iosS3">Alege <strong>Add to Home Screen</strong> — apare cu iconița oficială și rulează pe tot ecranul.</li>
+            </ol>
+            <div class="plat-acts">
+              <a href="./index.html?app=1" id="iosStoreCta" class="btn btn-primary btn-sm" data-i="iosCta">Deschide pe iPhone →</a>
+              <a href="./index.html?start=1" class="btn btn-ghost btn-sm" data-i="openChatBtn">Deschide Chat-ul ↗</a>
+            </div>
+          </article>
+
+          <article class="card" id="android">
+            <div class="plat-head">
+              <div class="plat-ic">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.508.248-.955.61-1.22zm1.584-.862l11.466 6.53-2.452 2.452L5.194.952zm12.95 7.376l2.62 1.492c.83.473.83 1.667 0 2.14l-2.62 1.492-2.677-2.562 2.677-2.562zM14.208 14.066l2.452 2.452-11.466 6.53 9.014-8.982z"/></svg>
+              </div>
+              <div>
+                <h3>Android (Chrome &amp; Google Play)</h3>
+                <div style="font-size:0.84rem;color:var(--muted);" data-i="andMeta">Android App · Instalare directă cu 1 atingere</div>
+              </div>
+            </div>
+            <ol class="plat-steps">
+              <li data-i="andS1">Deschide aplicația în <strong>Chrome</strong> pe telefonul tău Android.</li>
+              <li data-i="andS2">Apasă butonul <strong>Instalează aplicația</strong> de mai jos (sau meniul ⋮ → <em>Add to Home screen / Install app</em>).</li>
+              <li data-i="andS3">Primești experiență completă offline pentru Jurnal, Reflecția Zilei și Chat 24/7.</li>
+            </ol>
+            <div class="plat-acts">
+              <button type="button" id="androidInstallBtn" class="btn btn-primary btn-sm" data-i="andInstall">Instalează pe Android →</button>
+              <a href="./index.html?app=1" id="androidStoreCta" class="btn btn-ghost btn-sm" data-i="andWeb">Deschide în Chrome ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OFFERS / 3-TIER PLANS (5 / 20 / 200) -->
+    <section class="sec" id="plans">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" data-i="plansEyebrow">7 zile gratuit · Anulezi cu 1 clic</span>
+          <h2 data-i="plansTitle">Planuri simple, transparente — fără presiune</h2>
+          <p data-i="plansSub">Începi gratuit azi. Când vrei acces extins zilnic la toate modurile și planurile ghidate, alegi ritmul care ți se potrivește.</p>
+        </div>
+
+        <div class="free-strip">
+          <div>
+            <strong data-i="freeTitle">🎁 Planul Gratuit — 0 lei / 0 € / $0 mereu</strong>
+            <p data-i="freeDesc">Include 5 conversații AI zilnic, Reflecția Zilei, Versete pe stări, Quiz Biblic și Jurnalul privat offline. Fără reclame.</p>
+          </div>
+          <a href="./index.html?app=1" class="btn btn-ghost" data-i="freeBtn">Începe gratuit →</a>
+        </div>
+
+        <div class="curr-row" role="group" aria-label="Currency">
+          <button type="button" class="curr-btn active" data-curr="RON">🇷🇴 RON</button>
+          <button type="button" class="curr-btn" data-curr="EUR">🇪🇺 EUR (€)</button>
+          <button type="button" class="curr-btn" data-curr="USD">🇺🇸 USD ($)</button>
+        </div>
+
+        <div class="tier-grid">
+          <article class="tier">
+            <div>
+              <div class="tier-name" data-i="wName">Săptămânal</div>
+              <div class="tier-price" id="pWeekly">5 lei <span>/ săpt.</span></div>
+              <div class="tier-sub" data-i="wSub">Până la 100 mesaje/zi · Anulezi oricând</div>
+              <ul class="tier-list">
+                <li data-i="li1">Chat 24/7 extins în toate cele 3 tonuri</li>
+                <li data-i="li2">Toate planurile ghidate &amp; biblioteca completă</li>
+                <li data-i="li3">Audio, Carduri PNG &amp; Jurnal privat offline</li>
+                <li data-i="li4w">Fără reclame · Anulezi oricând</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-ghost" data-checkout="weekly" data-i="ctaWeek">Alege săptămânal →</button>
+          </article>
+
+          <article class="tier best">
+            <span class="tier-badge" data-i="bestBadge">RECOMANDAT · CEL MAI BUN PREȚ</span>
+            <div>
+              <div class="tier-name" data-i="aName">Anual</div>
+              <div class="tier-price" id="pAnnual">200 lei <span>/ an</span></div>
+              <div class="tier-sub" data-i="aSub">Cel mai avantajos · 7 zile gratuit · Anulezi cu 1 clic</div>
+              <ul class="tier-list">
+                <li data-i="li1">Chat 24/7 extins în toate cele 3 tonuri</li>
+                <li data-i="li2">Toate planurile ghidate &amp; biblioteca completă</li>
+                <li data-i="li3">Audio, Carduri PNG &amp; Jurnal privat offline</li>
+                <li data-i="li4a">Fără reclame · 7 zile gratuit · Anulezi cu 1 clic</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-gold" data-checkout="annual" data-i="ctaTrial">Începe 7 zile gratuit →</button>
+          </article>
+
+          <article class="tier">
+            <div>
+              <div class="tier-name" data-i="mName">Lunar</div>
+              <div class="tier-price" id="pMonthly">20 lei <span>/ lună</span></div>
+              <div class="tier-sub" data-i="mSub">7 zile gratuit · Cel mai flexibil</div>
+              <ul class="tier-list">
+                <li data-i="li1">Chat 24/7 extins în toate cele 3 tonuri</li>
+                <li data-i="li2">Toate planurile ghidate &amp; biblioteca completă</li>
+                <li data-i="li3">Audio, Carduri PNG &amp; Jurnal privat offline</li>
+                <li data-i="li4m">Fără reclame · Anulezi cu 1 clic oricând</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" data-checkout="monthly" data-i="ctaTrial">Începe 7 zile gratuit →</button>
+          </article>
+        </div>
+
+        <div id="checkoutStatus" class="tier-status" role="status"></div>
+
+        <div class="redeem-box">
+          <div>
+            <strong data-i="redeemTitle">Ai deja un cod de acces / bursă gratuită?</strong>
+            <div style="font-size:0.84rem;color:var(--muted);" data-i="redeemSub">Activează accesul Pro instant pe acest dispozitiv.</div>
+          </div>
+          <form class="redeem-form" id="redeemForm">
+            <input type="text" id="redeemInput" placeholder="NYBC-XXXX" maxlength="32" required />
+            <button type="submit" class="btn btn-primary btn-sm" data-i="redeemBtn">Activează</button>
+          </form>
+        </div>
+
+        <div class="safety" data-i="safety">
+          🛡️ AI-ul poate greși și nu înlocuiește psihoterapia. În crize acute apelează <strong>112</strong> (RO/UE), <strong>0800 801 200</strong> (RO), <strong>988</strong> (SUA/CA) sau <strong>0800 111 0 111</strong> (DE).
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FREE VS PRO COMPARISON -->
+    <section class="sec" id="compare">
+      <div class="narrow">
+        <div class="sec-head">
+          <span class="eyebrow" data-i="cmpEyebrow">Comparație clară</span>
+          <h2 data-i="cmpTitle">Gratuit vs. Pro</h2>
+        </div>
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th data-i="cmpFeat">Funcționalitate</th>
+                <th data-i="cmpFree">Gratuit (0)</th>
+                <th data-i="cmpPro">Pro (5 / 20 / 200)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i="c1">Chat Biblic 24/7 (RO · EN · DE)</td><td>5 / zi</td><td class="ok-pro" data-i="c1p">Până la 100 / zi</td></tr>
+              <tr><td data-i="c2">3 tonuri (Autoironie · Blând · Consiliere)</td><td>✓</td><td class="ok-pro">✓</td></tr>
+              <tr><td data-i="c3">Reflecția Zilei, Audio &amp; Card Story PNG</td><td>✓</td><td class="ok-pro">✓</td></tr>
+              <tr><td data-i="c4">Versete pe stări, Respirație 60s &amp; Quiz Biblic</td><td>✓</td><td class="ok-pro">✓</td></tr>
+              <tr><td data-i="c5">Jurnal privat 100% offline</td><td>✓</td><td class="ok-pro">✓</td></tr>
+              <tr><td data-i="c6">Răspunsuri aprofundate &amp; toate planurile ghidate</td><td>—</td><td class="ok-pro">✓</td></tr>
+              <tr><td data-i="c7">Zero reclame &amp; protecție automată de criză</td><td>✓</td><td class="ok-pro">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ (REUSING EXACT EXISTING QUESTIONS FROM INDEX.HTML) -->
+    <section class="sec" id="faq">
+      <div class="narrow">
+        <div class="sec-head">
+          <h2 data-i="faqTitle">Întrebări frecvente</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary data-i="fq1">Pot folosi aplicația gratuit?</summary>
+            <p data-i="fa1">Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și 5 conversații AI live în fiecare zi sunt gratuite mereu, fără reclame.</p>
+          </details>
+          <details class="faq">
+            <summary data-i="fq2">Cum funcționează perioada de probă de 7 zile și anularea?</summary>
+            <p data-i="fa2">La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.</p>
+          </details>
+          <details class="faq">
+            <summary data-i="fq3">Funcționează pe iPhone, Android și calculator?</summary>
+            <p data-i="fa3">Da — funcționează instant în browser pe orice dispozitiv și poate fi instalată pe ecranul principal al telefonului (PWA) exact ca o aplicație nativă, în Română, Engleză și Germană.</p>
+          </details>
+          <details class="faq">
+            <summary data-i="fq4">Este aplicația un înlocuitor pentru psihoterapie sau ajutor medical?</summary>
+            <p data-i="fa4">Nu. "Not your bible chat" oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. Dacă treci printr-o criză acută, apelează imediat serviciile de urgență: 112 (RO/UE), 988 (SUA/Canada) sau 0800 111 0 111 (Germania).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <span>&copy; 2026 "Not your bible chat" · Constantin Ziegler</span>
+      <div class="foot-links">
+        <a href="./index.html" data-i="fHome">Acasă</a>
+        <a href="./index.html?app=1" data-i="fApp">Deschide aplicația</a>
+        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">"Not your church" ↗</a>
+        <a href="./privacy.html" data-i="fPrivacy">Confidențialitate</a>
+        <a href="./terms.html" data-i="fTerms">Termeni</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      // Configure final published store URLs here once live on Apple App Store & Google Play:
+      var STORE_URLS = {
+        ios: "",
+        android: ""
+      };
+      var API_BASE = "https://not-your-bible-chat.vercel.app";
+
+      var PRICES = {
+        RON: { w: ["5 lei", "/ săpt."], m: ["20 lei", "/ lună"], a: ["200 lei", "/ an"] },
+        EUR: { w: ["5 €", "/ wk"], m: ["20 €", "/ mo"], a: ["200 €", "/ yr"] },
+        USD: { w: ["$5", "/ wk"], m: ["$20", "/ mo"], a: ["$200", "/ yr"] }
+      };
+
+      var I18N = {
+        ro: {
+          navPlat: "Android & iPhone", navPlans: "Oferte", navCompare: "Gratuit vs. Pro", navFaq: "FAQ", navOpen: "Deschide App →",
+          eyebrow: "iOS · Android · Web · RO · EN · DE",
+          heroTitle: "Liniște sufletească și răspunsuri sincere — pe iPhone, Android și Web.",
+          heroSub: "Chat biblic 24/7 cu umor sănătos, reflecții de 3 minute, quiz interactiv și jurnal privat — construite din peste 20 de ani de consiliere reală de Constantin Ziegler.",
+          iosSmall: "iPhone & iPad", andSmall: "Android App",
+          heroOffersCta: "Vezi ofertele (5 / 20 / 200) →", heroWebCta: "Începe gratuit în Web App ↗",
+          t1: "5 conversații AI gratuite zilnic · 0 reclame", t2: "3 tonuri: Autoironie · Blând · Consiliere", t3: "Privat, fără vinovăție · iOS, Android & Web",
+          pVerseTag: "Versetul zilei", pVerseQ: "„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.”",
+          pUserQ: "De ce pare uneori că Dumnezeu tace?", pBotA: "Psalmii pun exact această întrebare — onestitatea ta are loc deplin în Scriptură.",
+          pAndQ: "M-a rănit biserica, ce fac?", pAndA: "Să fii epuizat de rigiditate nu înseamnă că ai renunțat la adevăr sau la pace.",
+          pPlanTag: "Plan 3 zile · 3 min/zi", pPlanTitle: "Liniște fără vinovăție",
+          platEyebrow: "Aplicația pe telefonul tău", platTitle: "Funcționează pe Apple iPhone și Android",
+          platSub: "Instalează direct pe ecranul principal chiar azi (PWA nativ, zero reclame) sau descarcă din magazinele oficiale imediat ce sunt active.",
+          iosMeta: "Safari / iOS App · Instalare în 10 secunde",
+          iosS1: "Deschide aplicația în Safari pe iPhone sau iPad.", iosS2: "Apasă butonul Share (↑) din bara de jos.", iosS3: "Alege Add to Home Screen — apare cu iconița oficială și rulează pe tot ecranul.",
+          iosCta: "Deschide pe iPhone →", openChatBtn: "Deschide Chat-ul ↗",
+          andMeta: "Android App · Instalare directă cu 1 atingere",
+          andS1: "Deschide aplicația în Chrome pe telefonul tău Android.", andS2: "Apasă butonul Instalează aplicația de mai jos (sau meniul ⋮ → Add to Home screen / Install app).", andS3: "Primești experiență completă offline pentru Jurnal, Reflecția Zilei și Chat 24/7.",
+          andInstall: "Instalează pe Android →", andWeb: "Deschide în Chrome ↗",
+          plansEyebrow: "7 zile gratuit · Anulezi cu 1 clic", plansTitle: "Planuri simple, transparente — fără presiune",
+          plansSub: "Începi gratuit azi. Când vrei acces extins zilnic la toate modurile și planurile ghidate, alegi ritmul care ți se potrivește.",
+          freeTitle: "🎁 Planul Gratuit — 0 lei / 0 € / $0 mereu",
+          freeDesc: "Include 5 conversații AI zilnic, Reflecția Zilei, Versete pe stări, Quiz Biblic și Jurnalul privat offline. Fără reclame.",
+          freeBtn: "Începe gratuit →",
+          wName: "Săptămânal", wSub: "Până la 100 mesaje/zi · Anulezi oricând",
+          aName: "Anual", aSub: "Cel mai avantajos · 7 zile gratuit · Anulezi cu 1 clic", bestBadge: "RECOMANDAT · CEL MAI BUN PREȚ",
+          mName: "Lunar", mSub: "7 zile gratuit · Cel mai flexibil",
+          li1: "Chat 24/7 extins în toate cele 3 tonuri", li2: "Toate planurile ghidate & biblioteca completă", li3: "Audio, Carduri PNG & Jurnal privat offline",
+          li4w: "Fără reclame · Anulezi oricând", li4a: "Fără reclame · 7 zile gratuit · Anulezi cu 1 clic", li4m: "Fără reclame · Anulezi cu 1 clic oricând",
+          ctaWeek: "Alege săptămânal →", ctaTrial: "Începe 7 zile gratuit →",
+          redeemTitle: "Ai deja un cod de acces / bursă gratuită?", redeemSub: "Activează accesul Pro instant pe acest dispozitiv.", redeemBtn: "Activează",
+          cmpEyebrow: "Comparație clară", cmpTitle: "Gratuit vs. Pro", cmpFeat: "Funcționalitate", cmpFree: "Gratuit (0)", cmpPro: "Pro (5 / 20 / 200)",
+          c1: "Chat Biblic 24/7 (RO · EN · DE)", c1p: "Până la 100 / zi",
+          c2: "3 tonuri (Autoironie · Blând · Consiliere)", c3: "Reflecția Zilei, Audio & Card Story PNG", c4: "Versete pe stări, Respirație 60s & Quiz Biblic",
+          c5: "Jurnal privat 100% offline", c6: "Răspunsuri aprofundate & toate planurile ghidate", c7: "Zero reclame & protecție automată de criză",
+          faqTitle: "Întrebări frecvente",
+          fq1: "Pot folosi aplicația gratuit?", fa1: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și 5 conversații AI live în fiecare zi sunt gratuite mereu, fără reclame.",
+          fq2: "Cum funcționează perioada de probă de 7 zile și anularea?", fa2: "La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.",
+          fq3: "Funcționează pe iPhone, Android și calculator?", fa3: "Da — funcționează instant în browser pe orice dispozitiv și poate fi instalată pe ecranul principal al telefonului (PWA) exact ca o aplicație nativă, în Română, Engleză și Germană.",
+          fq4: "Este aplicația un înlocuitor pentru psihoterapie sau ajutor medical?", fa4: "Nu. \"Not your bible chat\" oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. Dacă treci printr-o criză acută, apelează imediat serviciile de urgență: 112 (RO/UE), 988 (SUA/Canada) sau 0800 111 0 111 (Germania).",
+          fHome: "Acasă", fApp: "Deschide aplicația", fPrivacy: "Confidențialitate", fTerms: "Termeni",
+          redirecting: "Deschidem Stripe Checkout securizat…", codeOk: "✓ Cod activat! Deschidem aplicația…", codeBad: "Cod invalid sau expirat."
+        },
+        en: {
+          navPlat: "Android & iPhone", navPlans: "Offers", navCompare: "Free vs. Pro", navFaq: "FAQ", navOpen: "Open App →",
+          eyebrow: "iOS · Android · Web · EN · RO · DE",
+          heroTitle: "Peace of mind and honest answers — on iPhone, Android, and Web.",
+          heroSub: "24/7 Bible chat with warm humor, 3-minute daily reflections, interactive quiz, and a private offline journal — shaped by Constantin Ziegler's 20+ years of real counseling.",
+          iosSmall: "iPhone & iPad", andSmall: "Android App",
+          heroOffersCta: "See offers ($5 / $20 / $200) →", heroWebCta: "Start free in Web App ↗",
+          t1: "5 free AI chats daily · 0 ads", t2: "3 tones: Playful · Gentle · Counseling", t3: "Private, guilt-free · iOS, Android & Web",
+          pVerseTag: "Verse of the day", pVerseQ: "“Come to me, all you who are weary and burdened, and I will give you rest.”",
+          pUserQ: "Why does God feel silent sometimes?", pBotA: "The Psalms ask that exact question — honest doubt has a home in Scripture.",
+          pAndQ: "I was hurt by church. Where do I start?", pAndA: "Being tired of rigid systems does not mean you gave up on truth or peace.",
+          pPlanTag: "3-day plan · 3 min/day", pPlanTitle: "Rest without guilt",
+          platEyebrow: "The app on your phone", platTitle: "Works on Apple iPhone & Android",
+          platSub: "Install straight to your Home Screen today (native PWA, zero ads) or get it from the official app stores as soon as live.",
+          iosMeta: "Safari / iOS App · 10-second install",
+          iosS1: "Open the app in Safari on your iPhone or iPad.", iosS2: "Tap the Share (↑) button in the bottom bar.", iosS3: "Choose Add to Home Screen — launches full-screen with the official icon.",
+          iosCta: "Open on iPhone →", openChatBtn: "Open Chat ↗",
+          andMeta: "Android App · 1-tap install",
+          andS1: "Open the app in Chrome on your Android phone.", andS2: "Tap Install on Android below (or menu ⋮ → Install app / Add to Home screen).", andS3: "Enjoy offline Journal, Daily Reflections, and 24/7 Bible Chat.",
+          andInstall: "Install on Android →", andWeb: "Open in Chrome ↗",
+          plansEyebrow: "7-day free trial · Cancel in 1 click", plansTitle: "Simple, transparent plans — zero pressure",
+          plansSub: "Start free today. When you want higher daily limits and all guided plans, pick the rhythm that fits you.",
+          freeTitle: "🎁 Free Plan — $0 / €0 forever",
+          freeDesc: "Includes 5 AI chats daily, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.",
+          freeBtn: "Start free →",
+          wName: "Weekly", wSub: "Up to 100 messages/day · Cancel anytime",
+          aName: "Annual", aSub: "Best value · 7-day free trial · Cancel in 1 click", bestBadge: "RECOMMENDED · BEST VALUE",
+          mName: "Monthly", mSub: "7-day free trial · Most flexible",
+          li1: "Extended 24/7 Chat in all 3 tones", li2: "All guided plans & full library", li3: "Audio, PNG Story Cards & Offline Journal",
+          li4w: "Ad-free · Cancel anytime", li4a: "Ad-free · 7 days free · 1-click cancel", li4m: "Ad-free · Cancel anytime in 1 click",
+          ctaWeek: "Choose weekly →", ctaTrial: "Start 7 days free →",
+          redeemTitle: "Have an access or scholarship code?", redeemSub: "Unlock Pro access immediately on this device.", redeemBtn: "Redeem",
+          cmpEyebrow: "Clear comparison", cmpTitle: "Free vs. Pro", cmpFeat: "Feature", cmpFree: "Free ($0)", cmpPro: "Pro ($5 / $20 / $200)",
+          c1: "24/7 Bible Chat (EN · RO · DE)", c1p: "Up to 100 / day",
+          c2: "3 tones (Playful · Gentle · Counseling)", c3: "Daily Reflection, Audio & PNG Story Card", c4: "Mood Verses, 60s Breathing & Bible Quiz",
+          c5: "100% private offline Journal", c6: "Deeper answers & all guided plans", c7: "Zero ads & automatic crisis safety",
+          faqTitle: "Frequently Asked Questions",
+          fq1: "Can I use the app for free?", fa1: "Yes! Daily reflections, mood verses, core library, Bible quiz, 60-second breathing, private journal, and 5 live AI chats every day are free forever, with zero ads.",
+          fq2: "How do the 7-day free trial and cancellation work?", fa2: "Monthly and Annual plans include a 7-day free trial. Cancel anytime in 1 click with zero hidden contracts — and free scholarship codes are always available if money is tight.",
+          fq3: "Does it work on iPhone, Android, and desktop?", fa3: "Yes — works instantly in any browser and installs right onto your Home Screen (PWA) like a native app, in English, Romanian, and German.",
+          fq4: "Is this a substitute for therapy or medical care?", fa4: "No. \"Not your bible chat\" offers spiritual reflection and biblical context — never medical or psychiatric diagnosis. In crisis, call 988 (US/CA), 112 (EU), or 0800 111 0 111 (DE).",
+          fHome: "Home", fApp: "Open App", fPrivacy: "Privacy", fTerms: "Terms",
+          redirecting: "Opening secure Stripe Checkout…", codeOk: "✓ Code activated! Opening the app…", codeBad: "Invalid or expired code."
+        },
+        de: {
+          navPlat: "Android & iPhone", navPlans: "Angebote", navCompare: "Gratis vs. Pro", navFaq: "FAQ", navOpen: "App öffnen →",
+          eyebrow: "iOS · Android · Web · DE · EN · RO",
+          heroTitle: "Innere Ruhe und ehrliche Antworten — auf iPhone, Android und Web.",
+          heroSub: "24/7 Bibel-Chat mit warmem Humor, 3-Minuten-Impulsen, Quiz und privatem Tagebuch — aus über 20 Jahren echter Seelsorge von Constantin Ziegler.",
+          iosSmall: "iPhone & iPad", andSmall: "Android App",
+          heroOffersCta: "Angebote ansehen (5 / 20 / 200 €) →", heroWebCta: "Gratis in der Web-App starten ↗",
+          t1: "5 kostenlose KI-Chats täglich · 0 Werbung", t2: "3 Töne: Humorvoll · Sanft · Seelsorge", t3: "Privat, ohne Schuldgefühle · iOS, Android & Web",
+          pVerseTag: "Vers des Tages", pVerseQ: "„Kommt her zu mir, alle, die ihr mühselig und beladen seid; ich will euch erquicken.“",
+          pUserQ: "Warum fühlt sich Gott manchmal still an?", pBotA: "Genau diese Frage stellen die Psalmen — ehrlicher Zweifel gehört mitten in die Bibel.",
+          pAndQ: "Die Kirche hat mich verletzt — was nun?", pAndA: "Von starren Systemen erschöpft zu sein bedeutet nicht, dass du Wahrheit oder Frieden aufgegeben hast.",
+          pPlanTag: "3-Tage-Plan · 3 Min./Tag", pPlanTitle: "Ruhe ohne Schuldgefühle",
+          platEyebrow: "Die App auf deinem Smartphone", platTitle: "Läuft auf Apple iPhone und Android",
+          platSub: "Heute direkt auf dem Homescreen installieren (native PWA, werbefrei) oder über die Stores herunterladen, sobald sie freigeschaltet sind.",
+          iosMeta: "Safari / iOS App · In 10 Sekunden installiert",
+          iosS1: "Öffne die App in Safari auf deinem iPhone oder iPad.", iosS2: "Tippe unten auf das Teilen-Symbol (↑).", iosS3: "Wähle „Zum Home-Bildschirm“ — startet im Vollbild mit dem offiziellen Icon.",
+          iosCta: "Auf iPhone öffnen →", openChatBtn: "Chat öffnen ↗",
+          andMeta: "Android App · 1-Tap-Installation",
+          andS1: "Öffne die App in Chrome auf deinem Android-Handy.", andS2: "Tippe unten auf „Auf Android installieren“ (oder Menü ⋮ → App installieren).", andS3: "Nutze Tagebuch, Tagesimpulse und 24/7 Bibel-Chat auch unterwegs.",
+          andInstall: "Auf Android installieren →", andWeb: "In Chrome öffnen ↗",
+          plansEyebrow: "7 Tage gratis · Mit 1 Klick kündbar", plansTitle: "Klare, faire Pläne — ohne Druck",
+          plansSub: "Starte heute kostenlos. Wenn du ein höheres Tageslimit und alle Lesepläne möchtest, wähle deinen Rhythmus.",
+          freeTitle: "🎁 Kostenloser Plan — dauerhaft 0 €",
+          freeDesc: "Enthält 5 KI-Chats täglich, Tagesimpuls, Stimmungs-Verse, Bibel-Quiz und privates Offline-Tagebuch. Werbefrei.",
+          freeBtn: "Kostenlos starten →",
+          wName: "Wöchentlich", wSub: "Bis zu 100 Nachrichten/Tag · Jederzeit kündbar",
+          aName: "Jährlich", aSub: "Bester Preis · 7 Tage gratis · Mit 1 Klick kündbar", bestBadge: "EMPFOHLEN · BESTER PREIS",
+          mName: "Monatlich", mSub: "7 Tage gratis · Maximal flexibel",
+          li1: "Erweiterter 24/7 Chat in allen 3 Tönen", li2: "Alle geführten Pläne & volle Bibliothek", li3: "Audio, PNG-Story-Karten & Offline-Tagebuch",
+          li4w: "Werbefrei · Jederzeit kündbar", li4a: "Werbefrei · 7 Tage gratis · 1-Klick-Kündigung", li4m: "Werbefrei · Jederzeit kündbar",
+          ctaWeek: "Wöchentlich wählen →", ctaTrial: "7 Tage gratis testen →",
+          redeemTitle: "Hast du einen Zugangs- oder Stipendiumscode?", redeemSub: "Schalte Pro sofort auf diesem Gerät frei.", redeemBtn: "Einlösen",
+          cmpEyebrow: "Klarer Vergleich", cmpTitle: "Gratis vs. Pro", cmpFeat: "Funktion", cmpFree: "Gratis (0 €)", cmpPro: "Pro (5 / 20 / 200 €)",
+          c1: "24/7 Bibel-Chat (DE · EN · RO)", c1p: "Bis zu 100 / Tag",
+          c2: "3 Töne (Humorvoll · Sanft · Seelsorge)", c3: "Tagesimpuls, Audio & PNG-Story-Karte", c4: "Stimmungs-Verse, 60s Atemübung & Quiz",
+          c5: "100 % privates Offline-Tagebuch", c6: "Tiefere Antworten & alle geführten Pläne", c7: "Werbefrei & automatischer Krisenschutz",
+          faqTitle: "Häufige Fragen",
+          fq1: "Kann ich die App kostenlos nutzen?", fa1: "Ja! Tagesimpuls, Stimmungs-Verse, Basis-Bibliothek, Bibel-Quiz, 60s-Atemübung, privates Tagebuch und 5 KI-Chats pro Tag sind dauerhaft kostenlos und werbefrei.",
+          fq2: "Wie funktionieren 7-Tage-Test und Kündigung?", fa2: "Bei Monats- und Jahresabo testest du 7 Tage gratis und kannst jederzeit mit 1 Klick kündigen. Bei knapper Kasse gibt es kostenlose Stipendiumscodes.",
+          fq3: "Funktioniert es auf iPhone, Android und Computer?", fa3: "Ja — sofort im Browser und als PWA direkt auf dem Startbildschirm auf Deutsch, Englisch und Rumänisch.",
+          fq4: "Ersetzt die App Therapie oder ärztliche Hilfe?", fa4: "Nein. Bei akuten Krisen rufe bitte sofort Hilfe: 0800 111 0 111 (DE TelefonSeelsorge), 112 (EU) oder 988 (US/CA).",
+          fHome: "Start", fApp: "App öffnen", fPrivacy: "Datenschutz", fTerms: "AGB",
+          redirecting: "Öffne sicheren Stripe Checkout…", codeOk: "✓ Code aktiviert! Öffne App…", codeBad: "Ungültiger oder abgelaufener Code."
+        }
+      };
+
+      var qp = new URLSearchParams(location.search);
+      var lang = (qp.get("lang") || localStorage.getItem("nybc_lang") || "ro").replace(/"/g, "").slice(0, 2);
+      if (!I18N[lang]) lang = "ro";
+      var curr = lang === "ro" ? "RON" : lang === "de" ? "EUR" : "USD";
+      var deferredPrompt = null;
+
+      function applyLang(next) {
+        lang = I18N[next] ? next : "ro";
+        document.documentElement.lang = lang;
+        try { localStorage.setItem("nybc_lang", JSON.stringify(lang)); } catch (_) {}
+        var d = I18N[lang];
+        document.querySelectorAll("[data-i]").forEach(function (el) {
+          var k = el.getAttribute("data-i");
+          if (d[k]) el.textContent = d[k];
+        });
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+        });
+        applyCurr(lang === "ro" ? "RON" : lang === "de" ? "EUR" : "USD");
+      }
+
+      function applyCurr(next) {
+        curr = PRICES[next] ? next : "RON";
+        var p = PRICES[curr];
+        document.getElementById("pWeekly").innerHTML = p.w[0] + " <span>" + p.w[1] + "</span>";
+        document.getElementById("pMonthly").innerHTML = p.m[0] + " <span>" + p.m[1] + "</span>";
+        document.getElementById("pAnnual").innerHTML = p.a[0] + " <span>" + p.a[1] + "</span>";
+        document.querySelectorAll("[data-curr]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-curr") === curr);
+        });
+      }
+
+      if (STORE_URLS.ios) {
+        document.getElementById("heroIosBtn").href = STORE_URLS.ios;
+        document.getElementById("iosStoreCta").href = STORE_URLS.ios;
+      }
+      if (STORE_URLS.android) {
+        document.getElementById("heroAndroidBtn").href = STORE_URLS.android;
+        document.getElementById("androidStoreCta").href = STORE_URLS.android;
+      }
+
+      document.querySelectorAll("[data-lang]").forEach(function (b) {
+        b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+      });
+      document.querySelectorAll("[data-curr]").forEach(function (b) {
+        b.addEventListener("click", function () { applyCurr(b.getAttribute("data-curr")); });
+      });
+
+      var themeBtn = document.getElementById("themeBtn");
+      function syncTheme() {
+        var dark = document.documentElement.classList.contains("dark");
+        themeBtn.textContent = dark ? "☀" : "☾";
+      }
+      try { if (JSON.parse(localStorage.getItem("nybc_dark") || "false")) document.documentElement.classList.add("dark"); } catch (_) {}
+      syncTheme();
+      themeBtn.addEventListener("click", function () {
+        document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem("nybc_dark", JSON.stringify(document.documentElement.classList.contains("dark"))); } catch (_) {}
+        syncTheme();
+      });
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      document.getElementById("androidInstallBtn").addEventListener("click", async function () {
+        if (STORE_URLS.android) { location.href = STORE_URLS.android; return; }
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (_) {}
+          deferredPrompt = null;
+          return;
+        }
+        location.href = "./index.html?app=1";
+      });
+
+      document.querySelectorAll("[data-checkout]").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          var interval = btn.getAttribute("data-checkout");
+          var st = document.getElementById("checkoutStatus");
+          st.textContent = I18N[lang].redirecting;
+          btn.disabled = true;
+          try {
+            var res = await fetch(API_BASE + "/api/subscribe", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ currency: curr, interval: interval })
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (res.ok && data.url) {
+              location.href = data.url;
+              return;
+            }
+          } catch (_) {}
+          btn.disabled = false;
+          location.href = "./index.html?app=1#supporter";
+        });
+      });
+
+      document.getElementById("redeemForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var code = document.getElementById("redeemInput").value.trim().toUpperCase();
+        var st = document.getElementById("checkoutStatus");
+        if (!code) return;
+        try {
+          var res = await fetch(API_BASE + "/api/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "redeem_code", code: code })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (res.ok && data.active) {
+            try { localStorage.setItem("nybc_supporter", JSON.stringify({ active: true, plan: "CODE", currency: curr })); } catch (_) {}
+            st.textContent = I18N[lang].codeOk;
+            setTimeout(function () { location.href = "./index.html?app=1"; }, 900);
+            return;
+          }
+        } catch (_) {}
+        st.textContent = I18N[lang].codeBad;
+      });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>
