@@ -209,7 +209,67 @@
   ];
 
 
-  const BLOG_HUB = {
+
+  const COMMUNITY_QUESTIONS = {
+    ro:{nav:"Întrebări",eyebrow:"Întrebările comunității",title:"Întrebări sincere. Răspunsuri care lasă loc pentru gândire.",sub:"Unele întrebări nu au un răspuns simplu. Începem cu onestitate, context și perspective diferite — nu cu certitudini impuse.",search:"Caută după cuvinte-cheie…",all:"Toate întrebările",count:"întrebări",empty:"Nu am găsit întrebări. Încearcă alte cuvinte.",cats:[["faith","Credință"],["bible","Biblie"],["doubt","Îndoială"],["life","Viață & sens"],["relationships","Relații"]],cta:["Ai o întrebare?","Nu trebuie să o formulezi perfect.","Deschide conversația și exploreaz-o în ritmul tău.","Pune întrebarea ta →"],items:[
+["faith","Dacă Dumnezeu este iubire, de ce există suferință?","Tradițiile creștine au propus răspunsuri diferite: libertatea umană, limitele înțelegerii și solidaritatea lui Dumnezeu cu cei care suferă. Niciuna nu ar trebui folosită pentru a minimaliza durerea. Uneori, primul răspuns responsabil este prezența și compasiunea."],
+["faith","Pot să am credință și totuși să mă îndoiesc?","Da. Psalmii includ protest și neliniște, iar în Evanghelii întâlnim oameni care cer ajutor tocmai pentru necredința lor. Îndoiala poate deveni o invitație la cercetare, nu neapărat opusul credinței."],
+["bible","Cine a scris Biblia și cât de literal trebuie citită?","Biblia este o colecție de texte alcătuite în perioade diferite și în genuri precum poezie, lege, istorie, profeție și scrisoare. O lectură atentă întreabă cine vorbește, cui, în ce context și cu ce tip de limbaj. Nu toate pasajele funcționează ca relatări literale."],
+["bible","Se contrazice Biblia?","Există pasaje care par să intre în tensiune, inclusiv diferențe între relatări paralele. Unii cititori caută armonizări, alții recunosc perspectivele distincte ale autorilor. O lectură serioasă compară textele și contextul înainte de concluzii."],
+["doubt","Este greșit să pun la îndoială ceea ce m-a învățat biserica?","A examina o idee nu înseamnă automat a respinge credința. Poți separa textul biblic de interpretările unei comunități, tradiția de opinia unui lider și convingerea personală de presiunea socială. Întrebările merită răspunsuri argumentate, nu rușinare."],
+["life","Are viața un sens dacă nu sunt sigur că există Dumnezeu?","Oamenii găsesc sens în relații, grijă, creație, responsabilitate, frumusețe și contribuția la binele altora. Perspectiva religioasă poate adăuga un cadru transcendent, dar sensul poate fi explorat sincer și fără a pretinde că incertitudinea a dispărut."],
+["relationships","Trebuie să iert pe cineva care continuă să mă rănească?","Iertarea nu cere să negi răul, să renunți la limite sau să te expui din nou abuzului. Siguranța, distanța și sprijinul pot fi prioritare. Împăcarea și reconstruirea încrederii presupun responsabilitate și schimbare."],
+["faith","De ce există atât de multe confesiuni creștine?","Istoria creștinismului include diferențe de interpretare, limbaj teologic, autoritate, cultură și practică. Unele diviziuni au fost legate și de conflicte politice și istorice. Înțelegerea lor cere să privim fiecare tradiție în context."],
+["bible","Ce înseamnă să iubești aproapele ca pe tine însuți?","Porunca poate fi citită ca o chemare la demnitate reciprocă: să iei în serios nevoile și drepturile celuilalt. Nu înseamnă să accepți orice comportament sau să-ți anulezi limitele. Grija autentică include și respectul de sine."],
+["life","Cum găsesc liniște când mintea nu se oprește?","Poate ajuta să numești ce te apasă, să vorbești cu cineva de încredere și să cauți sprijin potrivit. Rugăciunea sau reflecția pot fi resurse, dar nu înlocuiesc ajutorul medical sau psihologic atunci când este necesar."],
+["doubt","Dacă nu mai merg la biserică, înseamnă că mi-am pierdut credința?","Nu neapărat. Relația cu instituția, comunitatea și credința personală nu sunt identice. O pauză poate avea multe motive: dezamăgire, epuizare, întrebări sau nevoia de siguranță. Explorează ce s-a schimbat fără să te grăbești să-ți pui o etichetă."],
+["relationships","Cum vorbesc cu familia despre faptul că nu mai cred la fel?","Alege un moment calm și vorbește despre propria experiență. Poți stabili limite privind subiectele și tonul conversației. Nu este obligatoriu să rezolvați toate diferențele într-o singură discuție."]
+]},
+    en:{nav:"Questions",eyebrow:"Community questions",title:"Honest questions. Answers that leave room to think.",sub:"Some questions do not have simple answers. We begin with honesty, context, and different perspectives—not imposed certainty.",search:"Search by keyword…",all:"All questions",count:"questions",empty:"No questions match your search. Try different keywords.",cats:[["faith","Faith"],["bible","Bible"],["doubt","Doubt"],["life","Life & meaning"],["relationships","Relationships"]],cta:["Have a question?","You do not need to phrase it perfectly.","Open a conversation and explore it at your own pace.","Ask your question →"],items:[
+["faith","If God is love, why is there suffering?","Christian traditions offer different responses: human freedom, the limits of our understanding, and God’s solidarity with those who suffer. None should minimize pain. Sometimes the most responsible first response is presence and compassion."],
+["faith","Can I have faith and still have doubts?","Yes. The Psalms include protest and distress, and the Gospels portray people asking for help with their unbelief. Doubt can become an invitation to investigate, not necessarily the opposite of faith."],
+["bible","Who wrote the Bible, and should it all be read literally?","The Bible is a collection of texts from different periods and genres, including poetry, law, history, prophecy, and letters. Careful reading asks who is speaking, to whom, in what context, and with what kind of language. Not every passage is a literal report."],
+["bible","Does the Bible contradict itself?","Some passages appear to be in tension, including differences between parallel accounts. Some readers seek harmonizations; others recognize distinct authorial perspectives. A serious reading compares texts and context before reaching conclusions."],
+["doubt","Is it wrong to question what my church taught me?","Examining an idea does not automatically mean rejecting faith. You can distinguish biblical text from a community’s interpretation, tradition from a leader’s opinion, and conviction from social pressure. Questions deserve reasoned answers, not shame."],
+["life","Can life have meaning if I am unsure God exists?","People find meaning in relationships, care, creativity, responsibility, beauty, and contributing to others’ wellbeing. Religious perspectives may add a transcendent framework, but meaning can be explored honestly without pretending uncertainty has disappeared."],
+["relationships","Do I have to forgive someone who keeps hurting me?","Forgiveness does not require denying harm, abandoning boundaries, or exposing yourself to abuse again. Safety, distance, and support may come first. Reconciliation and trust require responsibility and change."],
+["faith","Why are there so many Christian denominations?","Christian history includes differences in interpretation, theology, authority, culture, and practice. Political and historical conflicts also shaped divisions. Understanding them means looking at each tradition in context."],
+["bible","What does it mean to love your neighbor as yourself?","The command can be read as a call to mutual dignity: taking another person’s needs and rights seriously. It does not mean accepting every behavior or erasing your boundaries. Genuine care includes self-respect."],
+["life","How can I find calm when my mind will not slow down?","It may help to name what is weighing on you, talk with someone you trust, and seek appropriate support. Prayer or reflection can help some people, but do not replace medical or psychological care when needed."],
+["doubt","If I no longer attend church, have I lost my faith?","Not necessarily. A relationship with an institution, a community, and personal faith are not identical. A pause can reflect disappointment, exhaustion, questions, or a need for safety. Explore what changed without rushing to label yourself."],
+["relationships","How do I talk to my family about changing beliefs?","Choose a calm moment and speak about your own experience. You can set boundaries around topics and tone. You do not have to resolve every difference in one conversation."]
+]},
+    de:{nav:"Fragen",eyebrow:"Fragen aus der Community",title:"Ehrliche Fragen. Antworten, die Raum zum Denken lassen.",sub:"Manche Fragen haben keine einfachen Antworten. Wir beginnen mit Ehrlichkeit, Kontext und unterschiedlichen Perspektiven – nicht mit aufgezwungener Gewissheit.",search:"Nach Stichworten suchen…",all:"Alle Fragen",count:"Fragen",empty:"Keine passenden Fragen gefunden. Versuche andere Suchbegriffe.",cats:[["faith","Glaube"],["bible","Bibel"],["doubt","Zweifel"],["life","Leben & Sinn"],["relationships","Beziehungen"]],cta:["Du hast eine Frage?","Du musst sie nicht perfekt formulieren.","Starte ein Gespräch und erkunde sie in deinem eigenen Tempo.","Stelle deine Frage →"],items:[
+["faith","Wenn Gott Liebe ist, warum gibt es Leid?","Christliche Traditionen bieten unterschiedliche Antworten: menschliche Freiheit, die Grenzen unseres Verstehens und Gottes Solidarität mit Leidenden. Keine davon sollte Schmerz kleinreden. Manchmal ist Mitgefühl wichtiger als eine schnelle Erklärung."],
+["faith","Kann ich glauben und trotzdem zweifeln?","Ja. Die Psalmen enthalten Protest und Unruhe; in den Evangelien bitten Menschen um Hilfe wegen ihres Unglaubens. Zweifel kann eine Einladung sein, genauer hinzusehen."],
+["bible","Wer hat die Bibel geschrieben, und muss man alles wörtlich lesen?","Die Bibel ist eine Sammlung von Texten aus verschiedenen Zeiten und Gattungen: Poesie, Gesetz, Geschichte, Prophetie und Briefe. Sorgfältiges Lesen fragt, wer zu wem spricht, in welchem Kontext und mit welcher Sprache. Nicht jede Passage ist ein wörtlicher Bericht."],
+["bible","Widerspricht sich die Bibel?","Manche Passagen scheinen in Spannung zu stehen, auch parallele Erzählungen unterscheiden sich. Einige suchen Harmonisierung, andere erkennen verschiedene Perspektiven. Eine sorgfältige Lektüre vergleicht Text und Kontext."],
+["doubt","Ist es falsch, zu hinterfragen, was meine Kirche mich gelehrt hat?","Eine Idee zu prüfen bedeutet nicht automatisch, den Glauben abzulehnen. Du kannst Bibeltext von kirchlicher Auslegung, Tradition von der Meinung einer Leitungsperson und Überzeugung von sozialem Druck unterscheiden. Fragen verdienen begründete Antworten, keine Beschämung."],
+["life","Kann das Leben Sinn haben, wenn ich nicht sicher bin, ob Gott existiert?","Menschen finden Sinn in Beziehungen, Fürsorge, Kreativität, Verantwortung, Schönheit und darin, zum Wohl anderer beizutragen. Religiöse Sichtweisen können einen transzendenten Rahmen hinzufügen; die Sinnfrage lässt sich auch bei Unsicherheit ehrlich erkunden."],
+["relationships","Muss ich jemandem vergeben, der mich immer wieder verletzt?","Vergebung verlangt nicht, Unrecht zu leugnen, Grenzen aufzugeben oder sich erneut Missbrauch auszusetzen. Sicherheit, Abstand und Unterstützung können Vorrang haben. Versöhnung braucht Verantwortung und Veränderung."],
+["faith","Warum gibt es so viele christliche Konfessionen?","Die Geschichte des Christentums ist von Unterschieden in Auslegung, Theologie, Autorität, Kultur und Praxis geprägt. Auch politische und historische Konflikte spielten eine Rolle. Jede Tradition sollte im eigenen Kontext betrachtet werden."],
+["bible","Was bedeutet es, den Nächsten zu lieben wie sich selbst?","Das Gebot kann als Aufruf zu gegenseitiger Würde verstanden werden: die Bedürfnisse und Rechte anderer ernst zu nehmen. Es bedeutet nicht, jedes Verhalten hinzunehmen oder eigene Grenzen aufzugeben. Echte Fürsorge schließt Selbstachtung ein."],
+["life","Wie finde ich Ruhe, wenn meine Gedanken nicht aufhören?","Es kann helfen, Belastendes zu benennen, mit einer vertrauten Person zu sprechen und passende Unterstützung zu suchen. Gebet oder Reflexion können hilfreich sein, ersetzen aber keine medizinische oder psychologische Hilfe, wenn sie nötig ist."],
+["doubt","Habe ich meinen Glauben verloren, wenn ich nicht mehr in die Kirche gehe?","Nicht unbedingt. Die Beziehung zu einer Institution, einer Gemeinschaft und der persönliche Glaube sind nicht dasselbe. Eine Pause kann Enttäuschung, Erschöpfung, Fragen oder das Bedürfnis nach Sicherheit widerspiegeln. Erkunde die Veränderung ohne vorschnelle Einordnung."],
+["relationships","Wie spreche ich mit meiner Familie darüber, dass ich anders glaube?","Wähle einen ruhigen Moment und erzähle von deiner eigenen Erfahrung. Du kannst Grenzen für Themen und Gesprächston setzen. Nicht jede Differenz muss in einem Gespräch gelöst werden."]
+]}
+  };
+  let activeQuestionCategory="all";
+  function renderCommunityQuestions(){
+    const d=COMMUNITY_QUESTIONS[ldLang]||COMMUNITY_QUESTIONS.ro,filters=$("tbcQuestionsFilters"),list=$("tbcQuestionsList"),search=$("tbcQuestionsSearch");if(!filters||!list)return;
+    const set=(id,v)=>{if($(id))$(id).textContent=v;};
+    set("tbc_questionsEyebrow",d.eyebrow);set("tbc_questionsTitle",d.title);set("tbc_questionsSub",d.sub);
+    set("tbc_questionsSearchLabel",d.search);set("tbc_questionsCtaEyebrow",d.cta[0]);set("tbc_questionsCtaTitle",d.cta[1]);set("tbc_questionsCtaSub",d.cta[2]);set("tbc_questionsCtaLink",d.cta[3]);
+    document.querySelectorAll("[data-questions-nav]").forEach(x=>x.textContent=d.nav);
+    if(search){search.placeholder=d.search;search.setAttribute("aria-label",d.search);}
+    filters.innerHTML="";
+    [{id:"all",label:d.all},...d.cats.map(([id,label])=>({id,label}))].forEach(cat=>{const b=document.createElement("button");b.type="button";b.className="tbc-question-filter"+(activeQuestionCategory===cat.id?" active":"");b.textContent=cat.label;b.setAttribute("aria-pressed",String(activeQuestionCategory===cat.id));b.addEventListener("click",()=>{activeQuestionCategory=cat.id;renderCommunityQuestions();});filters.appendChild(b);});
+    const term=(search?.value||"").trim().toLocaleLowerCase(),items=d.items.filter(([cat,q,a])=>(activeQuestionCategory==="all"||cat===activeQuestionCategory)&&(!term||(q+" "+a).toLocaleLowerCase().includes(term)));
+    set("tbcQuestionsCount",items.length+" "+d.count);list.innerHTML="";
+    if(!items.length){const e=document.createElement("div");e.className="tbc-questions-empty";e.textContent=d.empty;list.appendChild(e);return;}
+    items.forEach(([cat,q,a])=>{const det=document.createElement("details");det.className="tbc-question-item";const sum=document.createElement("summary"),wrap=document.createElement("span");wrap.className="tbc-question-title";const tag=document.createElement("span");tag.className="tbc-question-tag";tag.textContent=(d.cats.find(x=>x[0]===cat)||[])[1]||cat;const title=document.createElement("span");title.textContent=q;wrap.append(tag,title);sum.appendChild(wrap);const answer=document.createElement("div");answer.className="tbc-question-answer";const p=document.createElement("p");p.textContent=a;answer.appendChild(p);det.append(sum,answer);list.appendChild(det);});
+  }
+  const BLOG_HUB = {  const BLOG_HUB = {
     ro: {
       nav:"Blog", eyebrow:"Blogul „Not your bible chat”",
       title:"Noutăți, ghiduri și idei pentru o credință trăită cu onestitate",
@@ -1236,6 +1296,7 @@
 
     renderCarousel();
     renderBlogHub();
+    renderCommunityQuestions();
     renderLenses();    renderCarousel();
     renderLenses();
     renderPricing();
@@ -1480,6 +1541,8 @@
 
     renderCarousel();
     applyCopy();
+    const questionSearch = $("tbcQuestionsSearch");
+    if (questionSearch) questionSearch.addEventListener("input", renderCommunityQuestions);
     setupAdminVisibility();
     initDynamicMotion();
 
