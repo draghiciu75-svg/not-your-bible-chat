@@ -1,6 +1,6 @@
 // Not Your Bible Chat — 6-Section Editorial Dashboard (Home, Chat, Explore, Spiritual Plans, Journal, Profile).
 // Zero framework; all dynamic text & AI output rendered safely via DOM nodes (zero untrusted innerHTML).
-import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS } from "./dashboard-data.js";
+import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS, ORACLE_THOUGHTS, CERTIFICATE_TITLES } from "./dashboard-data.js";
 
 /* ---------- Displayed Pricing (aligned 5 / 20 / 200 in RON, EUR, USD) ---------- */
 const PRICES = {
@@ -41,7 +41,25 @@ const T = {
     restore: "Already subscribed? Restore access",
     fine: "Payments by Stripe. Subscriptions renew automatically until cancelled. Not a substitute for pastoral or professional care.",
     exEyebrow: "Library & Discovery", exTitle: "Explore",
-    exTabs: { verses: "Verses", qa: "Taboo Q&A", quiz: "Bible Quiz" },
+    exTabs: { verses: "Verses", qa: "Taboo Q&A", quiz: "Bible Quiz", share: "Oracle & Card" },
+    candleTitle: "100% Eco Virtual Candle",
+    candleSub: "Pause for 5 seconds and light a quiet candle for someone — or for yourself.",
+    candleBtn: "Light a candle",
+    candleLitBtn: "Candle lit today ✓",
+    candleCount: (n) => `${n} ${n === 1 ? "candle lit" : "candles lit"}`,
+    candleToast: "Candle lit. Take one slow breath.",
+    oracleEyebrow: "Optimistic Oracle",
+    oracleNext: "Another cheerful thought",
+    certEyebrow: "Honorary Certificate · Shareable PNG",
+    certTitle: "Issue your honorary certificate",
+    certNameLbl: "Your name (or nickname)",
+    certNamePh: "Alex the Honest Seeker",
+    certRankLbl: "Honorary title",
+    certPng: "Download PNG",
+    certShare: "Copy Stories text",
+    certIssuedBy: "Issued by Not Your Bible Chat · Not Your Church",
+    certPngSaved: "Certificate PNG downloaded ✓",
+    communitySub: "Human community & 1-on-1 sessions",
     exSearch: "Search verses, books, or topics…", all: "All", noResults: "Nothing found. Try another keyword.",
     quizStart: "Start 5-question quiz", quizSub: "5 honest Bible questions with witty, no-preaching explanations.",
     quizNext: "Next question", quizFinish: "See score", quizAgain: "Play again",
@@ -103,7 +121,25 @@ const T = {
     restore: "Ai deja abonament? Restaurează accesul",
     fine: "Plăți prin Stripe. Abonamentele se reînnoiesc automat până la anulare. Nu înlocuiește consilierea pastorală sau profesională.",
     exEyebrow: "Bibliotecă & Descoperire", exTitle: "Explorează",
-    exTabs: { verses: "Versete", qa: "Întrebări Tabu", quiz: "Quiz Biblic" },
+    exTabs: { verses: "Versete", qa: "Întrebări Tabu", quiz: "Quiz Biblic", share: "Oracol & Certificat" },
+    candleTitle: "Lumânare virtuală 100% eco",
+    candleSub: "Oprește-te 5 secunde și aprinde o lumânare liniștită pentru cineva drag — sau pentru tine.",
+    candleBtn: "Aprinde o lumânare",
+    candleLitBtn: "Lumânare aprinsă azi ✓",
+    candleCount: (n) => `${n} ${n === 1 ? "lumânare aprinsă" : "lumânări aprinse"}`,
+    candleToast: "Lumânare aprinsă. Ia o gură lentă de aer.",
+    oracleEyebrow: "Oracolul Optimist",
+    oracleNext: "Alt gând bun",
+    certEyebrow: "Certificat Onorific · PNG pentru Stories",
+    certTitle: "Emite-ți certificatul onorific",
+    certNameLbl: "Numele tău (sau porecla)",
+    certNamePh: "Alex Căutătorul Sincer",
+    certRankLbl: "Titlu onorific",
+    certPng: "Descarcă PNG",
+    certShare: "Copiază text Stories",
+    certIssuedBy: "Emis de Not Your Bible Chat · Not Your Church",
+    certPngSaved: "Certificatul PNG a fost descărcat ✓",
+    communitySub: "Comunitate umană & sesiuni 1-la-1",
     exSearch: "Caută versete, cărți sau teme…", all: "Toate", noResults: "Nimic găsit. Încearcă alt cuvânt.",
     quizStart: "Începe quizul (5 întrebări)", quizSub: "5 întrebări sincere despre Biblie, cu explicații fără predici.",
     quizNext: "Următoarea", quizFinish: "Vezi scorul", quizAgain: "Joacă din nou",
@@ -165,7 +201,25 @@ const T = {
     restore: "Schon abonniert? Zugang wiederherstellen",
     fine: "Zahlung über Stripe. Abos verlängern sich automatisch bis zur Kündigung. Kein Ersatz für seelsorgerliche oder professionelle Hilfe.",
     exEyebrow: "Bibliothek & Entdecken", exTitle: "Entdecken",
-    exTabs: { verses: "Verse", qa: "Tabu-Fragen", quiz: "Bibel-Quiz" },
+    exTabs: { verses: "Verse", qa: "Tabu-Fragen", quiz: "Bibel-Quiz", share: "Orakel & Zertifikat" },
+    candleTitle: "100 % Öko-Kerze",
+    candleSub: "Halte 5 Sekunden inne und zünde eine stille Kerze für jemanden — oder für dich selbst — an.",
+    candleBtn: "Kerze anzünden",
+    candleLitBtn: "Heute angezündet ✓",
+    candleCount: (n) => `${n} ${n === 1 ? "Kerze angezündet" : "Kerzen angezündet"}`,
+    candleToast: "Kerze angezündet. Einmal tief durchatmen.",
+    oracleEyebrow: "Optimistisches Orakel",
+    oracleNext: "Noch ein freundlicher Gedanke",
+    certEyebrow: "Ehren-Zertifikat · Teilbares PNG",
+    certTitle: "Dein Ehren-Zertifikat erstellen",
+    certNameLbl: "Dein Name (oder Spitzname)",
+    certNamePh: "Alex der ehrliche Sucher",
+    certRankLbl: "Ehrentitel",
+    certPng: "PNG herunterladen",
+    certShare: "Text für Stories kopieren",
+    certIssuedBy: "Ausgestellt von Not Your Bible Chat · Not Your Church",
+    certPngSaved: "Zertifikat als PNG gespeichert ✓",
+    communitySub: "Echte Community & 1-zu-1-Gespräche",
     exSearch: "Verse, Bücher oder Themen suchen…", all: "Alle", noResults: "Nichts gefunden. Versuche ein anderes Wort.",
     quizStart: "5-Fragen-Quiz starten", quizSub: "5 ehrliche Bibelfragen mit witzigen Erklärungen ohne Predigt.",
     quizNext: "Weiter", quizFinish: "Ergebnis", quizAgain: "Nochmal spielen",
@@ -227,6 +281,10 @@ let visits = store.get("visits", []);
 let readDays = store.get("readDays", {});
 let planDone = store.get("planDone", {});
 let journal = store.get("journal", []);
+let candles = store.get("candles", { count: 0, lastDay: "" });
+let oracleIdx = Math.floor(Date.now() / 86400e3) % ORACLE_THOUGHTS.length;
+let certName = "";
+let certTitleId = CERTIFICATE_TITLES[0].id;
 let st = { plan: "free", remaining: 5, limit: 5, resetAt: null, periodEnd: null, cancelAtPeriodEnd: false };
 let lastSyncAt = store.get("lastSyncAt", null);
 let syncTimer = null;
@@ -347,12 +405,24 @@ function renderNav() {
   }));
 }
 
+function updateViewProgress() {
+  const bar = $("viewProgress");
+  if (!bar) return;
+  const el = document.querySelector(`.view[data-view="${activeView}"]`);
+  if (!el || activeView === "chat") { bar.style.width = "0%"; return; }
+  const max = el.scrollHeight - el.clientHeight;
+  const pct = max > 20 ? (el.scrollTop / max) * 100 : 0;
+  bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+}
+
 function switchView(view) {
   if (!NAV_ORDER.includes(view)) view = "home";
   activeView = view;
   document.querySelectorAll(".view").forEach((el) => {
     el.classList.toggle("active", el.dataset.view === view);
   });
+  const pill = $("topSectionPill");
+  if (pill) pill.textContent = `• ${t().nav[view]}`;
   renderNav();
   if (view === "home") renderHome();
   else if (view === "chat") { renderChatBar(); updateScrollUI(); }
@@ -360,6 +430,7 @@ function switchView(view) {
   else if (view === "plans") renderPlansView();
   else if (view === "journal") renderJournal();
   else if (view === "profile") renderProfile();
+  updateViewProgress();
 }
 
 function askInChat(promptText) {
@@ -683,6 +754,38 @@ function renderHome() {
     acts
   );
 
+  // 100% Eco Virtual Candle
+  const litToday = candles.lastDay === ymd();
+  const cCard = $("candleCard");
+  if (cCard) {
+    cCard.classList.toggle("lit", litToday);
+    const left = document.createElement("div");
+    left.className = "candle-left";
+    const flame = Object.assign(document.createElement("div"), { className: "candle-flame", textContent: litToday ? "🕯️" : "✨" });
+    flame.setAttribute("aria-hidden", "true");
+    const info = document.createElement("div");
+    info.append(
+      Object.assign(document.createElement("h3"), { className: "card-h", textContent: x.candleTitle }),
+      Object.assign(document.createElement("p"), { className: "candle-meta", textContent: candles.count > 0 ? `${x.candleSub} (${x.candleCount(candles.count)})` : x.candleSub })
+    );
+    left.append(flame, info);
+    const cActs = document.createElement("div");
+    cActs.className = "candle-acts";
+    const cBtn = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: litToday ? "btn ghost sm" : "btn sm",
+      textContent: litToday ? x.candleLitBtn : `🕯️ ${x.candleBtn}`,
+    });
+    cBtn.onclick = () => {
+      candles = { count: (candles.count || 0) + 1, lastDay: ymd() };
+      store.set("candles", candles);
+      renderHome();
+      toast(x.candleToast, "ok", 2400);
+    };
+    cActs.append(cBtn);
+    cCard.replaceChildren(left, cActs);
+  }
+
   // Starters
   renderStarterButtons($("starters"));
 }
@@ -895,7 +998,7 @@ function renderExplore() {
   const x = t();
   $("eEyebrow").textContent = x.exEyebrow;
   $("eTitle").textContent = x.exTitle;
-  $("exploreTabs").replaceChildren(...["verses", "qa", "quiz"].map((tab) => {
+  $("exploreTabs").replaceChildren(...["verses", "qa", "quiz", "share"].map((tab) => {
     const b = Object.assign(document.createElement("button"), {
       type: "button", className: exploreTab === tab ? "active" : "", textContent: x.exTabs[tab],
     });
@@ -948,6 +1051,95 @@ function renderExplore() {
       det.append(sum, p, btn);
       stack.append(det);
     }
+    body.append(stack);
+    return;
+  }
+
+  if (exploreTab === "share") {
+    const stack = document.createElement("div");
+    stack.className = "share-stack";
+
+    // 1. Optimistic Oracle
+    const oracleCard = document.createElement("article");
+    oracleCard.className = "editorial-card oracle-card";
+    const thought = ORACLE_THOUGHTS[oracleIdx % ORACLE_THOUGHTS.length][lang];
+    const oActs = document.createElement("div");
+    oActs.className = "row";
+    const nextO = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: `↻ ${x.oracleNext}` });
+    nextO.onclick = () => { oracleIdx = (oracleIdx + 1) % ORACLE_THOUGHTS.length; renderExplore(); };
+    const copyO = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: x.copy });
+    copyO.onclick = async () => { try { await navigator.clipboard.writeText(`“${thought}”\n— Not Your Bible Chat`); toast(x.copied, "ok", 1800); } catch {} };
+    const askO = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: x.explain });
+    askO.onclick = () => askInChat(thought);
+    oActs.append(nextO, copyO, askO);
+    oracleCard.append(
+      Object.assign(document.createElement("p"), { className: "eyebrow", textContent: x.oracleEyebrow }),
+      Object.assign(document.createElement("blockquote"), { className: "oracle-quote", textContent: `“${thought}”` }),
+      oActs
+    );
+
+    // 2. Honorary Certificate PNG Generator
+    const certCard = document.createElement("article");
+    certCard.className = "editorial-card";
+    const activeCert = CERTIFICATE_TITLES.find((c) => c.id === certTitleId) || CERTIFICATE_TITLES[0];
+    const displayName = certName.trim() || x.certNamePh;
+    const serial = `NYBC-${new Date().getFullYear()}-${String((displayName.length * 37 + CERTIFICATE_TITLES.indexOf(activeCert) * 19) % 900 + 100)}`;
+
+    const grid = document.createElement("div");
+    grid.className = "cert-grid";
+
+    const controls = document.createElement("div");
+    controls.className = "cert-controls";
+    const nameLbl = document.createElement("label");
+    nameLbl.textContent = x.certNameLbl;
+    const nameInp = Object.assign(document.createElement("input"), { type: "text", maxlength: 48, placeholder: x.certNamePh, value: certName });
+    nameInp.oninput = () => {
+      certName = nameInp.value;
+      const nm = certName.trim() || x.certNamePh;
+      previewName.textContent = nm;
+    };
+    nameLbl.append(nameInp);
+
+    const rankLbl = document.createElement("label");
+    rankLbl.textContent = x.certRankLbl;
+    const rankSel = document.createElement("select");
+    for (const c of CERTIFICATE_TITLES) {
+      rankSel.append(Object.assign(document.createElement("option"), { value: c.id, textContent: c.title[lang], selected: c.id === activeCert.id }));
+    }
+    rankSel.onchange = () => { certTitleId = rankSel.value; renderExplore(); };
+    rankLbl.append(rankSel);
+
+    const cBtns = document.createElement("div");
+    cBtns.className = "row";
+    const pngBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: `⬇ ${x.certPng}` });
+    pngBtn.onclick = () => downloadCertificatePng(activeCert, certName.trim() || x.certNamePh, serial, x);
+    const shareBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: x.certShare });
+    shareBtn.onclick = async () => {
+      const txt = `✦ ${activeCert.title[lang]}\n${certName.trim() || x.certNamePh}\n\n${activeCert.desc[lang]}\n— ${x.certIssuedBy} (${serial})`;
+      try { await navigator.clipboard.writeText(txt); toast(x.copied, "ok", 1800); } catch {}
+    };
+    cBtns.append(pngBtn, shareBtn);
+    controls.append(nameLbl, rankLbl, cBtns);
+
+    const preview = document.createElement("div");
+    preview.className = "cert-preview";
+    const previewName = Object.assign(document.createElement("div"), { className: "cert-name", textContent: displayName });
+    preview.append(
+      Object.assign(document.createElement("span"), { className: "cert-seal", textContent: `✦ ${serial}` }),
+      Object.assign(document.createElement("h3"), { className: "cert-title", textContent: activeCert.title[lang] }),
+      previewName,
+      Object.assign(document.createElement("p"), { className: "cert-desc", textContent: activeCert.desc[lang] }),
+      Object.assign(document.createElement("div"), { className: "cert-foot", textContent: x.certIssuedBy })
+    );
+
+    grid.append(controls, preview);
+    certCard.append(
+      Object.assign(document.createElement("p"), { className: "eyebrow", textContent: x.certEyebrow }),
+      Object.assign(document.createElement("h2"), { className: "card-h", textContent: x.certTitle }),
+      grid
+    );
+
+    stack.append(oracleCard, certCard);
     body.append(stack);
     return;
   }
@@ -1019,6 +1211,78 @@ function renderExplore() {
     }
   }
   body.append(box);
+}
+
+function downloadCertificatePng(cert, recipientName, serial, x) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  // Warm parchment background + editorial frame
+  ctx.fillStyle = "#f7f3ea";
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#b84a2d";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(48, 48, 984, 984);
+  ctx.strokeStyle = "#dfd5c3";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(72, 72, 936, 936);
+
+  const wrapLines = (text, maxW, font) => {
+    ctx.font = font;
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+      else cur = test;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#b84a2d";
+  ctx.font = "700 26px system-ui, sans-serif";
+  ctx.fillText(`✦  ${serial}  ✦`, 540, 170);
+
+  ctx.fillStyle = "#14221d";
+  const titleLines = wrapLines(cert.title[lang], 820, "600 54px Georgia, serif");
+  let y = 270;
+  for (const line of titleLines) { ctx.fillText(line, 540, y); y += 68; }
+
+  // Divider + recipient name
+  y += 30;
+  ctx.strokeStyle = "#dfd5c3";
+  ctx.beginPath(); ctx.moveTo(220, y); ctx.lineTo(860, y); ctx.stroke();
+  y += 86;
+  ctx.fillStyle = "#b84a2d";
+  ctx.font = "italic 60px Georgia, serif";
+  ctx.fillText(recipientName.slice(0, 38), 540, y);
+  y += 42;
+  ctx.beginPath(); ctx.moveTo(220, y); ctx.lineTo(860, y); ctx.stroke();
+
+  // Description
+  y += 84;
+  ctx.fillStyle = "#55645e";
+  const descLines = wrapLines(cert.desc[lang], 780, "400 32px system-ui, sans-serif");
+  for (const line of descLines) { ctx.fillText(line, 540, y); y += 46; }
+
+  // Footer
+  ctx.fillStyle = "#14221d";
+  ctx.font = "600 24px system-ui, sans-serif";
+  ctx.fillText(x.certIssuedBy, 540, 940);
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement("a"), { href: url, download: `not-your-bible-chat-certificate-${serial.toLowerCase()}.png` });
+    document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    toast(x.certPngSaved, "ok", 2200);
+  }, "image/png");
 }
 
 function renderVerseGrid(grid) {
@@ -1302,6 +1566,7 @@ function renderProfile() {
     { label: "988", sub: "US & Canada (24/7)", href: "tel:988" },
     { label: "0800 111 0 111", sub: "DE · TelefonSeelsorge", href: "tel:08001110111" },
     { label: "findahelpline.com", sub: "Worldwide free lines", href: "https://findahelpline.com", ext: true },
+    { label: "Not your church ↗", sub: x.communitySub, href: "https://draghiciu75-svg.github.io/not-your-church/", ext: true },
   ];
   $("prHelpLinks").replaceChildren(...helpItems.map((h) => {
     const a = Object.assign(document.createElement("a"), { className: "help-link", href: h.href });
@@ -1315,6 +1580,7 @@ function renderProfile() {
 function applyLang() {
   document.documentElement.lang = lang;
   const x = t();
+  $("topSectionPill").textContent = `• ${x.nav[activeView]}`;
   $("langBtn").textContent = lang.toUpperCase();
   $("langBtnSide").textContent = lang.toUpperCase();
   $("pwTitle").textContent = x.pwTitle;
@@ -1457,15 +1723,45 @@ async function manage() {
   } catch { toast(t().errGeneric, "err"); }
 }
 
-const TOPIC_INDEX = { doubt: 0, hurt: 1, hell: 2, psalm: 3, pray: 4 };
+const TOPIC_INDEX = {
+  doubt: 0,
+  silence: 0,
+  hurt: 1,
+  church_hurt: 1,
+  hell: 2,
+  hell_fear: 2,
+  fear: 2,
+  anxious: 2,
+  psalm: 3,
+  verse: 3,
+  confusing_verse: 3,
+  pray: 4,
+  prayer: 4,
+  prayer_mute: 4,
+};
 async function handleTopic() {
   const p = new URLSearchParams(location.search);
-  const topic = p.get("topic");
+  const rawTopic = (p.get("topic") || "").toLowerCase().trim();
+  const customQ = (p.get("q") || "").trim().slice(0, 500);
+  const startChat = p.get("start") === "1";
   if (p.get("lang")) store.set("lang", lang);
-  if (topic === null && !p.get("lang")) return;
+  if (!rawTopic && !customQ && !startChat && !p.get("lang")) return;
   history_replace();
-  if (topic in TOPIC_INDEX && history.length === 0) {
-    askInChat(t().starters[TOPIC_INDEX[topic]]);
+
+  const promptText = customQ || (rawTopic in TOPIC_INDEX ? t().starters[TOPIC_INDEX[rawTopic]] : "");
+  if (promptText) {
+    if (history.length === 0) {
+      askInChat(promptText);
+    } else {
+      switchView("chat");
+      $("input").value = promptText;
+      autoGrow();
+      updateCharCount();
+      $("input").focus();
+    }
+  } else if (startChat) {
+    switchView("chat");
+    $("input").focus();
   }
 }
 
@@ -1507,6 +1803,9 @@ $("form").addEventListener("submit", (e) => {
 $("input").addEventListener("input", () => { autoGrow(); updateCharCount(); });
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!busy) send($("input").value); } });
 $("chat").addEventListener("scroll", updateScrollUI, { passive: true });
+document.querySelectorAll(".view").forEach((el) => {
+  if (el.dataset.view !== "chat") el.addEventListener("scroll", updateViewProgress, { passive: true });
+});
 $("jumpBtn").onclick = () => $("chat").scrollTo({ top: $("chat").scrollHeight, behavior: "smooth" });
 
 // Journal events

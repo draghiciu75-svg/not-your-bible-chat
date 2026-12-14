@@ -1158,7 +1158,7 @@
     });
   }
 
-  const CRISIS_RE = /\b(suicid|kill\s+myself|end\s+my\s+life|want\s+to\s+die|don['’]?t\s+want\s+to\s+live|self[-\s]?harm|hurt\s+myself|sinucid|vreau\s+s[aă]\s+mor|nu\s+mai\s+vreau\s+s[aă]\s+tr[aă]iesc|s[aă]-mi\s+iau\s+via[tț]a|suizid|mich\s+umbringen|nicht\s+mehr\s+leben|selbstmord)\b/i;
+  const CRISIS_RE = /\b(suicid[a-z]*|kill\s+myself|killing\s+myself|end\s+my\s+life|end\s+it\s+all|want\s+to\s+die|wanna\s+die|better\s+off\s+dead|don['’]?t\s+want\s+to\s+live|self[-\s]?harm|hurt\s+myself|harm\s+myself|sinucid[a-z]*|vreau\s+sa\s+mor|as\s+vrea\s+sa\s+mor|nu\s+mai\s+vreau\s+sa\s+traiesc|sa-mi\s+iau\s+viata|imi\s+iau\s+viata|imi\s+pun\s+capat\s+zilelor|sa\s+ma\s+omor|ma\s+omor|suizid[a-z]*|mich\s+umbringen|bringe\s+mich\s+um|will\s+sterben|mochte\s+sterben|nicht\s+mehr\s+leben|selbstmord[a-z]*)\b/i;
 
   function buildCrisisReply(code) {
     if (code === "ro") {
@@ -1226,7 +1226,19 @@
       de: "Wie kann ich vergeben, ohne so zu tun, als hätte es nicht wehgetan?"
     }
   };
-  const TOPIC_ALIASES = { hurt: "church_hurt", hell: "anxious", pray: "grief", psalm: "purpose" };
+  const TOPIC_ALIASES = {
+    hurt: "church_hurt",
+    hell: "anxious",
+    hell_fear: "anxious",
+    fear: "anxious",
+    pray: "grief",
+    prayer: "grief",
+    prayer_mute: "grief",
+    silence: "doubt",
+    psalm: "purpose",
+    verse: "purpose",
+    confusing_verse: "purpose"
+  };
 
   window.__NYBC_OPEN_TOPIC = function (rawTopic, targetLang) {
     if (targetLang && UI[targetLang]) {
@@ -1259,7 +1271,7 @@
     chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
 
     // Instant client-side crisis safety guardrail (never sent to AI, never uses quota)
-    if (CRISIS_RE.test(text)) {
+    if (CRISIS_RE.test(normalize(text))) {
       const crisis = buildCrisisReply(lang);
       chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: crisis.ref, text: crisis.text, moral: crisis.moral, reactions: {} });
       store.set("nybc_chat", chatHistory);
@@ -2468,8 +2480,22 @@
   // Boot
   byId("daDate").value = todayKey();
   applyLanguage(lang);
+  const bootParams = new URLSearchParams(location.search);
+  const bootTopic = (bootParams.get("topic") || "").toLowerCase().trim();
+  const bootQ = (bootParams.get("q") || "").trim().slice(0, 500);
+  const bootStart = bootParams.get("start") === "1";
   const hash = (location.hash || "").replace("#", "");
   if (["today", "chat", "explore", "supporter", "admin"].includes(hash)) switchTab(hash);
+  if (bootTopic || bootQ || bootStart) {
+    switchTab("chat");
+    if (bootTopic) {
+      window.__NYBC_OPEN_TOPIC(bootTopic, urlLang || lang);
+    } else if (bootQ) {
+      const inp = byId("chatInput");
+      if (inp) { inp.value = bootQ; inp.focus(); }
+    }
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (_) {}
+  }
   loadCloudContent();
   if (adminPassword) verifyAdminPass(adminPassword, true).then(() => renderAdminLists());
 })();

@@ -1107,3 +1107,101 @@ export const JOURNAL_PROMPTS = {
     "Welche Grenze würde diese Woche meine Ruhe schützen?"
   ]
 };
+
+export const ORACLE_THOUGHTS = [
+  {
+    en: "If God survived Jonah's sarcasm and Job's complaints, your honest sigh today is completely safe.",
+    ro: "Dacă Dumnezeu a supraviețuit sarcasmului lui Iona și plângerilor lui Iov, oftatul tău sincer de azi e în deplină siguranță.",
+    de: "Wenn Gott Jonas Sarkasmus und Hiobs Klagen überstanden hat, ist dein ehrliches Seufzen heute völlig sicher."
+  },
+  {
+    en: "Reminder: you do not need to finish every task on earth to deserve a quiet evening.",
+    ro: "Reamintire: nu trebuie să termini toate sarcinile de pe pământ ca să meriți o seară liniștită.",
+    de: "Erinnerung: Du musst nicht jede Aufgabe der Welt erledigen, um einen ruhigen Abend zu verdienen."
+  },
+  {
+    en: "Doubt is not the opposite of faith — pretending everything is fine when it isn't is.",
+    ro: "Îndoiala nu e opusul credinței — să te prefaci că totul e perfect când nu e, da.",
+    de: "Zweifel ist nicht das Gegenteil von Glaube — so zu tun, als wäre alles perfekt, schon."
+  },
+  {
+    en: "Even the prophet Elijah needed a nap and a snack before making big spiritual decisions (1 Kings 19).",
+    ro: "Până și profetul Ilie a avut nevoie de un pui de somn și ceva de mâncare înainte de decizii spirituale mari (1 Împărați 19).",
+    de: "Selbst der Prophet Elia brauchte erst Schlaf und eine Mahlzeit vor großen geistlichen Entscheidungen (1. Könige 19)."
+  },
+  {
+    en: "Grace is not a loyalty card with 99 stamps to go. Breathe.",
+    ro: "Harul nu e un card de fidelitate pe care mai ai de strâns 99 de ștampile. Respiră.",
+    de: "Gnade ist keine Stempelkarte mit 99 fehlenden Punkten. Atme durch."
+  },
+  {
+    en: "A 10-second honest prayer beats a 10-minute religious performance every single day.",
+    ro: "O rugăciune sinceră de 10 secunde bate un spectacol religios de 10 minute în fiecare zi.",
+    de: "Ein ehrliches 10-Sekunden-Gebet schlägt jede 10-minütige religiöse Pflichtübung."
+  },
+  {
+    en: "You are allowed to outgrow fear-based religion without throwing away wonder, kindness, or hope.",
+    ro: "Ai voie să depășești religia bazată pe frică fără să arunci uimirea, bunătatea sau speranța.",
+    de: "Du darfst aus angstbasierter Religion herauswachsen, ohne Staunen, Güte oder Hoffnung wegzuwerfen."
+  },
+  {
+    en: "Small mercies count: warm coffee, a kind friend, and the fact that you don't have to figure out all of eternity before lunch.",
+    ro: "Binecuvântările mici contează: o cafea caldă, un prieten bun și faptul că nu trebuie să rezolvi toată veșnicia până la prânz.",
+    de: "Kleine Wunder zählen: warmer Kaffee, ein guter Freund und die Tatsache, dass du die Ewigkeit nicht vor dem Mittagessen lösen musst."
+  }
+];
+
+export const CERTIFICATE_TITLES = [
+  {
+    id: "cosmic",
+    title: {
+      en: "Official Certificate of Cosmic Innocence",
+      ro: "Certificat Oficial de Inocență Cosmică",
+      de: "Offizielles Zertifikat Kosmischer Unschuld"
+    },
+    desc: {
+      en: "Awarded for asking honest questions without pretending to have all the answers.",
+      ro: "Acordat pentru întrebări sincere, fără pretenția de a avea toate răspunsurile.",
+      de: "Verliehen für ehrliche Fragen — ganz ohne den Anspruch, alle Antworten zu kennen."
+    }
+  },
+  {
+    id: "skeptic",
+    title: {
+      en: "Honorary Skeptic with Common-Sense Diploma",
+      ro: "Sceptic Onorific cu Diplomă de Bun-Simț",
+      de: "Ehren-Skeptiker mit Diplom in gesundem Menschenverstand"
+    },
+    desc: {
+      en: "Certified to read Scripture thoughtfully, laugh warmly, and skip guilt-trips.",
+      ro: "Certificat să citească Biblia cu capul limpede, să zâmbească și să sară peste vinovăție.",
+      de: "Zertifiziert für kluges Bibellesen, warmen Humor und null Schuldgefühle."
+    }
+  },
+  {
+    id: "sermon",
+    title: {
+      en: "Survivor of 90-Minute Sermons",
+      ro: "Supraviețuitor al Predicilor de 90 de Minute",
+      de: "Überlebender von 90-Minuten-Predigten"
+    },
+    desc: {
+      en: "Earned through heroic patience, quiet curiosity, and an optional halo.",
+      ro: "Câștigat prin răbdare eroică, curiozitate sinceră și o aureolă opțională.",
+      de: "Verdient durch heldenhafte Geduld, ehrliche Neugier und optionalen Heiligenschein."
+    }
+  },
+  {
+    id: "night",
+    title: {
+      en: "2 A.M. Honest Seeker · First Class",
+      ro: "Căutător Sincer de la 2 Dimineața · Clasa I",
+      de: "Ehrlicher 2-Uhr-Nachts-Sucher · Erster Klasse"
+    },
+    desc: {
+      en: "Recognized for bringing real doubts and human prayers into the light.",
+      ro: "Recunoscut pentru curajul de a aduce îndoieli reale și rugăciuni omenești la lumină.",
+      de: "Ausgezeichnet für den Mut, echte Zweifel und menschliche Gebete ans Licht zu bringen."
+    }
+  }
+];

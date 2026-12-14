@@ -45,12 +45,14 @@
           <span class="brand-mark" aria-hidden="true">✝</span>
           <span class="brand-name">Not Your <em>Bible Chat</em></span>
           <span id="proBadge" class="pro-badge" hidden>PRO</span>
+          <span id="topSectionPill" class="top-section-pill"></span>
         </button>
         <div class="top-actions">
           <button id="langBtn" class="chip" type="button" aria-label="Language">EN</button>
           <button id="themeBtn" class="chip" type="button" aria-label="Toggle theme">☾</button>
         </div>
       </header>
+      <div class="nybc-progress top-progress" aria-hidden="true"><span id="viewProgress"></span></div>
 
       <!-- 6 Dashboard Views -->
       <div class="views">
@@ -82,6 +84,10 @@
             <div class="dash-block">
               <h2 id="hReflLabel" class="block-label"></h2>
               <article id="dailyCard" class="editorial-card"></article>
+            </div>
+
+            <div class="dash-block">
+              <article id="candleCard" class="editorial-card candle-card"></article>
             </div>
 
             <div class="dash-block">

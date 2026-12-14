@@ -668,3 +668,28 @@ test("pagini legale public/: trilingve RO/EN/DE cu sincronizare cloud și subpro
   assert.match(terms, /0800 801 200/);
   assert.match(terms, /0800 111 0 111/);
 });
+
+test("Not your church integration: deep-links (church_hurt/hell_fear/prayer_mute/confusing_verse), Oracle, Certificat & Eco Candle", async () => {
+  const fs = await import("node:fs");
+  const data = await import("../public/dashboard-data.js");
+  assert.ok(Array.isArray(data.ORACLE_THOUGHTS) && data.ORACLE_THOUGHTS.length >= 8);
+  assert.ok(Array.isArray(data.CERTIFICATE_TITLES) && data.CERTIFICATE_TITLES.length >= 4);
+  for (const item of data.ORACLE_THOUGHTS) {
+    assert.ok(item.ro && item.en && item.de);
+  }
+  for (const cert of data.CERTIFICATE_TITLES) {
+    assert.ok(cert.id && cert.title.ro && cert.title.en && cert.title.de && cert.desc.ro && cert.desc.en && cert.desc.de);
+  }
+
+  const pubHtml = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  for (const id of ["topSectionPill", "viewProgress", "candleCard"]) {
+    assert.match(pubHtml, new RegExp(`id="${id}"`), `Lipsește #${id}`);
+  }
+
+  for (const rel of ["../public/app.js", "../www/app.js"]) {
+    const src = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
+    for (const key of ["church_hurt", "hell_fear", "prayer_mute", "confusing_verse"]) {
+      assert.match(src, new RegExp(`\\b${key}\\b`), `${rel} trebuie să suporte topic=${key}`);
+    }
+  }
+});
