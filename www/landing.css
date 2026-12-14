@@ -2443,3 +2443,21 @@ body.mode-app #landingShell {
 @media(max-width:960px){.tbc-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.tbc-blog-signoff{align-items:flex-start;flex-direction:column;}}
 @media(max-width:680px){.tbc-blog-grid{grid-template-columns:1fr;}.tbc-blog-art{min-height:125px}.tbc-blog-body{padding:17px}.tbc-blog-signoff{padding:22px 18px;margin-top:34px;border-radius:18px}.tbc-blog-signoff .tbc-btn-gold{width:100%;}}
 @media(prefers-reduced-motion:reduce){.tbc-blog-card,.tbc-blog-filter{transition:none}.tbc-blog-card:hover{transform:none}}
+
+/* COMMUNITY QUESTIONS */
+.tbc-questions-hub{background:#fff}.tbc-questions-tools{display:grid;gap:15px;margin:0 auto 18px;max-width:980px}
+.tbc-questions-search input{width:100%;min-height:48px;padding:12px 16px;border:1px solid #dedbd4;border-radius:13px;background:#fff;color:var(--tbc-ink);font:500 .95rem var(--font-sans);outline:none}
+.tbc-questions-search input:focus{border-color:#9c8052;box-shadow:0 0 0 3px rgba(156,128,82,.13)}
+.tbc-questions-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tbc-question-filter{border:1px solid #e5e1d8;border-radius:999px;padding:8px 13px;background:#fff;color:var(--tbc-muted);font:700 .8rem var(--font-sans);cursor:pointer}
+.tbc-question-filter.active,.tbc-question-filter:hover{background:var(--tbc-obsidian);border-color:var(--tbc-obsidian);color:#fff}
+.tbc-questions-count{max-width:980px;margin:0 auto 12px;color:var(--tbc-muted);font-size:.8rem}.tbc-questions-list{max-width:980px;margin:0 auto;display:grid;gap:10px}
+.tbc-question-item{border:1px solid #e8e5df;border-radius:15px;background:#fff;overflow:hidden}.tbc-question-item[open]{border-color:#d4c8b3;box-shadow:0 8px 24px rgba(35,31,25,.045)}
+.tbc-question-item summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px;padding:18px 20px;cursor:pointer;list-style:none}.tbc-question-item summary::-webkit-details-marker{display:none}
+.tbc-question-item summary:after{content:"+";font-size:1.35rem;color:#9a7744}.tbc-question-item[open] summary:after{content:"−"}
+.tbc-question-title{display:block;color:var(--tbc-ink);font:700 1.02rem/1.4 var(--font-serif)}.tbc-question-tag{display:block;margin-bottom:6px;color:#987746;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.tbc-question-answer{padding:0 20px 19px;color:var(--tbc-muted);font-size:.91rem;line-height:1.75}.tbc-question-answer p{margin:0}
+.tbc-questions-empty{padding:25px;text-align:center;border:1px dashed #d8d2c8;border-radius:15px;color:var(--tbc-muted)}
+.tbc-questions-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:38px auto 0;max-width:980px;padding:26px 28px;border-radius:20px;background:#191b1e;color:#fff}
+.tbc-questions-cta .tbc-eyebrow{color:#e7b65b}.tbc-questions-cta h3{margin:6px 0;font:700 1.5rem/1.2 var(--font-serif)}.tbc-questions-cta p{margin:0;color:#c6c8ce;font-size:.9rem;line-height:1.55}.tbc-questions-cta .tbc-btn-gold{flex:0 0 auto;text-decoration:none}
+.tbc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:680px){.tbc-question-item summary{padding:15px}.tbc-question-answer{padding:0 15px 16px}.tbc-questions-cta{align-items:flex-start;flex-direction:column;padding:21px 18px}.tbc-questions-cta .tbc-btn-gold{width:100%;text-align:center}}
