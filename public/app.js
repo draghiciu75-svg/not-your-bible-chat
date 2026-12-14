@@ -1,131 +1,236 @@
-// Not Your Bible Chat — client. Fără framework; tot textul AI e inserat doar cu textContent.
+// Not Your Bible Chat — 6-Section Editorial Dashboard (Home, Chat, Explore, Spiritual Plans, Journal, Profile).
+// Zero framework; all dynamic text & AI output rendered safely via DOM nodes (zero untrusted innerHTML).
+import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS } from "./dashboard-data.js";
 
-/* ---------- Config afișată (trebuie să corespundă prețurilor din Stripe) ---------- */
+/* ---------- Displayed Pricing (aligned 5 / 20 / 200 in RON, EUR, USD) ---------- */
 const PRICES = {
-  weekly: { amount: { en: "$5", ro: "5 lei", de: "5 €" }, per: { en: "/ week", ro: "/ săptămână", de: "/ Woche" } },
-  monthly: { amount: { en: "$20", ro: "20 lei", de: "20 €" }, per: { en: "/ month", ro: "/ lună", de: "/ Monat" } },
-  yearly: { amount: { en: "$200", ro: "200 lei", de: "200 €" }, per: { en: "/ year", ro: "/ an", de: "/ Jahr" } },
+  weekly:  { amount: { en: "$5",   ro: "5 lei",   de: "5 €"   }, per: { en: "/ week",  ro: "/ săptămână", de: "/ Woche" } },
+  monthly: { amount: { en: "$20",  ro: "20 lei",  de: "20 €"  }, per: { en: "/ month", ro: "/ lună",      de: "/ Monat" } },
+  yearly:  { amount: { en: "$200", ro: "200 lei", de: "200 €" }, per: { en: "/ year",  ro: "/ an",        de: "/ Jahr"  } },
 };
 
 const T = {
   en: {
+    nav: { home: "Home", chat: "Chat", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
+    navFull: { home: "Home", chat: "Chat", explore: "Explore", plans: "Spiritual Plans", journal: "Journal", profile: "Profile" },
+    morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
+    homeSub: "A Bible companion that laughs with you, never at you. Doubters, seekers and the church-hurt welcome — halo optional.",
+    streak: "Daily streak", streakDays: (n) => n === 1 ? "1 day" : `${n} days`,
+    votd: "Verse of the day", listen: "Listen", nextVerse: "Next", explain: "Discuss in Chat →",
+    howFeel: "How are you feeling today?", quick: "Quick actions", reflection: "Today's reflection",
+    qAsk: "Ask anything", qAskS: "24/7 AI Chat", qPray: "Honest prayer", qPrayS: "Personalized", qVerse: "Find a verse", qVerseS: "By life topic", qQuiz: "Bible quiz", qQuizS: "5 quick questions",
+    prayPrompt: "Write me a short, honest, grounded prayer for today — zero clichés.",
+    markRead: "Mark as read", readDone: "Read today ✓",
     title: "Ask the questions church never answered.",
-    sub: "A Bible companion that laughs with you, never at you. Doubters, seekers and the church-hurt welcome — halo optional.",
-    votd: "Verse of the day", explain: "Explain this verse →",
+    sub: "Doubters, seekers and the church-hurt welcome — zero sermons, zero guilt.",
+    chatSub: "AI Companion · 24/7",
     placeholder: "Ask anything. Heaven has seen weirder…",
     left: (n) => `${n} free ${n === 1 ? "question" : "questions"} left today`,
     leftP: (n) => `Premium · ${n} messages left today`,
     noneLeft: "Out of free questions. Even oracles take breaks.", unlock: "Go Premium",
     disc: "I’m an AI: confident, tireless and occasionally wrong. Double-check the big stuff with real humans.",
     pwTitle: "Plot twist: you ran out of free messages",
-    pwSub: "Premium removes the daily limit. Unlimited questions, still zero sermons.",
-    perks: ["Up to 100 messages a day", "Deeper, longer answers", "Support an independent, ad-free project", "Cancel anytime in two taps"],
+    pwSub: "Premium removes the daily limit. Deeper answers, still zero sermons.",
+    perks: ["Up to 100 messages a day", "Deeper, longer answers with real context", "Support an independent, ad-free project", "Cancel anytime in two taps"],
     best: "BEST VALUE", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly", save: "2 months free",
-    restore: "Already subscribed? Restore with a code",
+    restore: "Already subscribed? Restore access",
     fine: "Payments by Stripe. Subscriptions renew automatically until cancelled. Not a substitute for pastoral or professional care.",
-    menu: "Settings", denomLabel: "Your tradition (optional)", transLabel: "Preferred translation",
-    newChat: "New chat", exportChat: "Export (.md)", upgrade: "Go Premium", manage: "Manage subscription", restoreBtn: "Restore access",
+    exEyebrow: "Library & Discovery", exTitle: "Explore",
+    exTabs: { verses: "Verses", qa: "Taboo Q&A", quiz: "Bible Quiz" },
+    exSearch: "Search verses, books, or topics…", all: "All", noResults: "Nothing found. Try another keyword.",
+    quizStart: "Start 5-question quiz", quizSub: "5 honest Bible questions with witty, no-preaching explanations.",
+    quizNext: "Next question", quizFinish: "See score", quizAgain: "Play again",
+    quizScore: (a, b) => `You scored ${a} out of ${b}`,
+    pEyebrow: "Guided Journeys", pTitle: "Spiritual Plans", pSub: "Short, realistic reflection plans — zero guilt, go at your own pace.",
+    dayLbl: (n) => `Day ${n}`, markDone: "Mark complete", doneLbl: "Completed ✓", reflectChat: "Reflect in Chat →",
+    jEyebrow: "100% Private · Local Only", jTitle: "Journal", jSub: "Your notes stay strictly in this browser. Never uploaded to a server.",
+    jPh: "Write an honest thought, doubt, or prayer…", jPrompt: "Prompt idea", jSave: "Save note", jUpdate: "Update note", jCancel: "Cancel",
+    jSearch: "Search your notes…", jEmpty: "No journal entries yet. Your first honest thought belongs here.",
+    jEdit: "Edit", jDel: "Delete", jDelTitle: "Delete note?", jDelBody: "This removes the note permanently from this browser.",
+    saveToJournal: "Save to journal", savedToJournal: "Saved to journal ✓",
+    prEyebrow: "Account & Preferences", prTitle: "Profile", prPrefs: "Study & Appearance", prData: "Your Data & Privacy",
+    prHelp: "Need real human support?", prHelpBody: "If you are in acute pain or thinking of harming yourself, please contact a real person right now:",
+    resetBtn: "Reset all local data", resetTitle: "Reset local data?", resetBody: "This clears your chat history, journal, plan progress, and preferences on this browser.",
+    denomLabel: "Your tradition (optional)", transLabel: "Preferred translation", langLabel: "Language", themeLabel: "Theme",
+    themes: { auto: "Auto", light: "Light", dark: "Dark" },
+    newChat: "New chat", exportChat: "Export chat (.md)", exportJournal: "Export journal (.md)", upgrade: "Go Premium", manage: "Manage subscription", restoreBtn: "Restore access",
     free: "Free plan", premium: "Premium active", renewsOn: (d) => `Renews ${d}`, endsOn: (d) => `Active until ${d}`, privacy: "Privacy", terms: "Terms",
-    cdTitle: "You're Premium 🎉", cdBody: "Save this code. If you switch phones or clear your browser, enter it under “Restore access”.", copy: "Copy", copyCode: "Copy code", copied: "Copied ✓",
+    cdTitle: "You're Premium 🎉", cdBody: "Save this code. If you switch devices or clear your browser, enter it under “Restore access”.", copy: "Copy", copyCode: "Copy code", copied: "Copied ✓",
     tabEmail: "Email link", tabCode: "Restore code", rcBody: "Enter your personal restore code (NYBC-XXXX-XXXX-XXXX).", rcSubmit: "Restore with code",
-    crisisTag: "Real human support is available right now", canceledCheckout: "Checkout canceled — no charge was made.", exported: "Conversation exported ✓",
-    enterCode: "Enter your restore code (NYBC-XXXX-XXXX-XXXX):", restored: "Premium restored ✓", badCode: "Code not found.",
-    lgTitle: "Sign in to restore Premium", lgBody: "Enter the email you paid with. We’ll send a one-time link, no password.", lgPh: "you@email.com", lgSend: "Send me the link", lgSent: "Check your inbox (and spam) — the link works for 15 minutes.", lgNone: "No Premium subscription found for this email. Use the email you paid with.", lgCode: "Use a restore code instead", lgBad: "This link is invalid or expired. Request a new one.", lgMany: "Too many attempts. Try again later.",
+    crisisTag: "Real human support is available right now", canceledCheckout: "Checkout canceled — no charge was made.", exported: "Exported ✓",
+    restored: "Premium restored ✓", badCode: "Code not found.",
+    lgTitle: "Restore Premium access", lgBody: "Enter the email you paid with. We’ll send a one-time link, no password.", lgPh: "you@email.com", lgSend: "Send me the link", lgSent: "Check your inbox (and spam) — the link works for 15 minutes.", lgNone: "No Premium subscription found for this email. Use the email you paid with.", lgBad: "This link is invalid or expired. Request a new one.", lgMany: "Too many attempts. Try again later.",
     thinking: ["Consulting the heavenly WiFi…", "Dusting off the concordance…", "Asking Moses to hold the tablets…", "Counting angels on the head of a pin…", "Reading the footnotes so you don’t have to…", "Praying the server doesn’t crash…"],
     toneLabel: "Chat tone", toneOpts: ["Playful & witty", "Gentle & serious"],
     errGeneric: "Even angels have bad WiFi days. Try again?", errOffline: "You seem offline. Even prayers need signal.",
     denoms: ["", "Catholic", "Orthodox", "Protestant", "Baptist", "Pentecostal", "Evangelical", "Not sure / none"],
-    starters: ["Is it okay to doubt God?", "I was hurt by church. Where do I start?", "What does the Bible really say about hell?", "Help me understand Psalm 23", "How do I pray when I feel nothing?"],
+    starters: ["Is it okay to doubt God?", "I was hurt by church. Where do I start?", "What does the Bible really say about hell?", "Help me understand Psalm 23", "How do I pray when I feel nothing?", "Why do the four Gospels differ on some details?"],
+    wd: "MTWTFSS",
   },
   ro: {
+    nav: { home: "Acasă", chat: "Chat", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
+    navFull: { home: "Acasă", chat: "Chat", explore: "Explorează", plans: "Planuri spirituale", journal: "Jurnal", profile: "Profil" },
+    morning: "Bună dimineața", afternoon: "Bună ziua", evening: "Bună seara",
+    homeSub: "Un însoțitor biblic care râde cu tine, nu de tine. Cei care se îndoiesc, caută sau au fost răniți de biserică sunt bineveniți — aureola e opțională.",
+    streak: "Serie zilnică", streakDays: (n) => n === 1 ? "1 zi" : `${n} zile`,
+    votd: "Versetul zilei", listen: "Ascultă", nextVerse: "Alt verset", explain: "Discută în Chat →",
+    howFeel: "Cum te simți azi?", quick: "Acțiuni rapide", reflection: "Reflecția zilei",
+    qAsk: "Întreabă orice", qAskS: "Chat AI 24/7", qPray: "Rugăciune sinceră", qPrayS: "Personalizată", qVerse: "Caută verset", qVerseS: "După stare", qQuiz: "Quiz biblic", qQuizS: "5 întrebări",
+    prayPrompt: "Scrie-mi o rugăciune scurtă, sinceră și fără clișee pentru ziua de azi.",
+    markRead: "Marchează citit", readDone: "Citit azi ✓",
     title: "Întreabă ce nu ți-a răspuns biserica.",
-    sub: "Un însoțitor biblic care râde cu tine, nu de tine. Cei care se îndoiesc, caută sau au fost răniți de biserică sunt bineveniți — aureola e opțională.",
-    votd: "Versetul zilei", explain: "Explică-mi versetul →",
+    sub: "Fără judecată, fără predici, fără vinovăție.",
+    chatSub: "Însoțitor AI · 24/7",
     placeholder: "Întreabă orice. Cerul a auzit și mai rele…",
     left: (n) => `${n} ${n === 1 ? "întrebare gratuită rămasă" : "întrebări gratuite rămase"} azi`,
     leftP: (n) => `Premium · ${n} mesaje rămase azi`,
     noneLeft: "Ai terminat întrebările gratuite. Până și oracolele fac pauză.", unlock: "Treci pe Premium",
     disc: "Sunt un AI: sigur pe mine, neobosit și uneori greșit. Verifică lucrurile mari cu oameni reali.",
     pwTitle: "Răsturnare de situație: ți-ai epuizat mesajele gratuite",
-    pwSub: "Premium scoate limita zilnică. Întrebări fără număr, predici tot zero.",
+    pwSub: "Premium scoate limita zilnică. Răspunsuri mai profunde, predici tot zero.",
     perks: ["Până la 100 de mesaje pe zi", "Răspunsuri mai profunde și mai lungi", "Susții un proiect independent, fără reclame", "Anulezi oricând, în două atingeri"],
     best: "CEL MAI AVANTAJOS", weekly: "Săptămânal", monthly: "Lunar", yearly: "Anual", save: "2 luni gratuit",
-    restore: "Ai deja abonament? Restaurează cu un cod",
+    restore: "Ai deja abonament? Restaurează accesul",
     fine: "Plăți prin Stripe. Abonamentele se reînnoiesc automat până la anulare. Nu înlocuiește consilierea pastorală sau profesională.",
-    menu: "Setări", denomLabel: "Tradiția ta (opțional)", transLabel: "Traducere preferată",
-    newChat: "Conversație nouă", exportChat: "Exportă (.md)", upgrade: "Treci pe Premium", manage: "Gestionează abonamentul", restoreBtn: "Restaurează accesul",
+    exEyebrow: "Bibliotecă & Descoperire", exTitle: "Explorează",
+    exTabs: { verses: "Versete", qa: "Întrebări Tabu", quiz: "Quiz Biblic" },
+    exSearch: "Caută versete, cărți sau teme…", all: "Toate", noResults: "Nimic găsit. Încearcă alt cuvânt.",
+    quizStart: "Începe quizul (5 întrebări)", quizSub: "5 întrebări sincere despre Biblie, cu explicații fără predici.",
+    quizNext: "Următoarea", quizFinish: "Vezi scorul", quizAgain: "Joacă din nou",
+    quizScore: (a, b) => `Ai obținut ${a} din ${b}`,
+    pEyebrow: "Călătorii ghidate", pTitle: "Planuri spirituale", pSub: "Planuri scurte și realiste de reflecție — fără vinovăție, în ritmul tău.",
+    dayLbl: (n) => `Ziua ${n}`, markDone: "Marchează finalizat", doneLbl: "Finalizat ✓", reflectChat: "Reflectează în Chat →",
+    jEyebrow: "100% Privat · Doar pe dispozitiv", jTitle: "Jurnal", jSub: "Notele tale rămân exclusiv în acest browser. Nu se încarcă pe server.",
+    jPh: "Scrie un gând sincer, o îndoială sau o rugăciune…", jPrompt: "Idee de jurnal", jSave: "Salvează nota", jUpdate: "Actualizează", jCancel: "Anulează",
+    jSearch: "Caută în jurnal…", jEmpty: "Încă nu ai note în jurnal. Primul gând sincer merită salvat aici.",
+    jEdit: "Editează", jDel: "Șterge", jDelTitle: "Ștergi nota?", jDelBody: "Nota va fi ștearsă definitiv din acest browser.",
+    saveToJournal: "Salvează în jurnal", savedToJournal: "Salvat în jurnal ✓",
+    prEyebrow: "Cont & Preferințe", prTitle: "Profil", prPrefs: "Studiu & Aspect", prData: "Date & Confidențialitate",
+    prHelp: "Ai nevoie de sprijin uman real?", prHelpBody: "Dacă treci printr-o criză sau te gândești să-ți faci rău, vorbește cu un om real chiar acum:",
+    resetBtn: "Șterge datele locale", resetTitle: "Ștergi toate datele locale?", resetBody: "Șterge istoricul chat, jurnalul, progresul planurilor și preferințele din acest browser.",
+    denomLabel: "Tradiția ta (opțional)", transLabel: "Traducere preferată", langLabel: "Limbă", themeLabel: "Temă",
+    themes: { auto: "Auto", light: "Deschis", dark: "Întunecat" },
+    newChat: "Conversație nouă", exportChat: "Exportă chat (.md)", exportJournal: "Exportă jurnal (.md)", upgrade: "Treci pe Premium", manage: "Gestionează abonamentul", restoreBtn: "Restaurează accesul",
     free: "Plan gratuit", premium: "Premium activ", renewsOn: (d) => `Se reînnoiește pe ${d}`, endsOn: (d) => `Activ până pe ${d}`, privacy: "Confidențialitate", terms: "Termeni",
-    cdTitle: "Ești Premium 🎉", cdBody: "Salvează acest cod. Dacă schimbi telefonul sau ștergi datele browserului, îl introduci la „Restaurează accesul”.", copy: "Copiază", copyCode: "Copiază codul", copied: "Copiat ✓",
+    cdTitle: "Ești Premium 🎉", cdBody: "Salvează acest cod. Dacă schimbi telefonul sau ștergi browserul, îl introduci la „Restaurează accesul”.", copy: "Copiază", copyCode: "Copiază codul", copied: "Copiat ✓",
     tabEmail: "Link pe email", tabCode: "Cod de rezervă", rcBody: "Introdu codul personal de restaurare (NYBC-XXXX-XXXX-XXXX).", rcSubmit: "Restaurează cu cod",
-    crisisTag: "Sprijin uman real disponibil chiar acum", canceledCheckout: "Plata a fost anulată — nu s-a retras nicio sumă.", exported: "Conversație exportată ✓",
-    enterCode: "Introdu codul de restaurare (NYBC-XXXX-XXXX-XXXX):", restored: "Premium restaurat ✓", badCode: "Cod negăsit.",
-    lgTitle: "Autentifică-te ca să recuperezi Premium", lgBody: "Introdu emailul cu care ai plătit. Îți trimitem un link de unică folosință, fără parolă.", lgPh: "tu@email.com", lgSend: "Trimite-mi linkul", lgSent: "Verifică inbox-ul (și spam) — linkul e valabil 15 minute.", lgNone: "Nu există abonament Premium pentru acest email. Folosește emailul cu care ai plătit.", lgCode: "Folosește un cod de restaurare", lgBad: "Linkul e invalid sau a expirat. Cere altul.", lgMany: "Prea multe încercări. Încearcă mai târziu.",
+    crisisTag: "Sprijin uman real disponibil chiar acum", canceledCheckout: "Plata a fost anulată — nu s-a retras nicio sumă.", exported: "Exportat ✓",
+    restored: "Premium restaurat ✓", badCode: "Cod negăsit.",
+    lgTitle: "Restaurează accesul Premium", lgBody: "Introdu emailul cu care ai plătit. Îți trimitem un link de unică folosință, fără parolă.", lgPh: "tu@email.ro", lgSend: "Trimite-mi linkul", lgSent: "Verifică inbox-ul (și spam) — linkul e valabil 15 minute.", lgNone: "Nu există abonament Premium pentru acest email. Folosește emailul cu care ai plătit.", lgBad: "Linkul e invalid sau a expirat. Cere altul.", lgMany: "Prea multe încercări. Încearcă mai târziu.",
     thinking: ["Consult WiFi-ul ceresc…", "Șterg praful de pe concordanță…", "Îi cer lui Moise să țină tablele o clipă…", "Număr îngerii de pe vârful acului…", "Citesc notele de subsol în locul tău…", "Mă rog să nu pice serverul…"],
     toneLabel: "Tonul chatului", toneOpts: ["Jucăuș și spiritual", "Blând și serios"],
     errGeneric: "Până și îngerii au zile cu WiFi prost. Mai încerci?", errOffline: "Pari offline. Până și rugăciunile au nevoie de semnal.",
     denoms: ["", "Catolic", "Ortodox", "Protestant", "Baptist", "Penticostal", "Evanghelic", "Nu știu / niciuna"],
-    starters: ["E în regulă să mă îndoiesc de Dumnezeu?", "Am fost rănit de biserică. De unde încep?", "Ce spune de fapt Biblia despre iad?", "Ajută-mă să înțeleg Psalmul 23", "Cum mă rog când nu simt nimic?"],
+    starters: ["E în regulă să mă îndoiesc de Dumnezeu?", "Am fost rănit de biserică. De unde încep?", "Ce spune de fapt Biblia despre iad?", "Ajută-mă să înțeleg Psalmul 23", "Cum mă rog când nu simt nimic?", "De ce diferă cele patru Evanghelii în unele detalii?"],
+    wd: "LMMJVSD",
   },
   de: {
+    nav: { home: "Start", chat: "Chat", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
+    navFull: { home: "Start", chat: "Chat", explore: "Entdecken", plans: "Spirituelle Pläne", journal: "Tagebuch", profile: "Profil" },
+    morning: "Guten Morgen", afternoon: "Guten Tag", evening: "Guten Abend",
+    homeSub: "Ein Bibel-Begleiter, der mit dir lacht, nie über dich. Zweifler, Suchende und Kirchen-Verletzte willkommen — Heiligenschein optional.",
+    streak: "Tagesserie", streakDays: (n) => n === 1 ? "1 Tag" : `${n} Tage`,
+    votd: "Vers des Tages", listen: "Anhören", nextVerse: "Nächster", explain: "Im Chat vertiefen →",
+    howFeel: "Wie fühlst du dich heute?", quick: "Schnellzugriff", reflection: "Impuls des Tages",
+    qAsk: "Alles fragen", qAskS: "KI-Chat 24/7", qPray: "Ehrliches Gebet", qPrayS: "Persönlich", qVerse: "Vers finden", qVerseS: "Nach Thema", qQuiz: "Bibel-Quiz", qQuizS: "5 Fragen",
+    prayPrompt: "Schreibe mir ein kurzes, ehrliches Gebet für heute — ohne Floskeln.",
+    markRead: "Als gelesen markieren", readDone: "Heute gelesen ✓",
     title: "Stell die Fragen, die die Kirche offen ließ.",
-    sub: "Ein Bibel-Begleiter, der mit dir lacht, nie über dich. Zweifler, Suchende und Kirchen-Verletzte willkommen — Heiligenschein optional.",
-    votd: "Vers des Tages", explain: "Vers erklären →",
+    sub: "Ohne Urteil, ohne Predigt, ohne Schuldgefühle.",
+    chatSub: "KI-Begleiter · 24/7",
     placeholder: "Frag alles. Der Himmel hat Schlimmeres gehört…",
     left: (n) => `${n} ${n === 1 ? "kostenlose Frage" : "kostenlose Fragen"} heute übrig`,
     leftP: (n) => `Premium · ${n} Nachrichten heute übrig`,
     noneLeft: "Gratis-Fragen aufgebraucht. Auch Orakel machen Pause.", unlock: "Premium holen",
     disc: "Ich bin eine KI: selbstsicher, unermüdlich und gelegentlich falsch. Große Fragen bitte mit echten Menschen prüfen.",
     pwTitle: "Plot-Twist: Deine Gratis-Nachrichten sind weg",
-    pwSub: "Premium hebt das Tageslimit auf. Unbegrenzt fragen, weiterhin null Predigten.",
-    perks: ["Bis zu 100 Nachrichten pro Tag", "Tiefere, längere Antworten", "Unterstütze ein unabhängiges, werbefreies Projekt", "Jederzeit mit zwei Taps kündbar"],
+    pwSub: "Premium hebt das Tageslimit auf. Tiefere Antworten, weiterhin null Predigten.",
+    perks: ["Bis zu 100 Nachrichten pro Tag", "Tiefere, längere Antworten mit Kontext", "Unterstütze ein unabhängiges, werbefreies Projekt", "Jederzeit mit zwei Taps kündbar"],
     best: "BESTER PREIS", weekly: "Wöchentlich", monthly: "Monatlich", yearly: "Jährlich", save: "2 Monate gratis",
-    restore: "Schon abonniert? Mit Code wiederherstellen",
+    restore: "Schon abonniert? Zugang wiederherstellen",
     fine: "Zahlung über Stripe. Abos verlängern sich automatisch bis zur Kündigung. Kein Ersatz für seelsorgerliche oder professionelle Hilfe.",
-    menu: "Einstellungen", denomLabel: "Deine Tradition (optional)", transLabel: "Bevorzugte Übersetzung",
-    newChat: "Neuer Chat", exportChat: "Export (.md)", upgrade: "Premium holen", manage: "Abo verwalten", restoreBtn: "Zugang wiederherstellen",
+    exEyebrow: "Bibliothek & Entdecken", exTitle: "Entdecken",
+    exTabs: { verses: "Verse", qa: "Tabu-Fragen", quiz: "Bibel-Quiz" },
+    exSearch: "Verse, Bücher oder Themen suchen…", all: "Alle", noResults: "Nichts gefunden. Versuche ein anderes Wort.",
+    quizStart: "5-Fragen-Quiz starten", quizSub: "5 ehrliche Bibelfragen mit witzigen Erklärungen ohne Predigt.",
+    quizNext: "Weiter", quizFinish: "Ergebnis", quizAgain: "Nochmal spielen",
+    quizScore: (a, b) => `Du hast ${a} von ${b} richtig`,
+    pEyebrow: "Geführte Impulse", pTitle: "Spirituelle Pläne", pSub: "Kurze, realistische Pläne — ohne Druck, in deinem Tempo.",
+    dayLbl: (n) => `Tag ${n}`, markDone: "Als erledigt markieren", doneLbl: "Erledigt ✓", reflectChat: "Im Chat vertiefen →",
+    jEyebrow: "100 % Privat · Nur lokal", jTitle: "Tagebuch", jSub: "Deine Notizen bleiben nur in diesem Browser. Nichts wird hochgeladen.",
+    jPh: "Schreibe einen ehrlichen Gedanken, Zweifel oder ein Gebet…", jPrompt: "Impuls-Idee", jSave: "Speichern", jUpdate: "Aktualisieren", jCancel: "Abbrechen",
+    jSearch: "Notizen durchsuchen…", jEmpty: "Noch keine Einträge. Dein erster ehrlicher Gedanke gehört hierher.",
+    jEdit: "Bearbeiten", jDel: "Löschen", jDelTitle: "Notiz löschen?", jDelBody: "Die Notiz wird dauerhaft aus diesem Browser entfernt.",
+    saveToJournal: "Im Tagebuch speichern", savedToJournal: "Im Tagebuch gespeichert ✓",
+    prEyebrow: "Konto & Einstellungen", prTitle: "Profil", prPrefs: "Studium & Darstellung", prData: "Daten & Datenschutz",
+    prHelp: "Brauchst du echte menschliche Hilfe?", prHelpBody: "Wenn du in akuter Not bist, wende dich bitte sofort an echte Hilfe:",
+    resetBtn: "Lokale Daten löschen", resetTitle: "Alle lokalen Daten löschen?", resetBody: "Löscht Chatverlauf, Tagebuch, Planfortschritt und Einstellungen in diesem Browser.",
+    denomLabel: "Deine Tradition (optional)", transLabel: "Bevorzugte Übersetzung", langLabel: "Sprache", themeLabel: "Design",
+    themes: { auto: "Auto", light: "Hell", dark: "Dunkel" },
+    newChat: "Neuer Chat", exportChat: "Chat exportieren (.md)", exportJournal: "Tagebuch exportieren (.md)", upgrade: "Premium holen", manage: "Abo verwalten", restoreBtn: "Zugang wiederherstellen",
     free: "Kostenloser Plan", premium: "Premium aktiv", renewsOn: (d) => `Verlängert am ${d}`, endsOn: (d) => `Aktiv bis ${d}`, privacy: "Datenschutz", terms: "AGB",
-    cdTitle: "Du bist Premium 🎉", cdBody: "Speichere diesen Code. Wenn du das Handy wechselst oder Browserdaten löschst, gib ihn unter „Zugang wiederherstellen“ ein.", copy: "Kopieren", copyCode: "Code kopieren", copied: "Kopiert ✓",
+    cdTitle: "Du bist Premium 🎉", cdBody: "Speichere diesen Code. Bei Gerätewechsel gib ihn unter „Zugang wiederherstellen“ ein.", copy: "Kopieren", copyCode: "Code kopieren", copied: "Kopiert ✓",
     tabEmail: "E-Mail-Link", tabCode: "Backup-Code", rcBody: "Gib deinen Wiederherstellungscode ein (NYBC-XXXX-XXXX-XXXX).", rcSubmit: "Mit Code wiederherstellen",
-    crisisTag: "Echte menschliche Hilfe ist jetzt erreichbar", canceledCheckout: "Bezahlung abgebrochen — nichts abgebucht.", exported: "Gespräch exportiert ✓",
-    enterCode: "Wiederherstellungscode eingeben (NYBC-XXXX-XXXX-XXXX):", restored: "Premium wiederhergestellt ✓", badCode: "Code nicht gefunden.",
-    lgTitle: "Anmelden, um Premium wiederherzustellen", lgBody: "Gib die E-Mail ein, mit der du bezahlt hast. Wir senden einen Einmal-Link, kein Passwort.", lgPh: "du@email.de", lgSend: "Link senden", lgSent: "Prüfe dein Postfach (und Spam) — der Link gilt 15 Minuten.", lgNone: "Für diese E-Mail wurde kein Premium-Abo gefunden. Nutze die E-Mail der Zahlung.", lgCode: "Stattdessen Wiederherstellungscode nutzen", lgBad: "Der Link ist ungültig oder abgelaufen. Fordere einen neuen an.", lgMany: "Zu viele Versuche. Bitte später erneut.",
+    crisisTag: "Echte menschliche Hilfe ist jetzt erreichbar", canceledCheckout: "Bezahlung abgebrochen — nichts abgebucht.", exported: "Exportiert ✓",
+    restored: "Premium wiederhergestellt ✓", badCode: "Code nicht gefunden.",
+    lgTitle: "Premium wiederherstellen", lgBody: "Gib die E-Mail der Zahlung ein. Wir senden einen Einmal-Link, kein Passwort.", lgPh: "du@email.de", lgSend: "Link senden", lgSent: "Prüfe dein Postfach (und Spam) — der Link gilt 15 Minuten.", lgNone: "Für diese E-Mail wurde kein Premium-Abo gefunden.", lgBad: "Der Link ist ungültig oder abgelaufen. Fordere einen neuen an.", lgMany: "Zu viele Versuche. Bitte später erneut.",
     thinking: ["Befrage das himmlische WLAN…", "Staube die Konkordanz ab…", "Bitte Mose, kurz die Tafeln zu halten…", "Zähle Engel auf einer Nadelspitze…", "Lese die Fußnoten, damit du es nicht musst…", "Bete, dass der Server nicht abstürzt…"],
     toneLabel: "Ton des Chats", toneOpts: ["Verspielt & witzig", "Sanft & ernst"],
     errGeneric: "Auch Engel haben schlechte WLAN-Tage. Nochmal versuchen?", errOffline: "Du bist offline. Auch Gebete brauchen Empfang.",
     denoms: ["", "Katholisch", "Orthodox", "Evangelisch", "Baptistisch", "Pfingstlich", "Freikirchlich", "Unsicher / keine"],
-    starters: ["Darf ich an Gott zweifeln?", "Die Kirche hat mich verletzt. Wo fange ich an?", "Was sagt die Bibel wirklich über die Hölle?", "Hilf mir, Psalm 23 zu verstehen", "Wie bete ich, wenn ich nichts fühle?"],
+    starters: ["Darf ich an Gott zweifeln?", "Die Kirche hat mich verletzt. Wo fange ich an?", "Was sagt die Bibel wirklich über die Hölle?", "Hilf mir, Psalm 23 zu verstehen", "Wie bete ich, wenn ich nichts fühle?", "Warum unterscheiden sich die vier Evangelien in Details?"],
+    wd: "MDMDFSS",
   },
 };
 
-// Versete publice: KJV, Cornilescu, Luther 1912.
-const VERSES = [
-  { ref: "John 3:16", en: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", ro: "Fiindcă atât de mult a iubit Dumnezeu lumea, că a dat pe singurul Lui Fiu, pentru ca oricine crede în El să nu piară, ci să aibă viața veșnică.", de: "Denn also hat Gott die Welt geliebt, daß er seinen eingeborenen Sohn gab, auf daß alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben." },
-  { ref: "Psalm 23:1", en: "The LORD is my shepherd; I shall not want.", ro: "Domnul este păstorul meu: nu voi duce lipsă de nimic.", de: "Der HERR ist mein Hirte, mir wird nichts mangeln." },
-  { ref: "Matthew 11:28", en: "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", ro: "Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.", de: "Kommet her zu mir, alle, die ihr mühselig und beladen seid; ich will euch erquicken." },
-  { ref: "Isaiah 41:10", en: "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee.", ro: "Nu te teme de nimic, căci Eu sunt cu tine; nu te uita cu îngrijorare, căci Eu sunt Dumnezeul tău!", de: "Fürchte dich nicht, ich bin mit dir; weiche nicht, denn ich bin dein Gott; ich stärke dich, ich helfe dir auch." },
-  { ref: "Proverbs 3:5", en: "Trust in the LORD with all thine heart; and lean not unto thine own understanding.", ro: "Încrede-te în Domnul din toată inima ta, și nu te bizui pe înțelepciunea ta.", de: "Verlaß dich auf den HERRN von ganzem Herzen, und verlaß dich nicht auf deinen Verstand." },
-  { ref: "Joshua 1:9", en: "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.", ro: "Nu ți-am poruncit Eu? Fii tare și curajos! Nu te speria și nu te îngrozi, căci Domnul Dumnezeul tău este cu tine în orice lucru pe care-l vei întreprinde.", de: "Siehe, ich habe dir geboten, daß du getrost und freudig seiest. Laß dir nicht grauen und entsetze dich nicht; denn der HERR, dein Gott, ist mit dir in allem, was du tun wirst." },
-];
+const NAV_ICONS = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  chat: "M21 12a8 8 0 0 1-11.7 7L3 21l2-5.5A8 8 0 1 1 21 12z",
+  explore: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 6.5-2 5-5 2 2-5 5-2z",
+  plans: "M4 6h16M4 12h16M4 18h10M18 16l2 2 4-4",
+  journal: "M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2V5zm4 2h7m-7 4h5",
+  profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0",
+};
+const NAV_ORDER = ["home", "chat", "explore", "plans", "journal", "profile"];
 
 const $ = (id) => document.getElementById(id);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
+const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+/* ---------- State ---------- */
 const urlParams = new URLSearchParams(location.search);
 const urlLang = urlParams.get("lang");
 let lang = (["en", "ro", "de"].includes(urlLang) ? urlLang : null) || store.get("lang", null) || (navigator.language || "en").slice(0, 2);
 if (!T[lang]) lang = "en";
+let themePref = store.get("nybc-theme-pref", "auto");
 let token = store.get("token", null);
 let history = store.get("history", []);
-let st = { plan: "free", remaining: 0, limit: 0, periodEnd: null, cancelAtPeriodEnd: false };
+let visits = store.get("visits", []);
+let readDays = store.get("readDays", {});
+let planDone = store.get("planDone", {});
+let journal = store.get("journal", []);
+let st = { plan: "free", remaining: 5, limit: 5, periodEnd: null, cancelAtPeriodEnd: false };
+
+let activeView = "home";
+let verseIdx = Math.floor(Date.now() / 86400e3) % VERSES.length;
+let selectedMood = null;
+let exploreTab = "verses";
+let verseFilter = "all";
+let verseQuery = "";
+let quiz = null;
+let editingNoteId = null;
+let journalQuery = "";
 let busy = false;
 let activeAbort = null;
+let confirmCb = null;
+
 const t = () => T[lang];
 
-/* ---------- Toasts (fără alert/prompt native) ---------- */
-function toast(message, kind = "info", duration = 3600) {
+/* ---------- Helpers ---------- */
+function toast(message, kind = "info", duration = 3200) {
   const host = $("toasts");
   if (!host) return;
   const el = document.createElement("div");
@@ -139,15 +244,119 @@ function toast(message, kind = "info", duration = 3600) {
   }, duration);
 }
 
+function makeSvg(pathD) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", pathD);
+  svg.append(p);
+  return svg;
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const u = new SpeechSynthesisUtterance(String(text || "").replace(/[*_>#]/g, ""));
+  u.lang = { ro: "ro-RO", en: "en-US", de: "de-DE" }[lang];
+  u.rate = 0.96;
+  speechSynthesis.speak(u);
+}
+
+function openConfirm(title, body, okLabel, onOk) {
+  $("cfTitle").textContent = title;
+  $("cfBody").textContent = body;
+  $("cfCancel").textContent = t().jCancel;
+  $("cfOk").textContent = okLabel;
+  confirmCb = onOk;
+  $("confirmDlg").showModal();
+}
+
+function touchVisit() {
+  const d = ymd();
+  if (!visits.includes(d)) {
+    visits.push(d);
+    visits = visits.slice(-120);
+    store.set("visits", visits);
+  }
+}
+
+function streakCount() {
+  let n = 0;
+  const d = new Date();
+  if (!visits.includes(ymd(d))) d.setDate(d.getDate() - 1);
+  while (visits.includes(ymd(d))) { n++; d.setDate(d.getDate() - 1); }
+  return Math.max(n, 1);
+}
+
+/* ---------- Theme ---------- */
+function applyTheme() {
+  const isDark = themePref === "dark" || (themePref === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  const icon = isDark ? "☀" : "☾";
+  $("themeBtn").textContent = icon;
+  $("themeBtnSide").textContent = icon;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = isDark ? "#101a15" : "#f4f0e7";
+  renderThemeSeg();
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (themePref === "auto") applyTheme(); });
+
+/* ---------- Navigation ---------- */
+function renderNav() {
+  const x = t();
+  $("sideNav").replaceChildren(...NAV_ORDER.map((key) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "nav-item" + (activeView === key ? " active" : "");
+    b.role = "tab";
+    b.setAttribute("aria-selected", String(activeView === key));
+    b.append(makeSvg(NAV_ICONS[key]), Object.assign(document.createElement("span"), { textContent: x.navFull[key] }));
+    b.onclick = () => switchView(key);
+    return b;
+  }));
+
+  $("bottomNav").replaceChildren(...NAV_ORDER.map((key) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "bnav-item" + (activeView === key ? " active" : "");
+    b.role = "tab";
+    b.setAttribute("aria-selected", String(activeView === key));
+    b.append(makeSvg(NAV_ICONS[key]), Object.assign(document.createElement("span"), { textContent: x.nav[key] }));
+    b.onclick = () => switchView(key);
+    return b;
+  }));
+}
+
+function switchView(view) {
+  if (!NAV_ORDER.includes(view)) view = "home";
+  activeView = view;
+  document.querySelectorAll(".view").forEach((el) => {
+    el.classList.toggle("active", el.dataset.view === view);
+  });
+  renderNav();
+  if (view === "home") renderHome();
+  else if (view === "chat") { renderChatBar(); updateScrollUI(); }
+  else if (view === "explore") renderExplore();
+  else if (view === "plans") renderPlansView();
+  else if (view === "journal") renderJournal();
+  else if (view === "profile") renderProfile();
+}
+
+function askInChat(promptText) {
+  switchView("chat");
+  send(promptText);
+}
+
 /* ---------- API ---------- */
 async function api(path, body, signal) {
-  const res = await fetch(path, {
+  return fetch(path, {
     method: body === undefined ? "GET" : "POST",
     headers: { "content-type": "application/json", ...(token ? { "x-nybc-token": token } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
   });
-  return res;
 }
 
 async function refreshStatus() {
@@ -157,12 +366,15 @@ async function refreshStatus() {
     const j = await res.json();
     if (j.token) { token = j.token; store.set("token", token); }
     st = j;
+    const isPro = st.plan === "premium";
+    $("proBadge").hidden = !isPro;
+    $("proBadgeSide").hidden = !isPro;
     renderQuota();
-    if ($("proBadge")) $("proBadge").hidden = st.plan !== "premium";
+    if (activeView === "profile") renderProfile();
   } catch {}
 }
 
-/* ---------- Formatare sigură (doar noduri DOM, fără innerHTML) ---------- */
+/* ---------- Safe Rich Text Formatter (pure DOM) ---------- */
 const VERSE_RE = /\b((?:[1-3]\s+)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|Geneza|Exodul|Psalmul|Psalmii|Proverbe|Isaia|Matei|Marcu|Luca|Ioan|Faptele|Romani|Corinteni|Galateni|Efeseni|Filipeni|Evrei|Iacov|Apocalipsa|Mose|Psalm|Sprüche|Jesaja|Matthäus|Markus|Lukas|Johannes|Römer|Korinther|Offenbarung)\s+\d{1,3}:\d{1,3}(?:[-–]\d{1,3})?)\b/g;
 
 function appendVerseRefs(parent, text) {
@@ -171,10 +383,7 @@ function appendVerseRefs(parent, text) {
   let m;
   while ((m = VERSE_RE.exec(text)) !== null) {
     if (m.index > lastIdx) parent.append(document.createTextNode(text.slice(lastIdx, m.index)));
-    const span = document.createElement("span");
-    span.className = "verse-ref";
-    span.textContent = m[1];
-    parent.append(span);
+    parent.append(Object.assign(document.createElement("span"), { className: "verse-ref", textContent: m[1] }));
     lastIdx = VERSE_RE.lastIndex;
   }
   if (lastIdx < text.length) parent.append(document.createTextNode(text.slice(lastIdx)));
@@ -198,9 +407,9 @@ function appendInline(parent, text) {
     } else if (tok.startsWith("https://")) {
       const cleanUrl = tok.replace(/[.,)]+$/, "");
       const trail = tok.slice(cleanUrl.length);
-      const a = document.createElement("a");
-      a.href = cleanUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = cleanUrl.replace(/^https:\/\//, "");
+      const a = Object.assign(document.createElement("a"), {
+        href: cleanUrl, target: "_blank", rel: "noopener noreferrer", textContent: cleanUrl.replace(/^https:\/\//, ""),
+      });
       parent.append(a);
       if (trail) parent.append(document.createTextNode(trail));
     }
@@ -212,10 +421,7 @@ function appendInline(parent, text) {
 function renderRichText(container, text, isCrisisCard = false) {
   container.replaceChildren();
   if (isCrisisCard) {
-    const banner = document.createElement("div");
-    banner.className = "crisis-banner";
-    banner.textContent = "♥ " + t().crisisTag;
-    container.append(banner);
+    container.append(Object.assign(document.createElement("div"), { className: "crisis-banner", textContent: "♥ " + t().crisisTag }));
   }
   const blocks = String(text || "").replace(/\r\n/g, "\n").split(/\n{2,}/);
   for (const rawBlock of blocks) {
@@ -242,94 +448,196 @@ function renderRichText(container, text, isCrisisCard = false) {
   }
 }
 
-/* ---------- Randare ---------- */
-function applyLang() {
-  document.documentElement.lang = lang;
+/* ---------- 1. RENDER HOME ---------- */
+function renderHome() {
   const x = t();
-  $("tTitle").textContent = x.title; $("tSub").textContent = x.sub;
-  $("input").placeholder = x.placeholder; $("disc").textContent = x.disc;
-  $("langBtn").textContent = lang.toUpperCase();
-  $("lTone").textContent = x.toneLabel; $("mTitle").textContent = x.menu; $("lDenom").textContent = x.denomLabel; $("lTrans").textContent = x.transLabel;
-  $("mNew").textContent = x.newChat; $("mExport").textContent = x.exportChat; $("mUpgrade").textContent = x.upgrade; $("mManage").textContent = x.manage;
-  $("mRestore").textContent = x.restoreBtn; $("lPrivacy").textContent = x.privacy; $("lTerms").textContent = x.terms;
-  $("lgTitle").textContent = x.lgTitle; $("tabEmail").textContent = x.tabEmail; $("tabCode").textContent = x.tabCode;
-  $("lgBody").textContent = x.lgBody; $("lgEmail").placeholder = x.lgPh; $("lgSend").textContent = x.lgSend;
-  $("rcBody").textContent = x.rcBody; $("rcSubmit").textContent = x.rcSubmit;
-  $("pwTitle").textContent = x.pwTitle; $("pwSub").textContent = x.pwSub; $("pwRestore").textContent = x.restore; $("pwFine").textContent = x.fine;
-  $("pwList").replaceChildren(...x.perks.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
-  const sel = $("denom"); const cur = store.get("denom", "");
-  sel.replaceChildren(...x.denoms.map((d, i) => Object.assign(document.createElement("option"), { value: d, textContent: i ? d : "—", selected: d === cur })));
-  const tn = $("tone"); const curTone = store.get("tone", "playful");
-  tn.replaceChildren(...["playful", "gentle"].map((v, i) => Object.assign(document.createElement("option"), { value: v, textContent: x.toneOpts[i], selected: v === curTone })));
-  const tr = $("trans"); const curT = store.get("trans", "");
-  const translations = ["", "KJV", "NIV", "ESV", "Cornilescu", "Luther 1912", "Elberfelder"];
-  tr.replaceChildren(...translations.map((d) => Object.assign(document.createElement("option"), { value: d, textContent: d || "—", selected: d === curT })));
-  renderPlans(); renderVotd(); renderStarters(); renderQuota();
-}
+  const hr = new Date().getHours();
+  const greet = hr < 12 ? x.morning : hr < 18 ? x.afternoon : x.evening;
+  const locale = lang === "ro" ? "ro-RO" : lang === "de" ? "de-DE" : "en-US";
+  $("hDate").textContent = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
+  $("hGreet").textContent = greet;
+  $("hSub").textContent = x.homeSub;
+  $("hMoodLabel").textContent = x.howFeel;
+  $("hQuickLabel").textContent = x.quick;
+  $("hReflLabel").textContent = x.reflection;
 
-function renderVotd() {
-  const day = Math.floor(Date.now() / 86400e3);
-  const v = VERSES[day % VERSES.length];
-  const box = $("votd");
-  const small = Object.assign(document.createElement("small"), { textContent: t().votd });
+  // Streak card
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7;
+  const mon = new Date(now);
+  mon.setDate(now.getDate() - dow);
+  const top = document.createElement("div");
+  top.className = "streak-top";
+  top.append(
+    Object.assign(document.createElement("span"), { className: "streak-num", textContent: `🔥 ${x.streakDays(streakCount())}` }),
+    Object.assign(document.createElement("span"), { className: "streak-lbl", textContent: x.streak })
+  );
+  const dots = document.createElement("div");
+  dots.className = "week-dots";
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon);
+    d.setDate(mon.getDate() + i);
+    const k = ymd(d);
+    const done = visits.includes(k);
+    dots.append(Object.assign(document.createElement("span"), {
+      className: `wdot ${done ? "done" : ""} ${k === ymd() ? "today" : ""}`.trim(),
+      textContent: done ? "✓" : x.wd[i],
+    }));
+  }
+  $("hStreak").replaceChildren(top, dots);
+
+  // Verse of the day
+  const v = VERSES[verseIdx % VERSES.length];
+  const vHead = document.createElement("div");
+  vHead.className = "votd-head";
+  const vTools = document.createElement("div");
+  vTools.className = "votd-tools";
+  const listenBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: `🔊 ${x.listen}` });
+  listenBtn.onclick = () => speakText(`${v[lang]} ${v.ref[lang]}`);
+  const copyBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: x.copy });
+  copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(`“${v[lang]}” — ${v.ref[lang]}`); toast(x.copied, "ok", 1800); } catch {} };
+  const nextBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: `↻ ${x.nextVerse}` });
+  nextBtn.onclick = () => { verseIdx = (verseIdx + 1) % VERSES.length; renderHome(); };
+  vTools.append(listenBtn, copyBtn, nextBtn);
+  vHead.append(Object.assign(document.createElement("small"), { textContent: x.votd }), vTools);
+
   const q = Object.assign(document.createElement("q"), { textContent: v[lang] });
-  const cite = Object.assign(document.createElement("cite"), { textContent: v.ref });
-  const btn = Object.assign(document.createElement("button"), { type: "button", textContent: t().explain });
-  btn.onclick = () => send(`${v.ref}: ${v[lang]}`.slice(0, 300) + (lang === "ro" ? "\n\nExplică-mi acest verset." : lang === "de" ? "\n\nErkläre mir diesen Vers." : "\n\nExplain this verse to me."));
-  box.replaceChildren(small, q, cite, btn);
+  const vFoot = document.createElement("div");
+  vFoot.className = "votd-foot";
+  const cite = Object.assign(document.createElement("cite"), { textContent: v.ref[lang] });
+  const explainBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
+  explainBtn.onclick = () => askInChat(`${v.ref[lang]}: "${v[lang]}"\n\n${lang === "ro" ? "Explică-mi acest verset în context." : lang === "de" ? "Erkläre mir diesen Vers im Kontext." : "Explain this verse in context."}`);
+  vFoot.append(cite, explainBtn);
+  $("votd").replaceChildren(vHead, q, vFoot);
+
+  // Mood rail
+  $("moodRail").replaceChildren(...MOODS.map((m) => {
+    const b = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: "mood-pill" + (selectedMood === m.id ? " active" : ""),
+      textContent: `${m.emoji} ${m.label[lang]}`,
+    });
+    b.onclick = () => { selectedMood = selectedMood === m.id ? null : m.id; renderMoodDetail(); renderHome(); };
+    return b;
+  }));
+  renderMoodDetail();
+
+  // Quick actions 2x2
+  const quickItems = [
+    { ico: "💬", t: x.qAsk, s: x.qAskS, fn: () => switchView("chat") },
+    { ico: "✨", t: x.qPray, s: x.qPrayS, fn: () => askInChat(x.prayPrompt) },
+    { ico: "🔎", t: x.qVerse, s: x.qVerseS, fn: () => { exploreTab = "verses"; switchView("explore"); } },
+    { ico: "🧠", t: x.qQuiz, s: x.qQuizS, fn: () => { exploreTab = "quiz"; switchView("explore"); } },
+  ];
+  $("quickGrid").replaceChildren(...quickItems.map((it) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "quick-tile";
+    b.append(
+      Object.assign(document.createElement("span"), { className: "quick-ico", textContent: it.ico }),
+      Object.assign(document.createElement("strong"), { textContent: it.t }),
+      Object.assign(document.createElement("small"), { textContent: it.s })
+    );
+    b.onclick = it.fn;
+    return b;
+  }));
+
+  // Daily reflection
+  const doy = Math.floor(Date.now() / 86400e3);
+  const refl = DAILY_REFLECTIONS[doy % DAILY_REFLECTIONS.length];
+  const isRead = !!readDays[ymd()];
+  const acts = document.createElement("div");
+  acts.className = "daily-acts";
+  const askR = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
+  askR.onclick = () => askInChat(refl.prompt[lang]);
+  const markR = Object.assign(document.createElement("button"), {
+    type: "button", className: "btn ghost sm", textContent: isRead ? x.readDone : x.markRead, disabled: isRead,
+  });
+  markR.onclick = () => { readDays[ymd()] = true; store.set("readDays", readDays); renderHome(); toast(x.readDone, "ok", 1800); };
+  acts.append(askR, markR);
+
+  $("dailyCard").replaceChildren(
+    Object.assign(document.createElement("div"), { className: "daily-ref", textContent: refl.ref[lang] }),
+    Object.assign(document.createElement("h3"), { className: "daily-title", textContent: refl.title[lang] }),
+    Object.assign(document.createElement("p"), { className: "daily-body", textContent: refl.body[lang] }),
+    Object.assign(document.createElement("div"), { className: "daily-prompt", textContent: refl.prompt[lang] }),
+    acts
+  );
+
+  // Starters
+  renderStarterButtons($("starters"));
 }
 
-function renderStarters() {
-  $("starters").replaceChildren(...t().starters.map((s) => {
+function renderMoodDetail() {
+  const box = $("moodDetail");
+  const m = MOODS.find((item) => item.id === selectedMood);
+  if (!m) { box.hidden = true; return; }
+  const v = VERSES.find((item) => item.id === m.verseId) || VERSES[0];
+  box.hidden = false;
+  const cta = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: t().explain });
+  cta.onclick = () => askInChat(m.prompt[lang]);
+  box.replaceChildren(
+    Object.assign(document.createElement("q"), { textContent: v[lang] }),
+    Object.assign(document.createElement("strong"), { textContent: v.ref[lang] }),
+    Object.assign(document.createElement("p"), { className: "mood-note", textContent: v.note[lang] }),
+    cta
+  );
+}
+
+function renderStarterButtons(container) {
+  container.replaceChildren(...t().starters.map((s) => {
     const b = Object.assign(document.createElement("button"), { type: "button", textContent: s });
-    b.onclick = () => send(s);
+    b.onclick = () => askInChat(s);
     return b;
   }));
 }
 
-function renderQuota() {
-  const el = $("quota"); const x = t();
-  el.replaceChildren();
-  if (st.plan === "premium") { el.textContent = x.leftP(st.remaining ?? 0); return; }
-  if ((st.remaining ?? 0) > 0) { el.textContent = x.left(st.remaining); return; }
-  el.append(x.noneLeft + " ");
-  const b = Object.assign(document.createElement("b"), { textContent: x.unlock });
-  b.onclick = openPaywall; el.append(b);
-}
-
-function renderPlans() {
+/* ---------- 2. CHAT ---------- */
+function renderChatBar() {
   const x = t();
-  const mk = (key, best) => {
-    const p = PRICES[key];
-    const b = document.createElement("button"); b.type = "button"; b.className = "plan" + (best ? " best" : "");
-    const left = document.createElement("div");
-    const s = Object.assign(document.createElement("strong"), { textContent: x[key] });
-    left.append(s);
-    if (best) left.append(Object.assign(document.createElement("small"), { textContent: x.save }));
-    const price = Object.assign(document.createElement("div"), { className: "price", textContent: `${p.amount[lang] || p.amount.en} ${p.per[lang]}` });
-    b.append(left, price);
-    if (best) b.append(Object.assign(document.createElement("span"), { className: "tag", textContent: x.best }));
-    b.onclick = () => checkout(key);
-    return b;
-  };
-  $("plans").replaceChildren(mk("yearly", true), mk("monthly"), mk("weekly"));
+  const curTone = store.get("tone", "playful");
+  $("cBarTitle").textContent = "Not Your Bible Chat";
+  $("cBarSub").textContent = x.chatSub;
+  $("cToneChip").textContent = curTone === "gentle" ? `🤍 ${x.toneOpts[1]}` : `☕ ${x.toneOpts[0]}`;
+  $("cExport").textContent = x.exportChat;
+  $("cExport").disabled = history.length === 0;
+  $("cNew").textContent = x.newChat;
+  $("tTitle").textContent = x.title;
+  $("tSub").textContent = x.sub;
+  $("input").placeholder = x.placeholder;
+  $("disc").textContent = x.disc;
+  renderStarterButtons($("chatStarters"));
 }
 
-function createCopyBar(getText) {
+function renderQuota() {
+  const x = t();
+  const fill = (el) => {
+    el.replaceChildren();
+    if (st.plan === "premium") { el.textContent = x.leftP(st.remaining ?? 0); return; }
+    if ((st.remaining ?? 0) > 0) { el.textContent = x.left(st.remaining); return; }
+    el.append(x.noneLeft + " ");
+    const b = Object.assign(document.createElement("b"), { textContent: x.unlock });
+    b.onclick = openPaywall;
+    el.append(b);
+  };
+  fill($("quota"));
+  fill($("sideQuota"));
+}
+
+function createMsgActions(getText) {
   const bar = document.createElement("div");
   bar.className = "msg-actions";
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "msg-act";
-  btn.textContent = t().copy;
-  btn.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(getText());
-      btn.textContent = t().copied;
-      setTimeout(() => { btn.textContent = t().copy; }, 1600);
-    } catch {}
+  const copyBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act", textContent: t().copy });
+  copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(getText()); copyBtn.textContent = t().copied; setTimeout(() => { copyBtn.textContent = t().copy; }, 1600); } catch {}
   };
-  bar.append(btn);
+  const saveBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act", textContent: t().saveToJournal });
+  saveBtn.onclick = () => {
+    journal.unshift({ id: Date.now(), ts: Date.now(), text: getText() });
+    store.set("journal", journal);
+    toast(t().savedToJournal, "ok", 2200);
+  };
+  bar.append(copyBtn, saveBtn);
   return bar;
 }
 
@@ -341,13 +649,14 @@ function addMsg(role, text, cls = "", crisis = false) {
   b.className = "bubble";
   if (role === "bot" && cls !== "typing" && cls !== "err") {
     renderRichText(b, text, crisis);
-    wrap.append(b, createCopyBar(() => text));
+    wrap.append(b, createMsgActions(() => text));
   } else {
     b.textContent = text;
     wrap.append(b);
   }
   $("chat").append(wrap);
   $("chat").scrollTop = $("chat").scrollHeight;
+  updateScrollUI();
   return b;
 }
 
@@ -359,7 +668,6 @@ function setBusy(on) {
   btn.disabled = false;
 }
 
-/* ---------- Chat ---------- */
 async function send(text) {
   text = (text || "").trim();
   if (!text || busy) return;
@@ -374,32 +682,40 @@ async function send(text) {
   let isCrisisResp = false;
   const ac = new AbortController();
   activeAbort = ac;
-  const quips = t().thinking; let qi = Math.floor(Math.random() * quips.length);
+  const quips = t().thinking;
+  let qi = Math.floor(Math.random() * quips.length);
   bubble.textContent = quips[qi];
   const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; bubble.textContent = quips[qi]; } }, 1700);
+
   try {
     const res = await api("/api/chat", {
-      messages: history.slice(-14).map(({ role, content }) => ({ role, content })), lang,
-      denomination: store.get("denom", ""), translation: store.get("trans", ""), tone: store.get("tone", "playful"),
+      messages: history.slice(-14).map(({ role, content }) => ({ role, content })),
+      lang,
+      denomination: store.get("denom", ""),
+      translation: store.get("trans", ""),
+      tone: store.get("tone", "playful"),
     }, ac.signal);
-    if (res.status === 429) {
-      wrap.remove(); history.pop(); await refreshStatus(); openPaywall(); return;
-    }
+
+    if (res.status === 429) { wrap.remove(); history.pop(); await refreshStatus(); openPaywall(); return; }
     if (res.status === 401) { token = null; store.set("token", null); await refreshStatus(); throw new Error("auth"); }
     if (!res.ok || !res.body) throw new Error("http " + res.status);
+
     isCrisisResp = res.headers.get("x-nybc-crisis") === "1";
     if (isCrisisResp) wrap.classList.add("crisis");
-    const reader = res.body.getReader(); const dec = new TextDecoder();
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
     for (;;) {
-      const { value, done } = await reader.read(); if (done) break;
+      const { value, done } = await reader.read();
+      if (done) break;
       acc += dec.decode(value, { stream: true });
       const near = $("chat").scrollHeight - $("chat").scrollTop - $("chat").clientHeight < 90;
       renderRichText(bubble, acc, isCrisisResp);
       if (near) $("chat").scrollTop = $("chat").scrollHeight;
     }
     if (!acc.trim()) throw new Error("empty");
-    wrap.append(createCopyBar(() => acc));
-    history.push({ role: "assistant", content: acc, crisis: isCrisisResp }); store.set("history", history.slice(-40));
+    wrap.append(createMsgActions(() => acc));
+    history.push({ role: "assistant", content: acc, crisis: isCrisisResp });
+    store.set("history", history.slice(-40));
     const remHdr = res.headers.get("x-nybc-remaining");
     if (!isCrisisResp) {
       if (remHdr !== null && !Number.isNaN(Number(remHdr))) { st.remaining = Number(remHdr); renderQuota(); }
@@ -408,11 +724,10 @@ async function send(text) {
   } catch (e) {
     if (e?.name === "AbortError") {
       if (acc.trim()) {
-        wrap.append(createCopyBar(() => acc));
-        history.push({ role: "assistant", content: acc, crisis: isCrisisResp }); store.set("history", history.slice(-40));
-      } else {
-        wrap.remove(); history.pop();
-      }
+        wrap.append(createMsgActions(() => acc));
+        history.push({ role: "assistant", content: acc, crisis: isCrisisResp });
+        store.set("history", history.slice(-40));
+      } else { wrap.remove(); history.pop(); }
     } else {
       history.pop();
       bubble.textContent = navigator.onLine ? t().errGeneric : t().errOffline;
@@ -421,34 +736,458 @@ async function send(text) {
   } finally {
     clearInterval(qTimer);
     activeAbort = null;
-    wrap?.classList.remove("typing"); setBusy(false); renderQuota();
+    wrap?.classList.remove("typing");
+    setBusy(false);
+    renderQuota();
+    renderChatBar();
+    updateScrollUI();
   }
 }
 
 function restoreHistory() {
   for (const m of history) addMsg(m.role === "user" ? "user" : "bot", m.content, "", !!m.crisis);
 }
-
 function autoGrow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 140) + "px"; }
 function updateCharCount() {
-  const el = $("charCount"); if (!el) return;
+  const el = $("charCount");
   const n = $("input").value.length;
   el.hidden = n < 1400;
   if (!el.hidden) { el.textContent = `${n}/2000`; el.classList.toggle("warn", n >= 1850); }
 }
+function updateScrollUI() {
+  const c = $("chat");
+  const max = c.scrollHeight - c.clientHeight;
+  const pct = max > 0 ? (c.scrollTop / max) * 100 : 0;
+  $("chatProgress").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  $("jumpBtn").classList.toggle("visible", max > 80 && max - c.scrollTop > 160);
+}
 
+/* ---------- 3. EXPLORE VIEW ---------- */
+function renderExplore() {
+  const x = t();
+  $("eEyebrow").textContent = x.exEyebrow;
+  $("eTitle").textContent = x.exTitle;
+  $("exploreTabs").replaceChildren(...["verses", "qa", "quiz"].map((tab) => {
+    const b = Object.assign(document.createElement("button"), {
+      type: "button", className: exploreTab === tab ? "active" : "", textContent: x.exTabs[tab],
+    });
+    b.onclick = () => { exploreTab = tab; renderExplore(); };
+    return b;
+  }));
+
+  const body = $("exploreBody");
+  body.replaceChildren();
+
+  if (exploreTab === "verses") {
+    const searchWrap = document.createElement("div");
+    searchWrap.className = "search-wrap";
+    const inp = Object.assign(document.createElement("input"), {
+      type: "search", placeholder: x.exSearch, value: verseQuery,
+    });
+    inp.oninput = () => { verseQuery = inp.value; renderVerseGrid(grid); };
+    searchWrap.append(inp);
+
+    const tags = ["all", ...new Set(VERSES.map((v) => v.tag))];
+    const rail = document.createElement("div");
+    rail.className = "filter-rail";
+    for (const tag of tags) {
+      const sample = VERSES.find((v) => v.tag === tag);
+      const label = tag === "all" ? x.all : (sample?.cat[lang] || tag);
+      const p = Object.assign(document.createElement("button"), {
+        type: "button", className: "filter-pill" + (verseFilter === tag ? " active" : ""), textContent: label,
+      });
+      p.onclick = () => { verseFilter = tag; renderExplore(); };
+      rail.append(p);
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "cards-grid";
+    renderVerseGrid(grid);
+    body.append(searchWrap, rail, grid);
+    return;
+  }
+
+  if (exploreTab === "qa") {
+    const stack = document.createElement("div");
+    stack.className = "qa-stack";
+    for (const item of TABOO_QAS) {
+      const det = document.createElement("details");
+      det.className = "editorial-card qa-card";
+      const sum = Object.assign(document.createElement("summary"), { textContent: item.q[lang] });
+      const p = Object.assign(document.createElement("p"), { textContent: item.a[lang] });
+      const btn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
+      btn.onclick = () => askInChat(item.q[lang]);
+      det.append(sum, p, btn);
+      stack.append(det);
+    }
+    body.append(stack);
+    return;
+  }
+
+  // Quiz
+  const box = document.createElement("div");
+  box.className = "editorial-card quiz-box";
+  if (!quiz) {
+    const startBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: x.quizStart });
+    startBtn.onclick = () => {
+      const idx = TRIVIA.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      quiz = { order: idx.slice(0, 5), i: 0, score: 0, ans: null, res: [], done: false };
+      renderExplore();
+    };
+    box.append(
+      Object.assign(document.createElement("h2"), { className: "card-h", textContent: x.exTabs.quiz }),
+      Object.assign(document.createElement("p"), { className: "sub", textContent: x.quizSub }),
+      startBtn
+    );
+  } else if (quiz.done) {
+    const again = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: x.quizAgain });
+    again.onclick = () => { quiz = null; renderExplore(); };
+    box.append(
+      Object.assign(document.createElement("h2"), { className: "page-title", textContent: `${quiz.score} / ${quiz.order.length}` }),
+      Object.assign(document.createElement("p"), { className: "sub", textContent: x.quizScore(quiz.score, quiz.order.length) }),
+      again
+    );
+  } else {
+    const item = TRIVIA[quiz.order[quiz.i]];
+    const prog = document.createElement("div");
+    prog.className = "quiz-prog";
+    quiz.order.forEach((_, k) => {
+      const dot = document.createElement("i");
+      if (k < quiz.i) dot.className = quiz.res[k] ? "ok" : "bad";
+      else if (k === quiz.i) dot.className = "cur";
+      prog.append(dot);
+    });
+    const opts = document.createElement("div");
+    opts.className = "quiz-opts";
+    item.opts[lang].forEach((optText, k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "quiz-opt";
+      b.textContent = `${String.fromCharCode(65 + k)}. ${optText}`;
+      if (quiz.ans !== null) {
+        b.disabled = true;
+        if (k === item.correct) b.classList.add("ok");
+        else if (k === quiz.ans) b.classList.add("bad");
+      }
+      b.onclick = () => {
+        if (quiz.ans !== null) return;
+        quiz.ans = k;
+        const ok = k === item.correct;
+        quiz.res[quiz.i] = ok;
+        if (ok) quiz.score++;
+        renderExplore();
+      };
+      opts.append(b);
+    });
+    box.append(prog, Object.assign(document.createElement("h3"), { className: "quiz-q", textContent: item.q[lang] }), opts);
+    if (quiz.ans !== null) {
+      box.append(Object.assign(document.createElement("div"), { className: "quiz-exp", textContent: item.explain[lang] }));
+      const next = Object.assign(document.createElement("button"), {
+        type: "button", className: "btn", textContent: quiz.i + 1 >= quiz.order.length ? x.quizFinish : x.quizNext,
+      });
+      next.onclick = () => { quiz.ans = null; quiz.i++; if (quiz.i >= quiz.order.length) quiz.done = true; renderExplore(); };
+      box.append(next);
+    }
+  }
+  body.append(box);
+}
+
+function renderVerseGrid(grid) {
+  const x = t();
+  const q = verseQuery.trim().toLowerCase();
+  const filtered = VERSES.filter((v) =>
+    (verseFilter === "all" || v.tag === verseFilter) &&
+    (!q || [v[lang], v.ref[lang], v.cat[lang], v.note[lang]].join(" ").toLowerCase().includes(q))
+  );
+  if (!filtered.length) {
+    grid.replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: x.noResults }));
+    return;
+  }
+  grid.replaceChildren(...filtered.map((v) => {
+    const card = document.createElement("article");
+    card.className = "editorial-card verse-card";
+    const foot = document.createElement("div");
+    foot.className = "v-foot";
+    const btn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
+    btn.onclick = () => askInChat(`${v.ref[lang]}: "${v[lang]}"\n\n${lang === "ro" ? "Explică-mi acest verset în context." : lang === "de" ? "Erkläre mir diesen Vers im Kontext." : "Explain this verse in context."}`);
+    foot.append(Object.assign(document.createElement("strong"), { textContent: v.ref[lang] }), btn);
+    card.append(
+      Object.assign(document.createElement("span"), { className: "pill-tag", textContent: v.cat[lang] }),
+      Object.assign(document.createElement("q"), { textContent: v[lang] }),
+      Object.assign(document.createElement("p"), { className: "v-note", textContent: v.note[lang] }),
+      foot
+    );
+    return card;
+  }));
+}
+
+/* ---------- 4. SPIRITUAL PLANS VIEW ---------- */
+function renderPlansView() {
+  const x = t();
+  $("pEyebrow").textContent = x.pEyebrow;
+  $("pTitle").textContent = x.pTitle;
+  $("pSub").textContent = x.pSub;
+
+  $("plansBody").replaceChildren(...PLANS.map((plan) => {
+    const completed = planDone[plan.id] || [];
+    const pct = Math.round((completed.length / plan.days.length) * 100);
+    const card = document.createElement("article");
+    card.className = "editorial-card";
+
+    const head = document.createElement("div");
+    head.className = "plan-card-head";
+    const left = document.createElement("div");
+    left.append(
+      Object.assign(document.createElement("span"), { className: "pill-tag", textContent: plan.badge[lang] }),
+      Object.assign(document.createElement("h2"), { className: "card-h", textContent: plan.title[lang], style: "margin-top:8px" }),
+      Object.assign(document.createElement("p"), { className: "sub", textContent: plan.subtitle[lang], style: "margin-bottom:0" })
+    );
+    const counter = Object.assign(document.createElement("strong"), { textContent: `${completed.length}/${plan.days.length}` });
+    head.append(left, counter);
+
+    const bar = document.createElement("div");
+    bar.className = "plan-bar";
+    bar.append(Object.assign(document.createElement("span"), { style: `width:${pct}%` }));
+
+    const daysEl = document.createElement("div");
+    daysEl.className = "plan-days";
+    plan.days.forEach((d, idx) => {
+      const isDone = completed.includes(idx);
+      const dCard = document.createElement("div");
+      dCard.className = "plan-day-card" + (isDone ? " done" : "");
+      const dTop = document.createElement("div");
+      dTop.className = "plan-day-top";
+      dTop.append(
+        Object.assign(document.createElement("span"), { className: "plan-day-title", textContent: `${x.dayLbl(d.day)}: ${d.title[lang]}` }),
+        Object.assign(document.createElement("span"), { className: "verse-ref", textContent: d.ref })
+      );
+      const dActs = document.createElement("div");
+      dActs.className = "plan-day-acts";
+      const toggleBtn = Object.assign(document.createElement("button"), {
+        type: "button", className: "btn ghost sm", textContent: isDone ? x.doneLbl : x.markDone,
+      });
+      toggleBtn.onclick = () => {
+        const list = planDone[plan.id] || [];
+        planDone[plan.id] = isDone ? list.filter((v) => v !== idx) : [...list, idx];
+        store.set("planDone", planDone);
+        renderPlansView();
+      };
+      const chatBtn = Object.assign(document.createElement("button"), {
+        type: "button", className: "btn sm", textContent: x.reflectChat,
+      });
+      chatBtn.onclick = () => askInChat(d.prompt[lang]);
+      dActs.append(toggleBtn, chatBtn);
+      dCard.append(dTop, Object.assign(document.createElement("p"), { className: "plan-day-body", textContent: d.body[lang] }), dActs);
+      daysEl.append(dCard);
+    });
+
+    card.append(head, bar, daysEl);
+    return card;
+  }));
+}
+
+/* ---------- 5. JOURNAL VIEW ---------- */
+function renderJournal() {
+  const x = t();
+  $("jEyebrow").textContent = x.jEyebrow;
+  $("jTitle").textContent = x.jTitle;
+  $("jSub").textContent = x.jSub;
+  $("jExport").textContent = x.exportJournal;
+  $("jExport").disabled = journal.length === 0;
+  $("jInput").placeholder = x.jPh;
+  $("jPromptBtn").textContent = `✨ ${x.jPrompt}`;
+  $("jSave").textContent = editingNoteId ? x.jUpdate : x.jSave;
+  $("jCancelEdit").textContent = x.jCancel;
+  $("jCancelEdit").hidden = !editingNoteId;
+  $("jSearch").placeholder = x.jSearch;
+
+  const q = journalQuery.trim().toLowerCase();
+  const list = journal.filter((n) => !q || n.text.toLowerCase().includes(q));
+  const locale = lang === "ro" ? "ro-RO" : lang === "de" ? "de-DE" : "en-US";
+  if (!list.length) {
+    $("jList").replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: q ? x.noResults : x.jEmpty }));
+    return;
+  }
+  $("jList").replaceChildren(...list.map((note) => {
+    const card = document.createElement("article");
+    card.className = "note-card";
+    const head = document.createElement("div");
+    head.className = "note-head";
+    const dateStr = new Date(note.ts).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+    const acts = document.createElement("div");
+    acts.className = "note-acts";
+    const editBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jEdit });
+    editBtn.onclick = () => { editingNoteId = note.id; $("jInput").value = note.text; $("jInput").focus(); renderJournal(); };
+    const delBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jDel });
+    delBtn.onclick = () => openConfirm(x.jDelTitle, x.jDelBody, x.jDel, () => {
+      journal = journal.filter((n) => n.id !== note.id);
+      store.set("journal", journal);
+      if (editingNoteId === note.id) { editingNoteId = null; $("jInput").value = ""; }
+      renderJournal();
+    });
+    acts.append(editBtn, delBtn);
+    head.append(Object.assign(document.createElement("span"), { className: "note-date", textContent: dateStr }), acts);
+    card.append(head, Object.assign(document.createElement("p"), { className: "note-body", textContent: note.text }));
+    return card;
+  }));
+}
+
+function downloadMarkdown(filename, content) {
+  const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast(t().exported, "ok", 2200);
+}
 function exportChat() {
   if (!history.length) return;
   const md = ["# Not Your Bible Chat", "", ...history.map((m) => `### ${m.role === "user" ? "You" : "Not Your Bible Chat"}\n\n${m.content}\n`)].join("\n");
-  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: `not-your-bible-chat-${new Date().toISOString().slice(0, 10)}.md` });
-  document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  toast(t().exported, "ok");
+  downloadMarkdown(`not-your-bible-chat-${ymd()}.md`, md);
+}
+function exportJournal() {
+  if (!journal.length) return;
+  const md = ["# Not Your Bible Chat — Journal", "", ...journal.map((n) => `## ${new Date(n.ts).toISOString().slice(0, 10)}\n\n${n.text}\n`)].join("\n");
+  downloadMarkdown(`not-your-bible-chat-journal-${ymd()}.md`, md);
 }
 
-/* ---------- Premium ---------- */
-function openPaywall() { $("menu").close(); $("paywall").showModal(); }
+/* ---------- 6. PROFILE VIEW ---------- */
+function renderThemeSeg() {
+  const seg = $("themeSeg");
+  if (!seg) return;
+  const labels = t().themes;
+  seg.replaceChildren(...["auto", "light", "dark"].map((m) => {
+    const b = Object.assign(document.createElement("button"), {
+      type: "button", className: themePref === m ? "active" : "", textContent: labels[m],
+    });
+    b.onclick = () => { themePref = m; store.set("nybc-theme-pref", m); applyTheme(); };
+    return b;
+  }));
+}
+
+function renderProfile() {
+  const x = t();
+  const prem = st.plan === "premium";
+  $("prEyebrow").textContent = x.prEyebrow;
+  $("prTitle").textContent = x.prTitle;
+  $("prPrefsTitle").textContent = x.prPrefs;
+  $("prDataTitle").textContent = x.prData;
+  $("prHelpTitle").textContent = x.prHelp;
+  $("prHelpBody").textContent = x.prHelpBody;
+  $("lTone").textContent = x.toneLabel;
+  $("lDenom").textContent = x.denomLabel;
+  $("lTrans").textContent = x.transLabel;
+  $("lLang").textContent = x.langLabel;
+  $("lTheme").textContent = x.themeLabel;
+  $("mUpgrade").textContent = x.upgrade;
+  $("mManage").textContent = x.manage;
+  $("mRestore").textContent = x.restoreBtn;
+  $("mUpgrade").hidden = prem;
+  $("mManage").hidden = !prem;
+  $("prExportChat").textContent = x.exportChat;
+  $("prExportChat").disabled = history.length === 0;
+  $("prExportJournal").textContent = x.exportJournal;
+  $("prExportJournal").disabled = journal.length === 0;
+  $("prReset").textContent = x.resetBtn;
+  $("lPrivacy").textContent = x.privacy;
+  $("lTerms").textContent = x.terms;
+
+  // Account summary
+  const titleEl = document.createElement("div");
+  titleEl.className = "account-title";
+  titleEl.textContent = prem ? x.premium : x.free;
+  if (prem) titleEl.append(Object.assign(document.createElement("span"), { className: "pro-badge", textContent: "PRO" }));
+  let subTxt = prem ? x.leftP(st.remaining ?? 0) : x.left(st.remaining ?? 0);
+  if (prem && st.periodEnd) {
+    const d = new Intl.DateTimeFormat(lang, { year: "numeric", month: "short", day: "numeric" }).format(new Date(st.periodEnd));
+    subTxt += " · " + (st.cancelAtPeriodEnd ? x.endsOn(d) : x.renewsOn(d));
+  }
+  $("mAccount").replaceChildren(titleEl, Object.assign(document.createElement("div"), { className: "account-sub", textContent: subTxt }));
+
+  // Selects
+  const curTone = store.get("tone", "playful");
+  $("tone").replaceChildren(...["playful", "gentle"].map((v, i) => Object.assign(document.createElement("option"), { value: v, textContent: x.toneOpts[i], selected: v === curTone })));
+  const curD = store.get("denom", "");
+  $("denom").replaceChildren(...x.denoms.map((d, i) => Object.assign(document.createElement("option"), { value: d, textContent: i ? d : "—", selected: d === curD })));
+  const curT = store.get("trans", "");
+  $("trans").replaceChildren(...["", "KJV", "NIV", "ESV", "NRSV", "Cornilescu", "Luther 1912", "Elberfelder"].map((d) => Object.assign(document.createElement("option"), { value: d, textContent: d || "—", selected: d === curT })));
+
+  // Lang seg
+  $("langSeg").replaceChildren(...["ro", "en", "de"].map((code) => {
+    const b = Object.assign(document.createElement("button"), {
+      type: "button", className: lang === code ? "active" : "", textContent: code.toUpperCase(),
+    });
+    b.onclick = () => { lang = code; store.set("lang", lang); applyLang(); };
+    return b;
+  }));
+  renderThemeSeg();
+
+  // Crisis help links
+  const helpItems = [
+    { label: "112", sub: "EU / România (Urgențe)", href: "tel:112" },
+    { label: "0800 801 200", sub: "România · TelVerde Antisuicid", href: "tel:0800801200" },
+    { label: "988", sub: "US & Canada (24/7)", href: "tel:988" },
+    { label: "0800 111 0 111", sub: "DE · TelefonSeelsorge", href: "tel:08001110111" },
+    { label: "findahelpline.com", sub: "Worldwide free lines", href: "https://findahelpline.com", ext: true },
+  ];
+  $("prHelpLinks").replaceChildren(...helpItems.map((h) => {
+    const a = Object.assign(document.createElement("a"), { className: "help-link", href: h.href });
+    if (h.ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    a.append(document.createTextNode(h.label), Object.assign(document.createElement("span"), { textContent: h.sub }));
+    return a;
+  }));
+}
+
+/* ---------- Language & Modals ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  const x = t();
+  $("langBtn").textContent = lang.toUpperCase();
+  $("langBtnSide").textContent = lang.toUpperCase();
+  $("pwTitle").textContent = x.pwTitle;
+  $("pwSub").textContent = x.pwSub;
+  $("pwRestore").textContent = x.restore;
+  $("pwFine").textContent = x.fine;
+  $("pwList").replaceChildren(...x.perks.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
+  $("lgTitle").textContent = x.lgTitle;
+  $("tabEmail").textContent = x.tabEmail;
+  $("tabCode").textContent = x.tabCode;
+  $("lgBody").textContent = x.lgBody;
+  $("lgEmail").placeholder = x.lgPh;
+  $("lgSend").textContent = x.lgSend;
+  $("rcBody").textContent = x.rcBody;
+  $("rcSubmit").textContent = x.rcSubmit;
+
+  renderNav();
+  renderPaywallPlans();
+  renderQuota();
+  renderHome();
+  renderChatBar();
+  if (activeView === "explore") renderExplore();
+  if (activeView === "plans") renderPlansView();
+  if (activeView === "journal") renderJournal();
+  if (activeView === "profile") renderProfile();
+}
+
+function renderPaywallPlans() {
+  const x = t();
+  const mk = (key, best) => {
+    const p = PRICES[key];
+    const b = Object.assign(document.createElement("button"), { type: "button", className: "plan" + (best ? " best" : "") });
+    const left = document.createElement("div");
+    left.append(Object.assign(document.createElement("strong"), { textContent: x[key] }));
+    if (best) left.append(Object.assign(document.createElement("small"), { textContent: x.save }));
+    const price = Object.assign(document.createElement("div"), { className: "price", textContent: `${p.amount[lang] || p.amount.en} ${p.per[lang]}` });
+    b.append(left, price);
+    if (best) b.append(Object.assign(document.createElement("span"), { className: "tag", textContent: x.best }));
+    b.onclick = () => checkout(key);
+    return b;
+  };
+  $("plans").replaceChildren(mk("yearly", true), mk("monthly", false), mk("weekly", false));
+}
+
+function openPaywall() { $("paywall").showModal(); }
+function history_replace() { window.history.replaceState({}, "", location.pathname); }
 
 async function checkout(plan) {
   try {
@@ -460,11 +1199,7 @@ async function checkout(plan) {
 
 async function handleReturn() {
   const p = new URLSearchParams(location.search);
-  if (p.get("canceled") === "1") {
-    history_replace();
-    toast(t().canceledCheckout, "info", 4000);
-    return;
-  }
+  if (p.get("canceled") === "1") { history_replace(); toast(t().canceledCheckout, "info", 4000); return; }
   const sid = p.get("session_id");
   if (!sid) return;
   history_replace();
@@ -478,11 +1213,12 @@ async function handleReturn() {
   }
   toast(t().errGeneric, "err", 4500);
 }
-function history_replace() { window.history.replaceState({}, "", location.pathname); }
 
 function showCode(code) {
-  $("cdTitle").textContent = t().cdTitle; $("cdBody").textContent = t().cdBody;
-  $("cdCode").textContent = code; $("cdCopy").textContent = t().copyCode;
+  $("cdTitle").textContent = t().cdTitle;
+  $("cdBody").textContent = t().cdBody;
+  $("cdCode").textContent = code;
+  $("cdCopy").textContent = t().copyCode;
   $("cdCopy").onclick = async () => { try { await navigator.clipboard.writeText(code); $("cdCopy").textContent = t().copied; toast(t().copied, "ok", 2000); } catch {} };
   $("codeDlg").showModal();
 }
@@ -498,12 +1234,7 @@ function setRestoreTab(mode) {
   $("lgMsg").textContent = "";
   $("rcMsg").textContent = "";
 }
-
-function restore(mode = "email") {
-  $("paywall").close(); $("menu").close();
-  setRestoreTab(mode);
-  $("loginDlg").showModal();
-}
+function openRestore(mode = "email") { $("paywall").close(); setRestoreTab(mode); $("loginDlg").showModal(); }
 
 async function sendLink(e) {
   e.preventDefault();
@@ -525,15 +1256,8 @@ async function submitRestoreCode(e) {
   $("rcSubmit").disabled = true; msg.className = "fine status-msg"; msg.textContent = "…";
   try {
     const res = await api("/api/restore", { code });
-    if (res.ok) {
-      await refreshStatus();
-      $("loginDlg").close();
-      $("rcInput").value = "";
-      toast(t().restored, "ok");
-    } else {
-      msg.classList.add("err");
-      msg.textContent = res.status === 429 ? t().lgMany : t().badCode;
-    }
+    if (res.ok) { await refreshStatus(); $("loginDlg").close(); $("rcInput").value = ""; toast(t().restored, "ok"); }
+    else { msg.classList.add("err"); msg.textContent = res.status === 429 ? t().lgMany : t().badCode; }
   } catch { msg.classList.add("err"); msg.textContent = t().errOffline; }
   $("rcSubmit").disabled = false;
 }
@@ -560,55 +1284,6 @@ async function manage() {
   } catch { toast(t().errGeneric, "err"); }
 }
 
-/* ---------- Evenimente ---------- */
-$("form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (busy) { activeAbort?.abort(); return; }
-  send($("input").value);
-});
-$("input").addEventListener("input", () => { autoGrow(); updateCharCount(); });
-$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!busy) send($("input").value); } });
-$("langBtn").onclick = () => { lang = lang === "en" ? "ro" : lang === "ro" ? "de" : "en"; store.set("lang", lang); applyLang(); };
-$("menuBtn").onclick = () => {
-  const prem = st.plan === "premium";
-  let accTxt = prem ? t().premium : t().free;
-  if (prem && st.periodEnd) {
-    const d = new Intl.DateTimeFormat(lang, { year: "numeric", month: "short", day: "numeric" }).format(new Date(st.periodEnd));
-    accTxt += " · " + (st.cancelAtPeriodEnd ? t().endsOn(d) : t().renewsOn(d));
-  }
-  $("mAccount").textContent = accTxt;
-  $("mUpgrade").hidden = prem; $("mManage").hidden = !prem;
-  $("mExport").disabled = history.length === 0;
-  $("menu").showModal();
-};
-$("denom").onchange = (e) => store.set("denom", e.target.value);
-$("tone").onchange = (e) => store.set("tone", e.target.value);
-$("trans").onchange = (e) => store.set("trans", e.target.value);
-$("mNew").onclick = () => {
-  if (busy) activeAbort?.abort();
-  history = []; store.set("history", []);
-  const w = $("welcome"); w.hidden = false; $("chat").replaceChildren(w);
-  $("menu").close();
-};
-$("mExport").onclick = () => { exportChat(); $("menu").close(); };
-$("mUpgrade").onclick = openPaywall;
-$("mManage").onclick = manage;
-$("mRestore").onclick = () => restore("email");
-$("tabEmail").onclick = () => setRestoreTab("email");
-$("tabCode").onclick = () => setRestoreTab("code");
-$("lgForm").addEventListener("submit", sendLink);
-$("rcForm").addEventListener("submit", submitRestoreCode);
-$("rcInput").addEventListener("input", (e) => {
-  const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
-  e.target.value = (clean.match(/.{1,4}/g) || []).join("-");
-});
-$("pwRestore").onclick = () => restore("email");
-document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
-document.querySelectorAll("dialog.sheet").forEach((dlg) => {
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-});
-
-/* ---------- Intrare de pe site: ?topic=doubt|hurt|hell|psalm|pray (&lang=ro) ---------- */
 const TOPIC_INDEX = { doubt: 0, hurt: 1, hell: 2, psalm: 3, pray: 4 };
 async function handleTopic() {
   const p = new URLSearchParams(location.search);
@@ -617,77 +1292,113 @@ async function handleTopic() {
   if (topic === null && !p.get("lang")) return;
   history_replace();
   if (topic in TOPIC_INDEX && history.length === 0) {
-    await send(t().starters[TOPIC_INDEX[topic]]);
+    askInChat(t().starters[TOPIC_INDEX[topic]]);
   }
 }
 
-/* ---------- Progressive UI enhancements; original copy and app flows are preserved ---------- */
-function initProgressiveUI() {
-  const topActions = document.querySelector(".top-actions");
-  if (!topActions || document.getElementById("themeBtn")) return;
+/* ---------- Events ---------- */
+const cycleLang = () => { lang = lang === "ro" ? "en" : lang === "en" ? "de" : "ro"; store.set("lang", lang); applyLang(); };
+const toggleTheme = () => {
+  const currentlyDark = document.documentElement.dataset.theme === "dark";
+  themePref = currentlyDark ? "light" : "dark";
+  store.set("nybc-theme-pref", themePref);
+  applyTheme();
+};
 
-  // Explicit theme choice, while retaining the operating-system preference by default.
-  const themeKey = "nybc-theme";
-  const savedTheme = (() => { try { return localStorage.getItem(themeKey); } catch { return null; } })();
-  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const applyTheme = (theme) => {
-    document.documentElement.dataset.theme = theme;
-    const button = document.getElementById("themeBtn");
-    if (button) {
-      button.textContent = theme === "dark" ? "☀" : "☾";
-      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-      button.title = button.getAttribute("aria-label");
-    }
-  };
+$("brandSide").onclick = () => switchView("home");
+$("brandTop").onclick = () => switchView("home");
+$("langBtn").onclick = cycleLang;
+$("langBtnSide").onclick = cycleLang;
+$("themeBtn").onclick = toggleTheme;
+$("themeBtnSide").onclick = toggleTheme;
 
-  const themeButton = document.createElement("button");
-  themeButton.type = "button";
-  themeButton.id = "themeBtn";
-  themeButton.className = "chip";
-  themeButton.setAttribute("aria-label", "Toggle color theme");
-  topActions.insertBefore(themeButton, document.getElementById("menuBtn"));
-  applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemDark ? "dark" : "light");
-  themeButton.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem(themeKey, next); } catch {}
-  });
+$("cToneChip").onclick = () => {
+  const next = store.get("tone", "playful") === "gentle" ? "playful" : "gentle";
+  store.set("tone", next);
+  renderChatBar();
+  if (activeView === "profile") renderProfile();
+};
+$("cExport").onclick = exportChat;
+$("cNew").onclick = () => {
+  if (busy) activeAbort?.abort();
+  history = []; store.set("history", []);
+  const w = $("welcome"); w.hidden = false; $("chat").replaceChildren(w);
+  renderChatBar(); updateScrollUI();
+};
 
-  // Reading position indicator for the scrollable conversation.
-  const app = document.getElementById("app");
-  const progress = document.createElement("div");
-  progress.className = "nybc-progress";
-  progress.setAttribute("aria-hidden", "true");
-  progress.innerHTML = "<span></span>";
-  app.prepend(progress);
-  const progressFill = progress.firstElementChild;
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (busy) { activeAbort?.abort(); return; }
+  send($("input").value);
+});
+$("input").addEventListener("input", () => { autoGrow(); updateCharCount(); });
+$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!busy) send($("input").value); } });
+$("chat").addEventListener("scroll", updateScrollUI, { passive: true });
+$("jumpBtn").onclick = () => $("chat").scrollTo({ top: $("chat").scrollHeight, behavior: "smooth" });
 
-  // Quick return to the newest messages when browsing a long conversation.
-  const jump = document.createElement("button");
-  jump.type = "button";
-  jump.className = "nybc-jump";
-  jump.textContent = "↓";
-  jump.setAttribute("aria-label", "Jump to latest message");
-  jump.title = "Jump to latest message";
-  app.append(jump);
-  const chat = document.getElementById("chat");
-  const updateScrollUI = () => {
-    const max = chat.scrollHeight - chat.clientHeight;
-    const pct = max > 0 ? (chat.scrollTop / max) * 100 : 0;
-    progressFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-    jump.classList.toggle("visible", max > 80 && max - chat.scrollTop > 180);
-  };
-  chat.addEventListener("scroll", updateScrollUI, { passive: true });
-  jump.addEventListener("click", () => chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" }));
-  new MutationObserver(updateScrollUI).observe(chat, { childList: true, subtree: true });
-  window.addEventListener("resize", updateScrollUI, { passive: true });
-  updateScrollUI();
-}
+// Journal events
+$("jForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const txt = $("jInput").value.trim();
+  if (!txt) return;
+  if (editingNoteId) {
+    const n = journal.find((item) => item.id === editingNoteId);
+    if (n) n.text = txt;
+    editingNoteId = null;
+  } else {
+    journal.unshift({ id: Date.now(), ts: Date.now(), text: txt });
+  }
+  store.set("journal", journal);
+  $("jInput").value = "";
+  renderJournal();
+  toast(t().savedToJournal, "ok", 1800);
+});
+$("jCancelEdit").onclick = () => { editingNoteId = null; $("jInput").value = ""; renderJournal(); };
+$("jPromptBtn").onclick = () => {
+  const prompts = JOURNAL_PROMPTS[lang] || JOURNAL_PROMPTS.en;
+  const pick = prompts[Math.floor(Math.random() * prompts.length)];
+  $("jInput").value = ($("jInput").value ? $("jInput").value + "\n\n" : "") + pick + "\n";
+  $("jInput").focus();
+};
+$("jSearch").addEventListener("input", (e) => { journalQuery = e.target.value; renderJournal(); });
+$("jExport").onclick = exportJournal;
 
-/* ---------- Pornire ---------- */
-initProgressiveUI();
+// Profile events
+$("tone").onchange = (e) => { store.set("tone", e.target.value); renderChatBar(); };
+$("denom").onchange = (e) => store.set("denom", e.target.value);
+$("trans").onchange = (e) => store.set("trans", e.target.value);
+$("mUpgrade").onclick = openPaywall;
+$("mManage").onclick = manage;
+$("mRestore").onclick = () => openRestore("email");
+$("prExportChat").onclick = exportChat;
+$("prExportJournal").onclick = exportJournal;
+$("prReset").onclick = () => openConfirm(t().resetTitle, t().resetBody, t().jDel, () => {
+  ["history", "visits", "readDays", "planDone", "journal", "denom", "trans", "tone"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+  location.reload();
+});
+
+// Modal events
+$("pwRestore").onclick = () => openRestore("email");
+$("tabEmail").onclick = () => setRestoreTab("email");
+$("tabCode").onclick = () => setRestoreTab("code");
+$("lgForm").addEventListener("submit", sendLink);
+$("rcForm").addEventListener("submit", submitRestoreCode);
+$("rcInput").addEventListener("input", (e) => {
+  const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+  e.target.value = (clean.match(/.{1,4}/g) || []).join("-");
+});
+$("cfOk").onclick = () => { $("confirmDlg").close(); const fn = confirmCb; confirmCb = null; if (fn) fn(); };
+document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+document.querySelectorAll("dialog.sheet").forEach((dlg) => {
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+});
+
+/* ---------- Boot ---------- */
+touchVisit();
+applyTheme();
 applyLang();
 restoreHistory();
+switchView("home");
 await refreshStatus();
 await handleReturn();
 await handleLogin();

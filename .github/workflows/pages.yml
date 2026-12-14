@@ -37,6 +37,7 @@ jobs:
           node --check api/chat.js
           node --check api/subscribe.js
           node --check public/app.js
+          node --check public/dashboard-data.js
           node --check www/app.js
           node --check mobile/js/app.js
           node --check mobile/js/i18n.js

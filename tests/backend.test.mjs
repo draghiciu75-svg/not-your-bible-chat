@@ -459,3 +459,19 @@ test("mobile: content.js este sincronizat cu www/content.js și are 7+ reflecți
   assert.ok(ctx.window.NYBC_DAILY.length >= 7);
   assert.ok(ctx.window.NYBC_TRIVIA.length >= 9);
 });
+
+
+test("public dashboard: conține toate 6 secțiunile și date trilingve valide", async () => {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  for (const id of ["view-home", "view-chat", "view-explore", "view-plans", "view-journal", "view-profile"]) {
+    assert.match(html, new RegExp(`id="${id}"`), `Lipsește secțiunea ${id}`);
+  }
+  const data = await import("../public/dashboard-data.js");
+  assert.ok(data.VERSES.length >= 10);
+  assert.ok(data.MOODS.length >= 5);
+  assert.ok(data.DAILY_REFLECTIONS.length >= 5);
+  assert.ok(data.PLANS.length >= 3);
+  assert.ok(data.TABOO_QAS.length >= 4);
+  assert.ok(data.TRIVIA.length >= 7);
+});
