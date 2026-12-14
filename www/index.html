@@ -6,7 +6,14 @@
   <title>"Not your bible chat" — Liniște zilnică &amp; Chat Biblic 24/7 fără predici</title>
   <meta name="description" content="Liniște sufletească și răspunsuri sincere 24/7 — reflecții zilnice de 3 minute, versete pe stări, ghiduri pentru anxietate și church-hurt, create de Constantin Ziegler (M.A. Teologie, 20+ ani experiență)." />
   <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-bible-chat/" />
+  <link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-bible-chat/?lang=ro" />
+  <link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-bible-chat/?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-bible-chat/?lang=de" />
+  <link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-bible-chat/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
   <meta property="og:site_name" content="&quot;Not your bible chat&quot;" />
   <meta property="og:url" content="https://draghiciu75-svg.github.io/not-your-bible-chat/" />
   <meta property="og:title" content="&quot;Not your bible chat&quot; — Liniște zilnică &amp; Chat Biblic 24/7 fără predici" />
@@ -25,6 +32,7 @@
   "name": "\"Not your bible chat\"",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web, iOS, Android",
+  "inLanguage": ["ro", "en", "de"],
   "url": "https://draghiciu75-svg.github.io/not-your-bible-chat/",
   "author": {
     "@type": "Person",
@@ -62,7 +70,7 @@
   ]
 }
   </script>
-  <meta name="theme-color" content="#152520" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -75,13 +83,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261214-p11" />
-  <link rel="stylesheet" href="./landing.css?v=20261214-p12" />
+  <link rel="stylesheet" href="./styles.css?v=20261214-p13" />
+  <link rel="stylesheet" href="./landing.css?v=20261214-p14" />
 </head>
 <body class="mode-landing">
   <!-- ==================== FLAGSHIP PRODUCT LANDING (7-PILLAR REDESIGN) ==================== -->
   <div id="landingShell">
-    <!-- 1. COMPACT SINGLE-ROW STICKY NAVBAR -->
+    <!-- 1. TWO-ROW STICKY WHITE NAVBAR -->
     <header class="tbc-nav">
       <div class="tbc-nav-inner">
         <div class="tbc-nav-left">
@@ -94,21 +102,17 @@
           </a>
         </div>
 
-        <nav class="tbc-nav-links" aria-label="Primary sections">
-          <a href="#tbcFeatures" data-t="nav.features">Funcții</a>
-          <a href="#tbcLenses" data-t="nav.lenses">Lentile</a>
-          <a href="#tbcLessons" data-t="nav.lessons">Bibliotecă</a>
-          <a href="#tbcPricing" data-t="nav.pricing">Abonament</a>
-          <a href="./offers.html">iOS &amp; Android</a>
-          <a href="#tbcFaq" data-t="nav.faq">FAQ</a>
-        </nav>
-
         <div class="tbc-nav-right">
           <div class="tbc-lang-pill" role="group" aria-label="Language">
             <button type="button" class="tbc-lang-btn active" data-ld-lang="ro">RO</button>
             <button type="button" class="tbc-lang-btn" data-ld-lang="en">EN</button>
             <button type="button" class="tbc-lang-btn" data-ld-lang="de">DE</button>
           </div>
+          <button type="button" class="tbc-cmd-btn" id="tbcCmdBtn" aria-label="Search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span id="tbcCmdBtnLbl">Caută</span>
+            <kbd>⌘K</kbd>
+          </button>
           <button type="button" class="tbc-btn-ghost" data-enter-app id="tbc_navOpenApp">Intră în App</button>
           <button type="button" class="tbc-btn-gold" data-open-onboarding id="tbc_navCta">Începe gratuit</button>
           <button type="button" class="tbc-mob-toggle" id="tbcMobToggle" aria-expanded="false" aria-controls="tbcMobDrawer" aria-label="Menu">
@@ -119,6 +123,35 @@
             </svg>
           </button>
         </div>
+      </div>
+
+      <div class="tbc-nav-subrow">
+        <nav class="tbc-nav-links" aria-label="Primary sections">
+          <a href="#tbcFeatures">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-t="nav.features">Funcții</span>
+          </a>
+          <a href="#tbcLenses">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M3 12h18"/></svg>
+            <span data-t="nav.lenses">Lentile</span>
+          </a>
+          <a href="#tbcLessons">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-t="nav.lessons">Bibliotecă</span>
+          </a>
+          <a href="#tbcPricing">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            <span data-t="nav.pricing">Abonament</span>
+          </a>
+          <a href="./offers.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>iOS &amp; Android</span>
+          </a>
+          <a href="#tbcFaq">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-t="nav.faq">FAQ</span>
+          </a>
+        </nav>
       </div>
 
       <div class="tbc-mob-drawer" id="tbcMobDrawer">
@@ -143,10 +176,14 @@
         <div class="tbc-hero-grid">
           <div class="tbc-hero-copy">
             <div class="tbc-cred-pill">
-              <span class="tbc-cred-stars" aria-hidden="true">✦</span>
-              <span id="tbc_laurelMain">20+ ani · M.A. Teologie</span>
-              <span class="tbc-cred-sep" aria-hidden="true">·</span>
-              <span id="tbc_laurelSub">RO · EN · DE</span>
+              <svg class="tbc-laurel-leaf" viewBox="0 0 24 48" fill="currentColor" aria-hidden="true"><path d="M18 44c-6-4-11-11-12-20C5 15 9 8 15 4c-2 6-3 13-2 20 1 7 4 14 8 19l-3 1zM9 12c-3 0-5-2-6-5 3 0 5 1 6 5zm-3 8c-3-1-5-3-5-6 3 1 5 2 5 6zm0 9c-3-1-5-3-5-6 3 1 5 3 5 6zm3 8c-3 0-5-2-6-5 3 0 5 2 6 5z"/></svg>
+              <div class="tbc-laurel-core">
+                <span class="tbc-cred-stars" aria-hidden="true">★★★★★</span>
+                <span class="tbc-cred-main" id="tbc_laurelMain">20+ ani · M.A. Teologie</span>
+                <span class="tbc-cred-sep" aria-hidden="true">·</span>
+                <span class="tbc-cred-sub-line" id="tbc_laurelSub">RO · EN · DE</span>
+              </div>
+              <svg class="tbc-laurel-leaf right" viewBox="0 0 24 48" fill="currentColor" aria-hidden="true"><path d="M18 44c-6-4-11-11-12-20C5 15 9 8 15 4c-2 6-3 13-2 20 1 7 4 14 8 19l-3 1zM9 12c-3 0-5-2-6-5 3 0 5 1 6 5zm-3 8c-3-1-5-3-5-6 3 1 5 2 5 6zm0 9c-3-1-5-3-5-6 3 1 5 3 5 6zm3 8c-3 0-5-2-6-5 3 0 5 2 6 5z"/></svg>
             </div>
 
             <h1 id="tbc_heroH1">Liniște sufletească și răspunsuri sincere — fără predici și fără tabuuri.</h1>
@@ -352,7 +389,7 @@
     <section class="tbc-lenses-band" id="tbcLenses">
       <div class="tbc-wrap">
         <div class="tbc-sec-head" style="margin-bottom:32px;">
-          <span class="tbc-eyebrow" style="background:rgba(245,158,11,0.18);color:#fbbf24;" id="tbc_lensEyebrow">Experiențe pe teme reale</span>
+          <span class="tbc-eyebrow" id="tbc_lensEyebrow">Experiențe pe teme reale</span>
           <h2 class="tbc-h2" id="tbc_lensTitle">Explorează orice temă prin <span class="accent">lentilele onestității și ale păcii</span></h2>
           <p class="tbc-sub" id="tbc_lensSub">Alege o lentilă tematică, descoperă versetul ancoră și intră cu 1 clic în conversație direct pe întrebarea ta.</p>
         </div>
@@ -386,7 +423,7 @@
         <div class="tbc-lib-grid" id="tbcCarouselGrid"></div>
 
         <div style="text-align:center;margin-top:26px;">
-          <button type="button" class="tbc-btn-ghost" data-enter-app data-jump-tab="explore" id="tbc_lessonsBtn">Deschide biblioteca completă în App →</button>
+          <button type="button" class="tbc-btn-gold" data-enter-app data-jump-tab="explore" id="tbc_lessonsBtn">Deschide biblioteca completă în App →</button>
         </div>
 
         <!-- Compact Founder Video + Expandable Popular Community Q&A -->
@@ -504,9 +541,17 @@
           </article>
         </div>
 
-        <p class="tbc-pricing-safety" id="tbc_pricingSafety">
-          🛡️ AI-ul poate greși și nu înlocuiește psihoterapia. În crize acute apelează <strong>112</strong> (RO/UE), <strong>988</strong> (SUA/CA) sau <strong>0800 111 0 111</strong> (DE).
-        </p>
+        <div class="tbc-safety-box">
+          <p class="tbc-pricing-safety" id="tbc_pricingSafety">
+            🛡️ AI-ul poate greși și nu înlocuiește psihoterapia. În crize acute apelează <strong>112</strong> (RO/UE), <strong>988</strong> (SUA/CA) sau <strong>0800 111 0 111</strong> (DE).
+          </p>
+          <div class="tbc-safety-pills">
+            <a href="tel:112" class="tbc-safety-pill">112 · RO / UE</a>
+            <a href="tel:0800801200" class="tbc-safety-pill">0800 801 200 · RO</a>
+            <a href="tel:988" class="tbc-safety-pill">988 · US / CA</a>
+            <a href="tel:08001110111" class="tbc-safety-pill">0800 111 0 111 · DE</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -648,6 +693,25 @@
     </footer>
 
     <button type="button" class="tbc-back-top" id="tbcBackTop" data-go-top aria-label="Înapoi sus" title="Înapoi la început">↑</button>
+
+    <!-- Smart Sticky Conversion Bar (appears after Hero) -->
+    <div class="tbc-sticky-bar" id="tbcStickyBar" role="region" aria-label="Quick start">
+      <span id="tbcStickyText">"Not your bible chat" · 24/7</span>
+      <button type="button" class="tbc-btn-gold" data-open-onboarding id="tbcStickyCta">Începe gratuit →</button>
+      <button type="button" class="tbc-sticky-close" id="tbcStickyClose" aria-label="Close">×</button>
+    </div>
+
+    <!-- Search & Command Discovery Palette (⌘K) -->
+    <div class="tbc-cmd-overlay" id="tbcCmdOverlay" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="tbc-cmd-dialog">
+        <div class="tbc-cmd-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" class="tbc-cmd-input" id="tbcCmdInput" autocomplete="off" placeholder="Caută secțiuni, ghiduri sau teme…" />
+          <button type="button" class="tbc-cmd-close" id="tbcCmdClose">ESC</button>
+        </div>
+        <div class="tbc-cmd-body" id="tbcCmdList"></div>
+      </div>
+    </div>
   </div>
 
   <!-- 3-STEP PERSONALIZED ONBOARDING MODAL -->
@@ -965,6 +1029,7 @@
             <button type="button" class="subtab-btn" data-sub="verses" id="subtabVerses">Versete pe Stări</button>
             <button type="button" class="subtab-btn" data-sub="qa" id="subtabQA">Întrebări Tabu</button>
             <button type="button" class="subtab-btn" data-sub="trivia" id="subtabTrivia">Quiz Biblic</button>
+            <button type="button" class="subtab-btn" data-sub="characters" id="subtabCharacters">Personaje</button>
             <button type="button" class="subtab-btn" data-sub="journal" id="subtabJournal">Jurnalul Meu</button>
           </div>
 
@@ -982,13 +1047,27 @@
             <div class="grid-2" id="libList"></div>
           </div>
 
-          <!-- Sub-view V: Verse Finder by Emotion -->
+          <!-- Sub-view V: Verse Finder by Emotion (+ User Custom Verses CRUD) -->
           <div id="exp-verses" style="display:none;flex-direction:column;gap:14px;">
             <div>
               <h3 id="versesTitle" style="font-size:1.25rem;">Găsește un verset pentru exact ce trăiești acum</h3>
               <p id="versesSub" style="color:var(--muted);font-size:0.88rem;"></p>
             </div>
-            <input type="search" class="input" id="verseSearch" placeholder="Caută (pace, har, anxietate, muncă, vindecare)..." />
+            <div class="exp-toolbar">
+              <input type="search" class="input" id="verseSearch" placeholder="Caută (pace, har, anxietate, muncă, vindecare)..." />
+              <button type="button" class="btn btn-dark btn-sm" id="btnToggleVerseForm">+ Verset propriu</button>
+            </div>
+            <form id="customVerseForm" class="card card-cream inline-crud" style="display:none;">
+              <input type="hidden" id="cvEditId" value="" />
+              <div class="field"><input type="text" class="input" id="cvRef" maxlength="80" required placeholder="Referință (ex. Psalmul 23:1)" /></div>
+              <div class="field"><textarea class="input" id="cvText" rows="2" maxlength="1000" required placeholder="Textul versetului…"></textarea></div>
+              <div class="field"><input type="text" class="input" id="cvNote" maxlength="500" placeholder="Notiță personală (opțional)…" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-dark btn-sm" id="cvSaveBtn">Salvează versetul</button>
+                <button type="button" class="btn btn-outline btn-sm" id="cvCancelBtn">Anulează</button>
+              </div>
+            </form>
+            <div class="filter-row" id="verseFilterRail"></div>
             <div class="grid-2" id="versesList"></div>
           </div>
 
@@ -997,23 +1076,55 @@
             <div class="grid-2" id="qaList"></div>
           </div>
 
-          <!-- Sub-view C: Bible Quiz / Trivia -->
+          <!-- Sub-view C: Bible Quiz / Trivia (Live Score & Round Options) -->
           <div id="exp-trivia" style="display:none;flex-direction:column;gap:14px;">
+            <div class="card card-cream trivia-toolbar" id="triviaControls"></div>
             <div class="grid-2" id="triviaList"></div>
           </div>
 
-          <!-- Sub-view D: Private Spiritual Journal -->
+          <!-- Sub-view E: Biblical Characters (Editorial Slot + Personal CRUD) -->
+          <div id="exp-characters" style="display:none;flex-direction:column;gap:14px;">
+            <div class="exp-toolbar">
+              <input type="search" class="input" id="charSearch" placeholder="Caută personaje…" />
+              <button type="button" class="btn btn-dark btn-sm" id="btnToggleCharForm">+ Adaugă personaj</button>
+            </div>
+            <form id="customCharForm" class="card card-cream inline-crud" style="display:none;">
+              <input type="hidden" id="ccEditId" value="" />
+              <div class="grid-2">
+                <div class="field"><input type="text" class="input" id="ccName" maxlength="80" required placeholder="Nume" /></div>
+                <div class="field"><input type="text" class="input" id="ccRole" maxlength="120" placeholder="Rol (opțional)" /></div>
+              </div>
+              <div class="field"><textarea class="input" id="ccSummary" rows="2" maxlength="800" placeholder="Notițe de studiu (opțional)…"></textarea></div>
+              <div class="field"><input type="text" class="input" id="ccRef" maxlength="120" placeholder="Referințe biblice (opțional)" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-dark btn-sm" id="ccSaveBtn">Salvează</button>
+                <button type="button" class="btn btn-outline btn-sm" id="ccCancelBtn">Anulează</button>
+              </div>
+            </form>
+            <div class="grid-2" id="charactersList"></div>
+          </div>
+
+          <!-- Sub-view D: Private Spiritual Journal (Categories + Title + Filter) -->
           <div id="exp-journal" style="display:none;flex-direction:column;gap:14px;">
             <div class="card card-cream">
               <h3 id="journalTitle" style="margin-bottom:4px;">Jurnalul tău spiritual privat</h3>
               <p id="journalSub" style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;"></p>
               <form id="journalForm">
+                <div class="journal-top-row">
+                  <input type="text" class="input" id="journalTitleInput" maxlength="120" placeholder="Titlu (opțional)" />
+                  <div class="filter-row" id="journalCatSeg" role="radiogroup"></div>
+                </div>
                 <div class="field">
                   <textarea id="journalInput" required placeholder="Scrie un gând sincer..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-dark" id="journalSaveBtn">Salvează în jurnal</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-dark" id="journalSaveBtn">Salvează în jurnal</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="journalCancelBtn" style="display:none;">Anulează</button>
+                </div>
               </form>
             </div>
+            <input type="search" class="input" id="journalSearch" maxlength="120" placeholder="Caută în jurnal…" />
+            <div class="filter-row" id="journalFilterRail"></div>
             <div id="journalList" style="display:grid;gap:12px;"></div>
           </div>
         </div>
@@ -1160,6 +1271,9 @@
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-dark btn-sm" id="btnSaveSettings">Salvează</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnBackupExport">Backup (.json)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnBackupImport">Importă backup</button>
+                <input type="file" id="backupFileInput" accept="application/json" style="display:none;" />
                 <button type="button" class="btn btn-danger btn-sm" id="btnClearChat">Șterge istoricul chat</button>
                 <button type="button" class="btn btn-outline btn-sm" id="btnResetAllData">Șterge toate datele locale</button>
               </div>
@@ -1482,9 +1596,9 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261213-p8"></script>
-  <script src="./app.js?v=20261213-p8"></script>
+  <script src="./content.js?v=20261214-p13"></script>
+  <script src="./app.js?v=20261214-p13"></script>
   <script src="./landing-i18n.js?v=20261213-p8"></script>
-  <script src="./landing.js?v=20261213-p8"></script>
+  <script src="./landing.js?v=20261214-p14"></script>
 </body>
 </html>

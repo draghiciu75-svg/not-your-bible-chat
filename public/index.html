@@ -6,7 +6,15 @@
   <title>Not Your Bible Chat — honest faith, zero guilt</title>
   <meta name="description" content="A warm, witty AI Bible companion for doubters, seekers and people hurt by church. Daily reflections, spiritual plans, private journal and 24/7 Scripture chat — no sermons, no pressure.">
   <meta name="theme-color" content="#f7f3ea">
+  <link rel="canonical" href="https://not-your-bible-chat.netlify.app/">
+  <link rel="alternate" hreflang="en" href="https://not-your-bible-chat.netlify.app/?lang=en">
+  <link rel="alternate" hreflang="ro" href="https://not-your-bible-chat.netlify.app/?lang=ro">
+  <link rel="alternate" hreflang="de" href="https://not-your-bible-chat.netlify.app/?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://not-your-bible-chat.netlify.app/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:title" content="Not Your Bible Chat — honest faith, zero guilt">
   <meta property="og:description" content="A Bible companion that laughs with you, never at you. Daily verse, reflections, plans, journal and 24/7 AI chat grounded in Scripture.">
   <meta property="og:image" content="/icons/icon-512.png">
@@ -175,6 +183,10 @@
             </div>
 
             <form id="jForm" class="journal-composer">
+              <div class="journal-composer-top">
+                <input id="jTitleInput" type="text" maxlength="120" class="journal-title-input">
+                <div id="jCatSeg" class="segmented" role="radiogroup"></div>
+              </div>
               <textarea id="jInput" rows="3" maxlength="4000"></textarea>
               <div class="journal-composer-foot">
                 <button id="jPromptBtn" class="chip sm" type="button"></button>
@@ -188,6 +200,7 @@
             <div class="search-wrap">
               <input id="jSearch" type="search" maxlength="120">
             </div>
+            <div id="jFilterRail" class="filter-rail" role="tablist"></div>
 
             <div id="jList" class="journal-list"></div>
           </div>

@@ -2,12 +2,19 @@ import { json, readJson, wrap, HttpError, requireDevice, getPlan, store } from "
 
 const MAX_SYNC_BYTES = 128 * 1024;
 
+const VALID_NOTE_CATS = new Set(["journal", "prayer", "chat"]);
+
 function sanitizeSyncPayload(body) {
   const history = Array.isArray(body.history)
     ? body.history
         .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
         .slice(-40)
-        .map((m) => ({ role: m.role, content: m.content.slice(0, 4000), ...(m.crisis ? { crisis: true } : {}) }))
+        .map((m) => ({
+          role: m.role,
+          content: m.content.slice(0, 4000),
+          ...(m.crisis ? { crisis: true } : {}),
+          ...(m.offline ? { offline: true } : {}),
+        }))
     : [];
 
   const journal = Array.isArray(body.journal)
@@ -17,7 +24,36 @@ function sanitizeSyncPayload(body) {
         .map((n) => ({
           id: Number(n.id) || Date.now(),
           ts: Number(n.ts) || Date.now(),
+          ...(typeof n.title === "string" && n.title.trim() ? { title: n.title.trim().slice(0, 120) } : {}),
+          cat: VALID_NOTE_CATS.has(n.cat) ? n.cat : "journal",
           text: n.text.slice(0, 4000),
+        }))
+    : [];
+
+  const customVerses = Array.isArray(body.customVerses)
+    ? body.customVerses
+        .filter((v) => v && typeof v.ref === "string" && v.ref.trim() && typeof v.text === "string" && v.text.trim())
+        .slice(0, 150)
+        .map((v) => ({
+          id: Number(v.id) || Date.now(),
+          ts: Number(v.ts) || Date.now(),
+          ref: v.ref.trim().slice(0, 80),
+          text: v.text.trim().slice(0, 1000),
+          ...(typeof v.note === "string" && v.note.trim() ? { note: v.note.trim().slice(0, 500) } : {}),
+        }))
+    : [];
+
+  const customCharacters = Array.isArray(body.customCharacters)
+    ? body.customCharacters
+        .filter((c) => c && typeof c.name === "string" && c.name.trim())
+        .slice(0, 100)
+        .map((c) => ({
+          id: Number(c.id) || Date.now(),
+          ts: Number(c.ts) || Date.now(),
+          name: c.name.trim().slice(0, 80),
+          ...(typeof c.role === "string" && c.role.trim() ? { role: c.role.trim().slice(0, 120) } : {}),
+          ...(typeof c.summary === "string" && c.summary.trim() ? { summary: c.summary.trim().slice(0, 800) } : {}),
+          ...(typeof c.ref === "string" && c.ref.trim() ? { ref: c.ref.trim().slice(0, 120) } : {}),
         }))
     : [];
 
@@ -41,7 +77,7 @@ function sanitizeSyncPayload(body) {
     }
   }
 
-  return { history, journal, visits, readDays, planDone, updatedAt: Date.now() };
+  return { history, journal, customVerses, customCharacters, visits, readDays, planDone, updatedAt: Date.now() };
 }
 
 function mergeSyncData(existing, incoming) {
@@ -52,6 +88,16 @@ function mergeSyncData(existing, incoming) {
   for (const n of existing.journal || []) noteMap.set(String(n.id), n);
   for (const n of incoming.journal || []) noteMap.set(String(n.id), n);
   const journal = [...noteMap.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
+
+  const verseMap = new Map();
+  for (const v of existing.customVerses || []) verseMap.set(String(v.id), v);
+  for (const v of incoming.customVerses || []) verseMap.set(String(v.id), v);
+  const customVerses = [...verseMap.values()].sort((a, b) => b.ts - a.ts).slice(0, 150);
+
+  const charMap = new Map();
+  for (const c of existing.customCharacters || []) charMap.set(String(c.id), c);
+  for (const c of incoming.customCharacters || []) charMap.set(String(c.id), c);
+  const customCharacters = [...charMap.values()].sort((a, b) => b.ts - a.ts).slice(0, 100);
 
   // Union of visits, readDays, and planDone
   const visits = [...new Set([...(existing.visits || []), ...(incoming.visits || [])])].sort().slice(-120);
@@ -64,7 +110,7 @@ function mergeSyncData(existing, incoming) {
   // Prefer incoming history if non-empty, otherwise keep existing
   const history = incoming.history?.length ? incoming.history : (existing.history || []);
 
-  return { history, journal, visits, readDays, planDone, updatedAt: Date.now() };
+  return { history, journal, customVerses, customCharacters, visits, readDays, planDone, updatedAt: Date.now() };
 }
 
 // GET /api/sync  -> returns synced conversations, journal, plans & streak for Premium customers.

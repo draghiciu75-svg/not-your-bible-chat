@@ -1205,3 +1205,17 @@ export const CERTIFICATE_TITLES = [
     }
   }
 ];
+
+/**
+ * Editorial slot for Biblical Characters (populated by the project owner).
+ * Item schema:
+ * {
+ *   id: "ruth",
+ *   name: { en: "", ro: "", de: "" },
+ *   role: { en: "", ro: "", de: "" },
+ *   summary: { en: "", ro: "", de: "" },
+ *   refs: ["Ruth 1:16"],
+ *   prompt: { en: "", ro: "", de: "" }
+ * }
+ */
+export const CHARACTERS = [];

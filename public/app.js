@@ -1,6 +1,6 @@
 // Not Your Bible Chat — 6-Section Editorial Dashboard (Home, Chat, Explore, Spiritual Plans, Journal, Profile).
 // Zero framework; all dynamic text & AI output rendered safely via DOM nodes (zero untrusted innerHTML).
-import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS, ORACLE_THOUGHTS, CERTIFICATE_TITLES } from "./dashboard-data.js";
+import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS, ORACLE_THOUGHTS, CERTIFICATE_TITLES, CHARACTERS } from "./dashboard-data.js";
 
 /* ---------- Displayed Pricing (aligned 5 / 20 / 200 in RON, EUR, USD) ---------- */
 const PRICES = {
@@ -41,7 +41,7 @@ const T = {
     restore: "Already subscribed? Restore access",
     fine: "Payments by Stripe. Subscriptions renew automatically until cancelled. Not a substitute for pastoral or professional care.",
     exEyebrow: "Library & Discovery", exTitle: "Explore",
-    exTabs: { verses: "Verses", qa: "Taboo Q&A", quiz: "Bible Quiz", share: "Oracle & Card" },
+    exTabs: { verses: "Verses", qa: "Taboo Q&A", quiz: "Bible Quiz", characters: "Characters", share: "Oracle & Card" },
     candleTitle: "100% Eco Virtual Candle",
     candleSub: "Pause for 5 seconds and light a quiet candle for someone — or for yourself.",
     candleBtn: "Light a candle",
@@ -61,12 +61,23 @@ const T = {
     certPngSaved: "Certificate PNG downloaded ✓",
     communitySub: "Human community & 1-on-1 sessions",
     exSearch: "Search verses, books, or topics…", all: "All", noResults: "Nothing found. Try another keyword.",
-    quizStart: "Start 5-question quiz", quizSub: "5 honest Bible questions with witty, no-preaching explanations.",
+    quizStart: "Start quiz", quizSub: "5 honest Bible questions with witty, no-preaching explanations.",
     quizNext: "Next question", quizFinish: "See score", quizAgain: "Play again",
     quizScore: (a, b) => `You scored ${a} out of ${b}`,
+    quizProgress: (i, total) => `Question ${i} of ${total}`, quizLiveScore: (s) => `Score: ${s}`,
+    quizFive: "5 questions", quizAll: (n) => `All (${n})`,
+    quizDiffs: { all: "All", easy: "Easy", medium: "Medium", hard: "Hard" },
+    addVerseBtn: "+ My verse", vMine: "Mine", myVerseTag: "My verse",
+    vRefPh: "Reference (e.g. Psalm 23:1)", vTextPh: "Verse text…", vNotePh: "Personal note (optional)…",
+    vSave: "Save verse", vSaved: "Verse saved ✓", vDelTitle: "Delete verse?", vDelBody: "Removes this personal verse from this browser.",
+    charSearch: "Search characters…", charEmpty: "No character entries yet.", addCharBtn: "+ Add character",
+    myCharTag: "Personal", cNamePh: "Name", cRolePh: "Role (optional)", cSummaryPh: "Study notes (optional)…", cRefPh: "Scripture refs (optional)",
+    cSave: "Save", cSaved: "Saved ✓", cDelTitle: "Delete entry?", cDelBody: "Removes this entry from this browser.",
+    offlineNote: "Offline mode · local library (no quota used)",
     pEyebrow: "Guided Journeys", pTitle: "Spiritual Plans", pSub: "Short, realistic reflection plans — zero guilt, go at your own pace.",
     dayLbl: (n) => `Day ${n}`, markDone: "Mark complete", doneLbl: "Completed ✓", reflectChat: "Reflect in Chat →",
     jEyebrow: "100% Private · Local Only", jTitle: "Journal", jSub: "Your notes stay strictly in this browser. Never uploaded to a server.",
+    jTitlePh: "Title (optional)", jCats: { all: "All", journal: "Journal", prayer: "Prayer", chat: "From Chat" },
     jPh: "Write an honest thought, doubt, or prayer…", jPrompt: "Prompt idea", jSave: "Save note", jUpdate: "Update note", jCancel: "Cancel",
     jSearch: "Search your notes…", jEmpty: "No journal entries yet. Your first honest thought belongs here.",
     jEdit: "Edit", jDel: "Delete", jDelTitle: "Delete note?", jDelBody: "This removes the note permanently from this browser.",
@@ -121,7 +132,7 @@ const T = {
     restore: "Ai deja abonament? Restaurează accesul",
     fine: "Plăți prin Stripe. Abonamentele se reînnoiesc automat până la anulare. Nu înlocuiește consilierea pastorală sau profesională.",
     exEyebrow: "Bibliotecă & Descoperire", exTitle: "Explorează",
-    exTabs: { verses: "Versete", qa: "Întrebări Tabu", quiz: "Quiz Biblic", share: "Oracol & Certificat" },
+    exTabs: { verses: "Versete", qa: "Întrebări Tabu", quiz: "Quiz Biblic", characters: "Personaje", share: "Oracol & Certificat" },
     candleTitle: "Lumânare virtuală 100% eco",
     candleSub: "Oprește-te 5 secunde și aprinde o lumânare liniștită pentru cineva drag — sau pentru tine.",
     candleBtn: "Aprinde o lumânare",
@@ -141,12 +152,23 @@ const T = {
     certPngSaved: "Certificatul PNG a fost descărcat ✓",
     communitySub: "Comunitate umană & sesiuni 1-la-1",
     exSearch: "Caută versete, cărți sau teme…", all: "Toate", noResults: "Nimic găsit. Încearcă alt cuvânt.",
-    quizStart: "Începe quizul (5 întrebări)", quizSub: "5 întrebări sincere despre Biblie, cu explicații fără predici.",
+    quizStart: "Începe quizul", quizSub: "5 întrebări sincere despre Biblie, cu explicații fără predici.",
     quizNext: "Următoarea", quizFinish: "Vezi scorul", quizAgain: "Joacă din nou",
     quizScore: (a, b) => `Ai obținut ${a} din ${b}`,
+    quizProgress: (i, total) => `Întrebarea ${i} din ${total}`, quizLiveScore: (s) => `Scor: ${s}`,
+    quizFive: "5 întrebări", quizAll: (n) => `Toate (${n})`,
+    quizDiffs: { all: "Toate", easy: "Ușor", medium: "Mediu", hard: "Greu" },
+    addVerseBtn: "+ Verset propriu", vMine: "Ale mele", myVerseTag: "Verset propriu",
+    vRefPh: "Referință (ex. Psalmul 23:1)", vTextPh: "Textul versetului…", vNotePh: "Notiță personală (opțional)…",
+    vSave: "Salvează versetul", vSaved: "Verset salvat ✓", vDelTitle: "Ștergi versetul?", vDelBody: "Șterge acest verset personal din browser.",
+    charSearch: "Caută personaje…", charEmpty: "Încă nu există personaje adăugate.", addCharBtn: "+ Adaugă personaj",
+    myCharTag: "Personal", cNamePh: "Nume", cRolePh: "Rol (opțional)", cSummaryPh: "Notițe de studiu (opțional)…", cRefPh: "Referințe biblice (opțional)",
+    cSave: "Salvează", cSaved: "Salvat ✓", cDelTitle: "Ștergi intrarea?", cDelBody: "Șterge această intrare din browser.",
+    offlineNote: "Mod offline · din biblioteca locală (fără consum din limită)",
     pEyebrow: "Călătorii ghidate", pTitle: "Planuri spirituale", pSub: "Planuri scurte și realiste de reflecție — fără vinovăție, în ritmul tău.",
     dayLbl: (n) => `Ziua ${n}`, markDone: "Marchează finalizat", doneLbl: "Finalizat ✓", reflectChat: "Reflectează în Chat →",
     jEyebrow: "100% Privat · Doar pe dispozitiv", jTitle: "Jurnal", jSub: "Notele tale rămân exclusiv în acest browser. Nu se încarcă pe server.",
+    jTitlePh: "Titlu (opțional)", jCats: { all: "Toate", journal: "Jurnal", prayer: "Rugăciune", chat: "Din Chat" },
     jPh: "Scrie un gând sincer, o îndoială sau o rugăciune…", jPrompt: "Idee de jurnal", jSave: "Salvează nota", jUpdate: "Actualizează", jCancel: "Anulează",
     jSearch: "Caută în jurnal…", jEmpty: "Încă nu ai note în jurnal. Primul gând sincer merită salvat aici.",
     jEdit: "Editează", jDel: "Șterge", jDelTitle: "Ștergi nota?", jDelBody: "Nota va fi ștearsă definitiv din acest browser.",
@@ -201,7 +223,7 @@ const T = {
     restore: "Schon abonniert? Zugang wiederherstellen",
     fine: "Zahlung über Stripe. Abos verlängern sich automatisch bis zur Kündigung. Kein Ersatz für seelsorgerliche oder professionelle Hilfe.",
     exEyebrow: "Bibliothek & Entdecken", exTitle: "Entdecken",
-    exTabs: { verses: "Verse", qa: "Tabu-Fragen", quiz: "Bibel-Quiz", share: "Orakel & Zertifikat" },
+    exTabs: { verses: "Verse", qa: "Tabu-Fragen", quiz: "Bibel-Quiz", characters: "Personen", share: "Orakel & Zertifikat" },
     candleTitle: "100 % Öko-Kerze",
     candleSub: "Halte 5 Sekunden inne und zünde eine stille Kerze für jemanden — oder für dich selbst — an.",
     candleBtn: "Kerze anzünden",
@@ -221,12 +243,23 @@ const T = {
     certPngSaved: "Zertifikat als PNG gespeichert ✓",
     communitySub: "Echte Community & 1-zu-1-Gespräche",
     exSearch: "Verse, Bücher oder Themen suchen…", all: "Alle", noResults: "Nichts gefunden. Versuche ein anderes Wort.",
-    quizStart: "5-Fragen-Quiz starten", quizSub: "5 ehrliche Bibelfragen mit witzigen Erklärungen ohne Predigt.",
+    quizStart: "Quiz starten", quizSub: "5 ehrliche Bibelfragen mit witzigen Erklärungen ohne Predigt.",
     quizNext: "Weiter", quizFinish: "Ergebnis", quizAgain: "Nochmal spielen",
     quizScore: (a, b) => `Du hast ${a} von ${b} richtig`,
+    quizProgress: (i, total) => `Frage ${i} von ${total}`, quizLiveScore: (s) => `Punkte: ${s}`,
+    quizFive: "5 Fragen", quizAll: (n) => `Alle (${n})`,
+    quizDiffs: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
+    addVerseBtn: "+ Eigener Vers", vMine: "Meine", myVerseTag: "Eigener Vers",
+    vRefPh: "Bibelstelle (z. B. Psalm 23,1)", vTextPh: "Verstext…", vNotePh: "Persönliche Notiz (optional)…",
+    vSave: "Vers speichern", vSaved: "Vers gespeichert ✓", vDelTitle: "Vers löschen?", vDelBody: "Entfernt diesen eigenen Vers aus diesem Browser.",
+    charSearch: "Personen suchen…", charEmpty: "Noch keine Einträge vorhanden.", addCharBtn: "+ Person hinzufügen",
+    myCharTag: "Persönlich", cNamePh: "Name", cRolePh: "Rolle (optional)", cSummaryPh: "Studiennotizen (optional)…", cRefPh: "Bibelstellen (optional)",
+    cSave: "Speichern", cSaved: "Gespeichert ✓", cDelTitle: "Eintrag löschen?", cDelBody: "Entfernt diesen Eintrag aus diesem Browser.",
+    offlineNote: "Offline-Modus · lokale Bibliothek (kein Kontingent verbraucht)",
     pEyebrow: "Geführte Impulse", pTitle: "Spirituelle Pläne", pSub: "Kurze, realistische Pläne — ohne Druck, in deinem Tempo.",
     dayLbl: (n) => `Tag ${n}`, markDone: "Als erledigt markieren", doneLbl: "Erledigt ✓", reflectChat: "Im Chat vertiefen →",
     jEyebrow: "100 % Privat · Nur lokal", jTitle: "Tagebuch", jSub: "Deine Notizen bleiben nur in diesem Browser. Nichts wird hochgeladen.",
+    jTitlePh: "Titel (optional)", jCats: { all: "Alle", journal: "Tagebuch", prayer: "Gebet", chat: "Aus Chat" },
     jPh: "Schreibe einen ehrlichen Gedanken, Zweifel oder ein Gebet…", jPrompt: "Impuls-Idee", jSave: "Speichern", jUpdate: "Aktualisieren", jCancel: "Abbrechen",
     jSearch: "Notizen durchsuchen…", jEmpty: "Noch keine Einträge. Dein erster ehrlicher Gedanke gehört hierher.",
     jEdit: "Bearbeiten", jDel: "Löschen", jDelTitle: "Notiz löschen?", jDelBody: "Die Notiz wird dauerhaft aus diesem Browser entfernt.",
@@ -281,6 +314,8 @@ let visits = store.get("visits", []);
 let readDays = store.get("readDays", {});
 let planDone = store.get("planDone", {});
 let journal = store.get("journal", []);
+let customVerses = store.get("customVerses", []);
+let customCharacters = store.get("customCharacters", []);
 let candles = store.get("candles", { count: 0, lastDay: "" });
 let oracleIdx = Math.floor(Date.now() / 86400e3) % ORACLE_THOUGHTS.length;
 let certName = "";
@@ -295,8 +330,17 @@ let selectedMood = null;
 let exploreTab = "verses";
 let verseFilter = "all";
 let verseQuery = "";
+let verseFormOpen = false;
+let editingVerseId = null;
+let charQuery = "";
+let charFormOpen = false;
+let editingCharId = null;
 let quiz = null;
+let quizMode = "five";
+let quizDiff = "all";
 let editingNoteId = null;
+let journalCat = "journal";
+let journalFilter = "all";
 let journalQuery = "";
 let busy = false;
 let deferredInstallPrompt = null;
@@ -465,6 +509,20 @@ function applySyncedData(data) {
     const merged = [...map.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
     if (merged.length !== journal.length) { journal = merged; store.set("journal", journal); changed = true; }
   }
+  if (Array.isArray(data.customVerses)) {
+    const vMap = new Map();
+    for (const v of customVerses) vMap.set(String(v.id), v);
+    for (const v of data.customVerses) vMap.set(String(v.id), v);
+    const mergedV = [...vMap.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 150);
+    if (mergedV.length !== customVerses.length) { customVerses = mergedV; store.set("customVerses", customVerses); changed = true; }
+  }
+  if (Array.isArray(data.customCharacters)) {
+    const cMap = new Map();
+    for (const c of customCharacters) cMap.set(String(c.id), c);
+    for (const c of data.customCharacters) cMap.set(String(c.id), c);
+    const mergedC = [...cMap.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 100);
+    if (mergedC.length !== customCharacters.length) { customCharacters = mergedC; store.set("customCharacters", customCharacters); changed = true; }
+  }
   if (Array.isArray(data.visits)) {
     visits = [...new Set([...visits, ...data.visits])].sort().slice(-120);
     store.set("visits", visits);
@@ -484,6 +542,7 @@ function applySyncedData(data) {
     const w = $("welcome"); w.hidden = history.length > 0; $("chat").replaceChildren(w);
     restoreHistory();
     if (activeView === "home") renderHome();
+    if (activeView === "explore") renderExplore();
     if (activeView === "journal") renderJournal();
     if (activeView === "plans") renderPlansView();
     if (activeView === "profile") renderProfile();
@@ -503,7 +562,7 @@ async function pullCloudSync() {
 async function pushCloudSync(replace = false, notify = false) {
   if (st.plan !== "premium") return;
   try {
-    const res = await api("/api/sync", { history, journal, visits, readDays, planDone, replace });
+    const res = await api("/api/sync", { history, journal, customVerses, customCharacters, visits, readDays, planDone, replace });
     if (!res.ok) return;
     const j = await res.json();
     if (j.data) applySyncedData(j.data);
@@ -862,7 +921,7 @@ function createMsgActions(getText) {
   };
   const saveBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act", textContent: t().saveToJournal });
   saveBtn.onclick = () => {
-    journal.unshift({ id: Date.now(), ts: Date.now(), text: getText() });
+    journal.unshift({ id: Date.now(), ts: Date.now(), cat: "chat", text: getText() });
     store.set("journal", journal);
     scheduleCloudSync();
     toast(t().savedToJournal, "ok", 2200);
@@ -898,10 +957,61 @@ function setBusy(on) {
   btn.disabled = false;
 }
 
+function normSearch(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function findOfflineAnswer(query) {
+  const words = normSearch(query)
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 3);
+
+  let best = null;
+  const consider = (score, text) => {
+    if (score > 0 && (!best || score > best.score)) best = { score, text };
+  };
+
+  for (const qa of TABOO_QAS) {
+    const hay = normSearch(`${qa.q[lang] || ""} ${qa.a[lang] || ""}`);
+    const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 2 : 0), 0);
+    consider(hits, `**${qa.q[lang]}**\n\n${qa.a[lang]}`);
+  }
+
+  for (const v of VERSES) {
+    const hay = normSearch(`${v.ref[lang] || ""} ${v[lang] || ""} ${v.cat[lang] || ""} ${v.note[lang] || ""}`);
+    const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 1.5 : 0), 0);
+    consider(hits, `**${v.ref[lang]}**\n“${v[lang]}”\n\n${v.note[lang]}`);
+  }
+
+  for (const v of customVerses) {
+    const hay = normSearch(`${v.ref} ${v.text} ${v.note || ""}`);
+    const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 1.5 : 0), 0);
+    consider(hits, `**${v.ref}**\n“${v.text}”${v.note ? `\n\n${v.note}` : ""}`);
+  }
+
+  for (const plan of PLANS) {
+    for (const d of plan.days) {
+      const hay = normSearch(`${plan.title[lang] || ""} ${d.title[lang] || ""} ${d.body[lang] || ""} ${d.ref || ""}`);
+      const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
+      consider(hits, `**${d.title[lang]}** (${d.ref})\n\n${d.body[lang]}`);
+    }
+  }
+
+  if (!best && VERSES.length) {
+    const v = VERSES[verseIdx % VERSES.length];
+    best = { score: 0, text: `**${v.ref[lang]}**\n“${v[lang]}”\n\n${v.note[lang]}` };
+  }
+  return best ? `${best.text}\n\n_${t().offlineNote}_` : null;
+}
+
 async function send(text) {
   text = (text || "").trim();
   if (!text || busy) return;
-  if (st.plan !== "premium" && (st.remaining ?? 1) <= 0) return openPaywall();
+  if (navigator.onLine && st.plan !== "premium" && (st.remaining ?? 1) <= 0) return openPaywall();
   setBusy(true);
   $("input").value = ""; autoGrow(); updateCharCount();
   history.push({ role: "user", content: text });
@@ -917,7 +1027,22 @@ async function send(text) {
   bubble.textContent = quips[qi];
   const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; bubble.textContent = quips[qi]; } }, 1700);
 
+  const deliverOffline = () => {
+    const localReply = findOfflineAnswer(text);
+    if (!localReply) return false;
+    wrap.classList.add("offline");
+    renderRichText(bubble, localReply, false);
+    wrap.append(createMsgActions(() => localReply));
+    history.push({ role: "assistant", content: localReply, offline: true });
+    store.set("history", history.slice(-40));
+    return true;
+  };
+
   try {
+    if (!navigator.onLine) {
+      if (deliverOffline()) return;
+      throw new Error("offline");
+    }
     const res = await api("/api/chat", {
       messages: history.slice(-14).map(({ role, content }) => ({ role, content })),
       lang,
@@ -959,6 +1084,12 @@ async function send(text) {
         history.push({ role: "assistant", content: acc, crisis: isCrisisResp });
         store.set("history", history.slice(-40));
       } else { wrap.remove(); history.pop(); }
+    } else if (!acc.trim() && (!navigator.onLine || e?.name === "TypeError")) {
+      if (!deliverOffline()) {
+        history.pop();
+        bubble.textContent = t().errOffline;
+        wrap.classList.add("err");
+      }
     } else {
       history.pop();
       bubble.textContent = navigator.onLine ? t().errGeneric : t().errOffline;
@@ -998,7 +1129,7 @@ function renderExplore() {
   const x = t();
   $("eEyebrow").textContent = x.exEyebrow;
   $("eTitle").textContent = x.exTitle;
-  $("exploreTabs").replaceChildren(...["verses", "qa", "quiz", "share"].map((tab) => {
+  $("exploreTabs").replaceChildren(...["verses", "qa", "quiz", "characters", "share"].map((tab) => {
     const b = Object.assign(document.createElement("button"), {
       type: "button", className: exploreTab === tab ? "active" : "", textContent: x.exTabs[tab],
     });
@@ -1010,6 +1141,8 @@ function renderExplore() {
   body.replaceChildren();
 
   if (exploreTab === "verses") {
+    const topBar = document.createElement("div");
+    topBar.className = "explore-toolbar";
     const searchWrap = document.createElement("div");
     searchWrap.className = "search-wrap";
     const inp = Object.assign(document.createElement("input"), {
@@ -1018,12 +1151,24 @@ function renderExplore() {
     inp.oninput = () => { verseQuery = inp.value; renderVerseGrid(grid); };
     searchWrap.append(inp);
 
-    const tags = ["all", ...new Set(VERSES.map((v) => v.tag))];
+    const addBtn = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: "btn sm" + (verseFormOpen ? " ghost" : ""),
+      textContent: verseFormOpen ? x.jCancel : x.addVerseBtn,
+    });
+    addBtn.onclick = () => {
+      verseFormOpen = !verseFormOpen;
+      if (!verseFormOpen) editingVerseId = null;
+      renderExplore();
+    };
+    topBar.append(searchWrap, addBtn);
+
+    const tags = ["all", ...(customVerses.length ? ["mine"] : []), ...new Set(VERSES.map((v) => v.tag))];
     const rail = document.createElement("div");
     rail.className = "filter-rail";
     for (const tag of tags) {
       const sample = VERSES.find((v) => v.tag === tag);
-      const label = tag === "all" ? x.all : (sample?.cat[lang] || tag);
+      const label = tag === "all" ? x.all : tag === "mine" ? `${x.vMine} (${customVerses.length})` : (sample?.cat[lang] || tag);
       const p = Object.assign(document.createElement("button"), {
         type: "button", className: "filter-pill" + (verseFilter === tag ? " active" : ""), textContent: label,
       });
@@ -1034,7 +1179,62 @@ function renderExplore() {
     const grid = document.createElement("div");
     grid.className = "cards-grid";
     renderVerseGrid(grid);
-    body.append(searchWrap, rail, grid);
+
+    if (verseFormOpen) {
+      const editing = editingVerseId ? customVerses.find((v) => v.id === editingVerseId) : null;
+      const form = document.createElement("form");
+      form.className = "editorial-card inline-crud-form";
+      const refInp = Object.assign(document.createElement("input"), {
+        type: "text", maxlength: 80, required: true, placeholder: x.vRefPh, value: editing?.ref || "",
+      });
+      const txtInp = Object.assign(document.createElement("textarea"), {
+        rows: 2, maxlength: 1000, required: true, placeholder: x.vTextPh, value: editing?.text || "",
+      });
+      const noteInp = Object.assign(document.createElement("input"), {
+        type: "text", maxlength: 500, placeholder: x.vNotePh, value: editing?.note || "",
+      });
+      const acts = document.createElement("div");
+      acts.className = "row";
+      const saveBtn = Object.assign(document.createElement("button"), {
+        type: "submit", className: "btn sm", textContent: editing ? x.jUpdate : x.vSave,
+      });
+      const cancelBtn = Object.assign(document.createElement("button"), {
+        type: "button", className: "btn ghost sm", textContent: x.jCancel,
+      });
+      cancelBtn.onclick = () => { verseFormOpen = false; editingVerseId = null; renderExplore(); };
+      acts.append(saveBtn, cancelBtn);
+      form.append(refInp, txtInp, noteInp, acts);
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const ref = refInp.value.trim();
+        const text = txtInp.value.trim();
+        const note = noteInp.value.trim();
+        if (!ref || !text) return;
+        if (editing) {
+          editing.ref = ref;
+          editing.text = text;
+          editing.note = note;
+        } else {
+          customVerses.unshift({ id: Date.now(), ts: Date.now(), ref, text, note });
+        }
+        store.set("customVerses", customVerses);
+        scheduleCloudSync();
+        verseFormOpen = false;
+        editingVerseId = null;
+        toast(x.vSaved, "ok", 1800);
+        renderExplore();
+      };
+      body.append(topBar, form, rail, grid);
+      refInp.focus();
+      return;
+    }
+
+    body.append(topBar, rail, grid);
+    return;
+  }
+
+  if (exploreTab === "characters") {
+    renderCharactersTab(body);
     return;
   }
 
@@ -1147,19 +1347,55 @@ function renderExplore() {
   // Quiz
   const box = document.createElement("div");
   box.className = "editorial-card quiz-box";
+  const hasDiff = TRIVIA.some((item) => item.difficulty);
+  const poolIndices = TRIVIA.map((item, i) => ({ item, i }))
+    .filter(({ item }) => !hasDiff || quizDiff === "all" || item.difficulty === quizDiff)
+    .map(({ i }) => i);
+
   if (!quiz) {
-    const startBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: x.quizStart });
+    const modeSeg = document.createElement("div");
+    modeSeg.className = "segmented quiz-mode-seg";
+    [
+      { id: "five", label: x.quizFive },
+      { id: "all", label: x.quizAll(poolIndices.length) },
+    ].forEach((m) => {
+      const b = Object.assign(document.createElement("button"), {
+        type: "button", className: quizMode === m.id ? "active" : "", textContent: m.label,
+      });
+      b.onclick = () => { quizMode = m.id; renderExplore(); };
+      modeSeg.append(b);
+    });
+
+    const startBtn = Object.assign(document.createElement("button"), {
+      type: "button", className: "btn", textContent: x.quizStart, disabled: poolIndices.length === 0,
+    });
     startBtn.onclick = () => {
-      const idx = TRIVIA.map((_, i) => i);
+      const idx = [...poolIndices];
       for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-      quiz = { order: idx.slice(0, 5), i: 0, score: 0, ans: null, res: [], done: false };
+      const take = quizMode === "all" ? idx : idx.slice(0, Math.min(5, idx.length));
+      quiz = { order: take, i: 0, score: 0, ans: null, res: [], done: false };
       renderExplore();
     };
     box.append(
       Object.assign(document.createElement("h2"), { className: "card-h", textContent: x.exTabs.quiz }),
-      Object.assign(document.createElement("p"), { className: "sub", textContent: x.quizSub }),
-      startBtn
+      Object.assign(document.createElement("p"), { className: "sub", textContent: x.quizSub })
     );
+    if (hasDiff) {
+      const diffRail = document.createElement("div");
+      diffRail.className = "filter-rail";
+      for (const d of ["all", "easy", "medium", "hard"]) {
+        const b = Object.assign(document.createElement("button"), {
+          type: "button", className: "filter-pill" + (quizDiff === d ? " active" : ""), textContent: x.quizDiffs[d],
+        });
+        b.onclick = () => { quizDiff = d; renderExplore(); };
+        diffRail.append(b);
+      }
+      box.append(diffRail);
+    }
+    const startRow = document.createElement("div");
+    startRow.className = "row quiz-start-row";
+    startRow.append(modeSeg, startBtn);
+    box.append(startRow);
   } else if (quiz.done) {
     const again = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: x.quizAgain });
     again.onclick = () => { quiz = null; renderExplore(); };
@@ -1170,6 +1406,12 @@ function renderExplore() {
     );
   } else {
     const item = TRIVIA[quiz.order[quiz.i]];
+    const statusRow = document.createElement("div");
+    statusRow.className = "quiz-status-row";
+    statusRow.append(
+      Object.assign(document.createElement("span"), { className: "quiz-counter", textContent: x.quizProgress(quiz.i + 1, quiz.order.length) }),
+      Object.assign(document.createElement("span"), { className: "pill-tag", textContent: x.quizLiveScore(quiz.score) })
+    );
     const prog = document.createElement("div");
     prog.className = "quiz-prog";
     quiz.order.forEach((_, k) => {
@@ -1200,7 +1442,7 @@ function renderExplore() {
       };
       opts.append(b);
     });
-    box.append(prog, Object.assign(document.createElement("h3"), { className: "quiz-q", textContent: item.q[lang] }), opts);
+    box.append(statusRow, prog, Object.assign(document.createElement("h3"), { className: "quiz-q", textContent: item.q[lang] }), opts);
     if (quiz.ans !== null) {
       box.append(Object.assign(document.createElement("div"), { className: "quiz-exp", textContent: item.explain[lang] }));
       const next = Object.assign(document.createElement("button"), {
@@ -1211,6 +1453,133 @@ function renderExplore() {
     }
   }
   body.append(box);
+}
+
+function renderCharactersTab(body) {
+  const x = t();
+  const topBar = document.createElement("div");
+  topBar.className = "explore-toolbar";
+  const searchWrap = document.createElement("div");
+  searchWrap.className = "search-wrap";
+  const inp = Object.assign(document.createElement("input"), {
+    type: "search", placeholder: x.charSearch, value: charQuery,
+  });
+  const grid = document.createElement("div");
+  grid.className = "cards-grid";
+  inp.oninput = () => { charQuery = inp.value; fillChars(); };
+  searchWrap.append(inp);
+
+  const addBtn = Object.assign(document.createElement("button"), {
+    type: "button",
+    className: "btn sm" + (charFormOpen ? " ghost" : ""),
+    textContent: charFormOpen ? x.jCancel : x.addCharBtn,
+  });
+  addBtn.onclick = () => {
+    charFormOpen = !charFormOpen;
+    if (!charFormOpen) editingCharId = null;
+    renderExplore();
+  };
+  topBar.append(searchWrap, addBtn);
+
+  const fillChars = () => {
+    const q = normSearch(charQuery.trim());
+    const editorial = CHARACTERS.map((c) => ({
+      custom: false,
+      name: c.name?.[lang] || c.name?.en || "",
+      role: c.role?.[lang] || c.role?.en || "",
+      summary: c.summary?.[lang] || c.summary?.en || "",
+      ref: Array.isArray(c.refs) ? c.refs.join(" · ") : "",
+      prompt: c.prompt?.[lang] || c.prompt?.en || "",
+    }));
+    const personal = customCharacters.map((c) => ({
+      custom: true,
+      id: c.id,
+      name: c.name,
+      role: c.role || "",
+      summary: c.summary || "",
+      ref: c.ref || "",
+      prompt: "",
+    }));
+    const combined = [...personal, ...editorial].filter((c) =>
+      !q || normSearch(`${c.name} ${c.role} ${c.summary} ${c.ref}`).includes(q)
+    );
+    if (!combined.length) {
+      grid.replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: q ? x.noResults : x.charEmpty }));
+      return;
+    }
+    grid.replaceChildren(...combined.map((c) => {
+      const card = document.createElement("article");
+      card.className = "editorial-card verse-card";
+      const top = document.createElement("div");
+      top.className = "v-card-top";
+      top.append(Object.assign(document.createElement("span"), { className: "pill-tag", textContent: c.role || (c.custom ? x.myCharTag : x.exTabs.characters) }));
+      if (c.custom) {
+        const acts = document.createElement("div");
+        acts.className = "note-acts";
+        const editBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jEdit });
+        editBtn.onclick = () => { editingCharId = c.id; charFormOpen = true; renderExplore(); };
+        const delBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jDel });
+        delBtn.onclick = () => openConfirm(x.cDelTitle, x.cDelBody, x.jDel, () => {
+          customCharacters = customCharacters.filter((item) => item.id !== c.id);
+          store.set("customCharacters", customCharacters);
+          scheduleCloudSync(true);
+          renderExplore();
+        });
+        acts.append(editBtn, delBtn);
+        top.append(acts);
+      }
+      const foot = document.createElement("div");
+      foot.className = "v-foot";
+      const chatBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
+      chatBtn.onclick = () => askInChat(c.prompt || `${c.name}${c.ref ? ` (${c.ref})` : ""}`);
+      foot.append(Object.assign(document.createElement("strong"), { textContent: c.ref || "" }), chatBtn);
+      card.append(top, Object.assign(document.createElement("h3"), { className: "card-h", textContent: c.name }));
+      if (c.summary) card.append(Object.assign(document.createElement("p"), { className: "v-note", textContent: c.summary }));
+      card.append(foot);
+      return card;
+    }));
+  };
+
+  fillChars();
+  if (charFormOpen) {
+    const editing = editingCharId ? customCharacters.find((c) => c.id === editingCharId) : null;
+    const form = document.createElement("form");
+    form.className = "editorial-card inline-crud-form";
+    const nameInp = Object.assign(document.createElement("input"), { type: "text", maxlength: 80, required: true, placeholder: x.cNamePh, value: editing?.name || "" });
+    const roleInp = Object.assign(document.createElement("input"), { type: "text", maxlength: 120, placeholder: x.cRolePh, value: editing?.role || "" });
+    const sumInp = Object.assign(document.createElement("textarea"), { rows: 2, maxlength: 800, placeholder: x.cSummaryPh, value: editing?.summary || "" });
+    const refInp = Object.assign(document.createElement("input"), { type: "text", maxlength: 120, placeholder: x.cRefPh, value: editing?.ref || "" });
+    const acts = document.createElement("div");
+    acts.className = "row";
+    const saveBtn = Object.assign(document.createElement("button"), { type: "submit", className: "btn sm", textContent: editing ? x.jUpdate : x.cSave });
+    const cancelBtn = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: x.jCancel });
+    cancelBtn.onclick = () => { charFormOpen = false; editingCharId = null; renderExplore(); };
+    acts.append(saveBtn, cancelBtn);
+    form.append(nameInp, roleInp, sumInp, refInp, acts);
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const name = nameInp.value.trim();
+      if (!name) return;
+      if (editing) {
+        editing.name = name;
+        editing.role = roleInp.value.trim();
+        editing.summary = sumInp.value.trim();
+        editing.ref = refInp.value.trim();
+      } else {
+        customCharacters.unshift({ id: Date.now(), ts: Date.now(), name, role: roleInp.value.trim(), summary: sumInp.value.trim(), ref: refInp.value.trim() });
+      }
+      store.set("customCharacters", customCharacters);
+      scheduleCloudSync();
+      charFormOpen = false;
+      editingCharId = null;
+      toast(x.cSaved, "ok", 1800);
+      renderExplore();
+    };
+    body.append(topBar, form, grid);
+    nameInp.focus();
+    return;
+  }
+  body.append(topBar, grid);
 }
 
 function downloadCertificatePng(cert, recipientName, serial, x) {
@@ -1287,10 +1656,28 @@ function downloadCertificatePng(cert, recipientName, serial, x) {
 
 function renderVerseGrid(grid) {
   const x = t();
-  const q = verseQuery.trim().toLowerCase();
-  const filtered = VERSES.filter((v) =>
+  const q = normSearch(verseQuery.trim());
+  const personal = customVerses.map((v) => ({
+    custom: true,
+    id: v.id,
+    tag: "mine",
+    catLabel: x.myVerseTag,
+    text: v.text,
+    ref: v.ref,
+    note: v.note || "",
+  }));
+  const editorial = VERSES.map((v) => ({
+    custom: false,
+    tag: v.tag,
+    catLabel: v.cat[lang],
+    text: v[lang],
+    ref: v.ref[lang],
+    note: v.note[lang],
+  }));
+  const allVerses = [...personal, ...editorial];
+  const filtered = allVerses.filter((v) =>
     (verseFilter === "all" || v.tag === verseFilter) &&
-    (!q || [v[lang], v.ref[lang], v.cat[lang], v.note[lang]].join(" ").toLowerCase().includes(q))
+    (!q || normSearch([v.text, v.ref, v.catLabel, v.note].join(" ")).includes(q))
   );
   if (!filtered.length) {
     grid.replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: x.noResults }));
@@ -1298,18 +1685,34 @@ function renderVerseGrid(grid) {
   }
   grid.replaceChildren(...filtered.map((v) => {
     const card = document.createElement("article");
-    card.className = "editorial-card verse-card";
+    card.className = "editorial-card verse-card" + (v.custom ? " custom-verse-card" : "");
+    const top = document.createElement("div");
+    top.className = "v-card-top";
+    top.append(Object.assign(document.createElement("span"), { className: "pill-tag", textContent: v.catLabel }));
+    if (v.custom) {
+      const acts = document.createElement("div");
+      acts.className = "note-acts";
+      const editBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jEdit });
+      editBtn.onclick = () => { editingVerseId = v.id; verseFormOpen = true; renderExplore(); };
+      const delBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jDel });
+      delBtn.onclick = () => openConfirm(x.vDelTitle, x.vDelBody, x.jDel, () => {
+        customVerses = customVerses.filter((item) => item.id !== v.id);
+        store.set("customVerses", customVerses);
+        if (verseFilter === "mine" && !customVerses.length) verseFilter = "all";
+        scheduleCloudSync(true);
+        renderExplore();
+      });
+      acts.append(editBtn, delBtn);
+      top.append(acts);
+    }
     const foot = document.createElement("div");
     foot.className = "v-foot";
     const btn = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: x.explain });
-    btn.onclick = () => askInChat(`${v.ref[lang]}: "${v[lang]}"\n\n${lang === "ro" ? "Explică-mi acest verset în context." : lang === "de" ? "Erkläre mir diesen Vers im Kontext." : "Explain this verse in context."}`);
-    foot.append(Object.assign(document.createElement("strong"), { textContent: v.ref[lang] }), btn);
-    card.append(
-      Object.assign(document.createElement("span"), { className: "pill-tag", textContent: v.cat[lang] }),
-      Object.assign(document.createElement("q"), { textContent: v[lang] }),
-      Object.assign(document.createElement("p"), { className: "v-note", textContent: v.note[lang] }),
-      foot
-    );
+    btn.onclick = () => askInChat(`${v.ref}: "${v.text}"\n\n${lang === "ro" ? "Explică-mi acest verset în context." : lang === "de" ? "Erkläre mir diesen Vers im Kontext." : "Explain this verse in context."}`);
+    foot.append(Object.assign(document.createElement("strong"), { textContent: v.ref }), btn);
+    card.append(top, Object.assign(document.createElement("q"), { textContent: v.text }));
+    if (v.note) card.append(Object.assign(document.createElement("p"), { className: "v-note", textContent: v.note }));
+    card.append(foot);
     return card;
   }));
 }
@@ -1388,6 +1791,7 @@ function renderJournal() {
   $("jSub").textContent = x.jSub;
   $("jExport").textContent = x.exportJournal;
   $("jExport").disabled = journal.length === 0;
+  if ($("jTitleInput")) $("jTitleInput").placeholder = x.jTitlePh;
   $("jInput").placeholder = x.jPh;
   $("jPromptBtn").textContent = `✨ ${x.jPrompt}`;
   $("jSave").textContent = editingNoteId ? x.jUpdate : x.jSave;
@@ -1395,11 +1799,40 @@ function renderJournal() {
   $("jCancelEdit").hidden = !editingNoteId;
   $("jSearch").placeholder = x.jSearch;
 
-  const q = journalQuery.trim().toLowerCase();
-  const list = journal.filter((n) => !q || n.text.toLowerCase().includes(q));
+  if ($("jCatSeg")) {
+    $("jCatSeg").replaceChildren(...["journal", "prayer", "chat"].map((cat) => {
+      const b = Object.assign(document.createElement("button"), {
+        type: "button",
+        className: journalCat === cat ? "active" : "",
+        textContent: x.jCats[cat],
+      });
+      b.onclick = () => { journalCat = cat; renderJournal(); };
+      return b;
+    }));
+  }
+
+  if ($("jFilterRail")) {
+    $("jFilterRail").replaceChildren(...["all", "journal", "prayer", "chat"].map((cat) => {
+      const count = cat === "all" ? journal.length : journal.filter((n) => (n.cat || "journal") === cat).length;
+      const b = Object.assign(document.createElement("button"), {
+        type: "button",
+        className: "filter-pill" + (journalFilter === cat ? " active" : ""),
+        textContent: count ? `${x.jCats[cat]} (${count})` : x.jCats[cat],
+      });
+      b.onclick = () => { journalFilter = cat; renderJournal(); };
+      return b;
+    }));
+  }
+
+  const q = normSearch(journalQuery.trim());
+  const list = journal.filter((n) => {
+    const cat = n.cat || "journal";
+    if (journalFilter !== "all" && cat !== journalFilter) return false;
+    return !q || normSearch(`${n.title || ""} ${n.text}`).includes(q);
+  });
   const locale = lang === "ro" ? "ro-RO" : lang === "de" ? "de-DE" : "en-US";
   if (!list.length) {
-    $("jList").replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: q ? x.noResults : x.jEmpty }));
+    $("jList").replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: (q || journalFilter !== "all") ? x.noResults : x.jEmpty }));
     return;
   }
   $("jList").replaceChildren(...list.map((note) => {
@@ -1407,22 +1840,38 @@ function renderJournal() {
     card.className = "note-card";
     const head = document.createElement("div");
     head.className = "note-head";
+    const meta = document.createElement("div");
+    meta.className = "note-meta";
+    const catKey = note.cat || "journal";
     const dateStr = new Date(note.ts).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+    meta.append(
+      Object.assign(document.createElement("span"), { className: "pill-tag", textContent: x.jCats[catKey] || x.jCats.journal }),
+      Object.assign(document.createElement("span"), { className: "note-date", textContent: dateStr })
+    );
     const acts = document.createElement("div");
     acts.className = "note-acts";
     const editBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jEdit });
-    editBtn.onclick = () => { editingNoteId = note.id; $("jInput").value = note.text; $("jInput").focus(); renderJournal(); };
+    editBtn.onclick = () => {
+      editingNoteId = note.id;
+      journalCat = note.cat || "journal";
+      if ($("jTitleInput")) $("jTitleInput").value = note.title || "";
+      $("jInput").value = note.text;
+      $("jInput").focus();
+      renderJournal();
+    };
     const delBtn = Object.assign(document.createElement("button"), { type: "button", className: "chip sm", textContent: x.jDel });
     delBtn.onclick = () => openConfirm(x.jDelTitle, x.jDelBody, x.jDel, () => {
       journal = journal.filter((n) => n.id !== note.id);
       store.set("journal", journal);
       scheduleCloudSync(true);
-      if (editingNoteId === note.id) { editingNoteId = null; $("jInput").value = ""; }
+      if (editingNoteId === note.id) { editingNoteId = null; if ($("jTitleInput")) $("jTitleInput").value = ""; $("jInput").value = ""; }
       renderJournal();
     });
     acts.append(editBtn, delBtn);
-    head.append(Object.assign(document.createElement("span"), { className: "note-date", textContent: dateStr }), acts);
-    card.append(head, Object.assign(document.createElement("p"), { className: "note-body", textContent: note.text }));
+    head.append(meta, acts);
+    card.append(head);
+    if (note.title) card.append(Object.assign(document.createElement("h3"), { className: "note-title", textContent: note.title }));
+    card.append(Object.assign(document.createElement("p"), { className: "note-body", textContent: note.text }));
     return card;
   }));
 }
@@ -1441,16 +1890,27 @@ function exportChat() {
 }
 function exportJournal() {
   if (!journal.length) return;
-  const md = ["# Not Your Bible Chat — Journal", "", ...journal.map((n) => `## ${new Date(n.ts).toISOString().slice(0, 10)}\n\n${n.text}\n`)].join("\n");
+  const x = t();
+  const md = [
+    "# Not Your Bible Chat — Journal",
+    "",
+    ...journal.map((n) => {
+      const cat = x.jCats[n.cat || "journal"] || x.jCats.journal;
+      const head = `## ${new Date(n.ts).toISOString().slice(0, 10)} · ${cat}${n.title ? ` — ${n.title}` : ""}`;
+      return `${head}\n\n${n.text}\n`;
+    }),
+  ].join("\n");
   downloadMarkdown(`not-your-bible-chat-journal-${ymd()}.md`, md);
 }
 
 function exportBackupJson() {
   const payload = {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     history,
     journal,
+    customVerses,
+    customCharacters,
     visits,
     readDays,
     planDone,
@@ -1465,7 +1925,7 @@ function exportBackupJson() {
 async function importBackupJson(file) {
   try {
     const parsed = JSON.parse(await file.text());
-    if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.history) && !Array.isArray(parsed.journal))) {
+    if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.history) && !Array.isArray(parsed.journal) && !Array.isArray(parsed.customVerses))) {
       throw new Error("bad_backup");
     }
     applySyncedData(parsed);
@@ -1734,9 +2194,12 @@ const TOPIC_INDEX = {
   anxious: 2,
   psalm: 3,
   verse: 3,
+  purpose: 3,
   confusing_verse: 3,
   pray: 4,
   prayer: 4,
+  grief: 4,
+  forgiveness: 1,
   prayer_mute: 4,
 };
 async function handleTopic() {
@@ -1812,21 +2275,23 @@ $("jumpBtn").onclick = () => $("chat").scrollTo({ top: $("chat").scrollHeight, b
 $("jForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const txt = $("jInput").value.trim();
+  const title = ($("jTitleInput")?.value || "").trim();
   if (!txt) return;
   if (editingNoteId) {
     const n = journal.find((item) => item.id === editingNoteId);
-    if (n) n.text = txt;
+    if (n) { n.text = txt; n.title = title; n.cat = journalCat; }
     editingNoteId = null;
   } else {
-    journal.unshift({ id: Date.now(), ts: Date.now(), text: txt });
+    journal.unshift({ id: Date.now(), ts: Date.now(), title, cat: journalCat, text: txt });
   }
   store.set("journal", journal);
   scheduleCloudSync();
+  if ($("jTitleInput")) $("jTitleInput").value = "";
   $("jInput").value = "";
   renderJournal();
   toast(t().savedToJournal, "ok", 1800);
 });
-$("jCancelEdit").onclick = () => { editingNoteId = null; $("jInput").value = ""; renderJournal(); };
+$("jCancelEdit").onclick = () => { editingNoteId = null; if ($("jTitleInput")) $("jTitleInput").value = ""; $("jInput").value = ""; renderJournal(); };
 $("jPromptBtn").onclick = () => {
   const prompts = JOURNAL_PROMPTS[lang] || JOURNAL_PROMPTS.en;
   const pick = prompts[Math.floor(Math.random() * prompts.length)];
@@ -1865,7 +2330,7 @@ $("prBackupFile").addEventListener("change", (e) => {
   e.target.value = "";
 });
 $("prReset").onclick = () => openConfirm(t().resetTitle, t().resetBody, t().jDel, () => {
-  ["history", "visits", "readDays", "planDone", "journal", "denom", "trans", "tone"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+  ["history", "visits", "readDays", "planDone", "journal", "customVerses", "customCharacters", "denom", "trans", "tone"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
   location.reload();
 });
 

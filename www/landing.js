@@ -1046,7 +1046,11 @@
     if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${mo.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${mo.period}</span>`;
     if ($("ldMonthlyNote")) $("ldMonthlyNote").textContent = mo.note;
 
-    document.querySelectorAll(".tbc-curr-btn").forEach((b) => b.classList.toggle("active", b.dataset.ldCurr === ldCurr));
+    document.querySelectorAll(".tbc-curr-btn").forEach((b) => {
+      const on = b.dataset.ldCurr === ldCurr;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
     updateInAppBillingDisplay();
   }
 
@@ -1548,5 +1552,122 @@
         if (ok && $("tbcNewsEmail")) $("tbcNewsEmail").value = "";
       });
     }
+
+    // Sync aria-pressed on tone toggle buttons
+    document.querySelectorAll(".tbc-tone-opt").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tbc-tone-opt").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    // Smart Sticky Conversion Bar (appears after Hero, dismissible per session)
+    const stickyBar = $("tbcStickyBar");
+    const stickyClose = $("tbcStickyClose");
+    if (stickyBar) {
+      let dismissed = false;
+      try { dismissed = sessionStorage.getItem("nybc_sticky_off") === "1"; } catch (_) {}
+      const syncSticky = () => {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        const onLanding = document.body.classList.contains("mode-landing");
+        stickyBar.classList.toggle("show", onLanding && !dismissed && y > 560);
+      };
+      window.addEventListener("scroll", syncSticky, { passive: true });
+      syncSticky();
+      if (stickyClose) {
+        stickyClose.addEventListener("click", () => {
+          dismissed = true;
+          try { sessionStorage.setItem("nybc_sticky_off", "1"); } catch (_) {}
+          stickyBar.classList.remove("show");
+        });
+      }
+    }
+
+    // Search & Command Discovery Palette (⌘K / Ctrl+K)
+    const cmdOverlay = $("tbcCmdOverlay");
+    const cmdInput = $("tbcCmdInput");
+    const cmdList = $("tbcCmdList");
+    const cmdBtn = $("tbcCmdBtn");
+    const cmdClose = $("tbcCmdClose");
+    const CMD_COPY = {
+      ro: { btn: "Caută", ph: "Caută secțiuni, ghiduri sau teme…", empty: "Niciun rezultat.", sec: "Secțiuni", guides: "Ghiduri", open: "Deschide →" },
+      en: { btn: "Search", ph: "Search sections, guides, or topics…", empty: "No results found.", sec: "Sections", guides: "Guides", open: "Open →" },
+      de: { btn: "Suche", ph: "Abschnitte, Guides oder Themen suchen…", empty: "Keine Ergebnisse.", sec: "Bereiche", guides: "Guides", open: "Öffnen →" }
+    };
+
+    function getCmdItems() {
+      const c = CMD_COPY[ldLang] || CMD_COPY.ro;
+      const items = [];
+      document.querySelectorAll(".tbc-nav-links a").forEach((a) => {
+        items.push({ group: c.sec, title: a.textContent.trim(), href: a.getAttribute("href") });
+      });
+      document.querySelectorAll("#tbcCarouselGrid .tbc-lesson-card").forEach((a) => {
+        const h = a.querySelector("h3")?.textContent?.trim();
+        const p = a.querySelector("p")?.textContent?.trim() || "";
+        if (h) items.push({ group: c.guides, title: h, sub: p.slice(0, 90), href: a.getAttribute("href") });
+      });
+      return items;
+    }
+
+    function renderCmd(q) {
+      if (!cmdList) return;
+      const c = CMD_COPY[ldLang] || CMD_COPY.ro;
+      if ($("tbcCmdBtnLbl")) $("tbcCmdBtnLbl").textContent = c.btn;
+      if (cmdInput) cmdInput.placeholder = c.ph;
+      const needle = String(q || "").trim().toLowerCase();
+      const rows = getCmdItems().filter((it) => !needle || `${it.title} ${it.sub || ""}`.toLowerCase().includes(needle));
+      cmdList.innerHTML = "";
+      if (!rows.length) {
+        const empty = document.createElement("div");
+        empty.className = "tbc-cmd-empty";
+        empty.textContent = c.empty;
+        cmdList.appendChild(empty);
+        return;
+      }
+      rows.slice(0, 12).forEach((it) => {
+        const a = document.createElement("a");
+        a.className = "tbc-cmd-item";
+        a.href = it.href || "#tbcHero";
+        const main = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = it.title;
+        main.appendChild(title);
+        if (it.sub) {
+          const sub = document.createElement("span");
+          sub.textContent = it.sub;
+          main.appendChild(sub);
+        }
+        const tag = document.createElement("small");
+        tag.textContent = it.group;
+        a.append(main, tag);
+        a.addEventListener("click", () => closeCmd());
+        cmdList.appendChild(a);
+      });
+    }
+
+    function openCmd() {
+      if (!cmdOverlay) return;
+      cmdOverlay.classList.add("open");
+      if (cmdInput) { cmdInput.value = ""; renderCmd(""); setTimeout(() => cmdInput.focus(), 20); }
+    }
+    function closeCmd() {
+      if (cmdOverlay) cmdOverlay.classList.remove("open");
+    }
+
+    if (cmdBtn) cmdBtn.addEventListener("click", openCmd);
+    if (cmdClose) cmdClose.addEventListener("click", closeCmd);
+    if (cmdOverlay) cmdOverlay.addEventListener("click", (e) => { if (e.target === cmdOverlay) closeCmd(); });
+    if (cmdInput) cmdInput.addEventListener("input", () => renderCmd(cmdInput.value));
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && document.body.classList.contains("mode-landing")) {
+        e.preventDefault();
+        if (cmdOverlay?.classList.contains("open")) closeCmd();
+        else openCmd();
+      } else if (e.key === "Escape" && cmdOverlay?.classList.contains("open")) {
+        closeCmd();
+      }
+    });
+    renderCmd("");
+    document.querySelectorAll("[data-ld-lang]").forEach((b) => b.addEventListener("click", () => setTimeout(() => renderCmd(cmdInput?.value || ""), 30)));
   });
 })();

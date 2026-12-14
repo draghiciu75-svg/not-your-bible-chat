@@ -714,3 +714,90 @@ test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și link
   assert.match(idx, /tbc-hero-platforms/);
   assert.match(idx, /id="btnFounderAdminLink"/);
 });
+
+test("public/ 1-5 upgrades: offline chat fallback, journal categories/title, custom verses, live quiz, characters slot & sync", async () => {
+  const fs = await import("node:fs");
+  const data = await import("../public/dashboard-data.js");
+  assert.ok(Array.isArray(data.CHARACTERS), "CHARACTERS slot trebuie să fie exportat ca array");
+
+  const pubHtml = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  for (const id of ["jTitleInput", "jCatSeg", "jFilterRail"]) {
+    assert.match(pubHtml, new RegExp(`id="${id}"`), `Lipsește #${id} în public/index.html`);
+  }
+
+  const pubApp = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  for (const sym of ["findOfflineAnswer", "customVerses", "customCharacters", "renderCharactersTab", "quizLiveScore"]) {
+    assert.match(pubApp, new RegExp(`\\b${sym}\\b`), `Lipsește ${sym} în public/app.js`);
+  }
+
+  // Cloud Sync păstrează titlul/categoria jurnalului și sincronizează versetele și personajele proprii
+  const t1 = await newDevice();
+  stripeMock({ clientRef: common.parseToken(t1) });
+  await claim(req("/api/claim", { token: t1, body: { session_id: "cs_test_1" } }));
+
+  const r1 = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: t1,
+    body: {
+      journal: [{ id: 101, ts: 1000, title: "Rugăciune de seară", cat: "prayer", text: "Pace." }],
+      customVerses: [{ id: 201, ts: 1000, ref: "Psalmul 23:1", text: "Domnul este păstorul meu.", note: "Favorit" }],
+      customCharacters: [{ id: 301, ts: 1000, name: "Rut", role: "Loialitate", summary: "Notiță personală", ref: "Rut 1:16" }],
+    },
+  }))).json();
+  assert.equal(r1.data.journal[0].cat, "prayer");
+  assert.equal(r1.data.journal[0].title, "Rugăciune de seară");
+  assert.equal(r1.data.customVerses.length, 1);
+  assert.equal(r1.data.customCharacters.length, 1);
+});
+
+test("www/ 1-5 upgrades: offline chat fallback, journal categories/title, custom verses, live quiz, characters slot & backup", async () => {
+  const fs = await import("node:fs");
+  const idx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  for (const id of [
+    "subtabCharacters",
+    "exp-characters",
+    "btnToggleVerseForm",
+    "customVerseForm",
+    "verseFilterRail",
+    "triviaControls",
+    "customCharForm",
+    "journalTitleInput",
+    "journalCatSeg",
+    "journalFilterRail",
+    "btnBackupExport",
+    "btnBackupImport",
+  ]) {
+    assert.match(idx, new RegExp(`id="${id}"`), `Lipsește #${id} în www/index.html`);
+  }
+
+  const app = fs.readFileSync(new URL("../www/app.js", import.meta.url), "utf8");
+  for (const sym of ["nybc_custom_verses", "nybc_custom_characters", "renderCharacters", "resetTriviaRound", "offlineFallbackVerse"]) {
+    assert.match(app, new RegExp(`\\b${sym}\\b`), `Lipsește ${sym} în www/app.js`);
+  }
+
+  const content = fs.readFileSync(new URL("../www/content.js", import.meta.url), "utf8");
+  assert.match(content, /window\.NYBC_CHARACTERS\s*=/);
+});
+
+test("SEO hreflang, Search/Cmd+K modal, clickable tel: crisis pills, sticky bar & purpose/grief deep links", async () => {
+  const fs = await import("node:fs");
+  const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  const pubIdx = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  for (const html of [wwwIdx, pubIdx]) {
+    assert.match(html, /hreflang="ro"/);
+    assert.match(html, /hreflang="en"/);
+    assert.match(html, /hreflang="de"/);
+    assert.match(html, /hreflang="x-default"/);
+    assert.match(html, /og:locale:alternate/);
+  }
+  for (const id of ["tbcCmdBtn", "tbcCmdOverlay", "tbcStickyBar"]) {
+    assert.match(wwwIdx, new RegExp(`id="${id}"`), `Lipsește #${id} în www/index.html`);
+  }
+  assert.match(wwwIdx, /href="tel:0800801200"/);
+  assert.match(wwwIdx, /href="tel:988"/);
+
+  const pubApp = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  for (const k of ["purpose", "grief", "forgiveness"]) {
+    assert.match(pubApp, new RegExp(`\\b${k}:`), `public/app.js trebuie să mapeze topic=${k}`);
+  }
+});

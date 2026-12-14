@@ -1293,3 +1293,7 @@ window.NYBC_VERSES = [
     de: { cat: "Heilung & Hoffnung", ref: "Jesaja 42,3", text: "„Das geknickte Rohr wird er nicht zerbrechen, und den glimmenden Docht wird er nicht auslöschen.“", note: "Das schönste Bild echter Fürsorge: Wenn du erschöpft bist, brauchst du keine Belehrung, sondern Behutsamkeit." }
   }
 ];
+
+/* Editorial slot for Biblical Characters (populated by the project owner).
+   Item schema: { id, ro: { name, role, summary, ref, prompt }, en: {...}, de: {...} } */
+window.NYBC_CHARACTERS = window.NYBC_CHARACTERS || [];

@@ -1093,3 +1093,113 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
 @media (max-width: 780px) {
   .cert-grid { grid-template-columns: 1fr; }
 }
+
+/* Offline Chat Badge, Journal Categories & Title, Custom Verses/Characters CRUD, Live Quiz Header */
+.msg.offline .bubble {
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.journal-composer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.journal-title-input {
+  flex: 1 1 200px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+}
+.journal-title-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.note-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.note-title {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  margin: 6px 0 4px;
+  color: var(--ink);
+}
+
+.explore-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.explore-toolbar .search-wrap {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.inline-crud-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.inline-crud-form input,
+.inline-crud-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.inline-crud-form input:focus,
+.inline-crud-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.v-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.custom-verse-card {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.quiz-start-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.quiz-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.quiz-counter {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .explore-toolbar { flex-wrap: wrap; }
+  .explore-toolbar .btn { width: 100%; }
+  .journal-composer-top { flex-direction: column; align-items: stretch; }
+}

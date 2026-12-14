@@ -10,6 +10,131 @@
   const BUILTIN_TOPICS = window.NYBC_BUILTIN_TOPICS;
   const MOODS = window.NYBC_MOODS || [];
   const VERSES = window.NYBC_VERSES || [];
+  const CHARACTERS = window.NYBC_CHARACTERS || [];
+
+  const EXTRA_UI = {
+    ro: {
+      offlineNote: "Mod offline · din biblioteca locală (fără consum din limită)",
+      saveToJournal: "📓 Jurnal",
+      savedToJournal: "✓ Salvat",
+      jTitlePh: "Titlu (opțional)",
+      jSearchPh: "Caută în jurnal…",
+      jCats: { all: "Toate", journal: "Jurnal", prayer: "Rugăciune", chat: "Din Chat" },
+      jEdit: "Editează",
+      jCancel: "Anulează",
+      jUpdate: "Actualizează",
+      jNoResults: "Nimic găsit pentru filtrul curent.",
+      addVerseBtn: "+ Verset propriu",
+      myVerseTag: "Verset propriu",
+      vAll: "Toate",
+      vMine: "Ale mele",
+      vRefPh: "Referință (ex. Psalmul 23:1)",
+      vTextPh: "Textul versetului…",
+      vNotePh: "Notiță personală (opțional)…",
+      vSave: "Salvează versetul",
+      quizFive: "5 întrebări",
+      quizAll: (n) => `Toate (${n})`,
+      quizReset: "↻ Nouă rundă",
+      quizStatus: (done, total, score) => `Răspunse: ${done}/${total} · Scor: ${score}`,
+      quizDiffs: { all: "Toate", easy: "Ușor", medium: "Mediu", hard: "Greu" },
+      subtabCharacters: "Personaje",
+      charSearchPh: "Caută personaje…",
+      addCharBtn: "+ Adaugă personaj",
+      charEmpty: "Încă nu există personaje adăugate.",
+      myCharTag: "Personal",
+      cNamePh: "Nume",
+      cRolePh: "Rol (opțional)",
+      cSummaryPh: "Notițe de studiu (opțional)…",
+      cRefPh: "Referințe biblice (opțional)",
+      cSave: "Salvează",
+      backupExport: "Backup (.json)",
+      backupImport: "Importă backup",
+      backupExported: "Backup JSON descărcat ✓",
+      backupRestored: "Backup restaurat ✓",
+      backupInvalid: "Fișier backup invalid."
+    },
+    en: {
+      offlineNote: "Offline mode · local library (no quota used)",
+      saveToJournal: "📓 Journal",
+      savedToJournal: "✓ Saved",
+      jTitlePh: "Title (optional)",
+      jSearchPh: "Search your notes…",
+      jCats: { all: "All", journal: "Journal", prayer: "Prayer", chat: "From Chat" },
+      jEdit: "Edit",
+      jCancel: "Cancel",
+      jUpdate: "Update",
+      jNoResults: "Nothing found for the current filter.",
+      addVerseBtn: "+ My verse",
+      myVerseTag: "My verse",
+      vAll: "All",
+      vMine: "Mine",
+      vRefPh: "Reference (e.g. Psalm 23:1)",
+      vTextPh: "Verse text…",
+      vNotePh: "Personal note (optional)…",
+      vSave: "Save verse",
+      quizFive: "5 questions",
+      quizAll: (n) => `All (${n})`,
+      quizReset: "↻ New round",
+      quizStatus: (done, total, score) => `Answered: ${done}/${total} · Score: ${score}`,
+      quizDiffs: { all: "All", easy: "Easy", medium: "Medium", hard: "Hard" },
+      subtabCharacters: "Characters",
+      charSearchPh: "Search characters…",
+      addCharBtn: "+ Add character",
+      charEmpty: "No character entries yet.",
+      myCharTag: "Personal",
+      cNamePh: "Name",
+      cRolePh: "Role (optional)",
+      cSummaryPh: "Study notes (optional)…",
+      cRefPh: "Scripture refs (optional)",
+      cSave: "Save",
+      backupExport: "Backup (.json)",
+      backupImport: "Restore backup",
+      backupExported: "JSON backup downloaded ✓",
+      backupRestored: "Backup restored ✓",
+      backupInvalid: "Invalid backup file."
+    },
+    de: {
+      offlineNote: "Offline-Modus · lokale Bibliothek (kein Kontingent verbraucht)",
+      saveToJournal: "📓 Tagebuch",
+      savedToJournal: "✓ Gespeichert",
+      jTitlePh: "Titel (optional)",
+      jSearchPh: "Notizen durchsuchen…",
+      jCats: { all: "Alle", journal: "Tagebuch", prayer: "Gebet", chat: "Aus Chat" },
+      jEdit: "Bearbeiten",
+      jCancel: "Abbrechen",
+      jUpdate: "Aktualisieren",
+      jNoResults: "Nichts für den aktuellen Filter gefunden.",
+      addVerseBtn: "+ Eigener Vers",
+      myVerseTag: "Eigener Vers",
+      vAll: "Alle",
+      vMine: "Meine",
+      vRefPh: "Bibelstelle (z. B. Psalm 23,1)",
+      vTextPh: "Verstext…",
+      vNotePh: "Persönliche Notiz (optional)…",
+      vSave: "Vers speichern",
+      quizFive: "5 Fragen",
+      quizAll: (n) => `Alle (${n})`,
+      quizReset: "↻ Neue Runde",
+      quizStatus: (done, total, score) => `Beantwortet: ${done}/${total} · Punkte: ${score}`,
+      quizDiffs: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
+      subtabCharacters: "Personen",
+      charSearchPh: "Personen suchen…",
+      addCharBtn: "+ Person hinzufügen",
+      charEmpty: "Noch keine Einträge vorhanden.",
+      myCharTag: "Persönlich",
+      cNamePh: "Name",
+      cRolePh: "Rolle (optional)",
+      cSummaryPh: "Studiennotizen (optional)…",
+      cRefPh: "Bibelstellen (optional)",
+      cSave: "Speichern",
+      backupExport: "Backup (.json)",
+      backupImport: "Backup importieren",
+      backupExported: "JSON-Backup heruntergeladen ✓",
+      backupRestored: "Backup wiederhergestellt ✓",
+      backupInvalid: "Ungültige Backup-Datei."
+    }
+  };
+  const ex = () => EXTRA_UI[lang] || EXTRA_UI.ro;
 
   const FREE_DAILY_AI_LIMIT = 5;
 
@@ -83,8 +208,19 @@
 
   let rhythm = store.get("nybc_rhythm", { days: {}, streak: 1 });
   let journalEntries = store.get("nybc_journal", []);
+  let customVerses = store.get("nybc_custom_verses", []);
+  let customCharacters = store.get("nybc_custom_characters", []);
   let customNotes = store.get("nybc_custom_notes", []);
   let chatHistory = store.get("nybc_chat", []);
+
+  let verseFilter = "all";
+  let journalCat = "journal";
+  let journalFilter = "all";
+  let editingJournalId = null;
+  let triviaMode = "five";
+  let triviaDiff = "all";
+  let triviaOrder = [];
+  let triviaAnswers = {};
 
   let cloudNotes = [];
   let cloudDaily = [];
@@ -579,25 +715,69 @@
   function renderVerses() {
     const listEl = byId("versesList");
     if (!listEl) return;
+    const u = ex();
     const q = normalize((byId("verseSearch")?.value || "").trim());
+
+    const rail = byId("verseFilterRail");
+    if (rail) {
+      rail.innerHTML = "";
+      const filters = [
+        { id: "all", label: u.vAll },
+        ...(customVerses.length ? [{ id: "mine", label: `${u.vMine} (${customVerses.length})` }] : [])
+      ];
+      if (verseFilter === "mine" && !customVerses.length) verseFilter = "all";
+      filters.forEach((f) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (verseFilter === f.id ? " active" : "");
+        b.textContent = f.label;
+        b.addEventListener("click", () => {
+          verseFilter = f.id;
+          renderVerses();
+        });
+        rail.appendChild(b);
+      });
+    }
+
     listEl.innerHTML = "";
 
-    VERSES.forEach((v) => {
+    const personalItems = customVerses.map((v) => ({
+      custom: true,
+      id: v.id,
+      cat: u.myVerseTag,
+      ref: v.ref,
+      text: v.text,
+      note: v.note || ""
+    }));
+    const editorialItems = VERSES.map((v) => {
       const loc = v[lang] || v.ro;
-      if (q && !normalize(`${loc.cat} ${loc.ref} ${loc.text} ${loc.note}`).includes(q)) return;
+      return { custom: false, cat: loc.cat, ref: loc.ref, text: loc.text, note: loc.note };
+    });
+
+    const items = (verseFilter === "mine" ? personalItems : [...personalItems, ...editorialItems]).filter(
+      (it) => !q || normalize(`${it.cat} ${it.ref} ${it.text} ${it.note}`).includes(q)
+    );
+
+    if (!items.length) {
+      listEl.innerHTML = `<div class="card card-cream" style="color:var(--muted);">${esc(u.jNoResults)}</div>`;
+      return;
+    }
+
+    items.forEach((loc) => {
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = "card" + (loc.custom ? " custom-item-card" : "");
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
           <span class="eyebrow">${esc(loc.cat)}</span>
           <strong style="font-family:var(--font-mono);font-size:0.75rem;color:var(--sage);">${esc(loc.ref)}</strong>
         </div>
         <p style="font-family:var(--font-serif);font-style:italic;font-size:1.04rem;margin-bottom:8px;">${esc(loc.text)}</p>
-        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:12px;">${esc(loc.note)}</p>
+        ${loc.note ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:12px;">${esc(loc.note)}</p>` : ""}
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
           <button type="button" class="btn btn-dark btn-sm btn-v-chat">${esc(UI[lang].discussBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm btn-v-audio">🔊</button>
           <button type="button" class="btn btn-outline btn-sm btn-v-png">📸 PNG</button>
+          ${loc.custom ? `<button type="button" class="btn btn-outline btn-sm btn-v-edit">${esc(u.jEdit)}</button><button type="button" class="btn btn-danger btn-sm btn-v-del">${esc(UI[lang].deleteBtn)}</button>` : ""}
         </div>
       `;
       card.querySelector(".btn-v-chat").addEventListener("click", () => {
@@ -606,6 +786,24 @@
       });
       card.querySelector(".btn-v-audio").addEventListener("click", () => speakText(`${loc.ref}. ${loc.text} ${loc.note}`));
       card.querySelector(".btn-v-png").addEventListener("click", () => downloadStoryCardPng(loc.ref, loc.cat, loc.text, loc.note));
+      if (loc.custom) {
+        card.querySelector(".btn-v-edit").addEventListener("click", () => {
+          const form = byId("customVerseForm");
+          if (!form) return;
+          form.style.display = "block";
+          byId("cvEditId").value = String(loc.id);
+          byId("cvRef").value = loc.ref;
+          byId("cvText").value = loc.text;
+          byId("cvNote").value = loc.note;
+          byId("cvSaveBtn").textContent = u.jUpdate;
+          byId("cvRef").focus();
+        });
+        card.querySelector(".btn-v-del").addEventListener("click", () => {
+          customVerses = customVerses.filter((x) => x.id !== loc.id);
+          store.set("nybc_custom_verses", customVerses);
+          renderVerses();
+        });
+      }
       listEl.appendChild(card);
     });
   }
@@ -934,6 +1132,36 @@
     if (bestTopic && topicScore >= 3) {
       return { ref: `${bestTopic.title} · ${bestTopic.ref}`, text: bestTopic.joke, moral: bestTopic.moral };
     }
+
+    // 3. Verses (editorial + user custom verses) & guided plans for offline resilience
+    let bestExtra = null;
+    let extraScore = 0;
+    VERSES.forEach((v) => {
+      const loc = v[lang] || v.ro;
+      const hay = normalize([loc.cat, loc.ref, loc.text, loc.note].join(" "));
+      const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 1.5 : 0), 0);
+      if (hits > extraScore) {
+        extraScore = hits;
+        bestExtra = { ref: `${loc.ref} · ${loc.cat}`, text: `${loc.text}\n\n${loc.note}`, moral: "" };
+      }
+    });
+    customVerses.forEach((v) => {
+      const hay = normalize([v.ref, v.text, v.note || ""].join(" "));
+      const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 1.5 : 0), 0);
+      if (hits > extraScore) {
+        extraScore = hits;
+        bestExtra = { ref: v.ref, text: v.note ? `${v.text}\n\n${v.note}` : v.text, moral: "" };
+      }
+    });
+    getCombinedPlans().forEach((p) => {
+      const hay = normalize([p.title, p.desc, ...(p.days || [])].join(" "));
+      const hits = words.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
+      if (hits > extraScore) {
+        extraScore = hits;
+        bestExtra = { ref: p.title, text: `${p.desc}${(p.days && p.days[0]) ? `\n\n${p.days[0]}` : ""}`, moral: "" };
+      }
+    });
+    if (bestExtra && extraScore >= 1.5) return bestExtra;
     return null;
   }
 
@@ -994,9 +1222,18 @@
 
   async function generateReply(question) {
     const localMatch = findLocalMatch(question);
+    const markOffline = (m) => ({ ...m, offline: true, moral: m.moral || "" });
+    const offlineFallbackVerse = () => {
+      const v = VERSES[Math.floor(Date.now() / 86400e3) % Math.max(1, VERSES.length)];
+      if (!v) return null;
+      const loc = v[lang] || v.ro;
+      return markOffline({ ref: `${loc.ref} · ${loc.cat}`, text: `${loc.text}\n\n${loc.note}`, moral: "" });
+    };
 
-    if (settings.aiMode === "offline") {
-      if (localMatch) return localMatch;
+    if (!navigator.onLine || settings.aiMode === "offline") {
+      if (localMatch) return markOffline(localMatch);
+      const fb = offlineFallbackVerse();
+      if (fb) return fb;
     } else if (settings.aiMode === "ai") {
       try {
         const aiRes = await askLiveAI(question);
@@ -1005,9 +1242,11 @@
         }
         if (aiRes) return aiRes;
       } catch (_) {}
-      if (localMatch) return localMatch;
+      if (localMatch) return markOffline(localMatch);
+      const fb = offlineFallbackVerse();
+      if (fb) return fb;
     } else {
-      if (localMatch) return localMatch;
+      if (localMatch) return markOffline(localMatch);
       try {
         const aiRes = await askLiveAI(question);
         if (aiRes?.limitHit) {
@@ -1015,6 +1254,8 @@
         }
         if (aiRes) return aiRes;
       } catch (_) {}
+      const fb = offlineFallbackVerse();
+      if (fb) return fb;
     }
 
     return {
@@ -1089,7 +1330,7 @@
       }
 
       const bubble = document.createElement("div");
-      bubble.className = "bubble";
+      bubble.className = "bubble" + (m.offline ? " offline" : "");
       if (m.ref) {
         const refEl = document.createElement("div");
         refEl.className = "bubble-ref";
@@ -1106,6 +1347,12 @@
         moralEl.className = "bubble-moral";
         moralEl.textContent = `${t.moralPrefix}${m.moral}`;
         bubble.appendChild(moralEl);
+      }
+      if (m.offline) {
+        const offEl = document.createElement("div");
+        offEl.className = "bubble-offline-note";
+        offEl.textContent = ex().offlineNote;
+        bubble.appendChild(offEl);
       }
 
       if (m.role === "bot" && m.id !== "typing") {
@@ -1132,6 +1379,25 @@
         listen.textContent = "🔊";
         listen.addEventListener("click", () => speakText(m.text));
         actions.appendChild(listen);
+
+        const saveJ = document.createElement("button");
+        saveJ.type = "button";
+        saveJ.className = "react-chip";
+        saveJ.textContent = ex().saveToJournal;
+        saveJ.addEventListener("click", () => {
+          journalEntries.unshift({
+            id: "j-" + Date.now(),
+            date: todayKey(),
+            title: m.ref ? String(m.ref).slice(0, 120) : "",
+            cat: "chat",
+            text: `${m.text}${m.moral ? `\n— ${m.moral}` : ""}`
+          });
+          store.set("nybc_journal", journalEntries);
+          renderJournal();
+          saveJ.textContent = ex().savedToJournal;
+          setTimeout(() => (saveJ.textContent = ex().saveToJournal), 1500);
+        });
+        actions.appendChild(saveJ);
 
         const share = document.createElement("button");
         share.type = "button";
@@ -1292,7 +1558,7 @@
 
     const reply = await generateReply(text);
     chatHistory = chatHistory.filter((m) => m.id !== "typing");
-    chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: reply.ref, text: reply.text, moral: reply.moral, reactions: {} });
+    chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: reply.ref, text: reply.text, moral: reply.moral, offline: Boolean(reply.offline), reactions: {} });
     if (chatHistory.length > 50) chatHistory = chatHistory.slice(-50);
     store.set("nybc_chat", chatHistory);
     renderChat();
@@ -1381,33 +1647,115 @@
     });
   }
 
+  function resetTriviaRound() {
+    const hasDiff = TRIVIA.some((item) => item.difficulty);
+    const pool = TRIVIA.map((item, i) => ({ item, i }))
+      .filter(({ item }) => !hasDiff || triviaDiff === "all" || item.difficulty === triviaDiff)
+      .map(({ i }) => i);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    triviaOrder = triviaMode === "all" ? pool : pool.slice(0, Math.min(5, pool.length));
+    triviaAnswers = {};
+  }
+
   function renderTrivia() {
     const list = byId("triviaList");
+    const ctrl = byId("triviaControls");
+    if (!list) return;
+    const u = ex();
+    const hasDiff = TRIVIA.some((item) => item.difficulty);
+    const poolLen = TRIVIA.filter((item) => !hasDiff || triviaDiff === "all" || item.difficulty === triviaDiff).length;
+
+    if (!triviaOrder.length) resetTriviaRound();
+
+    const answeredKeys = Object.keys(triviaAnswers);
+    const score = answeredKeys.reduce((acc, idxStr) => {
+      const item = TRIVIA[Number(idxStr)];
+      const loc = item ? (item[lang] || item.ro) : null;
+      return acc + (loc && triviaAnswers[idxStr] === loc.correct ? 1 : 0);
+    }, 0);
+
+    if (ctrl) {
+      ctrl.innerHTML = "";
+      const left = document.createElement("div");
+      left.className = "filter-row";
+      [
+        { id: "five", label: u.quizFive },
+        { id: "all", label: u.quizAll(poolLen) }
+      ].forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (triviaMode === m.id ? " active" : "");
+        b.textContent = m.label;
+        b.addEventListener("click", () => {
+          triviaMode = m.id;
+          resetTriviaRound();
+          renderTrivia();
+        });
+        left.appendChild(b);
+      });
+      if (hasDiff) {
+        ["all", "easy", "medium", "hard"].forEach((d) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-pill" + (triviaDiff === d ? " active" : "");
+          b.textContent = u.quizDiffs[d];
+          b.addEventListener("click", () => {
+            triviaDiff = d;
+            resetTriviaRound();
+            renderTrivia();
+          });
+          left.appendChild(b);
+        });
+      }
+      const right = document.createElement("div");
+      right.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;";
+      const badge = document.createElement("span");
+      badge.className = "eyebrow";
+      badge.textContent = u.quizStatus(answeredKeys.length, triviaOrder.length, score);
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "btn btn-outline btn-sm";
+      resetBtn.textContent = u.quizReset;
+      resetBtn.addEventListener("click", () => {
+        resetTriviaRound();
+        renderTrivia();
+      });
+      right.append(badge, resetBtn);
+      ctrl.append(left, right);
+    }
+
     list.innerHTML = "";
-    TRIVIA.forEach((item, qIdx) => {
+    triviaOrder.forEach((origIdx, pos) => {
+      const item = TRIVIA[origIdx];
+      if (!item) return;
       const loc = item[lang] || item.ro;
+      const picked = triviaAnswers[origIdx];
       const card = document.createElement("article");
       card.className = "card card-cream";
       card.innerHTML = `
-        <span class="eyebrow">QUIZ #${qIdx + 1}</span>
-        <h3 style="font-size:1.08rem;margin:8px 0 6px;">${loc.q}</h3>
+        <span class="eyebrow">QUIZ #${pos + 1} / ${triviaOrder.length}</span>
+        <h3 style="font-size:1.08rem;margin:8px 0 6px;">${esc(loc.q)}</h3>
         <div class="tr-opts"></div>
-        <div class="status-note tr-exp" style="margin-top:10px;"></div>
+        <div class="status-note tr-exp" style="margin-top:10px;">${picked !== undefined ? esc(loc.explain) : ""}</div>
       `;
       const optsBox = card.querySelector(".tr-opts");
-      const expEl = card.querySelector(".tr-exp");
       loc.opts.forEach((opt, oIdx) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "trivia-opt";
         b.textContent = opt;
+        if (picked !== undefined) {
+          b.disabled = true;
+          if (oIdx === loc.correct) b.classList.add("correct");
+          else if (oIdx === picked) b.classList.add("wrong");
+        }
         b.addEventListener("click", () => {
-          optsBox.querySelectorAll("button").forEach((btn, idx) => {
-            btn.classList.remove("correct", "wrong");
-            if (idx === loc.correct) btn.classList.add("correct");
-            else if (idx === oIdx) btn.classList.add("wrong");
-          });
-          expEl.textContent = loc.explain;
+          if (triviaAnswers[origIdx] !== undefined) return;
+          triviaAnswers[origIdx] = oIdx;
+          renderTrivia();
         });
         optsBox.appendChild(b);
       });
@@ -1415,26 +1763,177 @@
     });
   }
 
-  function renderJournal() {
-    const list = byId("journalList");
+  function renderCharacters() {
+    const list = byId("charactersList");
+    if (!list) return;
+    const u = ex();
+    const q = normalize((byId("charSearch")?.value || "").trim());
+
+    const editorial = CHARACTERS.map((c) => {
+      const loc = c[lang] || c.ro || c.en || {};
+      return {
+        custom: false,
+        name: loc.name || "",
+        role: loc.role || "",
+        summary: loc.summary || "",
+        ref: loc.ref || "",
+        prompt: loc.prompt || ""
+      };
+    });
+    const personal = customCharacters.map((c) => ({
+      custom: true,
+      id: c.id,
+      name: c.name,
+      role: c.role || "",
+      summary: c.summary || "",
+      ref: c.ref || "",
+      prompt: ""
+    }));
+    const items = [...personal, ...editorial].filter(
+      (c) => !q || normalize(`${c.name} ${c.role} ${c.summary} ${c.ref}`).includes(q)
+    );
+
     list.innerHTML = "";
-    if (!journalEntries.length) {
-      list.innerHTML = `<div class="card card-cream" style="color:var(--muted);">${UI[lang].journalEmpty}</div>`;
+    if (!items.length) {
+      list.innerHTML = `<div class="card card-cream" style="color:var(--muted);">${esc(q ? u.jNoResults : u.charEmpty)}</div>`;
       return;
     }
-    journalEntries.forEach((j) => {
+
+    items.forEach((c) => {
+      const card = document.createElement("article");
+      card.className = "card" + (c.custom ? " custom-item-card" : "");
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="eyebrow">${esc(c.role || (c.custom ? u.myCharTag : u.subtabCharacters))}</span>
+          ${c.ref ? `<strong style="font-family:var(--font-mono);font-size:0.75rem;color:var(--sage);">${esc(c.ref)}</strong>` : ""}
+        </div>
+        <h3 style="font-size:1.12rem;margin-bottom:6px;">${esc(c.name)}</h3>
+        ${c.summary ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:12px;">${esc(c.summary)}</p>` : ""}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm btn-c-chat">${esc(UI[lang].discussBtn)}</button>
+          ${c.custom ? `<button type="button" class="btn btn-outline btn-sm btn-c-edit">${esc(u.jEdit)}</button><button type="button" class="btn btn-danger btn-sm btn-c-del">${esc(UI[lang].deleteBtn)}</button>` : ""}
+        </div>
+      `;
+      card.querySelector(".btn-c-chat").addEventListener("click", () => {
+        switchTab("chat");
+        sendQuestion(c.prompt || `${c.name}${c.ref ? ` (${c.ref})` : ""}`);
+      });
+      if (c.custom) {
+        card.querySelector(".btn-c-edit").addEventListener("click", () => {
+          const form = byId("customCharForm");
+          if (!form) return;
+          form.style.display = "block";
+          byId("ccEditId").value = String(c.id);
+          byId("ccName").value = c.name;
+          byId("ccRole").value = c.role;
+          byId("ccSummary").value = c.summary;
+          byId("ccRef").value = c.ref;
+          byId("ccSaveBtn").textContent = u.jUpdate;
+          byId("ccName").focus();
+        });
+        card.querySelector(".btn-c-del").addEventListener("click", () => {
+          customCharacters = customCharacters.filter((x) => x.id !== c.id);
+          store.set("nybc_custom_characters", customCharacters);
+          renderCharacters();
+        });
+      }
+      list.appendChild(card);
+    });
+  }
+
+  function renderJournal() {
+    const list = byId("journalList");
+    if (!list) return;
+    const u = ex();
+
+    if (byId("journalTitleInput")) byId("journalTitleInput").placeholder = u.jTitlePh;
+    if (byId("journalSearch")) byId("journalSearch").placeholder = u.jSearchPh;
+    if (byId("journalSaveBtn")) byId("journalSaveBtn").textContent = editingJournalId ? u.jUpdate : UI[lang].journalSaveBtn;
+    if (byId("journalCancelBtn")) {
+      byId("journalCancelBtn").textContent = u.jCancel;
+      byId("journalCancelBtn").style.display = editingJournalId ? "inline-flex" : "none";
+    }
+
+    const catSeg = byId("journalCatSeg");
+    if (catSeg) {
+      catSeg.innerHTML = "";
+      ["journal", "prayer", "chat"].forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (journalCat === cat ? " active" : "");
+        b.textContent = u.jCats[cat];
+        b.addEventListener("click", () => {
+          journalCat = cat;
+          renderJournal();
+        });
+        catSeg.appendChild(b);
+      });
+    }
+
+    const rail = byId("journalFilterRail");
+    if (rail) {
+      rail.innerHTML = "";
+      ["all", "journal", "prayer", "chat"].forEach((cat) => {
+        const count = cat === "all" ? journalEntries.length : journalEntries.filter((n) => (n.cat || "journal") === cat).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (journalFilter === cat ? " active" : "");
+        b.textContent = count ? `${u.jCats[cat]} (${count})` : u.jCats[cat];
+        b.addEventListener("click", () => {
+          journalFilter = cat;
+          renderJournal();
+        });
+        rail.appendChild(b);
+      });
+    }
+
+    const q = normalize((byId("journalSearch")?.value || "").trim());
+    const filtered = journalEntries.filter((j) => {
+      const cat = j.cat || "journal";
+      if (journalFilter !== "all" && cat !== journalFilter) return false;
+      return !q || normalize(`${j.title || ""} ${j.text}`).includes(q);
+    });
+
+    list.innerHTML = "";
+    if (!filtered.length) {
+      const msg = (q || journalFilter !== "all") ? u.jNoResults : UI[lang].journalEmpty;
+      list.innerHTML = `<div class="card card-cream" style="color:var(--muted);">${esc(msg)}</div>`;
+      return;
+    }
+    filtered.forEach((j) => {
+      const catKey = j.cat || "journal";
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);">${esc(j.date)}</span>
-          <button type="button" class="btn btn-danger btn-sm">${esc(UI[lang].deleteBtn)}</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="eyebrow">${esc(u.jCats[catKey] || u.jCats.journal)}</span>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);">${esc(j.date)}</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm btn-j-edit">${esc(u.jEdit)}</button>
+            <button type="button" class="btn btn-danger btn-sm btn-j-del">${esc(UI[lang].deleteBtn)}</button>
+          </div>
         </div>
+        ${j.title ? `<h4 style="font-size:1.02rem;margin:4px 0 6px;">${esc(j.title)}</h4>` : ""}
         <p style="font-size:0.92rem;white-space:pre-line;">${esc(j.text)}</p>
       `;
-      card.querySelector("button").addEventListener("click", () => {
+      card.querySelector(".btn-j-edit").addEventListener("click", () => {
+        editingJournalId = j.id;
+        journalCat = j.cat || "journal";
+        if (byId("journalTitleInput")) byId("journalTitleInput").value = j.title || "";
+        byId("journalInput").value = j.text;
+        byId("journalInput").focus();
+        renderJournal();
+      });
+      card.querySelector(".btn-j-del").addEventListener("click", () => {
         journalEntries = journalEntries.filter((x) => x.id !== j.id);
         store.set("nybc_journal", journalEntries);
+        if (editingJournalId === j.id) {
+          editingJournalId = null;
+          if (byId("journalTitleInput")) byId("journalTitleInput").value = "";
+          byId("journalInput").value = "";
+        }
         renderJournal();
       });
       list.appendChild(card);
@@ -1823,6 +2322,25 @@
     if (byId("directContactEmail")) byId("directContactEmail").placeholder = t.contactPhEmail || "";
     if (byId("directContactMessage")) byId("directContactMessage").placeholder = t.contactPhMsg || "";
 
+    const u = ex();
+    if (byId("subtabCharacters")) byId("subtabCharacters").textContent = u.subtabCharacters;
+    if (byId("btnToggleVerseForm")) byId("btnToggleVerseForm").textContent = u.addVerseBtn;
+    if (byId("cvRef")) byId("cvRef").placeholder = u.vRefPh;
+    if (byId("cvText")) byId("cvText").placeholder = u.vTextPh;
+    if (byId("cvNote")) byId("cvNote").placeholder = u.vNotePh;
+    if (byId("cvSaveBtn") && !byId("cvEditId")?.value) byId("cvSaveBtn").textContent = u.vSave;
+    if (byId("cvCancelBtn")) byId("cvCancelBtn").textContent = u.jCancel;
+    if (byId("charSearch")) byId("charSearch").placeholder = u.charSearchPh;
+    if (byId("btnToggleCharForm")) byId("btnToggleCharForm").textContent = u.addCharBtn;
+    if (byId("ccName")) byId("ccName").placeholder = u.cNamePh;
+    if (byId("ccRole")) byId("ccRole").placeholder = u.cRolePh;
+    if (byId("ccSummary")) byId("ccSummary").placeholder = u.cSummaryPh;
+    if (byId("ccRef")) byId("ccRef").placeholder = u.cRefPh;
+    if (byId("ccSaveBtn") && !byId("ccEditId")?.value) byId("ccSaveBtn").textContent = u.cSave;
+    if (byId("ccCancelBtn")) byId("ccCancelBtn").textContent = u.jCancel;
+    if (byId("btnBackupExport")) byId("btnBackupExport").textContent = u.backupExport;
+    if (byId("btnBackupImport")) byId("btnBackupImport").textContent = u.backupImport;
+
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
@@ -1842,6 +2360,7 @@
     renderVerses();
     renderQAs();
     renderTrivia();
+    renderCharacters();
     renderJournal();
     renderAdminLists();
     updateAdminUI();
@@ -1937,7 +2456,7 @@
   // Explore subtabs & filters
   function activateExploreSubtab(name) {
     document.querySelectorAll("#exploreSubtabs .subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.sub === name));
-    ["lessons", "verses", "qa", "trivia", "journal"].forEach((s) => {
+    ["lessons", "verses", "qa", "trivia", "characters", "journal"].forEach((s) => {
       const el = byId(`exp-${s}`);
       if (el) el.style.display = s === name ? "flex" : "none";
     });
@@ -1954,12 +2473,131 @@
       renderLibrary();
     });
   });
+
+  // Custom verses CRUD
+  if (byId("btnToggleVerseForm")) {
+    byId("btnToggleVerseForm").addEventListener("click", () => {
+      const f = byId("customVerseForm");
+      if (!f) return;
+      const open = f.style.display !== "block";
+      f.style.display = open ? "block" : "none";
+      if (!open) {
+        byId("cvEditId").value = "";
+        f.reset();
+        byId("cvSaveBtn").textContent = ex().vSave;
+      } else {
+        byId("cvRef").focus();
+      }
+    });
+  }
+  if (byId("cvCancelBtn")) {
+    byId("cvCancelBtn").addEventListener("click", () => {
+      const f = byId("customVerseForm");
+      if (!f) return;
+      f.style.display = "none";
+      byId("cvEditId").value = "";
+      f.reset();
+      byId("cvSaveBtn").textContent = ex().vSave;
+    });
+  }
+  if (byId("customVerseForm")) {
+    byId("customVerseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ref = byId("cvRef").value.trim();
+      const text = byId("cvText").value.trim();
+      const note = byId("cvNote").value.trim();
+      if (!ref || !text) return;
+      const editId = byId("cvEditId").value;
+      if (editId) {
+        const v = customVerses.find((x) => String(x.id) === editId);
+        if (v) { v.ref = ref; v.text = text; v.note = note; }
+      } else {
+        customVerses.unshift({ id: "cv-" + Date.now(), ts: Date.now(), ref, text, note });
+      }
+      store.set("nybc_custom_verses", customVerses);
+      byId("cvEditId").value = "";
+      byId("customVerseForm").reset();
+      byId("customVerseForm").style.display = "none";
+      byId("cvSaveBtn").textContent = ex().vSave;
+      renderVerses();
+    });
+  }
+
+  // Custom characters CRUD
+  if (byId("charSearch")) byId("charSearch").addEventListener("input", renderCharacters);
+  if (byId("btnToggleCharForm")) {
+    byId("btnToggleCharForm").addEventListener("click", () => {
+      const f = byId("customCharForm");
+      if (!f) return;
+      const open = f.style.display !== "block";
+      f.style.display = open ? "block" : "none";
+      if (!open) {
+        byId("ccEditId").value = "";
+        f.reset();
+        byId("ccSaveBtn").textContent = ex().cSave;
+      } else {
+        byId("ccName").focus();
+      }
+    });
+  }
+  if (byId("ccCancelBtn")) {
+    byId("ccCancelBtn").addEventListener("click", () => {
+      const f = byId("customCharForm");
+      if (!f) return;
+      f.style.display = "none";
+      byId("ccEditId").value = "";
+      f.reset();
+      byId("ccSaveBtn").textContent = ex().cSave;
+    });
+  }
+  if (byId("customCharForm")) {
+    byId("customCharForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = byId("ccName").value.trim();
+      if (!name) return;
+      const role = byId("ccRole").value.trim();
+      const summary = byId("ccSummary").value.trim();
+      const ref = byId("ccRef").value.trim();
+      const editId = byId("ccEditId").value;
+      if (editId) {
+        const c = customCharacters.find((x) => String(x.id) === editId);
+        if (c) { c.name = name; c.role = role; c.summary = summary; c.ref = ref; }
+      } else {
+        customCharacters.unshift({ id: "cc-" + Date.now(), ts: Date.now(), name, role, summary, ref });
+      }
+      store.set("nybc_custom_characters", customCharacters);
+      byId("ccEditId").value = "";
+      byId("customCharForm").reset();
+      byId("customCharForm").style.display = "none";
+      byId("ccSaveBtn").textContent = ex().cSave;
+      renderCharacters();
+    });
+  }
+
+  // Journal form & search
+  if (byId("journalSearch")) byId("journalSearch").addEventListener("input", renderJournal);
+  if (byId("journalCancelBtn")) {
+    byId("journalCancelBtn").addEventListener("click", () => {
+      editingJournalId = null;
+      if (byId("journalTitleInput")) byId("journalTitleInput").value = "";
+      byId("journalInput").value = "";
+      renderJournal();
+    });
+  }
   byId("journalForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const text = byId("journalInput").value.trim();
+    const title = (byId("journalTitleInput")?.value || "").trim();
     if (!text) return;
-    journalEntries.unshift({ id: "j-" + Date.now(), date: todayKey(), text });
+    if (editingJournalId) {
+      const entry = journalEntries.find((x) => x.id === editingJournalId);
+      if (entry) { entry.title = title; entry.cat = journalCat; entry.text = text; }
+      editingJournalId = null;
+    } else {
+      journalEntries.unshift({ id: "j-" + Date.now(), date: todayKey(), title, cat: journalCat, text });
+    }
     store.set("nybc_journal", journalEntries);
+    if (byId("journalTitleInput")) byId("journalTitleInput").value = "";
     byId("journalInput").value = "";
     markDailyStep("journal");
     renderJournal();
@@ -2092,6 +2730,80 @@
     updateSupporterUI();
     byId("settingsStatus").textContent = "✓ Setările au fost salvate!";
   });
+  // JSON Backup Export & Import (journal, custom verses, custom characters, chat)
+  if (byId("btnBackupExport")) {
+    byId("btnBackupExport").addEventListener("click", () => {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        journal: journalEntries,
+        customVerses,
+        customCharacters,
+        chat: chatHistory
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement("a"), { href: url, download: `not-your-bible-chat-backup-${todayKey()}.json` });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (byId("settingsStatus")) byId("settingsStatus").textContent = ex().backupExported;
+    });
+  }
+  if (byId("btnBackupImport") && byId("backupFileInput")) {
+    byId("btnBackupImport").addEventListener("click", () => byId("backupFileInput").click());
+    byId("backupFileInput").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      e.target.value = "";
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        if (!parsed || typeof parsed !== "object") throw new Error("bad");
+        if (Array.isArray(parsed.journal)) {
+          const map = new Map(journalEntries.map((n) => [String(n.id), n]));
+          parsed.journal.forEach((n) => {
+            if (n && typeof n.text === "string" && n.text.trim()) {
+              map.set(String(n.id || Date.now()), {
+                id: n.id || "j-" + Date.now(),
+                date: n.date || todayKey(),
+                title: typeof n.title === "string" ? n.title.slice(0, 120) : "",
+                cat: ["journal", "prayer", "chat"].includes(n.cat) ? n.cat : "journal",
+                text: n.text.slice(0, 4000)
+              });
+            }
+          });
+          journalEntries = [...map.values()];
+          store.set("nybc_journal", journalEntries);
+        }
+        if (Array.isArray(parsed.customVerses)) {
+          const map = new Map(customVerses.map((v) => [String(v.id), v]));
+          parsed.customVerses.forEach((v) => {
+            if (v && typeof v.ref === "string" && typeof v.text === "string") {
+              map.set(String(v.id || Date.now()), { id: v.id || "cv-" + Date.now(), ts: v.ts || Date.now(), ref: v.ref.slice(0, 80), text: v.text.slice(0, 1000), note: (v.note || "").slice(0, 500) });
+            }
+          });
+          customVerses = [...map.values()];
+          store.set("nybc_custom_verses", customVerses);
+        }
+        if (Array.isArray(parsed.customCharacters)) {
+          const map = new Map(customCharacters.map((c) => [String(c.id), c]));
+          parsed.customCharacters.forEach((c) => {
+            if (c && typeof c.name === "string" && c.name.trim()) {
+              map.set(String(c.id || Date.now()), { id: c.id || "cc-" + Date.now(), ts: c.ts || Date.now(), name: c.name.slice(0, 80), role: (c.role || "").slice(0, 120), summary: (c.summary || "").slice(0, 800), ref: (c.ref || "").slice(0, 120) });
+            }
+          });
+          customCharacters = [...map.values()];
+          store.set("nybc_custom_characters", customCharacters);
+        }
+        renderAll();
+        if (byId("settingsStatus")) byId("settingsStatus").textContent = ex().backupRestored;
+      } catch (_) {
+        if (byId("settingsStatus")) byId("settingsStatus").textContent = ex().backupInvalid;
+      }
+    });
+  }
+
   byId("btnClearChat").addEventListener("click", () => {
     chatHistory = [];
     store.set("nybc_chat", []);
@@ -2110,6 +2822,8 @@
       [
         "nybc_chat",
         "nybc_journal",
+        "nybc_custom_verses",
+        "nybc_custom_characters",
         "nybc_streak",
         "nybc_daily_steps",
         "nybc_settings",
