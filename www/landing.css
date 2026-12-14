@@ -2414,3 +2414,32 @@ body.mode-app #landingShell {
     bottom: 68px;
   }
 }
+
+
+/* BLOG HUB — updates, app guides and reflective writing */
+.tbc-blog-hub { background:linear-gradient(180deg,#fbf8f2 0%,#fff 100%); }
+.tbc-blog-filters { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:0 auto 28px; }
+.tbc-blog-filter { border:1px solid #e5e1d8; border-radius:999px; padding:9px 15px; background:#fff; color:var(--tbc-muted); font:700 .82rem var(--font-sans); cursor:pointer; transition:background .18s ease,color .18s ease,border-color .18s ease; }
+.tbc-blog-filter:hover,.tbc-blog-filter.active { background:var(--tbc-obsidian); color:#fff; border-color:var(--tbc-obsidian); }
+.tbc-blog-filter:focus-visible,.tbc-blog-card a:focus-visible,.tbc-blog-signoff a:focus-visible { outline:3px solid #d99b42; outline-offset:3px; }
+.tbc-blog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.tbc-blog-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; background:#fff; border:1px solid #e7e5e4; border-radius:20px; color:inherit; box-shadow:var(--tbc-shadow-sm); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+.tbc-blog-card:hover { transform:translateY(-4px); box-shadow:var(--tbc-shadow-md); border-color:#d6d3d1; }
+.tbc-blog-art { min-height:148px; padding:17px 18px; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; position:relative; isolation:isolate; color:#fff; }
+.tbc-blog-art:after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(135deg,rgba(0,0,0,.03),rgba(0,0,0,.38)); }
+.tbc-blog-art span { display:inline-flex; padding:6px 9px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(0,0,0,.16); font-size:.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+.tbc-blog-art time { font-size:.76rem; font-weight:650; color:rgba(255,255,255,.88); }
+.tbc-blog-body { display:flex; flex:1; flex-direction:column; padding:19px 20px 18px; }
+.tbc-blog-body h3 { margin:0 0 9px; font:700 1.18rem/1.28 var(--font-serif); color:var(--tbc-ink); }
+.tbc-blog-body p { margin:0 0 18px; color:var(--tbc-muted); font-size:.9rem; line-height:1.62; }
+.tbc-blog-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:13px; border-top:1px solid #f1f0ed; font-size:.76rem; color:var(--tbc-muted); }
+.tbc-blog-meta a { color:var(--tbc-orange); font-size:.8rem; font-weight:800; text-decoration:none; }
+.tbc-blog-meta a:hover { text-decoration:underline; }
+.tbc-blog-signoff { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:48px; padding:28px 30px; border-radius:22px; background:#17191d; color:#fff; }
+.tbc-blog-signoff .tbc-eyebrow { color:#e7b65b; }
+.tbc-blog-signoff h3 { margin:7px 0 7px; font:700 clamp(1.35rem,2.2vw,1.8rem)/1.2 var(--font-serif); }
+.tbc-blog-signoff p { margin:0; color:#c6c8ce; font-size:.9rem; line-height:1.6; }
+.tbc-blog-signoff .tbc-btn-gold { flex:0 0 auto; text-decoration:none; text-align:center; }
+@media(max-width:960px){.tbc-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.tbc-blog-signoff{align-items:flex-start;flex-direction:column;}}
+@media(max-width:680px){.tbc-blog-grid{grid-template-columns:1fr;}.tbc-blog-art{min-height:125px}.tbc-blog-body{padding:17px}.tbc-blog-signoff{padding:22px 18px;margin-top:34px;border-radius:18px}.tbc-blog-signoff .tbc-btn-gold{width:100%;}}
+@media(prefers-reduced-motion:reduce){.tbc-blog-card,.tbc-blog-filter{transition:none}.tbc-blog-card:hover{transform:none}}
