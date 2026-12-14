@@ -34,6 +34,11 @@ jobs:
         run: |
           node --check lib/common.mjs
           node --check lib/safety.mjs
+          node --check netlify/functions/status.mjs
+          node --check netlify/functions/chat.mjs
+          node --check netlify/functions/checkout.mjs
+          node --check netlify/functions/sync.mjs
+          node --check scripts/check-launch.mjs
           node --check api/chat.js
           node --check api/subscribe.js
           node --check public/app.js
@@ -44,6 +49,8 @@ jobs:
           node --check mobile/js/content.js
       - name: Run backend test suite
         run: npm test
+      - name: Run launch readiness check
+        run: npm run check:launch
 
   deploy:
     if: github.event_name != 'pull_request'

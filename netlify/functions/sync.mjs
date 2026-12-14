@@ -1,0 +1,94 @@
+import { json, readJson, wrap, HttpError, requireDevice, getPlan, store } from "../../lib/common.mjs";
+
+const MAX_SYNC_BYTES = 128 * 1024;
+
+function sanitizeSyncPayload(body) {
+  const history = Array.isArray(body.history)
+    ? body.history
+        .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+        .slice(-40)
+        .map((m) => ({ role: m.role, content: m.content.slice(0, 4000), ...(m.crisis ? { crisis: true } : {}) }))
+    : [];
+
+  const journal = Array.isArray(body.journal)
+    ? body.journal
+        .filter((n) => n && typeof n.text === "string" && n.text.trim())
+        .slice(0, 200)
+        .map((n) => ({
+          id: Number(n.id) || Date.now(),
+          ts: Number(n.ts) || Date.now(),
+          text: n.text.slice(0, 4000),
+        }))
+    : [];
+
+  const visits = Array.isArray(body.visits)
+    ? [...new Set(body.visits.filter((v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)))].slice(-120)
+    : [];
+
+  const readDays = {};
+  if (body.readDays && typeof body.readDays === "object" && !Array.isArray(body.readDays)) {
+    for (const [k, v] of Object.entries(body.readDays)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v) readDays[k] = true;
+    }
+  }
+
+  const planDone = {};
+  if (body.planDone && typeof body.planDone === "object" && !Array.isArray(body.planDone)) {
+    for (const [k, arr] of Object.entries(body.planDone)) {
+      if (/^[a-z0-9-]{1,40}$/i.test(k) && Array.isArray(arr)) {
+        planDone[k] = [...new Set(arr.map(Number).filter((x) => Number.isInteger(x) && x >= 0 && x < 60))];
+      }
+    }
+  }
+
+  return { history, journal, visits, readDays, planDone, updatedAt: Date.now() };
+}
+
+function mergeSyncData(existing, incoming) {
+  if (!existing) return incoming;
+
+  // Merge journal by id (keep newest/unique entries, capped at 200)
+  const noteMap = new Map();
+  for (const n of existing.journal || []) noteMap.set(String(n.id), n);
+  for (const n of incoming.journal || []) noteMap.set(String(n.id), n);
+  const journal = [...noteMap.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
+
+  // Union of visits, readDays, and planDone
+  const visits = [...new Set([...(existing.visits || []), ...(incoming.visits || [])])].sort().slice(-120);
+  const readDays = { ...(existing.readDays || {}), ...(incoming.readDays || {}) };
+  const planDone = { ...(existing.planDone || {}) };
+  for (const [k, arr] of Object.entries(incoming.planDone || {})) {
+    planDone[k] = [...new Set([...(planDone[k] || []), ...arr])].sort((a, b) => a - b);
+  }
+
+  // Prefer incoming history if non-empty, otherwise keep existing
+  const history = incoming.history?.length ? incoming.history : (existing.history || []);
+
+  return { history, journal, visits, readDays, planDone, updatedAt: Date.now() };
+}
+
+// GET /api/sync  -> returns synced conversations, journal, plans & streak for Premium customers.
+// POST /api/sync -> merges and stores client state for Premium customers (bound via customerId).
+export default wrap(async (req) => {
+  if (req.method !== "GET" && req.method !== "POST") throw new HttpError(405, "method");
+  const deviceId = requireDevice(req);
+  const plan = await getPlan(deviceId);
+  if (!plan.premium || !plan.customerId) {
+    throw new HttpError(403, "premium_required");
+  }
+
+  const s = store("sync");
+  if (req.method === "GET") {
+    const data = (await s.get(plan.customerId)) || null;
+    return json({ ok: true, data });
+  }
+
+  const body = await readJson(req, MAX_SYNC_BYTES);
+  const clean = sanitizeSyncPayload(body);
+  const existing = await s.get(plan.customerId);
+  const merged = body.replace ? clean : mergeSyncData(existing, clean);
+  await s.setJSON(plan.customerId, merged);
+  return json({ ok: true, updatedAt: merged.updatedAt, data: merged });
+});
+
+export const config = { path: "/api/sync", method: ["GET", "POST"] };

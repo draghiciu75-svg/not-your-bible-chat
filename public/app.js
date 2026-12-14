@@ -28,10 +28,15 @@ const T = {
     left: (n) => `${n} free ${n === 1 ? "question" : "questions"} left today`,
     leftP: (n) => `Premium · ${n} messages left today`,
     noneLeft: "Out of free questions. Even oracles take breaks.", unlock: "Go Premium",
+    resetsAt: (tm) => `Resets at ${tm} (your local time)`,
+    syncPremiumOn: (tm) => tm ? `Cloud Sync active ✓ · Last synced ${tm}` : "Cloud Sync active ✓ (Chat, Journal, Plans & Streak)",
+    syncFreeNote: "Saved locally in this browser. Go Premium for automatic Cloud Sync across devices, or use JSON Backup below.",
+    syncNow: "Sync now", syncedOk: "Synced to cloud ✓",
+    backupExport: "Backup (.json)", backupImport: "Restore backup", backupRestored: "Backup restored ✓", backupInvalid: "Invalid backup file.",
     disc: "I’m an AI: confident, tireless and occasionally wrong. Double-check the big stuff with real humans.",
     pwTitle: "Plot twist: you ran out of free messages",
-    pwSub: "Premium removes the daily limit. Deeper answers, still zero sermons.",
-    perks: ["Up to 100 messages a day", "Deeper, longer answers with real context", "Support an independent, ad-free project", "Cancel anytime in two taps"],
+    pwSub: "Premium removes the daily limit. Deeper answers, Cloud Sync across devices, still zero sermons.",
+    perks: ["Up to 100 messages a day", "Deeper, longer answers with real context", "Automatic Cloud Sync (Chat, Journal & Plans)", "Support an independent, ad-free project", "Cancel anytime in two taps"],
     best: "BEST VALUE", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly", save: "2 months free",
     restore: "Already subscribed? Restore access",
     fine: "Payments by Stripe. Subscriptions renew automatically until cancelled. Not a substitute for pastoral or professional care.",
@@ -85,10 +90,15 @@ const T = {
     left: (n) => `${n} ${n === 1 ? "întrebare gratuită rămasă" : "întrebări gratuite rămase"} azi`,
     leftP: (n) => `Premium · ${n} mesaje rămase azi`,
     noneLeft: "Ai terminat întrebările gratuite. Până și oracolele fac pauză.", unlock: "Treci pe Premium",
+    resetsAt: (tm) => `Se resetează la ${tm} (ora ta locală)`,
+    syncPremiumOn: (tm) => tm ? `Sincronizare Cloud activă ✓ · Ultima: ${tm}` : "Sincronizare Cloud activă ✓ (Chat, Jurnal, Planuri și Serie)",
+    syncFreeNote: "Salvat local în acest browser. Cu Premium ai sincronizare automată între dispozitive, sau poți folosi Backup JSON mai jos.",
+    syncNow: "Sincronizează acum", syncedOk: "Sincronizat în cloud ✓",
+    backupExport: "Backup (.json)", backupImport: "Importă backup", backupRestored: "Backup restaurat ✓", backupInvalid: "Fișier backup invalid.",
     disc: "Sunt un AI: sigur pe mine, neobosit și uneori greșit. Verifică lucrurile mari cu oameni reali.",
     pwTitle: "Răsturnare de situație: ți-ai epuizat mesajele gratuite",
-    pwSub: "Premium scoate limita zilnică. Răspunsuri mai profunde, predici tot zero.",
-    perks: ["Până la 100 de mesaje pe zi", "Răspunsuri mai profunde și mai lungi", "Susții un proiect independent, fără reclame", "Anulezi oricând, în două atingeri"],
+    pwSub: "Premium scoate limita zilnică. Răspunsuri mai profunde, sincronizare Cloud între dispozitive, predici tot zero.",
+    perks: ["Până la 100 de mesaje pe zi", "Răspunsuri mai profunde și mai lungi", "Sincronizare Cloud (Chat, Jurnal & Planuri)", "Susții un proiect independent, fără reclame", "Anulezi oricând, în două atingeri"],
     best: "CEL MAI AVANTAJOS", weekly: "Săptămânal", monthly: "Lunar", yearly: "Anual", save: "2 luni gratuit",
     restore: "Ai deja abonament? Restaurează accesul",
     fine: "Plăți prin Stripe. Abonamentele se reînnoiesc automat până la anulare. Nu înlocuiește consilierea pastorală sau profesională.",
@@ -142,10 +152,15 @@ const T = {
     left: (n) => `${n} ${n === 1 ? "kostenlose Frage" : "kostenlose Fragen"} heute übrig`,
     leftP: (n) => `Premium · ${n} Nachrichten heute übrig`,
     noneLeft: "Gratis-Fragen aufgebraucht. Auch Orakel machen Pause.", unlock: "Premium holen",
+    resetsAt: (tm) => `Wird um ${tm} (deine Ortszeit) zurückgesetzt`,
+    syncPremiumOn: (tm) => tm ? `Cloud-Sync aktiv ✓ · Zuletzt: ${tm}` : "Cloud-Sync aktiv ✓ (Chat, Tagebuch, Pläne & Serie)",
+    syncFreeNote: "Lokal in diesem Browser gespeichert. Mit Premium werden Geräte automatisch synchronisiert, oder nutze das JSON-Backup.",
+    syncNow: "Jetzt synchronisieren", syncedOk: "In der Cloud synchronisiert ✓",
+    backupExport: "Backup (.json)", backupImport: "Backup importieren", backupRestored: "Backup wiederhergestellt ✓", backupInvalid: "Ungültige Backup-Datei.",
     disc: "Ich bin eine KI: selbstsicher, unermüdlich und gelegentlich falsch. Große Fragen bitte mit echten Menschen prüfen.",
     pwTitle: "Plot-Twist: Deine Gratis-Nachrichten sind weg",
-    pwSub: "Premium hebt das Tageslimit auf. Tiefere Antworten, weiterhin null Predigten.",
-    perks: ["Bis zu 100 Nachrichten pro Tag", "Tiefere, längere Antworten mit Kontext", "Unterstütze ein unabhängiges, werbefreies Projekt", "Jederzeit mit zwei Taps kündbar"],
+    pwSub: "Premium hebt das Tageslimit auf. Tiefere Antworten, Cloud-Sync zwischen Geräten, weiterhin null Predigten.",
+    perks: ["Bis zu 100 Nachrichten pro Tag", "Tiefere, längere Antworten mit Kontext", "Automatischer Cloud-Sync (Chat, Tagebuch & Pläne)", "Unterstütze ein unabhängiges, werbefreies Projekt", "Jederzeit mit zwei Taps kündbar"],
     best: "BESTER PREIS", weekly: "Wöchentlich", monthly: "Monatlich", yearly: "Jährlich", save: "2 Monate gratis",
     restore: "Schon abonniert? Zugang wiederherstellen",
     fine: "Zahlung über Stripe. Abos verlängern sich automatisch bis zur Kündigung. Kein Ersatz für seelsorgerliche oder professionelle Hilfe.",
@@ -212,7 +227,9 @@ let visits = store.get("visits", []);
 let readDays = store.get("readDays", {});
 let planDone = store.get("planDone", {});
 let journal = store.get("journal", []);
-let st = { plan: "free", remaining: 5, limit: 5, periodEnd: null, cancelAtPeriodEnd: false };
+let st = { plan: "free", remaining: 5, limit: 5, resetAt: null, periodEnd: null, cancelAtPeriodEnd: false };
+let lastSyncAt = store.get("lastSyncAt", null);
+let syncTimer = null;
 
 let activeView = "home";
 let verseIdx = Math.floor(Date.now() / 86400e3) % VERSES.length;
@@ -350,6 +367,88 @@ function askInChat(promptText) {
   send(promptText);
 }
 
+function formatLocalReset(ms) {
+  if (!ms) return "";
+  try {
+    const locale = lang === "ro" ? "ro-RO" : lang === "de" ? "de-DE" : "en-US";
+    const timeStr = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
+    return t().resetsAt(timeStr);
+  } catch {
+    return "";
+  }
+}
+
+/* ---------- Cloud Sync (Premium cross-device) ---------- */
+function applySyncedData(data) {
+  if (!data || typeof data !== "object") return;
+  let changed = false;
+  if (Array.isArray(data.history) && data.history.length > history.length) {
+    history = data.history.slice(-40);
+    store.set("history", history);
+    changed = true;
+  }
+  if (Array.isArray(data.journal)) {
+    const map = new Map();
+    for (const n of journal) map.set(String(n.id), n);
+    for (const n of data.journal) map.set(String(n.id), n);
+    const merged = [...map.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
+    if (merged.length !== journal.length) { journal = merged; store.set("journal", journal); changed = true; }
+  }
+  if (Array.isArray(data.visits)) {
+    visits = [...new Set([...visits, ...data.visits])].sort().slice(-120);
+    store.set("visits", visits);
+  }
+  if (data.readDays && typeof data.readDays === "object") {
+    readDays = { ...readDays, ...data.readDays };
+    store.set("readDays", readDays);
+  }
+  if (data.planDone && typeof data.planDone === "object") {
+    for (const [k, arr] of Object.entries(data.planDone)) {
+      if (Array.isArray(arr)) planDone[k] = [...new Set([...(planDone[k] || []), ...arr])].sort((a, b) => a - b);
+    }
+    store.set("planDone", planDone);
+  }
+  if (data.updatedAt) { lastSyncAt = data.updatedAt; store.set("lastSyncAt", lastSyncAt); }
+  if (changed) {
+    const w = $("welcome"); w.hidden = history.length > 0; $("chat").replaceChildren(w);
+    restoreHistory();
+    if (activeView === "home") renderHome();
+    if (activeView === "journal") renderJournal();
+    if (activeView === "plans") renderPlansView();
+    if (activeView === "profile") renderProfile();
+  }
+}
+
+async function pullCloudSync() {
+  if (st.plan !== "premium") return;
+  try {
+    const res = await api("/api/sync");
+    if (!res.ok) return;
+    const j = await res.json();
+    if (j.data) applySyncedData(j.data);
+  } catch {}
+}
+
+async function pushCloudSync(replace = false, notify = false) {
+  if (st.plan !== "premium") return;
+  try {
+    const res = await api("/api/sync", { history, journal, visits, readDays, planDone, replace });
+    if (!res.ok) return;
+    const j = await res.json();
+    if (j.data) applySyncedData(j.data);
+    lastSyncAt = j.updatedAt || Date.now();
+    store.set("lastSyncAt", lastSyncAt);
+    if (activeView === "profile") renderProfile();
+    if (notify) toast(t().syncedOk, "ok", 2200);
+  } catch {}
+}
+
+function scheduleCloudSync(replace = false) {
+  if (st.plan !== "premium") return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { pushCloudSync(replace, false); }, 1200);
+}
+
 /* ---------- API ---------- */
 async function api(path, body, signal) {
   return fetch(path, {
@@ -366,11 +465,13 @@ async function refreshStatus() {
     if (!res.ok) return;
     const j = await res.json();
     if (j.token) { token = j.token; store.set("token", token); }
+    const wasPrem = st.plan === "premium";
     st = j;
     const isPro = st.plan === "premium";
     $("proBadge").hidden = !isPro;
     $("proBadgeSide").hidden = !isPro;
     renderQuota();
+    if (isPro && !wasPrem) pullCloudSync();
     if (activeView === "profile") renderProfile();
   } catch {}
 }
@@ -390,8 +491,10 @@ function appendVerseRefs(parent, text) {
   if (lastIdx < text.length) parent.append(document.createTextNode(text.slice(lastIdx)));
 }
 
-function appendInline(parent, text) {
-  const tokenRe = /(\*\*[^*]+\*\*|\*[^*\n]+\*|https:\/\/findahelpline\.com\S*)/g;
+function appendInline(parent, text, allowTel = false) {
+  const tokenRe = allowTel
+    ? /(\*\*[^*]+\*\*|\*[^*\n]+\*|https:\/\/findahelpline\.com\S*|\b(?:0800\s*801\s*200|0800\s*111\s*0\s*111|0800\s*111\s*0\s*222|116\s*123|988|112|911|999)\b)/g
+    : /(\*\*[^*]+\*\*|\*[^*\n]+\*|https:\/\/findahelpline\.com\S*)/g;
   let lastIdx = 0;
   let match;
   while ((match = tokenRe.exec(text)) !== null) {
@@ -413,6 +516,9 @@ function appendInline(parent, text) {
       });
       parent.append(a);
       if (trail) parent.append(document.createTextNode(trail));
+    } else if (allowTel && /^\d/.test(tok)) {
+      const tel = tok.replace(/\s+/g, "");
+      parent.append(Object.assign(document.createElement("a"), { href: `tel:${tel}`, textContent: tok }));
     }
     lastIdx = tokenRe.lastIndex;
   }
@@ -433,17 +539,17 @@ function renderRichText(container, text, isCrisisCard = false) {
       const ul = document.createElement("ul");
       for (const l of lines) {
         const li = document.createElement("li");
-        appendInline(li, l.replace(/^\s*(?:•|-|\*)\s+/, ""));
+        appendInline(li, l.replace(/^\s*(?:•|-|\*)\s+/, ""), isCrisisCard);
         ul.append(li);
       }
       container.append(ul);
     } else if (lines.every((l) => /^\s*>\s?/.test(l))) {
       const bq = document.createElement("blockquote");
-      appendInline(bq, lines.map((l) => l.replace(/^\s*>\s?/, "")).join(" "));
+      appendInline(bq, lines.map((l) => l.replace(/^\s*>\s?/, "")).join(" "), isCrisisCard);
       container.append(bq);
     } else {
       const p = document.createElement("p");
-      lines.forEach((l, i) => { if (i > 0) p.append(document.createElement("br")); appendInline(p, l); });
+      lines.forEach((l, i) => { if (i > 0) p.append(document.createElement("br")); appendInline(p, l, isCrisisCard); });
       container.append(p);
     }
   }
@@ -566,7 +672,7 @@ function renderHome() {
   const markR = Object.assign(document.createElement("button"), {
     type: "button", className: "btn ghost sm", textContent: isRead ? x.readDone : x.markRead, disabled: isRead,
   });
-  markR.onclick = () => { readDays[ymd()] = true; store.set("readDays", readDays); renderHome(); toast(x.readDone, "ok", 1800); };
+  markR.onclick = () => { readDays[ymd()] = true; store.set("readDays", readDays); scheduleCloudSync(); renderHome(); toast(x.readDone, "ok", 1800); };
   acts.append(askR, markR);
 
   $("dailyCard").replaceChildren(
@@ -624,11 +730,18 @@ function renderChatBar() {
 
 function renderQuota() {
   const x = t();
+  const resetTxt = formatLocalReset(st.resetAt);
   const fill = (el) => {
     el.replaceChildren();
-    if (st.plan === "premium") { el.textContent = x.leftP(st.remaining ?? 0); return; }
-    if ((st.remaining ?? 0) > 0) { el.textContent = x.left(st.remaining); return; }
-    el.append(x.noneLeft + " ");
+    if (st.plan === "premium") {
+      el.textContent = x.leftP(st.remaining ?? 0) + ((st.remaining ?? 0) <= 5 && resetTxt ? ` · ${resetTxt}` : "");
+      return;
+    }
+    if ((st.remaining ?? 0) > 0) {
+      el.textContent = x.left(st.remaining);
+      return;
+    }
+    el.append(x.noneLeft + (resetTxt ? ` ${resetTxt} · ` : " "));
     const b = Object.assign(document.createElement("b"), { textContent: x.unlock });
     b.onclick = openPaywall;
     el.append(b);
@@ -648,6 +761,7 @@ function createMsgActions(getText) {
   saveBtn.onclick = () => {
     journal.unshift({ id: Date.now(), ts: Date.now(), text: getText() });
     store.set("journal", journal);
+    scheduleCloudSync();
     toast(t().savedToJournal, "ok", 2200);
   };
   bar.append(copyBtn, saveBtn);
@@ -729,6 +843,7 @@ async function send(text) {
     wrap.append(createMsgActions(() => acc));
     history.push({ role: "assistant", content: acc, crisis: isCrisisResp });
     store.set("history", history.slice(-40));
+    scheduleCloudSync();
     const remHdr = res.headers.get("x-nybc-remaining");
     if (!isCrisisResp) {
       if (remHdr !== null && !Number.isNaN(Number(remHdr))) { st.remaining = Number(remHdr); renderQuota(); }
@@ -984,6 +1099,7 @@ function renderPlansView() {
         const list = planDone[plan.id] || [];
         planDone[plan.id] = isDone ? list.filter((v) => v !== idx) : [...list, idx];
         store.set("planDone", planDone);
+        scheduleCloudSync();
         renderPlansView();
       };
       const chatBtn = Object.assign(document.createElement("button"), {
@@ -1036,6 +1152,7 @@ function renderJournal() {
     delBtn.onclick = () => openConfirm(x.jDelTitle, x.jDelBody, x.jDel, () => {
       journal = journal.filter((n) => n.id !== note.id);
       store.set("journal", journal);
+      scheduleCloudSync(true);
       if (editingNoteId === note.id) { editingNoteId = null; $("jInput").value = ""; }
       renderJournal();
     });
@@ -1064,6 +1181,37 @@ function exportJournal() {
   downloadMarkdown(`not-your-bible-chat-journal-${ymd()}.md`, md);
 }
 
+function exportBackupJson() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    history,
+    journal,
+    visits,
+    readDays,
+    planDone,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: `not-your-bible-chat-backup-${ymd()}.json` });
+  document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast(t().exported, "ok", 2200);
+}
+
+async function importBackupJson(file) {
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.history) && !Array.isArray(parsed.journal))) {
+      throw new Error("bad_backup");
+    }
+    applySyncedData(parsed);
+    scheduleCloudSync();
+    toast(t().backupRestored, "ok", 2600);
+  } catch {
+    toast(t().backupInvalid, "err", 3200);
+  }
+}
+
 /* ---------- 6. PROFILE VIEW ---------- */
 function renderThemeSeg() {
   const seg = $("themeSeg");
@@ -1086,6 +1234,7 @@ function renderProfile() {
   $("prPrefsTitle").textContent = x.prPrefs;
   $("prDataTitle").textContent = x.prData;
   $("prDataNote").textContent = x.prDataNote;
+  $("prDataNote").hidden = prem;
   $("installApp").textContent = x.installApp;
   $("prHelpTitle").textContent = x.prHelp;
   $("prHelpBody").textContent = x.prHelpBody;
@@ -1103,6 +1252,13 @@ function renderProfile() {
   $("prExportChat").disabled = history.length === 0;
   $("prExportJournal").textContent = x.exportJournal;
   $("prExportJournal").disabled = journal.length === 0;
+  $("prBackupExport").textContent = x.backupExport;
+  $("prBackupImport").textContent = x.backupImport;
+  $("prSyncNow").textContent = x.syncNow;
+  $("prSyncNow").hidden = !prem;
+  const syncTime = lastSyncAt ? new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(new Date(lastSyncAt)) : "";
+  $("prSyncStatus").textContent = prem ? x.syncPremiumOn(syncTime) : x.syncFreeNote;
+  $("prSyncStatus").hidden = !prem;
   $("prReset").textContent = x.resetBtn;
   $("lPrivacy").textContent = x.privacy;
   $("lTerms").textContent = x.terms;
@@ -1113,6 +1269,8 @@ function renderProfile() {
   titleEl.textContent = prem ? x.premium : x.free;
   if (prem) titleEl.append(Object.assign(document.createElement("span"), { className: "pro-badge", textContent: "PRO" }));
   let subTxt = prem ? x.leftP(st.remaining ?? 0) : x.left(st.remaining ?? 0);
+  const resetStr = formatLocalReset(st.resetAt);
+  if (resetStr) subTxt += ` · ${resetStr}`;
   if (prem && st.periodEnd) {
     const d = new Intl.DateTimeFormat(lang, { year: "numeric", month: "short", day: "numeric" }).format(new Date(st.periodEnd));
     subTxt += " · " + (st.cancelAtPeriodEnd ? x.endsOn(d) : x.renewsOn(d));
@@ -1364,6 +1522,7 @@ $("jForm").addEventListener("submit", (e) => {
     journal.unshift({ id: Date.now(), ts: Date.now(), text: txt });
   }
   store.set("journal", journal);
+  scheduleCloudSync();
   $("jInput").value = "";
   renderJournal();
   toast(t().savedToJournal, "ok", 1800);
@@ -1398,6 +1557,14 @@ $("mManage").onclick = manage;
 $("mRestore").onclick = () => openRestore("email");
 $("prExportChat").onclick = exportChat;
 $("prExportJournal").onclick = exportJournal;
+$("prSyncNow").onclick = () => pushCloudSync(false, true);
+$("prBackupExport").onclick = exportBackupJson;
+$("prBackupImport").onclick = () => $("prBackupFile").click();
+$("prBackupFile").addEventListener("change", (e) => {
+  const f = e.target.files?.[0];
+  if (f) importBackupJson(f);
+  e.target.value = "";
+});
 $("prReset").onclick = () => openConfirm(t().resetTitle, t().resetBody, t().jDel, () => {
   ["history", "visits", "readDays", "planDone", "journal", "denom", "trans", "tone"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
   location.reload();

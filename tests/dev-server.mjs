@@ -62,7 +62,7 @@ globalThis.fetch = async (url, init) => {
 };
 
 const routes = {};
-for (const f of ["status", "chat", "checkout", "claim", "restore", "portal", "webhook"]) {
+for (const f of ["status", "chat", "checkout", "claim", "restore", "portal", "webhook", "sync"]) {
   routes[`/api/${f}`] = (await import(`../netlify/functions/${f}.mjs`)).default;
 }
 routes["/api/login/request"] = (await import("../netlify/functions/login-request.mjs")).default;

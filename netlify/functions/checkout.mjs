@@ -16,7 +16,7 @@ export default wrap(async (req) => {
   const plan = await getPlan(deviceId);
   if (plan.premium) throw new HttpError(409, "already_premium");
 
-  const session = await stripe("checkout/sessions", {
+  const params = {
     mode: "subscription",
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": "1",
@@ -26,7 +26,12 @@ export default wrap(async (req) => {
     allow_promotion_codes: "true",
     locale: LOCALES[body.lang] || "auto",
     "subscription_data[metadata][device]": deviceId,
-  });
+  };
+  if (env("STRIPE_TAX_ENABLED") === "1") {
+    params["automatic_tax[enabled]"] = "true";
+    params["tax_id_collection[enabled]"] = "true";
+  }
+  const session = await stripe("checkout/sessions", params);
   return json({ url: session.url });
 });
 

@@ -1,5 +1,5 @@
 import {
-  env, cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage, API_HEADERS,
+  env, cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage, nextResetAtMs, API_HEADERS,
 } from "../../lib/common.mjs";
 import { isCrisis, CRISIS_REPLY, systemPrompt } from "../../lib/safety.mjs";
 
@@ -56,8 +56,9 @@ export default wrap(async (req, context) => {
 
   const c = cfg();
   const q = await quotaFor(deviceId);
+  const resetAt = nextResetAtMs();
   if (q.remaining <= 0) {
-    return json({ error: "limit", plan: q.plan.premium ? "premium" : "free", limit: q.limit }, 429);
+    return json({ error: "limit", plan: q.plan.premium ? "premium" : "free", limit: q.limit, resetAt }, 429);
   }
 
   const key = env("ANTHROPIC_API_KEY");
@@ -67,7 +68,7 @@ export default wrap(async (req, context) => {
     const ipN = await addIpUsage(req, 1, context);
     if (ipN > c.freeIpDaily) {
       await addIpUsage(req, -1, context);
-      return json({ error: "limit", plan: "free", limit: q.limit }, 429);
+      return json({ error: "limit", plan: "free", limit: q.limit, resetAt }, 429);
     }
   }
 

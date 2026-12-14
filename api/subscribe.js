@@ -133,6 +133,10 @@ export default async function handler(req, res) {
       const params = new URLSearchParams();
       params.set("mode", "subscription");
       params.set("allow_promotion_codes", "true");
+      if (process.env.STRIPE_TAX_ENABLED === "1") {
+        params.set("automatic_tax[enabled]", "true");
+        params.set("tax_id_collection[enabled]", "true");
+      }
       params.set("success_url", `${returnBase}/?subscribed=1&currency=${code}&interval=${intervalKey}&session_id={CHECKOUT_SESSION_ID}`);
       params.set("cancel_url", `${returnBase}/?app=1#supporter`);
 

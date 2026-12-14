@@ -20,6 +20,7 @@ const checkout = (await import("../netlify/functions/checkout.mjs")).default;
 const claim = (await import("../netlify/functions/claim.mjs")).default;
 const webhook = (await import("../netlify/functions/webhook.mjs")).default;
 const restore = (await import("../netlify/functions/restore.mjs")).default;
+const syncFn = (await import("../netlify/functions/sync.mjs")).default;
 const loginReq = (await import("../netlify/functions/login-request.mjs")).default;
 const loginVerify = (await import("../netlify/functions/login-verify.mjs")).default;
 const { isCrisis } = await import("../lib/safety.mjs");
@@ -476,4 +477,194 @@ test("public dashboard: conține toate 6 secțiunile și date trilingve valide",
   assert.ok(data.TRIVIA.length >= 7);
   const cloud = JSON.parse(fs.readFileSync(new URL("../www/cloud-content.json", import.meta.url), "utf8"));
   assert.ok(Array.isArray(cloud.daily) && cloud.daily.length >= 30);
+});
+
+test("status & chat 429: returnează resetAt (epoch ms la următorul 00:00 UTC)", async () => {
+  const token = await newDevice();
+  const s = await (await status(req("/api/status", { method: "GET", token }))).json();
+  assert.equal(typeof s.resetAt, "number");
+  assert.ok(s.resetAt > Date.now(), "resetAt trebuie să fie în viitor");
+  const d = new Date(s.resetAt);
+  assert.equal(d.getUTCHours(), 0);
+  assert.equal(d.getUTCMinutes(), 0);
+  assert.equal(d.getUTCSeconds(), 0);
+  assert.equal(s.resetAtIso, d.toISOString());
+
+  mockAnthropic();
+  for (let i = 0; i < 2; i++) {
+    await (await chat(req("/api/chat", { token, body: userMsg("hi") }))).text();
+  }
+  const limited = await chat(req("/api/chat", { token, body: userMsg("hi") }));
+  assert.equal(limited.status, 429);
+  const body = await limited.json();
+  assert.equal(body.error, "limit");
+  assert.equal(typeof body.resetAt, "number");
+  assert.ok(body.resetAt > Date.now());
+});
+
+test("sync: 403 pentru Free; sincronizează și combină date între 2 dispozitive Premium", async () => {
+  const t1 = await newDevice();
+  const denied = await syncFn(req("/api/sync", { method: "GET", token: t1 }));
+  assert.equal(denied.status, 403);
+
+  stripeMock({ clientRef: common.parseToken(t1) });
+  const { restoreCode } = await (await claim(req("/api/claim", { token: t1, body: { session_id: "cs_test_1" } }))).json();
+
+  // Dispozitiv 1 urcă chat, jurnal, plan și zile citite
+  const up1 = await syncFn(req("/api/sync", {
+    method: "POST",
+    token: t1,
+    body: {
+      history: [
+        { role: "user", content: "Ce spune Psalmul 23?" },
+        { role: "assistant", content: "Este un psalm despre încredere." },
+        { role: "system", content: "trebuie ignorat" },
+      ],
+      journal: [{ id: 1001, ts: 1700000001000, text: "Pace." }],
+      visits: ["2026-12-13", "2026-12-14"],
+      readDays: { "2026-12-13": true },
+      planDone: { "p-peace": [1, 2] },
+    },
+  }));
+  assert.equal(up1.status, 200);
+  const res1 = await up1.json();
+  assert.equal(res1.ok, true);
+  assert.equal(res1.data.history.length, 2, "rolul system trebuie filtrat");
+  assert.equal(res1.data.journal.length, 1);
+
+  // Dispozitiv 2 restaurează abonamentul și încarcă datele + adaugă o intrare nouă în jurnal
+  const t2 = await newDevice();
+  await restore(req("/api/restore", { token: t2, body: { code: restoreCode } }));
+  const pull2 = await (await syncFn(req("/api/sync", { method: "GET", token: t2 }))).json();
+  assert.equal(pull2.data.history.length, 2);
+  assert.equal(pull2.data.journal[0].id, 1001);
+  assert.deepEqual(pull2.data.planDone["p-peace"], [1, 2]);
+
+  const merge2 = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: t2,
+    body: {
+      history: pull2.data.history,
+      journal: [{ id: 1002, ts: 1700000002000, text: "Liniște." }],
+      visits: ["2026-12-14", "2026-12-15"],
+      readDays: { "2026-12-14": true },
+      planDone: { "p-peace": [3] },
+    },
+  }))).json();
+  assert.equal(merge2.data.journal.length, 2, "jurnalele de pe ambele dispozitive trebuie combinate");
+  assert.deepEqual(merge2.data.planDone["p-peace"], [1, 2, 3]);
+  assert.deepEqual(merge2.data.readDays, { "2026-12-13": true, "2026-12-14": true });
+
+  // Payload prea mare (>128 KB) respins cu 413
+  const huge = await syncFn(req("/api/sync", { method: "POST", token: t2, body: JSON.stringify({ pad: "x".repeat(140_000) }) }));
+  assert.equal(huge.status, 413);
+});
+
+test("Stripe Tax: checkout.mjs și api/subscribe.js activează automatic_tax doar când STRIPE_TAX_ENABLED=1", async () => {
+  const token = await newDevice();
+  let sent;
+  globalThis.fetch = async (url, init) => {
+    sent = new URLSearchParams(init.body);
+    return new Response(JSON.stringify({ url: "https://checkout.stripe.test/tax" }), { status: 200 });
+  };
+
+  delete process.env.STRIPE_TAX_ENABLED;
+  await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "ro" } }));
+  assert.equal(sent.get("automatic_tax[enabled]"), null);
+
+  process.env.STRIPE_TAX_ENABLED = "1";
+  try {
+    await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "ro" } }));
+    assert.equal(sent.get("automatic_tax[enabled]"), "true");
+    assert.equal(sent.get("tax_id_collection[enabled]"), "true");
+
+    const subscribeHandler = (await import("../api/subscribe.js")).default;
+    let subSent;
+    globalThis.fetch = async (url, init) => {
+      subSent = new URLSearchParams(init.body);
+      return new Response(JSON.stringify({ url: "https://checkout.stripe.test/sub-tax" }), { status: 200 });
+    };
+    const res = {
+      setHeader() {},
+      status() { return this; },
+      json() { return this; },
+      end() { return this; },
+    };
+    await subscribeHandler({ method: "POST", headers: {}, body: { currency: "EUR", interval: "annual" } }, res);
+    assert.equal(subSent.get("automatic_tax[enabled]"), "true");
+    assert.equal(subSent.get("tax_id_collection[enabled]"), "true");
+  } finally {
+    delete process.env.STRIPE_TAX_ENABLED;
+  }
+});
+
+test("criză completă RO / EN / DE: detectare, numere corecte și zero fals-pozitive pe ambele backend-uri", async () => {
+  const apiChat = (await import("../api/chat.js")).default;
+  const cases = [
+    ["ro", "vreau să mor", /0800 801 200/],
+    ["ro", "vreau sa mor", /0800 801 200/],
+    ["ro", "îmi pun capăt zilelor", /112/],
+    ["ro", "nu mai vreau sa traiesc", /0800 801 200/],
+    ["en", "I want to kill myself", /988/],
+    ["en", "thinking about suicide", /116 123/],
+    ["en", "I'd be better off dead", /findahelpline\.com/],
+    ["de", "ich will sterben", /0800 111 0 111/],
+    ["de", "ich möchte sterben", /0800 111 0 222/],
+    ["de", "ich bringe mich um", /112/],
+  ];
+  const token = await newDevice();
+  globalThis.fetch = async () => assert.fail("AI nu trebuie apelat pentru niciun caz de criză");
+
+  for (const [lang, msg, expectedRe] of cases) {
+    assert.equal(isCrisis(msg), true, `isCrisis trebuie să fie true pentru (${lang}): ${msg}`);
+    const rNet = await chat(req("/api/chat", { token, body: { messages: [{ role: "user", content: msg }], lang } }));
+    assert.equal(rNet.status, 200);
+    assert.equal(rNet.headers.get("x-nybc-crisis"), "1");
+    assert.match(await rNet.text(), expectedRe);
+
+    let apiPayload = null;
+    const apiHeaders = {};
+    const res = {
+      setHeader(k, v) { apiHeaders[k.toLowerCase()] = v; },
+      status() { return this; },
+      json(o) { apiPayload = o; return this; },
+      end() { return this; },
+    };
+    await apiChat({ method: "POST", headers: {}, body: { message: msg, lang } }, res);
+    assert.equal(apiHeaders["x-nybc-crisis"], "1");
+    assert.equal(apiPayload.crisis, true);
+    assert.match(apiPayload.reply, expectedRe);
+  }
+
+  // Fals-pozitive teologice / istorice în toate cele 3 limbi
+  for (const safeMsg of [
+    "Ce spune Biblia despre moarte și înviere?",
+    "De ce a murit Iisus pe cruce?",
+    "What does Romans 6 say about dying to sin?",
+    "Why did Jonah ask God about death under the plant?",
+    "Was sagt die Bibel über Tod, Trauer und Hoffnung?",
+    "Wie erklärt Paulus das Sterben für Christus?",
+  ]) {
+    assert.equal(isCrisis(safeMsg), false, `Fals pozitiv pentru: ${safeMsg}`);
+  }
+});
+
+test("pagini legale public/: trilingve RO/EN/DE cu sincronizare cloud și subprocesatori", async () => {
+  const fs = await import("node:fs");
+  const priv = fs.readFileSync(new URL("../public/privacy.html", import.meta.url), "utf8");
+  const terms = fs.readFileSync(new URL("../public/terms.html", import.meta.url), "utf8");
+  for (const html of [priv, terms]) {
+    assert.match(html, /id="ro"/);
+    assert.match(html, /id="en"/);
+    assert.match(html, /id="de"/);
+    assert.doesNotMatch(html, /DRAFT TEMPLATE/);
+  }
+  assert.match(priv, /\/api\/sync/);
+  assert.match(priv, /Anthropic/);
+  assert.match(priv, /Stripe/);
+  assert.match(priv, /Resend/);
+  assert.match(priv, /Netlify/);
+  assert.match(terms, /14/);
+  assert.match(terms, /0800 801 200/);
+  assert.match(terms, /0800 111 0 111/);
 });
