@@ -1,5 +1,5 @@
 import {
-  cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage,
+  env, cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage, API_HEADERS,
 } from "../../lib/common.mjs";
 import { isCrisis, CRISIS_REPLY, systemPrompt } from "../../lib/safety.mjs";
 
@@ -11,11 +11,12 @@ export function validate(body) {
   const lang = LANGS.includes(body.lang) ? body.lang : "en";
   if (!Array.isArray(body.messages) || body.messages.length === 0) throw new HttpError(400, "no_messages");
   const msgs = body.messages.slice(-MAX_MSGS).map((m) => {
-    if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string")
+    if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string") {
       throw new HttpError(400, "bad_message");
+    }
     return { role: m.role, content: m.content.slice(0, MAX_CHARS) };
   });
-  // Anthropic cere să înceapă cu "user" și să alterneze; curățăm.
+  // Anthropic requires starting with a user turn and alternating user/assistant roles.
   while (msgs.length && msgs[0].role !== "user") msgs.shift();
   const clean = [];
   for (const m of msgs) {
@@ -24,44 +25,62 @@ export function validate(body) {
   }
   if (!clean.length || clean[clean.length - 1].role !== "user") throw new HttpError(400, "last_must_be_user");
   if (!clean[clean.length - 1].content.trim()) throw new HttpError(400, "empty");
-  const str = (v, n) => (typeof v === "string" ? v.replace(/[^\p{L}\p{N} .'\-]/gu, "").slice(0, n) : "");
-  return { lang, tone: body.tone === "gentle" ? "gentle" : "playful", messages: clean, denomination: str(body.denomination, 40), translation: str(body.translation, 40) };
+  const str = (v, n) => (typeof v === "string" ? v.replace(/[^\p{L}\p{N} .'\-/]/gu, "").trim().slice(0, n) : "");
+  return {
+    lang,
+    tone: body.tone === "gentle" ? "gentle" : "playful",
+    messages: clean,
+    denomination: str(body.denomination, 40),
+    translation: str(body.translation, 40),
+  };
 }
 
-const textStream = (text) =>
-  new Response(text, { headers: { "content-type": "text/plain; charset=utf-8", "x-nybc-crisis": "1" } });
+const crisisResponse = (text) =>
+  new Response(text, {
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      ...API_HEADERS,
+      "x-nybc-crisis": "1",
+    },
+  });
 
-// POST /api/chat — răspuns în streaming (text simplu).
-export default wrap(async (req) => {
+// POST /api/chat — streaming plain-text response.
+export default wrap(async (req, context) => {
   if (req.method !== "POST") throw new HttpError(405, "method");
   const deviceId = requireDevice(req);
   const body = validate(await readJson(req));
   const last = body.messages[body.messages.length - 1].content;
 
-  // Criză: răspuns fix, fără AI și fără consum din limită.
-  if (isCrisis(last)) return textStream(CRISIS_REPLY[body.lang]);
+  // Crisis safeguard: fixed compassionate response, zero AI call, zero quota consumed.
+  if (isCrisis(last)) return crisisResponse(CRISIS_REPLY[body.lang]);
 
   const c = cfg();
   const q = await quotaFor(deviceId);
   if (q.remaining <= 0) {
     return json({ error: "limit", plan: q.plan.premium ? "premium" : "free", limit: q.limit }, 429);
   }
+
+  const key = env("ANTHROPIC_API_KEY");
+  if (!key) throw new HttpError(500, "ai_not_configured");
+
   if (!q.plan.premium) {
-    const ipN = await addIpUsage(req, 1);
+    const ipN = await addIpUsage(req, 1, context);
     if (ipN > c.freeIpDaily) {
-      await addIpUsage(req, -1);
+      await addIpUsage(req, -1, context);
       return json({ error: "limit", plan: "free", limit: q.limit }, 429);
     }
   }
 
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new HttpError(500, "ai_not_configured");
-
   await addUsage(deviceId, 1);
+  let refunded = false;
   const refund = async () => {
+    if (refunded) return;
+    refunded = true;
     await addUsage(deviceId, -1);
-    if (!q.plan.premium) await addIpUsage(req, -1);
+    if (!q.plan.premium) await addIpUsage(req, -1, context);
   };
+
+  const maxTokens = q.plan.premium ? c.premiumMaxTokens : c.freeMaxTokens;
 
   let upstream;
   try {
@@ -74,19 +93,20 @@ export default wrap(async (req) => {
       },
       body: JSON.stringify({
         model: c.model,
-        max_tokens: 700,
+        max_tokens: maxTokens,
         stream: true,
-        system: systemPrompt(body),
+        system: systemPrompt({ ...body, premium: q.plan.premium }),
         messages: body.messages,
       }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(45000),
     });
-  } catch (e) {
+  } catch {
     await refund();
     throw new HttpError(502, "ai_unreachable");
   }
+
   if (!upstream.ok || !upstream.body) {
-    console.error("Anthropic error", upstream.status);
+    console.error("Anthropic error:", upstream.status);
     await refund();
     throw new HttpError(502, "ai_error");
   }
@@ -109,7 +129,7 @@ export default wrap(async (req) => {
             if (!data || data === "[DONE]") continue;
             try {
               const ev = JSON.parse(data);
-              if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") {
+              if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) {
                 controller.enqueue(enc.encode(ev.delta.text));
                 sent = true;
               }
@@ -117,7 +137,7 @@ export default wrap(async (req) => {
           }
         }
         if (!sent) await refund();
-      } catch (e) {
+      } catch {
         if (!sent) await refund();
       } finally {
         controller.close();
@@ -128,10 +148,10 @@ export default wrap(async (req) => {
   return new Response(stream, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
-      "cache-control": "no-store",
-      "x-nybc-remaining": String(q.remaining - 1),
+      ...API_HEADERS,
+      "x-nybc-remaining": String(Math.max(0, q.remaining - 1)),
     },
   });
 });
 
-export const config = { path: "/api/chat" };
+export const config = { path: "/api/chat", method: ["POST"] };

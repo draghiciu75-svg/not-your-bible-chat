@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy — Not Your Bible Chat</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:24px;background:#faf7f2;color:#1a2421}a{color:#b84a2d}h1{font-family:Georgia,serif;font-weight:500}</style></head>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:24px;background:#faf7f2;color:#1a2421}a{color:#b84a2d}h1{font-family:Georgia,serif;font-weight:500}@media(prefers-color-scheme:dark){body{background:#121816;color:#f2ede4}a{color:#e57a58}}</style></head>
 <body>
 <p><a href="/">← Back</a></p>
 <h1>Privacy Policy</h1>
@@ -12,12 +12,12 @@
 <li><strong>Your messages</strong> are sent to our AI provider (Anthropic) to generate an answer. We do not store your conversations on our servers; your chat history is kept only in your own browser and you can delete it with “New chat”.</li>
 <li><strong>An anonymous device ID</strong> (random, no name or email) to count your daily messages and to link your subscription.</li>
 <li><strong>A hashed network address</strong>, used only to prevent abuse of the free plan. It is not reversible and is not used for advertising.</li>
-<li><strong>Payments</strong> are handled by Stripe. We never see or store your card number. We store the Stripe customer ID and subscription status.</li>
+<li><strong>Payments &amp; restore links</strong> are handled by Stripe and Resend. We never see or store your card number or plain email address; we store your Stripe customer ID, subscription status, restore code, and a one-way cryptographic hash of your checkout email for passwordless sign-in.</li>
 </ul>
 <h2>What we don't do</h2>
 <p>No ads, no selling data, no profiling by religion. Please don't enter sensitive personal details (health, abuse, legal matters) into the chat.</p>
 <h2>Your rights (GDPR)</h2>
 <p>You may request access to, or deletion of, the data linked to your device ID or subscription by emailing [CONTACT EMAIL].</p>
 <h2>Processors</h2>
-<p>Anthropic (AI responses), Stripe (payments), Netlify (hosting and storage).</p>
+<p>Anthropic (AI responses), Stripe (payments), Resend (one-time sign-in emails), Netlify (hosting and storage).</p>
 </body></html>

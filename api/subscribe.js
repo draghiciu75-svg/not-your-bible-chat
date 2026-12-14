@@ -5,49 +5,54 @@ const ALLOWED_ORIGINS = [
   "capacitor://localhost",
   "ionic://localhost",
   "http://localhost:3000",
-  "http://localhost:8888"
+  "http://localhost:8888",
+  "http://localhost:8899"
 ];
 
+// Prices aligned with UI (5 / 20 / 200 in RON, EUR, USD).
 const PLANS = {
   RON: {
     currency: "ron",
-    weekly: { minorUnits: 100, stripeInterval: "week", trialDays: 0, label: "1 leu / săpt." },
-    monthly: { minorUnits: 500, stripeInterval: "month", trialDays: 7, label: "5 lei / lună" },
-    annual: { minorUnits: 5000, stripeInterval: "year", trialDays: 7, label: "50 lei / an" },
+    weekly:  { minorUnits: 500,   stripeInterval: "week",  trialDays: 0, label: "5 lei / săpt." },
+    monthly: { minorUnits: 2000,  stripeInterval: "month", trialDays: 7, label: "20 lei / lună" },
+    annual:  { minorUnits: 20000, stripeInterval: "year",  trialDays: 7, label: "200 lei / an" },
     envPrice: "STRIPE_PRICE_RON",
     envLink: "STRIPE_LINK_RON"
   },
   EUR: {
     currency: "eur",
-    weekly: { minorUnits: 100, stripeInterval: "week", trialDays: 0, label: "1 € / Wo." },
-    monthly: { minorUnits: 500, stripeInterval: "month", trialDays: 7, label: "5 € / Mo." },
-    annual: { minorUnits: 5000, stripeInterval: "year", trialDays: 7, label: "50 € / Jahr" },
+    weekly:  { minorUnits: 500,   stripeInterval: "week",  trialDays: 0, label: "5 € / Wo." },
+    monthly: { minorUnits: 2000,  stripeInterval: "month", trialDays: 7, label: "20 € / Mo." },
+    annual:  { minorUnits: 20000, stripeInterval: "year",  trialDays: 7, label: "200 € / Jahr" },
     envPrice: "STRIPE_PRICE_EUR",
     envLink: "STRIPE_LINK_EUR"
   },
   USD: {
     currency: "usd",
-    weekly: { minorUnits: 100, stripeInterval: "week", trialDays: 0, label: "$1 / wk" },
-    monthly: { minorUnits: 500, stripeInterval: "month", trialDays: 7, label: "$5 / mo" },
-    annual: { minorUnits: 5000, stripeInterval: "year", trialDays: 7, label: "$50 / yr" },
+    weekly:  { minorUnits: 500,   stripeInterval: "week",  trialDays: 0, label: "$5 / wk" },
+    monthly: { minorUnits: 2000,  stripeInterval: "month", trialDays: 7, label: "$20 / mo" },
+    annual:  { minorUnits: 20000, stripeInterval: "year",  trialDays: 7, label: "$200 / yr" },
     envPrice: "STRIPE_PRICE_USD",
     envLink: "STRIPE_LINK_USD"
   }
 };
 
-function setCors(req, res) {
+function setSecurityAndCors(req, res) {
   const origin = req.headers.origin || "";
-  if (ALLOWED_ORIGINS.includes(origin) || origin.endsWith(".vercel.app")) {
+  if (ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
   } else {
     res.setHeader("Access-Control-Allow-Origin", "https://draghiciu75-svg.github.io");
   }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
 }
 
 export default async function handler(req, res) {
-  setCors(req, res);
+  setSecurityAndCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
 
   const stripeKey = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || process.env.STRIPE_KEY || "";
@@ -56,9 +61,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       stripeApiReady: Boolean(stripeKey),
       plans: {
-        RON: { weekly: 1, monthly: 5, annual: 50, label: "50 lei / an" },
-        EUR: { weekly: 1, monthly: 5, annual: 50, label: "50 € / Jahr" },
-        USD: { weekly: 1, monthly: 5, annual: 50, label: "$50 / yr" }
+        RON: { weekly: 5, monthly: 20, annual: 200, label: "200 lei / an" },
+        EUR: { weekly: 5, monthly: 20, annual: 200, label: "200 € / Jahr" },
+        USD: { weekly: 5, monthly: 20, annual: 200, label: "$200 / yr" }
       }
     });
   }
@@ -70,16 +75,23 @@ export default async function handler(req, res) {
 
   if (action === "verify_session") {
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";
-    if (!sessionId || !stripeKey) return res.status(200).json({ ok: false, active: false });
+    if (!/^cs_[A-Za-z0-9_]{6,120}$/.test(sessionId) || !stripeKey) {
+      return res.status(200).json({ ok: false, active: false });
+    }
     try {
       const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-        headers: { Authorization: `Bearer ${stripeKey}` }
+        headers: { Authorization: `Bearer ${stripeKey}` },
+        signal: AbortSignal.timeout(15000)
       });
       if (!r.ok) return res.status(200).json({ ok: false, active: false });
       const data = await r.json();
-      const paid = data?.payment_status === "paid" || data?.status === "complete";
-      return res.status(200).json({ ok: true, active: Boolean(paid), currency: String(data?.currency || "").toUpperCase() });
-    } catch (_) {
+      const paid = data?.payment_status === "paid" || data?.payment_status === "no_payment_required" || data?.status === "complete";
+      return res.status(200).json({
+        ok: true,
+        active: Boolean(paid),
+        currency: String(data?.currency || "").toUpperCase()
+      });
+    } catch {
       return res.status(200).json({ ok: false, active: false });
     }
   }
@@ -93,9 +105,10 @@ export default async function handler(req, res) {
 
   if (stripeKey) {
     try {
-      const returnBase = process.env.APP_PUBLIC_URL || "https://draghiciu75-svg.github.io/not-your-bible-chat";
+      const returnBase = (process.env.APP_PUBLIC_URL || "https://draghiciu75-svg.github.io/not-your-bible-chat").replace(/\/$/, "");
       const params = new URLSearchParams();
       params.set("mode", "subscription");
+      params.set("allow_promotion_codes", "true");
       params.set("success_url", `${returnBase}/?subscribed=1&currency=${code}&interval=${intervalKey}&session_id={CHECKOUT_SESSION_ID}`);
       params.set("cancel_url", `${returnBase}/?app=1#supporter`);
 
@@ -124,15 +137,18 @@ export default async function handler(req, res) {
           Authorization: `Bearer ${stripeKey}`,
           "Content-Type": "application/x-www-form-urlencoded"
         },
-        body: params.toString()
+        body: params.toString(),
+        signal: AbortSignal.timeout(15000)
       });
-      const session = await sr.json();
+      const session = await sr.json().catch(() => ({}));
       if (!sr.ok || !session?.url) {
-        return res.status(502).json({ error: session?.error?.message || "Stripe error" });
+        console.error("Stripe checkout error:", sr.status, session?.error?.message || "unknown");
+        return res.status(502).json({ error: "Payment provider temporarily unavailable." });
       }
       return res.status(200).json({ ok: true, mode: "stripe_session", checkoutUrl: session.url, currency: code });
     } catch (err) {
-      return res.status(500).json({ error: String(err) });
+      console.error("Subscribe handler error:", err?.message || err);
+      return res.status(500).json({ error: "Internal server error." });
     }
   }
 

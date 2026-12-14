@@ -191,3 +191,44 @@ html[data-theme="dark"]{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* ---------- Production UX upgrades (toasts, rich text, crisis card, restore tabs) ---------- */
+.pro-badge{
+  font-size:.64rem;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+}
+.composer-meta{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;min-height:18px}
+.composer-meta .quota{margin-bottom:0}
+.char-count{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.char-count.warn{color:var(--accent);font-weight:700}
+#send.stop{background:var(--ink);color:var(--bg)}
+
+.msg{flex-direction:column}
+.msg.user{align-items:flex-end}
+.msg.bot{align-items:flex-start}
+.msg.bot .bubble{white-space:normal;line-height:1.62}
+.msg.bot .bubble p{margin:0 0 10px}
+.msg.bot .bubble p:last-child{margin-bottom:0}
+.msg.bot .bubble ul{margin:6px 0 10px;padding-left:20px}
+.msg.bot .bubble li{margin:4px 0}
+.msg.bot .bubble blockquote{margin:8px 0;padding:8px 13px;border-left:3px solid var(--sage);background:var(--sage-soft);border-radius:0 10px 10px 0;font-style:italic}
+.msg.bot .bubble a{color:var(--accent);font-family:var(--sans);font-size:.92em;font-weight:600;text-decoration:underline}
+.verse-ref{font-family:var(--sans);font-size:.8em;font-weight:600;color:var(--sage);background:var(--sage-soft);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.msg.crisis .bubble{background:var(--accent-soft);border:1.5px solid var(--accent);font-family:var(--sans);font-size:.94rem}
+.crisis-banner{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.msg-actions{display:flex;gap:6px;margin-top:4px;padding-left:4px;opacity:.72;transition:opacity var(--motion-fast)}
+.msg:hover .msg-actions,.msg-actions:focus-within{opacity:1}
+.msg-act{background:none;border:0;color:var(--muted);font-size:.74rem;padding:2px 7px;border-radius:8px}
+.msg-act:hover{background:var(--bg-alt);color:var(--ink)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0}
+.tab{border:0;background:transparent;color:var(--muted);font-size:.84rem;font-weight:600;padding:8px 10px;border-radius:9px;transition:background var(--motion-fast),color var(--motion-fast)}
+.tab.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.status-msg{font-size:.82rem;min-height:18px;color:var(--sage)}
+.status-msg.err{color:var(--accent)}
+
+.toasts{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:100;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-size:.86rem;font-weight:500;box-shadow:var(--shadow-card);animation:nybc-message .2s ease}
+.toast.ok{background:var(--sage);color:#fff}
+.toast.err{background:var(--accent);color:#fff}

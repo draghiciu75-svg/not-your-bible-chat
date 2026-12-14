@@ -1,4 +1,4 @@
-const CACHE_NAME = "nybc-v6-20261213";
+const CACHE_NAME = "nybc-v7-20261214";
 const ASSETS = [
   "./",
   "./index.html",
@@ -41,7 +41,8 @@ self.addEventListener("fetch", (event) => {
     event.request.method !== "GET" ||
     url.origin !== self.location.origin ||
     url.pathname.includes("/api/") ||
-    url.pathname.endsWith("cloud-content.json")
+    url.pathname.endsWith("cloud-content.json") ||
+    url.search.length > 0
   ) {
     return;
   }
@@ -58,7 +59,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.ok && res.type === "basic") {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
@@ -73,7 +74,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.ok && res.type === "basic") {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }

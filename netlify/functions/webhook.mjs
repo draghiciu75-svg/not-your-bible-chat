@@ -1,47 +1,90 @@
-import { json, wrap, HttpError, store, verifyStripeSignature } from "../../lib/common.mjs";
+import {
+  env, json, wrap, HttpError, store, verifyStripeSignature, upsertCustomerSubscription,
+} from "../../lib/common.mjs";
 
-// POST /api/webhook — Stripe trimite aici reînnoiri, anulări, plăți eșuate.
-// Evenimente de activat în Stripe: customer.subscription.updated, customer.subscription.deleted,
-// invoice.payment_failed, invoice.paid
+// POST /api/webhook — Stripe subscription lifecycle sync:
+// Activate in Stripe Dashboard: checkout.session.completed, customer.subscription.created,
+// customer.subscription.updated, customer.subscription.deleted, invoice.paid, invoice.payment_failed
 export default wrap(async (req) => {
   if (req.method !== "POST") throw new HttpError(405, "method");
   const raw = await req.text();
-  if (!verifyStripeSignature(raw, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET)) {
+  if (!verifyStripeSignature(raw, req.headers.get("stripe-signature"), env("STRIPE_WEBHOOK_SECRET"))) {
     throw new HttpError(400, "bad_signature");
   }
-  const event = JSON.parse(raw);
+
+  let event;
+  try {
+    event = JSON.parse(raw);
+  } catch {
+    throw new HttpError(400, "bad_json");
+  }
+
   const customers = store("customers");
 
-  const applySub = async (sub) => {
-    if (!sub?.customer) return;
-    const rec = (await customers.get(sub.customer)) || {};
-    rec.status = sub.status;
-    rec.active = ["active", "trialing"].includes(sub.status);
-    rec.subscriptionId = sub.id;
-    const end = sub.current_period_end || sub.items?.data?.[0]?.current_period_end;
-    if (end) rec.periodEnd = end * 1000;
-    await customers.setJSON(sub.customer, rec);
-  };
-
   switch (event.type) {
-    case "customer.subscription.created":
-    case "customer.subscription.updated":
-    case "customer.subscription.deleted":
-      await applySub(event.data.object);
-      break;
-    case "invoice.payment_failed": {
-      const inv = event.data.object;
-      const rec = inv.customer ? await customers.get(inv.customer) : null;
-      if (rec) {
-        rec.status = "past_due";
-        await customers.setJSON(inv.customer, rec); // accesul expiră natural la periodEnd + grație
+    case "checkout.session.completed": {
+      const s = event.data?.object;
+      const paid = s?.payment_status === "paid" || s?.payment_status === "no_payment_required";
+      if (paid && s?.customer) {
+        const subObj = typeof s.subscription === "object" && s.subscription
+          ? s.subscription
+          : s.subscription
+            ? { id: s.subscription, status: "active" }
+            : null;
+        await upsertCustomerSubscription({
+          customerId: s.customer,
+          sub: subObj,
+          email: s.customer_details?.email || s.customer_email || "",
+          deviceId: s.client_reference_id || "",
+        });
       }
       break;
     }
+
+    case "customer.subscription.created":
+    case "customer.subscription.updated":
+    case "customer.subscription.deleted": {
+      const sub = event.data?.object;
+      if (sub?.customer) {
+        await upsertCustomerSubscription({
+          customerId: sub.customer,
+          sub,
+          deviceId: sub.metadata?.device || "",
+        });
+      }
+      break;
+    }
+
+    case "invoice.paid": {
+      const inv = event.data?.object;
+      if (inv?.customer) {
+        const rec = (await customers.get(inv.customer)) || {};
+        const lineEnd = inv.lines?.data?.[0]?.period?.end;
+        rec.active = true;
+        rec.status = "active";
+        if (lineEnd) rec.periodEnd = lineEnd * 1000;
+        rec.updatedAt = Date.now();
+        await customers.setJSON(inv.customer, rec);
+      }
+      break;
+    }
+
+    case "invoice.payment_failed": {
+      const inv = event.data?.object;
+      const rec = inv?.customer ? await customers.get(inv.customer) : null;
+      if (rec) {
+        rec.status = "past_due";
+        rec.updatedAt = Date.now();
+        await customers.setJSON(inv.customer, rec);
+      }
+      break;
+    }
+
     default:
       break;
   }
+
   return json({ received: true });
 });
 
-export const config = { path: "/api/webhook" };
+export const config = { path: "/api/webhook", method: ["POST"] };

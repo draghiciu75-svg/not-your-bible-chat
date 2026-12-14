@@ -1,4 +1,4 @@
-import { cfg, json, readJson, wrap, HttpError, requireDevice, stripe, getPlan } from "../../lib/common.mjs";
+import { env, resolveSiteUrl, json, readJson, wrap, HttpError, requireDevice, stripe, getPlan } from "../../lib/common.mjs";
 
 const PRICE_ENV = { weekly: "PRICE_WEEKLY", monthly: "PRICE_MONTHLY", yearly: "PRICE_YEARLY" };
 const LOCALES = { en: "en", ro: "ro", de: "de" };
@@ -8,12 +8,11 @@ export default wrap(async (req) => {
   if (req.method !== "POST") throw new HttpError(405, "method");
   const deviceId = requireDevice(req);
   const body = await readJson(req);
-  const priceId = process.env[PRICE_ENV[body.plan]];
+  const envKey = PRICE_ENV[body.plan];
+  const priceId = envKey ? env(envKey) : "";
   if (!priceId) throw new HttpError(400, "bad_plan");
 
-  const { siteUrl } = cfg();
-  if (!siteUrl) throw new HttpError(500, "site_url_missing");
-
+  const siteUrl = resolveSiteUrl(req);
   const plan = await getPlan(deviceId);
   if (plan.premium) throw new HttpError(409, "already_premium");
 
@@ -31,4 +30,4 @@ export default wrap(async (req) => {
   return json({ url: session.url });
 });
 
-export const config = { path: "/api/checkout" };
+export const config = { path: "/api/checkout", method: ["POST"] };

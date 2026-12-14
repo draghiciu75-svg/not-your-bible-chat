@@ -4,8 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Not Your Bible Chat — ask the questions church never answered</title>
-  <meta name="description" content="A gentle AI Bible companion for doubters, seekers and people hurt by church. Ask anything, get Scripture-grounded answers without judgment.">
+  <meta name="description" content="A gentle, witty AI Bible companion for doubters, seekers and people hurt by church. Ask anything, get Scripture-grounded answers without judgment.">
   <meta name="theme-color" content="#faf7f2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Not Your Bible Chat — ask the questions church never answered">
+  <meta property="og:description" content="A Bible companion that laughs with you, never at you. Doubters, seekers and the church-hurt welcome.">
+  <meta property="og:image" content="/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -14,10 +19,10 @@
 <body>
   <div id="app" class="app">
     <header class="top">
-      <div class="brand"><span class="brand-mark">✝</span><span class="brand-name">Not Your <em>Bible Chat</em></span></div>
+      <div class="brand"><span class="brand-mark">✝</span><span class="brand-name">Not Your <em>Bible Chat</em></span><span id="proBadge" class="pro-badge" hidden>PRO</span></div>
       <div class="top-actions">
-        <button id="langBtn" class="chip" aria-label="Language">EN</button>
-        <button id="menuBtn" class="chip" aria-label="Menu">☰</button>
+        <button id="langBtn" class="chip" type="button" aria-label="Language">EN</button>
+        <button id="menuBtn" class="chip" type="button" aria-label="Menu">☰</button>
       </div>
     </header>
 
@@ -31,7 +36,10 @@
     </main>
 
     <footer class="composer">
-      <div id="quota" class="quota"></div>
+      <div class="composer-meta">
+        <div id="quota" class="quota"></div>
+        <span id="charCount" class="char-count" hidden></span>
+      </div>
       <form id="form" autocomplete="off">
         <textarea id="input" rows="1" maxlength="2000" enterkeyhint="send"></textarea>
         <button id="send" type="submit" aria-label="Send">➤</button>
@@ -39,6 +47,8 @@
       <p id="disc" class="disc"></p>
     </footer>
   </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Paywall -->
   <dialog id="paywall" class="sheet">
@@ -66,12 +76,13 @@
     </label>
     <div id="mAccount" class="account"></div>
     <div class="row">
-      <button id="mNew" class="btn ghost"></button>
-      <button id="mUpgrade" class="btn"></button>
+      <button id="mNew" class="btn ghost" type="button"></button>
+      <button id="mExport" class="btn ghost" type="button"></button>
     </div>
     <div class="row">
-      <button id="mManage" class="btn ghost" hidden></button>
-      <button id="mRestore" class="btn ghost"></button>
+      <button id="mUpgrade" class="btn" type="button"></button>
+      <button id="mManage" class="btn ghost" type="button" hidden></button>
+      <button id="mRestore" class="btn ghost" type="button"></button>
     </div>
     <p class="fine"><a href="/privacy.html" id="lPrivacy"></a> · <a href="/terms.html" id="lTerms"></a></p>
   </dialog>
@@ -85,17 +96,30 @@
     <button id="cdCopy" class="btn"></button>
   </dialog>
 
-  <!-- Autentificare prin email -->
+  <!-- Autentificare prin email / cod de restaurare -->
   <dialog id="loginDlg" class="sheet">
-    <button class="close" data-close aria-label="Close">×</button>
+    <button class="close" data-close type="button" aria-label="Close">×</button>
     <h2 id="lgTitle"></h2>
-    <p id="lgBody" class="sub"></p>
-    <form id="lgForm">
-      <label class="field"><input id="lgEmail" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
-      <button id="lgSend" class="btn" type="submit" style="width:100%"></button>
-    </form>
-    <p id="lgMsg" class="fine" role="status"></p>
-    <button id="lgCode" class="link"></button>
+    <div class="tabs" role="tablist">
+      <button id="tabEmail" class="tab active" type="button" role="tab" aria-selected="true"></button>
+      <button id="tabCode" class="tab" type="button" role="tab" aria-selected="false"></button>
+    </div>
+    <div id="panelEmail" role="tabpanel">
+      <p id="lgBody" class="sub"></p>
+      <form id="lgForm">
+        <label class="field"><input id="lgEmail" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
+        <button id="lgSend" class="btn" type="submit" style="width:100%"></button>
+      </form>
+      <p id="lgMsg" class="fine status-msg" role="status"></p>
+    </div>
+    <div id="panelCode" role="tabpanel" hidden>
+      <p id="rcBody" class="sub"></p>
+      <form id="rcForm">
+        <label class="field"><input id="rcInput" type="text" autocomplete="off" spellcheck="false" required maxlength="24" placeholder="NYBC-XXXX-XXXX-XXXX"></label>
+        <button id="rcSubmit" class="btn" type="submit" style="width:100%"></button>
+      </form>
+      <p id="rcMsg" class="fine status-msg" role="status"></p>
+    </div>
   </dialog>
 
   <script src="/app.js" type="module"></script>

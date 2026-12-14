@@ -1,7 +1,8 @@
-import { json, wrap, deviceFrom, newToken, quotaFor, bindDevice } from "../../lib/common.mjs";
+import { json, wrap, HttpError, deviceFrom, newToken, quotaFor } from "../../lib/common.mjs";
 
-// GET /api/status — emite token pentru dispozitive noi și întoarce planul + limita rămasă.
+// GET /api/status — issues a signed token for new devices and returns plan + daily quota.
 export default wrap(async (req) => {
+  if (req.method !== "GET") throw new HttpError(405, "method");
   let id = deviceFrom(req);
   let token;
   if (!id) {
@@ -11,14 +12,15 @@ export default wrap(async (req) => {
   }
   const q = await quotaFor(id);
   return json({
-    token, // doar dacă e nou
+    token, // only present when a new device token was created
     plan: q.plan.premium ? "premium" : "free",
     limit: q.limit,
     used: q.used,
     remaining: q.remaining,
     periodEnd: q.plan.periodEnd || null,
     status: q.plan.status || null,
+    cancelAtPeriodEnd: !!q.plan.cancelAtPeriodEnd,
   });
 });
 
-export const config = { path: "/api/status" };
+export const config = { path: "/api/status", method: ["GET"] };

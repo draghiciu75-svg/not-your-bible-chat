@@ -1,3 +1,5 @@
+import { isCrisis, CRISIS_REPLY } from "../lib/safety.mjs";
+
 const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
 const ALLOWED_ORIGINS = [
   "https://draghiciu75-svg.github.io",
@@ -7,18 +9,26 @@ const ALLOWED_ORIGINS = [
   "ionic://localhost",
   "http://localhost:3000",
   "http://localhost:8888",
+  "http://localhost:8899",
   "http://127.0.0.1:8080"
 ];
 
-function setCors(req, res) {
+// Lightweight in-memory cache (5 min TTL) so we don't fetch GitHub Pages on every chat message.
+let founderCache = { doc: null, fetchedAt: 0 };
+const FOUNDER_TTL_MS = 5 * 60 * 1000;
+
+function setSecurityAndCors(req, res) {
   const origin = req.headers.origin || "";
-  if (ALLOWED_ORIGINS.includes(origin) || origin.endsWith(".vercel.app")) {
+  if (ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
   } else {
     res.setHeader("Access-Control-Allow-Origin", "https://draghiciu75-svg.github.io");
   }
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
 }
 
 function normalize(str) {
@@ -28,11 +38,26 @@ function normalize(str) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+async function getFounderDoc() {
+  const now = Date.now();
+  if (founderCache.doc && now - founderCache.fetchedAt < FOUNDER_TTL_MS) {
+    return founderCache.doc;
+  }
+  try {
+    const r = await fetch(GH_CLOUD_JSON, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) return founderCache.doc;
+    const doc = await r.json();
+    founderCache = { doc, fetchedAt: now };
+    return doc;
+  } catch {
+    return founderCache.doc;
+  }
+}
+
 async function loadFounderKnowledge(userMessage) {
   try {
-    const r = await fetch(`${GH_CLOUD_JSON}?v=${Date.now()}`);
-    if (!r.ok) return { matchedContext: "", customInstructions: "" };
-    const doc = await r.json();
+    const doc = await getFounderDoc();
+    if (!doc) return { matchedContext: "", customInstructions: "" };
     const words = normalize(userMessage)
       .split(/[^a-z0-9]+/)
       .filter((w) => w.length >= 3);
@@ -75,22 +100,15 @@ async function loadFounderKnowledge(userMessage) {
         ? doc.publicConfig.aiInstructions.trim().slice(0, 2000)
         : "";
     return { matchedContext, customInstructions };
-  } catch (_) {
+  } catch {
     return { matchedContext: "", customInstructions: "" };
   }
 }
 
 export default async function handler(req, res) {
-  setCors(req, res);
+  setSecurityAndCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.status(503).json({
-      error: "GEMINI_API_KEY missing in Vercel Environment Variables. Add your free Google AI Studio key in Vercel Settings."
-    });
-  }
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const message = typeof body.message === "string" ? body.message.trim().slice(0, 2000) : "";
@@ -99,6 +117,24 @@ export default async function handler(req, res) {
   const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
 
   if (!message) return res.status(400).json({ error: "Message is required." });
+
+  // Crisis safeguard: never send acute self-harm / suicide messages to the LLM.
+  if (isCrisis(message)) {
+    res.setHeader("X-NYBC-Crisis", "1");
+    return res.status(200).json({
+      reply: CRISIS_REPLY[lang] || CRISIS_REPLY.en,
+      model: "crisis-safeguard",
+      crisis: true,
+      usedFounderKnowledge: false
+    });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({
+      error: "AI service is temporarily unavailable."
+    });
+  }
 
   const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
   const toneGuide =
@@ -147,14 +183,15 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: systemInstruction }] },
         contents
-      })
+      }),
+      signal: AbortSignal.timeout(20000)
     });
     const data = await aiRes.json().catch(() => ({}));
     return { ok: aiRes.ok, status: aiRes.status, data, model: cleanId };
   }
 
   try {
-    let lastError = "Gemini API error";
+    let lastError = "AI service error";
     for (const candidate of preferredModels) {
       const attempt = await callModel(candidate);
       if (attempt.ok) {
@@ -171,7 +208,10 @@ export default async function handler(req, res) {
     }
 
     // Dynamic discovery fallback if all preset model IDs changed
-    const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    const listRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { signal: AbortSignal.timeout(8000) }
+    );
     if (listRes.ok) {
       const listData = await listRes.json().catch(() => ({}));
       const models = Array.isArray(listData.models) ? listData.models : [];
@@ -198,8 +238,10 @@ export default async function handler(req, res) {
       }
     }
 
-    return res.status(502).json({ error: lastError });
+    console.error("Gemini API error:", lastError);
+    return res.status(502).json({ error: "AI service temporarily unavailable." });
   } catch (err) {
-    return res.status(500).json({ error: String(err) });
+    console.error("Chat handler error:", err?.message || err);
+    return res.status(500).json({ error: "Internal server error." });
   }
 }

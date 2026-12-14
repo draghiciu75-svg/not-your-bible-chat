@@ -24,9 +24,11 @@ const T = {
     restore: "Already subscribed? Restore with a code",
     fine: "Payments by Stripe. Subscriptions renew automatically until cancelled. Not a substitute for pastoral or professional care.",
     menu: "Settings", denomLabel: "Your tradition (optional)", transLabel: "Preferred translation",
-    newChat: "New chat", upgrade: "Go Premium", manage: "Manage subscription", restoreBtn: "Restore access",
-    free: "Free plan", premium: "Premium active", privacy: "Privacy", terms: "Terms",
-    cdTitle: "You're Premium 🎉", cdBody: "Save this code. If you switch phones or clear your browser, enter it under “Restore access”.", copy: "Copy code", copied: "Copied ✓",
+    newChat: "New chat", exportChat: "Export (.md)", upgrade: "Go Premium", manage: "Manage subscription", restoreBtn: "Restore access",
+    free: "Free plan", premium: "Premium active", renewsOn: (d) => `Renews ${d}`, endsOn: (d) => `Active until ${d}`, privacy: "Privacy", terms: "Terms",
+    cdTitle: "You're Premium 🎉", cdBody: "Save this code. If you switch phones or clear your browser, enter it under “Restore access”.", copy: "Copy", copyCode: "Copy code", copied: "Copied ✓",
+    tabEmail: "Email link", tabCode: "Restore code", rcBody: "Enter your personal restore code (NYBC-XXXX-XXXX-XXXX).", rcSubmit: "Restore with code",
+    crisisTag: "Real human support is available right now", canceledCheckout: "Checkout canceled — no charge was made.", exported: "Conversation exported ✓",
     enterCode: "Enter your restore code (NYBC-XXXX-XXXX-XXXX):", restored: "Premium restored ✓", badCode: "Code not found.",
     lgTitle: "Sign in to restore Premium", lgBody: "Enter the email you paid with. We’ll send a one-time link, no password.", lgPh: "you@email.com", lgSend: "Send me the link", lgSent: "Check your inbox (and spam) — the link works for 15 minutes.", lgNone: "No Premium subscription found for this email. Use the email you paid with.", lgCode: "Use a restore code instead", lgBad: "This link is invalid or expired. Request a new one.", lgMany: "Too many attempts. Try again later.",
     thinking: ["Consulting the heavenly WiFi…", "Dusting off the concordance…", "Asking Moses to hold the tablets…", "Counting angels on the head of a pin…", "Reading the footnotes so you don’t have to…", "Praying the server doesn’t crash…"],
@@ -51,9 +53,11 @@ const T = {
     restore: "Ai deja abonament? Restaurează cu un cod",
     fine: "Plăți prin Stripe. Abonamentele se reînnoiesc automat până la anulare. Nu înlocuiește consilierea pastorală sau profesională.",
     menu: "Setări", denomLabel: "Tradiția ta (opțional)", transLabel: "Traducere preferată",
-    newChat: "Conversație nouă", upgrade: "Treci pe Premium", manage: "Gestionează abonamentul", restoreBtn: "Restaurează accesul",
-    free: "Plan gratuit", premium: "Premium activ", privacy: "Confidențialitate", terms: "Termeni",
-    cdTitle: "Ești Premium 🎉", cdBody: "Salvează acest cod. Dacă schimbi telefonul sau ștergi datele browserului, îl introduci la „Restaurează accesul”.", copy: "Copiază codul", copied: "Copiat ✓",
+    newChat: "Conversație nouă", exportChat: "Exportă (.md)", upgrade: "Treci pe Premium", manage: "Gestionează abonamentul", restoreBtn: "Restaurează accesul",
+    free: "Plan gratuit", premium: "Premium activ", renewsOn: (d) => `Se reînnoiește pe ${d}`, endsOn: (d) => `Activ până pe ${d}`, privacy: "Confidențialitate", terms: "Termeni",
+    cdTitle: "Ești Premium 🎉", cdBody: "Salvează acest cod. Dacă schimbi telefonul sau ștergi datele browserului, îl introduci la „Restaurează accesul”.", copy: "Copiază", copyCode: "Copiază codul", copied: "Copiat ✓",
+    tabEmail: "Link pe email", tabCode: "Cod de rezervă", rcBody: "Introdu codul personal de restaurare (NYBC-XXXX-XXXX-XXXX).", rcSubmit: "Restaurează cu cod",
+    crisisTag: "Sprijin uman real disponibil chiar acum", canceledCheckout: "Plata a fost anulată — nu s-a retras nicio sumă.", exported: "Conversație exportată ✓",
     enterCode: "Introdu codul de restaurare (NYBC-XXXX-XXXX-XXXX):", restored: "Premium restaurat ✓", badCode: "Cod negăsit.",
     lgTitle: "Autentifică-te ca să recuperezi Premium", lgBody: "Introdu emailul cu care ai plătit. Îți trimitem un link de unică folosință, fără parolă.", lgPh: "tu@email.com", lgSend: "Trimite-mi linkul", lgSent: "Verifică inbox-ul (și spam) — linkul e valabil 15 minute.", lgNone: "Nu există abonament Premium pentru acest email. Folosește emailul cu care ai plătit.", lgCode: "Folosește un cod de restaurare", lgBad: "Linkul e invalid sau a expirat. Cere altul.", lgMany: "Prea multe încercări. Încearcă mai târziu.",
     thinking: ["Consult WiFi-ul ceresc…", "Șterg praful de pe concordanță…", "Îi cer lui Moise să țină tablele o clipă…", "Număr îngerii de pe vârful acului…", "Citesc notele de subsol în locul tău…", "Mă rog să nu pice serverul…"],
@@ -78,9 +82,11 @@ const T = {
     restore: "Schon abonniert? Mit Code wiederherstellen",
     fine: "Zahlung über Stripe. Abos verlängern sich automatisch bis zur Kündigung. Kein Ersatz für seelsorgerliche oder professionelle Hilfe.",
     menu: "Einstellungen", denomLabel: "Deine Tradition (optional)", transLabel: "Bevorzugte Übersetzung",
-    newChat: "Neuer Chat", upgrade: "Premium holen", manage: "Abo verwalten", restoreBtn: "Zugang wiederherstellen",
-    free: "Kostenloser Plan", premium: "Premium aktiv", privacy: "Datenschutz", terms: "AGB",
-    cdTitle: "Du bist Premium 🎉", cdBody: "Speichere diesen Code. Wenn du das Handy wechselst oder Browserdaten löschst, gib ihn unter „Zugang wiederherstellen“ ein.", copy: "Code kopieren", copied: "Kopiert ✓",
+    newChat: "Neuer Chat", exportChat: "Export (.md)", upgrade: "Premium holen", manage: "Abo verwalten", restoreBtn: "Zugang wiederherstellen",
+    free: "Kostenloser Plan", premium: "Premium aktiv", renewsOn: (d) => `Verlängert am ${d}`, endsOn: (d) => `Aktiv bis ${d}`, privacy: "Datenschutz", terms: "AGB",
+    cdTitle: "Du bist Premium 🎉", cdBody: "Speichere diesen Code. Wenn du das Handy wechselst oder Browserdaten löschst, gib ihn unter „Zugang wiederherstellen“ ein.", copy: "Kopieren", copyCode: "Code kopieren", copied: "Kopiert ✓",
+    tabEmail: "E-Mail-Link", tabCode: "Backup-Code", rcBody: "Gib deinen Wiederherstellungscode ein (NYBC-XXXX-XXXX-XXXX).", rcSubmit: "Mit Code wiederherstellen",
+    crisisTag: "Echte menschliche Hilfe ist jetzt erreichbar", canceledCheckout: "Bezahlung abgebrochen — nichts abgebucht.", exported: "Gespräch exportiert ✓",
     enterCode: "Wiederherstellungscode eingeben (NYBC-XXXX-XXXX-XXXX):", restored: "Premium wiederhergestellt ✓", badCode: "Code nicht gefunden.",
     lgTitle: "Anmelden, um Premium wiederherzustellen", lgBody: "Gib die E-Mail ein, mit der du bezahlt hast. Wir senden einen Einmal-Link, kein Passwort.", lgPh: "du@email.de", lgSend: "Link senden", lgSent: "Prüfe dein Postfach (und Spam) — der Link gilt 15 Minuten.", lgNone: "Für diese E-Mail wurde kein Premium-Abo gefunden. Nutze die E-Mail der Zahlung.", lgCode: "Stattdessen Wiederherstellungscode nutzen", lgBad: "Der Link ist ungültig oder abgelaufen. Fordere einen neuen an.", lgMany: "Zu viele Versuche. Bitte später erneut.",
     thinking: ["Befrage das himmlische WLAN…", "Staube die Konkordanz ab…", "Bitte Mose, kurz die Tafeln zu halten…", "Zähle Engel auf einer Nadelspitze…", "Lese die Fußnoten, damit du es nicht musst…", "Bete, dass der Server nicht abstürzt…"],
@@ -113,16 +119,33 @@ let lang = (["en", "ro", "de"].includes(urlLang) ? urlLang : null) || store.get(
 if (!T[lang]) lang = "en";
 let token = store.get("token", null);
 let history = store.get("history", []);
-let st = { plan: "free", remaining: 0, limit: 0 };
+let st = { plan: "free", remaining: 0, limit: 0, periodEnd: null, cancelAtPeriodEnd: false };
 let busy = false;
+let activeAbort = null;
 const t = () => T[lang];
 
+/* ---------- Toasts (fără alert/prompt native) ---------- */
+function toast(message, kind = "info", duration = 3600) {
+  const host = $("toasts");
+  if (!host) return;
+  const el = document.createElement("div");
+  el.className = `toast ${kind}`;
+  el.textContent = message;
+  host.append(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.2s ease";
+    setTimeout(() => el.remove(), 220);
+  }, duration);
+}
+
 /* ---------- API ---------- */
-async function api(path, body) {
+async function api(path, body, signal) {
   const res = await fetch(path, {
     method: body === undefined ? "GET" : "POST",
     headers: { "content-type": "application/json", ...(token ? { "x-nybc-token": token } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
+    signal,
   });
   return res;
 }
@@ -130,11 +153,93 @@ async function api(path, body) {
 async function refreshStatus() {
   try {
     const res = await api("/api/status");
+    if (!res.ok) return;
     const j = await res.json();
     if (j.token) { token = j.token; store.set("token", token); }
     st = j;
     renderQuota();
+    if ($("proBadge")) $("proBadge").hidden = st.plan !== "premium";
   } catch {}
+}
+
+/* ---------- Formatare sigură (doar noduri DOM, fără innerHTML) ---------- */
+const VERSE_RE = /\b((?:[1-3]\s+)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|Geneza|Exodul|Psalmul|Psalmii|Proverbe|Isaia|Matei|Marcu|Luca|Ioan|Faptele|Romani|Corinteni|Galateni|Efeseni|Filipeni|Evrei|Iacov|Apocalipsa|Mose|Psalm|Sprüche|Jesaja|Matthäus|Markus|Lukas|Johannes|Römer|Korinther|Offenbarung)\s+\d{1,3}:\d{1,3}(?:[-–]\d{1,3})?)\b/g;
+
+function appendVerseRefs(parent, text) {
+  VERSE_RE.lastIndex = 0;
+  let lastIdx = 0;
+  let m;
+  while ((m = VERSE_RE.exec(text)) !== null) {
+    if (m.index > lastIdx) parent.append(document.createTextNode(text.slice(lastIdx, m.index)));
+    const span = document.createElement("span");
+    span.className = "verse-ref";
+    span.textContent = m[1];
+    parent.append(span);
+    lastIdx = VERSE_RE.lastIndex;
+  }
+  if (lastIdx < text.length) parent.append(document.createTextNode(text.slice(lastIdx)));
+}
+
+function appendInline(parent, text) {
+  const tokenRe = /(\*\*[^*]+\*\*|\*[^*\n]+\*|https:\/\/findahelpline\.com\S*)/g;
+  let lastIdx = 0;
+  let match;
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIdx) appendVerseRefs(parent, text.slice(lastIdx, match.index));
+    const tok = match[0];
+    if (tok.startsWith("**") && tok.endsWith("**")) {
+      const strong = document.createElement("strong");
+      appendVerseRefs(strong, tok.slice(2, -2));
+      parent.append(strong);
+    } else if (tok.startsWith("*") && tok.endsWith("*")) {
+      const em = document.createElement("em");
+      appendVerseRefs(em, tok.slice(1, -1));
+      parent.append(em);
+    } else if (tok.startsWith("https://")) {
+      const cleanUrl = tok.replace(/[.,)]+$/, "");
+      const trail = tok.slice(cleanUrl.length);
+      const a = document.createElement("a");
+      a.href = cleanUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = cleanUrl.replace(/^https:\/\//, "");
+      parent.append(a);
+      if (trail) parent.append(document.createTextNode(trail));
+    }
+    lastIdx = tokenRe.lastIndex;
+  }
+  if (lastIdx < text.length) appendVerseRefs(parent, text.slice(lastIdx));
+}
+
+function renderRichText(container, text, isCrisisCard = false) {
+  container.replaceChildren();
+  if (isCrisisCard) {
+    const banner = document.createElement("div");
+    banner.className = "crisis-banner";
+    banner.textContent = "♥ " + t().crisisTag;
+    container.append(banner);
+  }
+  const blocks = String(text || "").replace(/\r\n/g, "\n").split(/\n{2,}/);
+  for (const rawBlock of blocks) {
+    const block = rawBlock.trim();
+    if (!block) continue;
+    const lines = block.split("\n");
+    if (lines.every((l) => /^\s*(?:•|-|\*)\s+/.test(l))) {
+      const ul = document.createElement("ul");
+      for (const l of lines) {
+        const li = document.createElement("li");
+        appendInline(li, l.replace(/^\s*(?:•|-|\*)\s+/, ""));
+        ul.append(li);
+      }
+      container.append(ul);
+    } else if (lines.every((l) => /^\s*>\s?/.test(l))) {
+      const bq = document.createElement("blockquote");
+      appendInline(bq, lines.map((l) => l.replace(/^\s*>\s?/, "")).join(" "));
+      container.append(bq);
+    } else {
+      const p = document.createElement("p");
+      lines.forEach((l, i) => { if (i > 0) p.append(document.createElement("br")); appendInline(p, l); });
+      container.append(p);
+    }
+  }
 }
 
 /* ---------- Randare ---------- */
@@ -145,8 +250,11 @@ function applyLang() {
   $("input").placeholder = x.placeholder; $("disc").textContent = x.disc;
   $("langBtn").textContent = lang.toUpperCase();
   $("lTone").textContent = x.toneLabel; $("mTitle").textContent = x.menu; $("lDenom").textContent = x.denomLabel; $("lTrans").textContent = x.transLabel;
-  $("mNew").textContent = x.newChat; $("mUpgrade").textContent = x.upgrade; $("mManage").textContent = x.manage;
+  $("mNew").textContent = x.newChat; $("mExport").textContent = x.exportChat; $("mUpgrade").textContent = x.upgrade; $("mManage").textContent = x.manage;
   $("mRestore").textContent = x.restoreBtn; $("lPrivacy").textContent = x.privacy; $("lTerms").textContent = x.terms;
+  $("lgTitle").textContent = x.lgTitle; $("tabEmail").textContent = x.tabEmail; $("tabCode").textContent = x.tabCode;
+  $("lgBody").textContent = x.lgBody; $("lgEmail").placeholder = x.lgPh; $("lgSend").textContent = x.lgSend;
+  $("rcBody").textContent = x.rcBody; $("rcSubmit").textContent = x.rcSubmit;
   $("pwTitle").textContent = x.pwTitle; $("pwSub").textContent = x.pwSub; $("pwRestore").textContent = x.restore; $("pwFine").textContent = x.fine;
   $("pwList").replaceChildren(...x.perks.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
   const sel = $("denom"); const cur = store.get("denom", "");
@@ -207,13 +315,48 @@ function renderPlans() {
   $("plans").replaceChildren(mk("yearly", true), mk("monthly"), mk("weekly"));
 }
 
-function addMsg(role, text, cls = "") {
+function createCopyBar(getText) {
+  const bar = document.createElement("div");
+  bar.className = "msg-actions";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "msg-act";
+  btn.textContent = t().copy;
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(getText());
+      btn.textContent = t().copied;
+      setTimeout(() => { btn.textContent = t().copy; }, 1600);
+    } catch {}
+  };
+  bar.append(btn);
+  return bar;
+}
+
+function addMsg(role, text, cls = "", crisis = false) {
   $("welcome").hidden = true;
-  const wrap = document.createElement("div"); wrap.className = `msg ${role} ${cls}`;
-  const b = document.createElement("div"); b.className = "bubble"; b.textContent = text;
-  wrap.append(b); $("chat").append(wrap);
+  const wrap = document.createElement("div");
+  wrap.className = `msg ${role} ${cls} ${crisis ? "crisis" : ""}`.trim();
+  const b = document.createElement("div");
+  b.className = "bubble";
+  if (role === "bot" && cls !== "typing" && cls !== "err") {
+    renderRichText(b, text, crisis);
+    wrap.append(b, createCopyBar(() => text));
+  } else {
+    b.textContent = text;
+    wrap.append(b);
+  }
+  $("chat").append(wrap);
   $("chat").scrollTop = $("chat").scrollHeight;
   return b;
+}
+
+function setBusy(on) {
+  busy = on;
+  const btn = $("send");
+  btn.classList.toggle("stop", on);
+  btn.textContent = on ? "■" : "➤";
+  btn.disabled = false;
 }
 
 /* ---------- Chat ---------- */
@@ -221,48 +364,88 @@ async function send(text) {
   text = (text || "").trim();
   if (!text || busy) return;
   if (st.plan !== "premium" && (st.remaining ?? 1) <= 0) return openPaywall();
-  busy = true; $("send").disabled = true; $("input").value = ""; autoGrow();
+  setBusy(true);
+  $("input").value = ""; autoGrow(); updateCharCount();
   history.push({ role: "user", content: text });
   addMsg("user", text);
   const bubble = addMsg("bot", "", "typing");
+  const wrap = bubble.parentElement;
   let acc = "";
+  let isCrisisResp = false;
+  const ac = new AbortController();
+  activeAbort = ac;
   const quips = t().thinking; let qi = Math.floor(Math.random() * quips.length);
   bubble.textContent = quips[qi];
   const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; bubble.textContent = quips[qi]; } }, 1700);
   try {
     const res = await api("/api/chat", {
-      messages: history.slice(-14), lang,
+      messages: history.slice(-14).map(({ role, content }) => ({ role, content })), lang,
       denomination: store.get("denom", ""), translation: store.get("trans", ""), tone: store.get("tone", "playful"),
-    });
+    }, ac.signal);
     if (res.status === 429) {
-      bubble.parentElement.remove(); history.pop(); await refreshStatus(); openPaywall(); return;
+      wrap.remove(); history.pop(); await refreshStatus(); openPaywall(); return;
     }
     if (res.status === 401) { token = null; store.set("token", null); await refreshStatus(); throw new Error("auth"); }
     if (!res.ok || !res.body) throw new Error("http " + res.status);
+    isCrisisResp = res.headers.get("x-nybc-crisis") === "1";
+    if (isCrisisResp) wrap.classList.add("crisis");
     const reader = res.body.getReader(); const dec = new TextDecoder();
     for (;;) {
       const { value, done } = await reader.read(); if (done) break;
       acc += dec.decode(value, { stream: true });
-      bubble.textContent = acc; $("chat").scrollTop = $("chat").scrollHeight;
+      const near = $("chat").scrollHeight - $("chat").scrollTop - $("chat").clientHeight < 90;
+      renderRichText(bubble, acc, isCrisisResp);
+      if (near) $("chat").scrollTop = $("chat").scrollHeight;
     }
     if (!acc.trim()) throw new Error("empty");
-    history.push({ role: "assistant", content: acc }); store.set("history", history.slice(-40));
-    if (res.headers.get("x-nybc-crisis") !== "1") await refreshStatus();
+    wrap.append(createCopyBar(() => acc));
+    history.push({ role: "assistant", content: acc, crisis: isCrisisResp }); store.set("history", history.slice(-40));
+    const remHdr = res.headers.get("x-nybc-remaining");
+    if (!isCrisisResp) {
+      if (remHdr !== null && !Number.isNaN(Number(remHdr))) { st.remaining = Number(remHdr); renderQuota(); }
+      else await refreshStatus();
+    }
   } catch (e) {
-    history.pop();
-    bubble.textContent = navigator.onLine ? t().errGeneric : t().errOffline;
-    bubble.parentElement.classList.add("err");
+    if (e?.name === "AbortError") {
+      if (acc.trim()) {
+        wrap.append(createCopyBar(() => acc));
+        history.push({ role: "assistant", content: acc, crisis: isCrisisResp }); store.set("history", history.slice(-40));
+      } else {
+        wrap.remove(); history.pop();
+      }
+    } else {
+      history.pop();
+      bubble.textContent = navigator.onLine ? t().errGeneric : t().errOffline;
+      wrap.classList.add("err");
+    }
   } finally {
     clearInterval(qTimer);
-    bubble.parentElement?.classList.remove("typing"); busy = false; $("send").disabled = false; renderQuota();
+    activeAbort = null;
+    wrap?.classList.remove("typing"); setBusy(false); renderQuota();
   }
 }
 
 function restoreHistory() {
-  for (const m of history) addMsg(m.role === "user" ? "user" : "bot", m.content);
+  for (const m of history) addMsg(m.role === "user" ? "user" : "bot", m.content, "", !!m.crisis);
 }
 
 function autoGrow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 140) + "px"; }
+function updateCharCount() {
+  const el = $("charCount"); if (!el) return;
+  const n = $("input").value.length;
+  el.hidden = n < 1400;
+  if (!el.hidden) { el.textContent = `${n}/2000`; el.classList.toggle("warn", n >= 1850); }
+}
+
+function exportChat() {
+  if (!history.length) return;
+  const md = ["# Not Your Bible Chat", "", ...history.map((m) => `### ${m.role === "user" ? "You" : "Not Your Bible Chat"}\n\n${m.content}\n`)].join("\n");
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: `not-your-bible-chat-${new Date().toISOString().slice(0, 10)}.md` });
+  document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast(t().exported, "ok");
+}
 
 /* ---------- Premium ---------- */
 function openPaywall() { $("menu").close(); $("paywall").showModal(); }
@@ -271,16 +454,21 @@ async function checkout(plan) {
   try {
     const res = await api("/api/checkout", { plan, lang });
     const j = await res.json();
-    if (j.url) location.href = j.url; else throw new Error(j.error);
-  } catch { alert(t().errGeneric); }
+    if (res.ok && j.url) location.href = j.url; else throw new Error(j.error);
+  } catch { toast(t().errGeneric, "err"); }
 }
 
 async function handleReturn() {
   const p = new URLSearchParams(location.search);
+  if (p.get("canceled") === "1") {
+    history_replace();
+    toast(t().canceledCheckout, "info", 4000);
+    return;
+  }
   const sid = p.get("session_id");
   if (!sid) return;
   history_replace();
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
       const res = await api("/api/claim", { session_id: sid });
       const j = await res.json();
@@ -288,33 +476,66 @@ async function handleReturn() {
     } catch {}
     await new Promise((r) => setTimeout(r, 1500));
   }
-  alert(t().errGeneric);
+  toast(t().errGeneric, "err", 4500);
 }
 function history_replace() { window.history.replaceState({}, "", location.pathname); }
 
 function showCode(code) {
   $("cdTitle").textContent = t().cdTitle; $("cdBody").textContent = t().cdBody;
-  $("cdCode").textContent = code; $("cdCopy").textContent = t().copy;
-  $("cdCopy").onclick = async () => { try { await navigator.clipboard.writeText(code); $("cdCopy").textContent = t().copied; } catch {} };
+  $("cdCode").textContent = code; $("cdCopy").textContent = t().copyCode;
+  $("cdCopy").onclick = async () => { try { await navigator.clipboard.writeText(code); $("cdCopy").textContent = t().copied; toast(t().copied, "ok", 2000); } catch {} };
   $("codeDlg").showModal();
 }
 
-function restore() {
-  const x = t();
-  $("lgTitle").textContent = x.lgTitle; $("lgBody").textContent = x.lgBody;
-  $("lgEmail").placeholder = x.lgPh; $("lgSend").textContent = x.lgSend; $("lgCode").textContent = x.lgCode;
-  $("lgMsg").textContent = ""; $("paywall").close(); $("menu").close(); $("loginDlg").showModal();
+function setRestoreTab(mode) {
+  const isEmail = mode === "email";
+  $("tabEmail").classList.toggle("active", isEmail);
+  $("tabCode").classList.toggle("active", !isEmail);
+  $("tabEmail").setAttribute("aria-selected", String(isEmail));
+  $("tabCode").setAttribute("aria-selected", String(!isEmail));
+  $("panelEmail").hidden = !isEmail;
+  $("panelCode").hidden = isEmail;
+  $("lgMsg").textContent = "";
+  $("rcMsg").textContent = "";
+}
+
+function restore(mode = "email") {
+  $("paywall").close(); $("menu").close();
+  setRestoreTab(mode);
+  $("loginDlg").showModal();
 }
 
 async function sendLink(e) {
   e.preventDefault();
   const email = $("lgEmail").value.trim();
-  $("lgSend").disabled = true; $("lgMsg").textContent = "…";
+  const msg = $("lgMsg");
+  $("lgSend").disabled = true; msg.className = "fine status-msg"; msg.textContent = "…";
   try {
     const res = await api("/api/login/request", { email, lang });
-    $("lgMsg").textContent = res.ok ? t().lgSent : res.status === 429 ? t().lgMany : t().errGeneric;
-  } catch { $("lgMsg").textContent = t().errOffline; }
+    if (res.ok) msg.textContent = t().lgSent;
+    else { msg.classList.add("err"); msg.textContent = res.status === 429 ? t().lgMany : t().errGeneric; }
+  } catch { msg.classList.add("err"); msg.textContent = t().errOffline; }
   $("lgSend").disabled = false;
+}
+
+async function submitRestoreCode(e) {
+  e.preventDefault();
+  const code = $("rcInput").value.trim().toUpperCase();
+  const msg = $("rcMsg");
+  $("rcSubmit").disabled = true; msg.className = "fine status-msg"; msg.textContent = "…";
+  try {
+    const res = await api("/api/restore", { code });
+    if (res.ok) {
+      await refreshStatus();
+      $("loginDlg").close();
+      $("rcInput").value = "";
+      toast(t().restored, "ok");
+    } else {
+      msg.classList.add("err");
+      msg.textContent = res.status === 429 ? t().lgMany : t().badCode;
+    }
+  } catch { msg.classList.add("err"); msg.textContent = t().errOffline; }
+  $("rcSubmit").disabled = false;
 }
 
 async function handleLogin() {
@@ -325,48 +546,67 @@ async function handleLogin() {
   try {
     const res = await api("/api/login/verify", { token: tk });
     const j = await res.json();
-    if (!res.ok) return alert(t().lgBad);
+    if (!res.ok) return toast(t().lgBad, "err", 4500);
     await refreshStatus();
-    alert(j.premium ? t().restored : t().lgNone);
-  } catch { alert(t().errGeneric); }
-}
-
-async function restoreByCode() {
-  const code = prompt(t().enterCode);
-  if (!code) return;
-  const res = await api("/api/restore", { code });
-  if (res.ok) { await refreshStatus(); $("paywall").close(); $("menu").close(); alert(t().restored); }
-  else alert(t().badCode);
+    toast(j.premium ? t().restored : t().lgNone, j.premium ? "ok" : "err", 4500);
+  } catch { toast(t().errGeneric, "err"); }
 }
 
 async function manage() {
-  const res = await api("/api/portal", {});
-  const j = await res.json();
-  if (j.url) location.href = j.url; else alert(t().errGeneric);
+  try {
+    const res = await api("/api/portal", {});
+    const j = await res.json();
+    if (res.ok && j.url) location.href = j.url; else toast(t().errGeneric, "err");
+  } catch { toast(t().errGeneric, "err"); }
 }
 
 /* ---------- Evenimente ---------- */
-$("form").addEventListener("submit", (e) => { e.preventDefault(); send($("input").value); });
-$("input").addEventListener("input", autoGrow);
-$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("input").value); } });
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (busy) { activeAbort?.abort(); return; }
+  send($("input").value);
+});
+$("input").addEventListener("input", () => { autoGrow(); updateCharCount(); });
+$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!busy) send($("input").value); } });
 $("langBtn").onclick = () => { lang = lang === "en" ? "ro" : lang === "ro" ? "de" : "en"; store.set("lang", lang); applyLang(); };
 $("menuBtn").onclick = () => {
   const prem = st.plan === "premium";
-  $("mAccount").textContent = prem ? t().premium : t().free;
+  let accTxt = prem ? t().premium : t().free;
+  if (prem && st.periodEnd) {
+    const d = new Intl.DateTimeFormat(lang, { year: "numeric", month: "short", day: "numeric" }).format(new Date(st.periodEnd));
+    accTxt += " · " + (st.cancelAtPeriodEnd ? t().endsOn(d) : t().renewsOn(d));
+  }
+  $("mAccount").textContent = accTxt;
   $("mUpgrade").hidden = prem; $("mManage").hidden = !prem;
+  $("mExport").disabled = history.length === 0;
   $("menu").showModal();
 };
 $("denom").onchange = (e) => store.set("denom", e.target.value);
 $("tone").onchange = (e) => store.set("tone", e.target.value);
 $("trans").onchange = (e) => store.set("trans", e.target.value);
-$("mNew").onclick = () => { history = []; store.set("history", []); location.reload(); };
+$("mNew").onclick = () => {
+  if (busy) activeAbort?.abort();
+  history = []; store.set("history", []);
+  const w = $("welcome"); w.hidden = false; $("chat").replaceChildren(w);
+  $("menu").close();
+};
+$("mExport").onclick = () => { exportChat(); $("menu").close(); };
 $("mUpgrade").onclick = openPaywall;
 $("mManage").onclick = manage;
-$("mRestore").onclick = restore;
+$("mRestore").onclick = () => restore("email");
+$("tabEmail").onclick = () => setRestoreTab("email");
+$("tabCode").onclick = () => setRestoreTab("code");
 $("lgForm").addEventListener("submit", sendLink);
-$("lgCode").onclick = () => { $("loginDlg").close(); restoreByCode(); };
-$("pwRestore").onclick = restore;
+$("rcForm").addEventListener("submit", submitRestoreCode);
+$("rcInput").addEventListener("input", (e) => {
+  const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+  e.target.value = (clean.match(/.{1,4}/g) || []).join("-");
+});
+$("pwRestore").onclick = () => restore("email");
 document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+document.querySelectorAll("dialog.sheet").forEach((dlg) => {
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+});
 
 /* ---------- Intrare de pe site: ?topic=doubt|hurt|hell|psalm|pray (&lang=ro) ---------- */
 const TOPIC_INDEX = { doubt: 0, hurt: 1, hell: 2, psalm: 3, pray: 4 };

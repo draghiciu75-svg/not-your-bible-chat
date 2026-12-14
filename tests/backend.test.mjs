@@ -289,3 +289,131 @@ test("ton: implicit jucăuș, 'gentle' fără glume; prompt-ul păstrează limit
   await (await chat(req("/api/chat", { token, body: { ...userMsg("hi"), tone: "bogus" } }))).text();
   assert.match(body.system, /playful/i);
 });
+
+
+test("chat: headere de securitate și Premium max_tokens (1400 vs 650)", async () => {
+  const token = await newDevice();
+  let capturedFree;
+  globalThis.fetch = async (url, init) => {
+    capturedFree = JSON.parse(init.body);
+    return new Response(`data: ${JSON.stringify({ type: "content_block_delta", delta: { type: "text_delta", text: "ok" } })}\n\n`, { status: 200 });
+  };
+  const rFree = await chat(req("/api/chat", { token, body: userMsg("Psalm 23") }));
+  assert.equal(rFree.headers.get("cache-control"), "no-store");
+  assert.equal(rFree.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(await rFree.text(), "ok");
+  assert.equal(capturedFree.max_tokens, 650);
+
+  stripeMock({ clientRef: common.parseToken(token) });
+  await claim(req("/api/claim", { token, body: { session_id: "cs_test_1" } }));
+
+  let capturedPrem;
+  globalThis.fetch = async (url, init) => {
+    capturedPrem = JSON.parse(init.body);
+    return new Response(`data: ${JSON.stringify({ type: "content_block_delta", delta: { type: "text_delta", text: "deep" } })}\n\n`, { status: 200 });
+  };
+  const rPrem = await chat(req("/api/chat", { token, body: userMsg("Romans 8") }));
+  assert.equal(await rPrem.text(), "deep");
+  assert.equal(capturedPrem.max_tokens, 1400);
+});
+
+test("criză RO: diacritice normalizate și linia gratuită 0800 801 200", async () => {
+  const token = await newDevice();
+  globalThis.fetch = async () => assert.fail("AI nu trebuie apelat");
+  const r = await chat(req("/api/chat", { token, body: { messages: [{ role: "user", content: "vreau sa mor" }], lang: "ro" } }));
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("x-nybc-crisis"), "1");
+  assert.match(await r.text(), /0800 801 200/);
+  assert.ok(isCrisis("imi pun capat zilelor"));
+  assert.ok(isCrisis("ich möchte sterben"));
+});
+
+test("webhook: checkout.session.completed activează Premium + email fără /api/claim", async () => {
+  const token = await newDevice();
+  const devId = common.parseToken(token);
+  const ev = {
+    type: "checkout.session.completed",
+    data: {
+      object: {
+        client_reference_id: devId,
+        customer: "cus_wh_1",
+        payment_status: "paid",
+        customer_details: { email: "ion@example.com" },
+        subscription: "sub_wh_1",
+      },
+    },
+  };
+  const r = await webhook(signedWebhook(ev));
+  assert.equal(r.status, 200);
+  const s = await (await status(req("/api/status", { method: "GET", token }))).json();
+  assert.equal(s.plan, "premium");
+
+  const t2 = await newDevice();
+  const sent = mockResend();
+  await loginReq(req("/api/login/request", { token: t2, body: { email: "ion@example.com", lang: "ro" } }));
+  assert.match(sent[0].html, /Restaurează accesul Premium/);
+  const v = await (await loginVerify(req("/api/login/verify", { token: t2, body: { token: linkFrom(sent[0]) } }))).json();
+  assert.deepEqual([v.found, v.premium], [true, true]);
+});
+
+test("restore: rate limit previne brute-force (429 după 10 încercări)", async () => {
+  const t = await newDevice();
+  for (let i = 0; i < 10; i++) {
+    assert.equal((await restore(req("/api/restore", { token: t, body: { code: "NYBC-AAAA-BBBB-CCCC" } }))).status, 404);
+  }
+  assert.equal((await restore(req("/api/restore", { token: t, body: { code: "NYBC-AAAA-BBBB-CCCC" } }))).status, 429);
+});
+
+test("api/subscribe.js: prețuri aliniate 5 / 20 / 200 în RON, EUR, USD", async () => {
+  const subscribeHandler = (await import("../api/subscribe.js")).default;
+  const mockRes = () => {
+    const headers = {};
+    let statusCode = 200;
+    let payload = null;
+    return {
+      setHeader(k, v) { headers[k.toLowerCase()] = v; },
+      status(code) { statusCode = code; return this; },
+      json(obj) { payload = obj; return this; },
+      end() { return this; },
+      get result() { return { statusCode, headers, payload }; },
+    };
+  };
+
+  const resGet = mockRes();
+  await subscribeHandler({ method: "GET", headers: {} }, resGet);
+  assert.equal(resGet.result.statusCode, 200);
+  assert.equal(resGet.result.headers["cache-control"], "no-store");
+  assert.deepEqual(resGet.result.payload.plans.RON, { weekly: 5, monthly: 20, annual: 200, label: "200 lei / an" });
+  assert.deepEqual(resGet.result.payload.plans.EUR, { weekly: 5, monthly: 20, annual: 200, label: "200 € / Jahr" });
+  assert.deepEqual(resGet.result.payload.plans.USD, { weekly: 5, monthly: 20, annual: 200, label: "$200 / yr" });
+
+  let sentParams;
+  globalThis.fetch = async (url, init) => {
+    sentParams = new URLSearchParams(init.body);
+    return new Response(JSON.stringify({ url: "https://checkout.stripe.test/ok" }), { status: 200 });
+  };
+  const resPost = mockRes();
+  await subscribeHandler({ method: "POST", headers: {}, body: { currency: "RON", interval: "monthly" } }, resPost);
+  assert.equal(resPost.result.statusCode, 200);
+  assert.equal(sentParams.get("line_items[0][price_data][unit_amount]"), "2000");
+  assert.equal(sentParams.get("line_items[0][price_data][currency]"), "ron");
+});
+
+test("api/chat.js: interceptează mesajele de criză fără apel la Gemini", async () => {
+  const apiChat = (await import("../api/chat.js")).default;
+  globalThis.fetch = async () => assert.fail("Gemini nu trebuie apelat pentru mesaje de criză");
+  const headers = {};
+  let statusCode = 200;
+  let payload = null;
+  const res = {
+    setHeader(k, v) { headers[k.toLowerCase()] = v; },
+    status(c) { statusCode = c; return this; },
+    json(obj) { payload = obj; return this; },
+    end() { return this; },
+  };
+  await apiChat({ method: "POST", headers: {}, body: { message: "vreau sa mor", lang: "ro" } }, res);
+  assert.equal(statusCode, 200);
+  assert.equal(headers["x-nybc-crisis"], "1");
+  assert.equal(payload.crisis, true);
+  assert.match(payload.reply, /0800 801 200/);
+});

@@ -1,7 +1,9 @@
-name: Deploy Not Your Bible Chat to GitHub Pages
+name: Test & Deploy Not Your Bible Chat to GitHub Pages
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
@@ -15,7 +17,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    name: Run automated tests & syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Syntax check JS modules
+        run: |
+          node --check lib/common.mjs
+          node --check lib/safety.mjs
+          node --check api/chat.js
+          node --check api/subscribe.js
+          node --check public/app.js
+          node --check www/app.js
+      - name: Run backend test suite
+        run: npm test
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
