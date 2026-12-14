@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-p6" />
+  <link rel="stylesheet" href="./styles.css?v=20261214-p10" />
   <link rel="stylesheet" href="./landing.css?v=20261213-p7" />
 </head>
 <body class="mode-landing">
@@ -793,7 +793,7 @@
               <span class="eyebrow eyebrow-dark" id="dailyVerseRef">Reflecția zilei</span>
               <div style="display:flex;gap:8px;align-items:center;">
                 <button type="button" class="btn btn-gold btn-sm" id="btnListenDaily">🔊 Ascultă</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnNextDaily" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.22);">↻</button>
+                <button type="button" class="btn btn-on-dark btn-sm" id="btnNextDaily">↻</button>
               </div>
             </div>
             <h2 id="dailyVerseTitle"></h2>
@@ -801,9 +801,9 @@
             <p class="verse-body" id="dailyVerseBody"></p>
             <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
               <button type="button" class="btn btn-gold btn-sm" id="btnDailyDiscuss">Discută în Chat →</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnDailyPng" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">📸 Card Story PNG</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnMarkDailyRead" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Marchează citit ✓</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnShareDaily" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Distribuie</button>
+              <button type="button" class="btn btn-on-dark btn-sm" id="btnDailyPng">📸 Card Story PNG</button>
+              <button type="button" class="btn btn-on-dark btn-sm" id="btnMarkDailyRead">Marchează citit ✓</button>
+              <button type="button" class="btn btn-on-dark btn-sm" id="btnShareDaily">Distribuie</button>
             </div>
             <div class="status-note" id="dailyPngStatus" style="color:var(--gold);margin-top:8px;"></div>
           </article>
@@ -856,7 +856,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <a href="#directContactCard" class="btn btn-gold btn-sm" id="humanWriteBtn">Scrie-i direct lui Constantin ↓</a>
-              <a href="https://draghiciu75-svg.github.io/not-your-church/#contact" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" id="humanBannerBtn">Conectează-te pe "Not your church" ↗</a>
+              <a href="https://draghiciu75-svg.github.io/not-your-church/#contact" target="_blank" rel="noopener noreferrer" class="btn btn-on-dark btn-sm" id="humanBannerBtn">Conectează-te pe "Not your church" ↗</a>
             </div>
           </div>
 
@@ -1004,7 +1004,7 @@
 
           <!-- Native Mobile Store Edition Info (Apple Guideline 3.1.1 & Google Play compliant) -->
           <div class="card card-cream native-only-info" id="nativeMissionCard">
-            <span class="eyebrow" style="background:#ecfdf5;color:var(--sage);">✓ EDIȚIE MOBILĂ DESCHISĂ · ZERO RECLAME</span>
+            <span class="eyebrow" style="background:var(--sage-soft);color:var(--sage);">✓ EDIȚIE MOBILĂ DESCHISĂ · ZERO RECLAME</span>
             <h3 id="nativeMissionTitle" style="font-size:1.25rem;margin-top:10px;">Construit din pasiune &amp; 20+ ani de consiliere umană</h3>
             <p id="nativeMissionDesc" style="color:var(--muted);font-size:0.9rem;margin-top:6px;line-height:1.55;">
               "Not your bible chat" a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă, caldă și lipsită de dogmatism la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame și fără presiune.
@@ -1023,7 +1023,7 @@
               <button type="button" class="cycle-btn" data-cycle="monthly" data-t="appExtra.cycleMonthly">Lunar</button>
               <button type="button" class="cycle-btn active" data-cycle="annual" data-t="appExtra.cycleAnnual">Anual (2 luni gratis)</button>
             </div>
-            <div id="supporterActivePill" class="eyebrow" style="display:none;background:#ecfdf5;color:var(--sage);">✓ Abonament Activ</div>
+            <div id="supporterActivePill" class="eyebrow" style="display:none;background:var(--sage-soft);color:var(--sage);">✓ Abonament Activ</div>
           </div>
 
           <div class="grid-2 web-only-billing" id="supporterPricingGrid" style="align-items:stretch;">
