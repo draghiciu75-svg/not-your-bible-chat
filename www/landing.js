@@ -340,6 +340,7 @@
       filters.appendChild(button);
     });
     grid.innerHTML = "";
+    const editorialSlugs = ["church-hurt","anxiety-and-peace","when-god-seems-silent","doubt-and-faith","grief-and-loss","forgiveness-and-boundaries"];
     c.posts.filter((post) => activeBlogCategory === "all" || post.cat === activeBlogCategory).forEach((post) => {
       const card = document.createElement("article"); card.className = "tbc-blog-card";
       const art = document.createElement("div"); art.className = "tbc-blog-art"; art.style.background = post.bg;
@@ -351,7 +352,7 @@
       const desc = document.createElement("p"); desc.textContent = post.desc;
       const meta = document.createElement("div"); meta.className = "tbc-blog-meta";
       const author = document.createElement("span"); author.textContent = c.author;
-      const link = document.createElement("a"); link.href = post.href; link.textContent = c.read;
+      const link = document.createElement("a"); link.href = "./blog/article.html?slug=" + (editorialSlugs[c.posts.indexOf(post)] || "church-hurt") + "&lang=" + ldLang; link.textContent = c.read;
       meta.append(author, link); body.append(title, desc, meta); card.append(art, body); grid.appendChild(card);
     });
   }
