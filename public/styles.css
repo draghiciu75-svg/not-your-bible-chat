@@ -983,3 +983,10 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Privacy clarity and contextual PWA install action */
+.privacy-note{
+  margin:8px 0 14px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:14px;background:var(--bg-alt);line-height:1.55;
+}
+#installApp{margin:0 0 12px}
