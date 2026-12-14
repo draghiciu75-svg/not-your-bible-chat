@@ -820,3 +820,29 @@ test("Chat dynamic polish: fresh-only animations, typing-dots & is-ready compose
   assert.match(pubCss, /@keyframes nybc-rise/);
   assert.match(pubCss, /\.typing-dots\b/);
 });
+
+test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
+  const fs = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  for (const rel of [
+    "../www/landing.js",
+    "../www/landing-i18n.js",
+    "../www/editorial-data.js",
+    "../www/editorial-render.js",
+    "../www/app.js",
+    "../www/content.js",
+    "../www/sw.js",
+  ]) {
+    const abs = fileURLToPath(new URL(rel, import.meta.url));
+    assert.doesNotThrow(
+      () => execFileSync(process.execPath, ["--check", abs], { stdio: "pipe" }),
+      `Syntax error în ${rel}`,
+    );
+  }
+  const sitemap = fs.readFileSync(new URL("../www/sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemap, /\/not-your-bible-chat\/offers\.html<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat\/blog\/<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat\/articles\/<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat\/podcast\/<\/loc>/);
+});

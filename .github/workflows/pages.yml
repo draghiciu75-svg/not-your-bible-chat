@@ -44,6 +44,14 @@ jobs:
           node --check public/app.js
           node --check public/dashboard-data.js
           node --check www/app.js
+          node --check www/content.js
+          node --check www/landing.js
+          node --check www/landing-i18n.js
+          node --check www/editorial-data.js
+          node --check www/editorial-render.js
+          node --check www/sw.js
+          node --check public/sw.js
+          node --check mobile/sw.js
           node --check mobile/js/app.js
           node --check mobile/js/i18n.js
           node --check mobile/js/content.js

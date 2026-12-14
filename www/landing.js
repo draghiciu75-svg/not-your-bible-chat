@@ -269,7 +269,7 @@
     if(!items.length){const e=document.createElement("div");e.className="tbc-questions-empty";e.textContent=d.empty;list.appendChild(e);return;}
     items.forEach((item)=>{const [cat,q,a]=item;const questionIndex=d.items.indexOf(item)+1;const det=document.createElement("details");det.className="tbc-question-item";const sum=document.createElement("summary"),wrap=document.createElement("span");wrap.className="tbc-question-title";const tag=document.createElement("span");tag.className="tbc-question-tag";tag.textContent=(d.cats.find(x=>x[0]===cat)||[])[1]||cat;const title=document.createElement("span");title.textContent=q;wrap.append(tag,title);sum.appendChild(wrap);const answer=document.createElement("div");answer.className="tbc-question-answer";const p=document.createElement("p");p.textContent=a;answer.appendChild(p);const full=document.createElement("a");full.className="tbc-question-full-link";full.href="./questions/"+ldLang+"/q"+String(questionIndex).padStart(2,"0")+".html";full.textContent=ldLang==="ro"?"Citește răspunsul complet →":ldLang==="de"?"Vollständige Antwort lesen →":"Read the full answer →";answer.appendChild(full);det.append(sum,answer);list.appendChild(det);});
   }
-  const BLOG_HUB = {  const BLOG_HUB = {
+  const BLOG_HUB = {
     ro: {
       nav:"Blog", eyebrow:"Blogul „Not your bible chat”",
       title:"Noutăți, ghiduri și idei pentru o credință trăită cu onestitate",
@@ -357,7 +357,7 @@
     });
   }
 
-  const UI_TBC = {  const UI_TBC = {
+  const UI_TBC = {
     ro: {
       navHome: "Acasă",
       mobAbout: "Despre",
