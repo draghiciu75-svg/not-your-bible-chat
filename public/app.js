@@ -1,5 +1,7 @@
 // Not Your Bible Chat — 6-Section Editorial Dashboard (Home, Chat, Explore, Spiritual Plans, Journal, Profile).
 // Zero framework; all dynamic text & AI output rendered safely via DOM nodes (zero untrusted innerHTML).
+import { BIBLE_BOOKS } from "./bible-books.js";
+import { BIBLE_TABS, BIBLE_VERSIONS, COMMENTS } from "./bible-data.js";
 import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS, ORACLE_THOUGHTS, CERTIFICATE_TITLES, CHARACTERS } from "./dashboard-data.js";
 
 /* ---------- Displayed Pricing (aligned 5 / 20 / 200 in RON, EUR, USD) ---------- */
@@ -11,8 +13,8 @@ const PRICES = {
 
 const T = {
   en: {
-    nav: { home: "Home", chat: "Chat", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
-    navFull: { home: "Home", chat: "Chat", explore: "Explore", plans: "Spiritual Plans", journal: "Journal", profile: "Profile" },
+    nav: { home: "Home", chat: "Chat", bible: "Bible", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
+    navFull: { home: "Home", chat: "Chat", bible: "Bible", explore: "Explore", plans: "Spiritual Plans", journal: "Journal", profile: "Profile" },
     morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
     homeSub: "A Bible companion that laughs with you, never at you. Doubters, seekers and the church-hurt welcome — halo optional.",
     streak: "Daily streak", streakDays: (n) => n === 1 ? "1 day" : `${n} days`,
@@ -102,8 +104,8 @@ const T = {
     wd: "MTWTFSS",
   },
   ro: {
-    nav: { home: "Acasă", chat: "Chat", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
-    navFull: { home: "Acasă", chat: "Chat", explore: "Explorează", plans: "Planuri spirituale", journal: "Jurnal", profile: "Profil" },
+    nav: { home: "Acasă", chat: "Chat", bible: "Biblia", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
+    navFull: { home: "Acasă", chat: "Chat", bible: "Biblia", explore: "Explorează", plans: "Planuri spirituale", journal: "Jurnal", profile: "Profil" },
     morning: "Bună dimineața", afternoon: "Bună ziua", evening: "Bună seara",
     homeSub: "Un însoțitor biblic care râde cu tine, nu de tine. Cei care se îndoiesc, caută sau au fost răniți de biserică sunt bineveniți — aureola e opțională.",
     streak: "Serie zilnică", streakDays: (n) => n === 1 ? "1 zi" : `${n} zile`,
@@ -193,8 +195,8 @@ const T = {
     wd: "LMMJVSD",
   },
   de: {
-    nav: { home: "Start", chat: "Chat", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
-    navFull: { home: "Start", chat: "Chat", explore: "Entdecken", plans: "Spirituelle Pläne", journal: "Tagebuch", profile: "Profil" },
+    nav: { home: "Start", chat: "Chat", bible: "Bibel", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
+    navFull: { home: "Start", chat: "Chat", bible: "Bibel", explore: "Entdecken", plans: "Spirituelle Pläne", journal: "Tagebuch", profile: "Profil" },
     morning: "Guten Morgen", afternoon: "Guten Tag", evening: "Guten Abend",
     homeSub: "Ein Bibel-Begleiter, der mit dir lacht, nie über dich. Zweifler, Suchende und Kirchen-Verletzte willkommen — Heiligenschein optional.",
     streak: "Tagesserie", streakDays: (n) => n === 1 ? "1 Tag" : `${n} Tage`,
@@ -288,12 +290,13 @@ const T = {
 const NAV_ICONS = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
   chat: "M21 12a8 8 0 0 1-11.7 7L3 21l2-5.5A8 8 0 1 1 21 12z",
+  bible: "M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17zM12 6v8M9 9h6",
   explore: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 6.5-2 5-5 2 2-5 5-2z",
   plans: "M4 6h16M4 12h16M4 18h10M18 16l2 2 4-4",
   journal: "M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2V5zm4 2h7m-7 4h5",
   profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0",
 };
-const NAV_ORDER = ["home", "chat", "explore", "plans", "journal", "profile"];
+const NAV_ORDER = ["home", "chat", "bible", "explore", "plans", "journal", "profile"];
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -325,6 +328,9 @@ let lastSyncAt = store.get("lastSyncAt", null);
 let syncTimer = null;
 
 let activeView = "home";
+let bibleBook = store.get("bibleBook", "JHN");
+let bibleChapter = store.get("bibleChapter", 1);
+let bibleTab = store.get("bibleTab", BIBLE_TABS[0].id);
 let verseIdx = Math.floor(Date.now() / 86400e3) % VERSES.length;
 let selectedMood = null;
 let exploreTab = "verses";
@@ -470,6 +476,7 @@ function switchView(view) {
   renderNav();
   if (view === "home") renderHome();
   else if (view === "chat") { renderChatBar(); updateScrollUI(); }
+  else if (view === "bible") renderBible();
   else if (view === "explore") renderExplore();
   else if (view === "plans") renderPlansView();
   else if (view === "journal") renderJournal();
@@ -912,7 +919,39 @@ function renderQuota() {
   fill($("sideQuota"));
 }
 
-function createMsgActions(getText) {
+const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+function buzz(ms = 12) { try { if (!reduceMotion()) navigator.vibrate?.(ms); } catch {} }
+function sparkBurst(el) {
+  if (reduceMotion() || !el) return;
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement("i");
+    const a = (Math.PI * 2 * i) / 10 + Math.random() * 0.5, d = 22 + Math.random() * 22;
+    s.className = "nybc-spark";
+    s.style.left = cx + "px"; s.style.top = cy + "px";
+    s.style.setProperty("--dx", Math.cos(a) * d + "px");
+    s.style.setProperty("--dy", Math.sin(a) * d + "px");
+    s.style.background = i % 2 ? "var(--accent)" : "var(--sage)";
+    document.body.append(s);
+    setTimeout(() => s.remove(), 750);
+  }
+}
+function rippleAt(btn, e) {
+  if (reduceMotion()) return;
+  const r = btn.getBoundingClientRect();
+  const size = Math.max(r.width, r.height);
+  const d = document.createElement("span");
+  d.className = "nybc-ripple";
+  d.style.width = d.style.height = size + "px";
+  d.style.left = ((e?.clientX ?? r.left + r.width / 2) - r.left - size / 2) + "px";
+  d.style.top = ((e?.clientY ?? r.top + r.height / 2) - r.top - size / 2) + "px";
+  btn.append(d);
+  setTimeout(() => d.remove(), 600);
+}
+const msgTime = () => new Date().toLocaleTimeString(lang === "ro" ? "ro-RO" : lang === "de" ? "de-DE" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+
+function createMsgActions(getText, withTime = true) {
   const bar = document.createElement("div");
   bar.className = "msg-actions";
   const copyBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act", textContent: t().copy });
@@ -925,8 +964,19 @@ function createMsgActions(getText) {
     store.set("journal", journal);
     scheduleCloudSync();
     toast(t().savedToJournal, "ok", 2200);
+    sparkBurst(saveBtn); buzz();
   };
-  bar.append(copyBtn, saveBtn);
+  const reactBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act react", textContent: "♡" });
+  reactBtn.setAttribute("aria-pressed", "false");
+  reactBtn.onclick = () => {
+    const on = reactBtn.getAttribute("aria-pressed") !== "true";
+    reactBtn.setAttribute("aria-pressed", String(on));
+    reactBtn.classList.toggle("on", on);
+    reactBtn.textContent = on ? "♥" : "♡";
+    if (on) { sparkBurst(reactBtn); buzz(); }
+  };
+  bar.append(copyBtn, saveBtn, reactBtn);
+  if (withTime) bar.append(Object.assign(document.createElement("span"), { className: "msg-time", textContent: msgTime() }));
   return bar;
 }
 
@@ -938,10 +988,11 @@ function addMsg(role, text, cls = "", crisis = false, animate = true) {
   b.className = "bubble";
   if (role === "bot" && cls !== "typing" && cls !== "err") {
     renderRichText(b, text, crisis);
-    wrap.append(b, createMsgActions(() => text));
+    wrap.append(b, createMsgActions(() => text, animate));
   } else {
     b.textContent = text;
     wrap.append(b);
+    if (role === "user" && animate) wrap.append(Object.assign(document.createElement("span"), { className: "msg-time-solo", textContent: msgTime() }));
   }
   $("chat").append(wrap);
   $("chat").scrollTop = $("chat").scrollHeight;
@@ -969,6 +1020,7 @@ function setBusy(on) {
   const btn = $("send");
   btn.classList.toggle("stop", on);
   btn.textContent = on ? "■" : "➤";
+  document.querySelector(".composer")?.classList.toggle("busy", on);
   btn.disabled = false;
   syncSendReady();
 }
@@ -1073,6 +1125,7 @@ async function send(text) {
 
     isCrisisResp = res.headers.get("x-nybc-crisis") === "1";
     if (isCrisisResp) wrap.classList.add("crisis");
+    wrap.classList.add("streaming");
     const reader = res.body.getReader();
     const dec = new TextDecoder();
     for (;;) {
@@ -1082,6 +1135,7 @@ async function send(text) {
       const near = $("chat").scrollHeight - $("chat").scrollTop - $("chat").clientHeight < 90;
       renderRichText(bubble, acc, isCrisisResp);
       if (near) $("chat").scrollTop = $("chat").scrollHeight;
+      else $("jumpBtn").classList.add("pulse");
     }
     if (!acc.trim()) throw new Error("empty");
     wrap.append(createMsgActions(() => acc));
@@ -1114,7 +1168,8 @@ async function send(text) {
   } finally {
     clearInterval(qTimer);
     activeAbort = null;
-    wrap?.classList.remove("typing");
+    wrap?.classList.remove("typing", "streaming");
+    $("jumpBtn").classList.remove("pulse");
     setBusy(false);
     renderQuota();
     renderChatBar();
@@ -2052,6 +2107,244 @@ function renderProfile() {
   }));
 }
 
+/* ---------- BIBLE VIEW (full text + 2 commentary sub-sections) ---------- */
+const BIBLE_UI = {
+  en: { eyebrow: "Scripture", title: "The Bible", sub: "Read the text, then switch between two commentaries on each verse.", book: "Book", chapter: "Chapter", soon: "Commentary coming soon.", ask: "Ask in chat", loading: "Loading…", loadErr: "Could not load this book. Check your connection and try again.", verse: (n) => `Verse ${n}`, askPrompt: (ref, txt) => `Help me understand ${ref}: "${txt}"`, ver: "Translation", prev: "← Previous", next: "Next →" },
+  ro: { eyebrow: "Scriptura", title: "Biblia", sub: "Citește textul, apoi comută între cele două comentarii pentru fiecare verset.", book: "Cartea", chapter: "Capitolul", soon: "Comentariul va fi adăugat în curând.", ask: "Întreabă în chat", loading: "Se încarcă…", loadErr: "Cartea nu a putut fi încărcată. Verifică conexiunea și încearcă din nou.", verse: (n) => `Versetul ${n}`, askPrompt: (ref, txt) => `Ajută-mă să înțeleg ${ref}: „${txt}”`, ver: "Traducere", prev: "← Anterior", next: "Următorul →" },
+  de: { eyebrow: "Schrift", title: "Die Bibel", sub: "Lies den Text und wechsle bei jedem Vers zwischen zwei Kommentaren.", book: "Buch", chapter: "Kapitel", soon: "Kommentar folgt in Kürze.", ask: "Im Chat fragen", loading: "Lädt…", loadErr: "Dieses Buch konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.", verse: (n) => `Vers ${n}`, askPrompt: (ref, txt) => `Hilf mir, ${ref} zu verstehen: „${txt}“`, ver: "Übersetzung", prev: "← Zurück", next: "Weiter →" },
+};
+const bibleCache = new Map();
+let bibleReq = 0;
+
+async function loadBibleBook(code, lg) {
+  const key = `${lg}/${code}`;
+  if (bibleCache.has(key)) return bibleCache.get(key);
+  const r = await fetch(`/bible/${lg}/${code}.json`);
+  if (!r.ok) throw new Error(String(r.status));
+  const data = await r.json();
+  bibleCache.set(key, data);
+  return data;
+}
+
+function ensureBibleView() {
+  if (document.querySelector('.view[data-view="bible"]')) return;
+  const host = document.querySelector(".views") || document.querySelector(".main-col");
+  if (!host) return;
+  const sec = document.createElement("section");
+  sec.className = "view view-bible";
+  sec.dataset.view = "bible";
+  const inner = document.createElement("div");
+  inner.className = "view-inner";
+  const head = document.createElement("div");
+  head.className = "section-head";
+  const headText = document.createElement("div");
+  headText.append(
+    Object.assign(document.createElement("p"), { id: "bbEyebrow", className: "eyebrow" }),
+    Object.assign(document.createElement("h1"), { id: "bbTitle", className: "page-title" }),
+    Object.assign(document.createElement("p"), { id: "bbSub", className: "sub" })
+  );
+  head.append(headText);
+  const tools = document.createElement("div");
+  tools.className = "bible-tools";
+  const mkField = (id, lblId) => {
+    const lab = document.createElement("label");
+    lab.className = "field";
+    lab.append(Object.assign(document.createElement("span"), { id: lblId }), Object.assign(document.createElement("select"), { id }));
+    return lab;
+  };
+  tools.append(mkField("bbBook", "bbBookLbl"), mkField("bbChapter", "bbChapterLbl"));
+  const seg = Object.assign(document.createElement("div"), { id: "bbTabs", className: "segmented bible-tabs" });
+  seg.setAttribute("role", "tablist");
+  const ver = Object.assign(document.createElement("p"), { id: "bbVer", className: "fine bible-ver" });
+  const list = Object.assign(document.createElement("div"), { id: "bbList", className: "bible-list" });
+  list.setAttribute("aria-live", "polite");
+  const pager = Object.assign(document.createElement("div"), { id: "bbPager", className: "row bible-pager" });
+  inner.append(head, tools, seg, ver, list, pager);
+  sec.append(inner);
+  host.append(sec);
+  $("bbBook").addEventListener("change", (e) => {
+    bibleBook = e.target.value;
+    bibleChapter = 1;
+    store.set("bibleBook", bibleBook);
+    store.set("bibleChapter", 1);
+    renderBible();
+    sec.scrollTop = 0;
+  });
+  $("bbChapter").addEventListener("change", (e) => {
+    bibleChapter = Number(e.target.value);
+    store.set("bibleChapter", bibleChapter);
+    renderBible();
+    sec.scrollTop = 0;
+  });
+}
+ensureBibleView();
+
+function bibleGo(delta) {
+  const i = BIBLE_BOOKS.findIndex((b) => b.id === bibleBook);
+  let ch = bibleChapter + delta;
+  let bi = i;
+  if (ch < 1) { bi = i - 1; if (bi < 0) return; ch = BIBLE_BOOKS[bi].chapters; }
+  else if (ch > BIBLE_BOOKS[i].chapters) { bi = i + 1; if (bi >= BIBLE_BOOKS.length) return; ch = 1; }
+  bibleBook = BIBLE_BOOKS[bi].id;
+  bibleChapter = ch;
+  store.set("bibleBook", bibleBook);
+  store.set("bibleChapter", ch);
+  renderBible();
+  const sec = document.querySelector('.view[data-view="bible"]');
+  if (sec) sec.scrollTop = 0;
+}
+
+/* Comment rendering: paragraphs + chat bubbles (lines starting with 🤖 / ✨) */
+function renderBibleComment(text) {
+  const out = [];
+  let step = 0;
+  for (const raw of String(text).split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const isBot = line.startsWith("🤖");
+    const isGod = line.startsWith("✨");
+    if (isBot || isGod) {
+      const b = document.createElement("div");
+      b.className = `bible-bubble ${isBot ? "bot" : "god"}`;
+      b.style.setProperty("--i", String(step++));
+      b.textContent = line;
+      out.push(b);
+    } else {
+      out.push(Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: line }));
+    }
+  }
+  return out;
+}
+
+/* Pictures: entry.img = "src" | { src, alt } | array of those (files of this site only) */
+function renderBibleImages(img) {
+  const list = (Array.isArray(img) ? img : img ? [img] : [])
+    .map((i) => (typeof i === "string" ? { src: i } : i))
+    .filter((i) => i && typeof i.src === "string" && i.src.startsWith("/") && !i.src.startsWith("//"));
+  if (!list.length) return [];
+  const gal = document.createElement("div");
+  gal.className = "bible-gallery" + (list.length === 1 ? " single" : "");
+  list.forEach((i, idx) => {
+    const alt = (i.alt && (i.alt[lang] || i.alt.en)) || "";
+    const fig = document.createElement("figure");
+    fig.className = "bible-fig";
+    fig.style.setProperty("--i", String(idx));
+    const btn = Object.assign(document.createElement("button"), { type: "button", className: "bible-fig-btn" });
+    btn.setAttribute("aria-label", alt || "Zoom");
+    const im = Object.assign(document.createElement("img"), { src: i.src, alt, loading: "lazy", decoding: "async" });
+    btn.append(im);
+    btn.onclick = () => openBibleLightbox(i.src, alt);
+    fig.append(btn);
+    if (alt) fig.append(Object.assign(document.createElement("figcaption"), { textContent: alt }));
+    gal.append(fig);
+  });
+  return [gal];
+}
+
+function openBibleLightbox(src, alt) {
+  let dlg = $("bbLightbox");
+  if (!dlg) {
+    dlg = Object.assign(document.createElement("dialog"), { id: "bbLightbox", className: "sheet bible-lightbox" });
+    const close = Object.assign(document.createElement("button"), { type: "button", className: "close", textContent: "×" });
+    close.setAttribute("aria-label", "Close");
+    close.onclick = () => dlg.close();
+    dlg.append(close, Object.assign(document.createElement("img"), { id: "bbLightboxImg" }), Object.assign(document.createElement("p"), { id: "bbLightboxCap", className: "fine" }));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    document.body.append(dlg);
+  }
+  $("bbLightboxImg").src = src;
+  $("bbLightboxImg").alt = alt || "";
+  $("bbLightboxCap").textContent = alt || "";
+  dlg.showModal();
+}
+
+let bibleObserver = null;
+function observeBibleReveal(cards) {
+  bibleObserver?.disconnect();
+  if (!("IntersectionObserver" in window)) { cards.forEach((c) => c.classList.add("in")); return; }
+  bibleObserver = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); bibleObserver.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  cards.forEach((c) => bibleObserver.observe(c));
+}
+
+async function renderBible() {
+  if (!$("bbList")) return;
+  const x = BIBLE_UI[lang] || BIBLE_UI.en;
+  $("bbEyebrow").textContent = x.eyebrow;
+  $("bbTitle").textContent = x.title;
+  $("bbSub").textContent = x.sub;
+  $("bbBookLbl").textContent = x.book;
+  $("bbChapterLbl").textContent = x.chapter;
+  $("bbVer").textContent = `${x.ver}: ${BIBLE_VERSIONS[lang] || ""}`;
+
+  const book = BIBLE_BOOKS.find((b) => b.id === bibleBook) || BIBLE_BOOKS[0];
+  bibleBook = book.id;
+  if (!Number.isInteger(bibleChapter) || bibleChapter < 1 || bibleChapter > book.chapters) bibleChapter = 1;
+
+  $("bbBook").replaceChildren(...BIBLE_BOOKS.map((b) => Object.assign(document.createElement("option"), { value: b.id, textContent: b.name[lang] || b.name.en, selected: b.id === bibleBook })));
+  $("bbChapter").replaceChildren(...Array.from({ length: book.chapters }, (_, i) => Object.assign(document.createElement("option"), { value: String(i + 1), textContent: String(i + 1), selected: i + 1 === bibleChapter })));
+
+  if (!BIBLE_TABS.some((tb) => tb.id === bibleTab)) bibleTab = BIBLE_TABS[0].id;
+  $("bbTabs").replaceChildren(...BIBLE_TABS.map((tb) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", className: tb.id === bibleTab ? "active" : "", textContent: tb.label[lang] || tb.label.en });
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(tb.id === bibleTab));
+    b.onclick = () => { bibleTab = tb.id; store.set("bibleTab", bibleTab); renderBible(); };
+    return b;
+  }));
+
+  const bi = BIBLE_BOOKS.findIndex((b) => b.id === bibleBook);
+  const prev = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost", textContent: x.prev, disabled: bi === 0 && bibleChapter === 1 });
+  const next = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost", textContent: x.next, disabled: bi === BIBLE_BOOKS.length - 1 && bibleChapter === book.chapters });
+  prev.onclick = () => bibleGo(-1);
+  next.onclick = () => bibleGo(1);
+  $("bbPager").replaceChildren(prev, next);
+
+  const req = ++bibleReq;
+  $("bbList").replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: x.loading }));
+  let bookData;
+  try {
+    bookData = await loadBibleBook(book.id, lang);
+  } catch {
+    if (req === bibleReq) $("bbList").replaceChildren(Object.assign(document.createElement("div"), { className: "empty-state", textContent: x.loadErr }));
+    return;
+  }
+  if (req !== bibleReq) return;
+
+  const verses = bookData[bibleChapter - 1] || [];
+  const bookName = book.name[lang] || book.name.en;
+  const cards = [];
+  verses.forEach((text, idx) => {
+    if (!text) return;
+    const n = idx + 1;
+    const ref = `${bookName} ${bibleChapter}:${n}`;
+    const card = document.createElement("article");
+    card.className = "editorial-card bible-verse";
+    const top = document.createElement("div");
+    top.className = "v-card-top";
+    top.append(Object.assign(document.createElement("span"), { className: "verse-ref", textContent: ref }));
+    const q = Object.assign(document.createElement("q"), { className: "bible-text", textContent: text });
+    const entry = COMMENTS[`${book.id}.${bibleChapter}.${n}`]?.[bibleTab] || {};
+    const com = entry[lang] || "";
+    const box = document.createElement("div");
+    box.className = "bible-comment" + (com ? "" : " soon");
+    const tabLabel = BIBLE_TABS.find((tb) => tb.id === bibleTab)?.label;
+    box.append(Object.assign(document.createElement("p"), { className: "block-label", textContent: tabLabel?.[lang] || tabLabel?.en || "" }));
+    if (com) box.append(...renderBibleComment(com), ...renderBibleImages(entry.img));
+    else box.append(Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: x.soon }));
+    const acts = document.createElement("div");
+    acts.className = "daily-acts";
+    const ask = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: `💬 ${x.ask}` });
+    ask.onclick = () => askInChat(x.askPrompt(ref, text));
+    acts.append(ask);
+    card.append(top, q, box, acts);
+    cards.push(card);
+  });
+  $("bbList").replaceChildren(...cards);
+  observeBibleReveal(cards);
+}
+
 /* ---------- Language & Modals ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
@@ -2078,6 +2371,7 @@ function applyLang() {
   renderQuota();
   renderHome();
   renderChatBar();
+  if (activeView === "bible") renderBible();
   if (activeView === "explore") renderExplore();
   if (activeView === "plans") renderPlansView();
   if (activeView === "journal") renderJournal();
@@ -2284,6 +2578,14 @@ $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shif
 $("chat").addEventListener("scroll", updateScrollUI, { passive: true });
 document.querySelectorAll(".view").forEach((el) => {
   if (el.dataset.view !== "chat") el.addEventListener("scroll", updateViewProgress, { passive: true });
+});
+$("send").addEventListener("pointerdown", (e) => { rippleAt($("send"), e); buzz(8); });
+$("chatStarters").addEventListener("pointermove", (e) => {
+  const b = e.target.closest?.("button");
+  if (!b) return;
+  const r = b.getBoundingClientRect();
+  b.style.setProperty("--mx", e.clientX - r.left + "px");
+  b.style.setProperty("--my", e.clientY - r.top + "px");
 });
 $("jumpBtn").onclick = () => $("chat").scrollTo({ top: $("chat").scrollHeight, behavior: "smooth" });
 

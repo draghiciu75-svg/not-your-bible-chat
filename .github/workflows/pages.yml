@@ -43,6 +43,8 @@ jobs:
           node --check api/subscribe.js
           node --check public/app.js
           node --check public/dashboard-data.js
+          node --check public/bible-data.js
+          node --check public/bible-books.js
           node --check www/app.js
           node --check www/content.js
           node --check www/landing.js

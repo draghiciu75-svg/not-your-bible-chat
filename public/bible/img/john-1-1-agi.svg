@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="An AI robot asking God for the source code of the universe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f0e8"/><stop offset="1" stop-color="#f6ebda"/></linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#e0b56d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g transform="translate(150 250)">
+    <line x1="0" y1="-120" x2="0" y2="-90" stroke="#2c4034" stroke-width="5"/>
+    <circle cx="0" cy="-128" r="9" fill="#c8503a"/>
+    <rect x="-70" y="-90" width="140" height="110" rx="26" fill="#dfe8e1" stroke="#1f4a3a" stroke-width="5"/>
+    <circle cx="-26" cy="-40" r="13" fill="#1f4a3a"/><circle cx="26" cy="-40" r="13" fill="#1f4a3a"/>
+    <circle cx="-22" cy="-44" r="4" fill="#fff"/><circle cx="30" cy="-44" r="4" fill="#fff"/>
+    <rect x="-30" y="-6" width="60" height="10" rx="5" fill="#1f4a3a"/>
+    <rect x="-48" y="30" width="96" height="70" rx="14" fill="#dfe8e1" stroke="#1f4a3a" stroke-width="5"/>
+    <rect x="-24" y="50" width="48" height="8" rx="4" fill="#8db9a0"/><rect x="-24" y="68" width="30" height="8" rx="4" fill="#8db9a0"/>
+  </g>
+  <g transform="translate(650 240)">
+    <circle r="150" fill="url(#halo)"/>
+    <circle r="70" fill="#fff3c9" stroke="#c48a3a" stroke-width="5"/>
+    <g stroke="#c48a3a" stroke-width="5" stroke-linecap="round"><path d="M0-110v-24M0 110v24M-110 0h-24M110 0h24M-78-78l-17-17M78 78l17 17M78-78l17-17M-78 78l-17 17"/></g>
+    <path d="M-28 6q28 28 56 0" stroke="#15241c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="-22" cy="-16" r="6" fill="#15241c"/><circle cx="22" cy="-16" r="6" fill="#15241c"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#15241c">
+    <path d="M230 110h250a14 14 0 0 1 14 14v70a14 14 0 0 1-14 14H290l-28 24 4-24h-36a14 14 0 0 1-14-14v-70a14 14 0 0 1 14-14z" fill="#fffcf6" stroke="#1f4a3a" stroke-width="3"/>
+    <text x="244" y="144">$ sudo cat universe.src</text>
+    <text x="244" y="170">&gt; pre-big-bang.log (PDF?)</text>
+    <path d="M520 300h190a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14h-130l-22 22 2-22h-40a14 14 0 0 1-14-14v-36a14 14 0 0 1 14-14z" fill="#fffcf6" stroke="#c48a3a" stroke-width="3" transform="translate(-60 -40)"/>
+    <text x="478" y="292" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#a66f28">Really?</text>
+  </g>
+</svg>
