@@ -264,7 +264,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 /* Mobile Bottom Nav */
 .bottom-nav {
   display: none;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   border-top: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   backdrop-filter: blur(18px);
@@ -1269,4 +1269,192 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
   .typing-dots i,
   #send.is-ready { animation: none !important; }
   .chat { scroll-behavior: auto; }
+}
+
+/* ---------- Chat Alive Layer (visual/interaction only — no editorial content) ---------- */
+.chat { position: relative; isolation: isolate; }
+.chat::before,
+.chat::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 38vmax;
+  height: 38vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.16;
+  pointer-events: none;
+  will-change: transform;
+}
+.chat::before { top: -12vmax; right: -10vmax; background: var(--accent); animation: nybc-drift-a 22s ease-in-out infinite alternate; }
+.chat::after { bottom: -14vmax; left: -12vmax; background: var(--sage); animation: nybc-drift-b 26s ease-in-out infinite alternate; }
+@keyframes nybc-drift-a { to { transform: translate(-8vmax, 9vmax) scale(1.15); } }
+@keyframes nybc-drift-b { to { transform: translate(10vmax, -8vmax) scale(1.1); } }
+
+/* Welcome: floating glyph + staggered starters with pointer glow */
+.welcome::before {
+  content: "✦";
+  display: block;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+  animation: nybc-float 4.5s ease-in-out infinite, nybc-fade-up 0.6s ease both;
+}
+@keyframes nybc-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(8deg); } }
+@keyframes nybc-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.welcome .chat-welcome-h { animation: nybc-fade-up 0.6s 0.05s ease both; }
+.welcome .sub { animation: nybc-fade-up 0.6s 0.12s ease both; }
+.starters button {
+  position: relative;
+  overflow: hidden;
+  animation: nybc-fade-up 0.55s ease both;
+  transition: transform var(--motion-fast), border-color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-mid);
+}
+.starters button:nth-child(1) { animation-delay: 0.18s; }
+.starters button:nth-child(2) { animation-delay: 0.26s; }
+.starters button:nth-child(3) { animation-delay: 0.34s; }
+.starters button:nth-child(4) { animation-delay: 0.42s; }
+.starters button:nth-child(5) { animation-delay: 0.50s; }
+.starters button:nth-child(6) { animation-delay: 0.58s; }
+.starters button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 24%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--motion-mid);
+  pointer-events: none;
+}
+.starters button:hover::before { opacity: 1; }
+.starters button:hover { box-shadow: var(--shadow-soft); }
+.starters button:active { transform: scale(0.97); }
+
+/* Messages: directional entrance, richer bubbles */
+@keyframes nybc-from-left { from { opacity: 0; transform: translateX(-16px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes nybc-from-right { from { opacity: 0; transform: translateX(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+.msg.bot.enter { animation: nybc-from-left 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.msg.user.enter { animation: nybc-from-right 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.msg.user .bubble { background: linear-gradient(135deg, var(--cta-bg), color-mix(in srgb, var(--cta-bg) 78%, var(--accent))); }
+.msg.bot .bubble { position: relative; transition: box-shadow var(--motion-mid), transform var(--motion-mid); }
+.msg.bot:not(.typing) .bubble:hover { box-shadow: var(--shadow-card); transform: translateY(-1px); }
+.msg.bot .bubble::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--sage));
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity var(--motion-mid), transform var(--motion-mid);
+}
+.msg.bot.streaming .bubble::before { opacity: 1; transform: scaleY(1); animation: nybc-bar 1.6s ease-in-out infinite; }
+@keyframes nybc-bar { 50% { opacity: 0.35; } }
+.msg.bot.streaming .bubble { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow-soft); }
+.msg.bot.typing .bubble {
+  background: linear-gradient(100deg, var(--surface) 30%, color-mix(in srgb, var(--accent-soft) 70%, var(--surface)) 50%, var(--surface) 70%);
+  background-size: 220% 100%;
+  animation: nybc-breathe 1.7s ease-in-out infinite, nybc-shimmer 2.2s linear infinite;
+}
+@keyframes nybc-shimmer { to { background-position: -220% 0; } }
+.msg.bot .bubble blockquote { transition: transform var(--motion-fast), background var(--motion-fast); }
+.msg.bot .bubble blockquote:hover { transform: translateX(3px); background: color-mix(in srgb, var(--sage-soft) 80%, var(--accent-soft)); }
+.verse-ref { transition: background var(--motion-fast), color var(--motion-fast); }
+.verse-ref:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* Message actions: reveal on hover, reaction, time */
+.msg-actions { align-items: center; transition: opacity var(--motion-fast); }
+.msg-actions:hover, .msg:hover .msg-actions { opacity: 1; }
+.msg-act { transition: background var(--motion-fast), color var(--motion-fast), transform var(--motion-fast); }
+.msg-act:active { transform: scale(0.92); }
+.msg-act.react { font-size: 0.95rem; line-height: 1; padding: 3px 7px; position: relative; }
+.msg-act.react.on { color: var(--danger); animation: nybc-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes nybc-pop { 0% { transform: scale(0.6); } 55% { transform: scale(1.45); } 100% { transform: scale(1); } }
+.msg-time { margin-left: auto; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-right: 4px; }
+.msg.user .msg-time-solo { font-size: 0.68rem; color: var(--muted); margin-top: 4px; padding-right: 4px; opacity: 0; transition: opacity var(--motion-fast); }
+.msg.user:hover .msg-time-solo { opacity: 1; }
+
+/* Sparkle burst */
+.nybc-spark {
+  position: fixed;
+  z-index: 9999;
+  width: 7px;
+  height: 7px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  animation: nybc-spark 0.7s ease-out forwards;
+}
+@keyframes nybc-spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+/* Composer: busy glow, send press + icon, ripple, jump pulse */
+#form { position: relative; }
+.composer.busy #input { border-color: transparent; background-image: linear-gradient(var(--surface), var(--surface)), linear-gradient(90deg, var(--sage), var(--accent), var(--sage)); background-origin: border-box; background-clip: padding-box, border-box; background-size: 100% 100%, 250% 100%; animation: nybc-flow 2.4s linear infinite; border: 1.5px solid transparent; }
+@keyframes nybc-flow { to { background-position: 0 0, -250% 0; } }
+#input { transition: border-color var(--motion-fast), box-shadow var(--motion-mid), height 120ms ease; }
+#send { position: relative; overflow: hidden; transition: transform var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-fast); }
+#send:active:not(:disabled) { transform: scale(0.9) rotate(-8deg); }
+#send.is-ready { transform: translateY(-1px); }
+#send.stop { animation: nybc-stop 1.4s ease-in-out infinite; }
+@keyframes nybc-stop { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--danger) 0%, transparent), 0 6px 16px color-mix(in srgb, var(--danger) 40%, transparent); } }
+.nybc-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.45); transform: scale(0); animation: nybc-ripple 0.55s ease-out forwards; pointer-events: none; }
+@keyframes nybc-ripple { to { transform: scale(3.2); opacity: 0; } }
+.quota, .char-count { transition: color var(--motion-fast), transform var(--motion-fast); }
+.char-count.warn { animation: nybc-pop 0.4s ease; }
+.nybc-jump:hover { transform: translateY(-2px) scale(1.06); }
+.nybc-jump.visible { animation: none; }
+.nybc-jump.pulse { animation: nybc-bounce 0.9s ease 2; }
+@keyframes nybc-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px); } 70% { transform: translateY(-3px); } }
+.chat-bar .chip { transition: transform var(--motion-fast), border-color var(--motion-fast), background var(--motion-fast); }
+.chat-bar .chip:active { transform: scale(0.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat::before, .chat::after, .welcome::before, .welcome .chat-welcome-h, .welcome .sub,
+  .starters button, .msg.bot.enter, .msg.user.enter, .msg.bot.streaming .bubble::before,
+  .msg.bot.typing .bubble, .composer.busy #input, #send.stop, .nybc-jump.pulse, .msg-act.react.on { animation: none !important; }
+  .nybc-spark, .nybc-ripple { display: none; }
+}
+
+/* ---------- BIBLE VIEW ---------- */
+.bible-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-bottom: 10px; }
+.bible-tabs { display: flex; width: 100%; margin: 6px 0 18px; }
+.bible-tabs button { flex: 1; padding: 9px 14px; font-size: 0.88rem; }
+.bible-list { display: grid; gap: 14px; }
+.bible-text { display: block; font-family: var(--serif); font-size: 1.18rem; line-height: 1.5; margin: 8px 0 14px; quotes: "“" "”"; }
+.bible-comment { background: var(--sage-soft); border: 1px solid color-mix(in srgb, var(--sage) 14%, transparent); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.bible-comment .block-label { margin-bottom: 6px; color: var(--sage); }
+.bible-comment-body { margin: 0; white-space: pre-wrap; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
+.bible-comment.soon .bible-comment-body { color: var(--muted); font-style: italic; }
+@media (max-width: 600px) { .bible-tools { grid-template-columns: 1fr; } .bnav-item { font-size: 0.6rem; } }
+.bible-ver { text-align: left; margin: 0 0 14px; }
+.bible-pager { margin-top: 22px; }
+.bible-pager .btn { flex: 1; }
+
+/* Bible: dynamic comments (chat bubbles, pictures, reveal) */
+.bible-verse { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--motion-mid), border-color var(--motion-mid); }
+.bible-verse.in { opacity: 1; transform: none; }
+.bible-comment-body + .bible-comment-body { margin-top: 10px; }
+.bible-comment-body + .bible-bubble, .bible-bubble + .bible-comment-body, .bible-comment-body + .bible-gallery, .bible-bubble + .bible-gallery { margin-top: 12px; }
+.bible-bubble { max-width: 88%; margin: 8px 0; padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.55; border: 1px solid var(--line); opacity: 0; transform: translateY(8px) scale(0.97); }
+.bible-bubble.bot { background: var(--surface); color: var(--ink); border-bottom-left-radius: 5px; margin-right: auto; }
+.bible-bubble.god { background: var(--accent-soft); color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); border-bottom-right-radius: 5px; margin-left: auto; }
+.bible-verse.in .bible-bubble { animation: nybc-bubble 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.28s + 0.15s); }
+@keyframes nybc-bubble { to { opacity: 1; transform: none; } }
+.bible-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.bible-gallery.single { grid-template-columns: 1fr; }
+.bible-fig { margin: 0; opacity: 0; transform: scale(0.96); }
+.bible-verse.in .bible-fig { animation: nybc-fig 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.15s + 0.1s); }
+@keyframes nybc-fig { to { opacity: 1; transform: none; } }
+.bible-fig-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg-alt); cursor: zoom-in; box-shadow: var(--shadow-soft); transition: transform var(--motion-mid), box-shadow var(--motion-mid); }
+.bible-fig-btn:hover { transform: translateY(-3px) scale(1.01); box-shadow: var(--shadow-card); }
+.bible-fig-btn img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.bible-fig figcaption { font-size: 0.74rem; color: var(--muted); margin-top: 6px; text-align: center; }
+dialog.bible-lightbox { max-width: min(92vw, 900px); padding: 18px; }
+dialog.bible-lightbox img { display: block; width: 100%; height: auto; border-radius: 14px; }
+@media (max-width: 600px) { .bible-gallery { grid-template-columns: 1fr; } .bible-bubble { max-width: 94%; } }
+@media (prefers-reduced-motion: reduce) {
+  .bible-verse, .bible-bubble, .bible-fig { opacity: 1; transform: none; animation: none !important; transition: none; }
 }
