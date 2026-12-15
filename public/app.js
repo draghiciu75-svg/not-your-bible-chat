@@ -2194,80 +2194,6 @@ function bibleGo(delta) {
   if (sec) sec.scrollTop = 0;
 }
 
-/* Comment rendering: paragraphs + chat bubbles (lines starting with 🤖 / ✨) */
-function renderBibleComment(text) {
-  const out = [];
-  let step = 0;
-  for (const raw of String(text).split("\n")) {
-    const line = raw.trim();
-    if (!line) continue;
-    const isBot = line.startsWith("🤖");
-    const isGod = line.startsWith("✨");
-    if (isBot || isGod) {
-      const b = document.createElement("div");
-      b.className = `bible-bubble ${isBot ? "bot" : "god"}`;
-      b.style.setProperty("--i", String(step++));
-      b.textContent = line;
-      out.push(b);
-    } else {
-      out.push(Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: line }));
-    }
-  }
-  return out;
-}
-
-/* Pictures: entry.img = "src" | { src, alt } | array of those (files of this site only) */
-function renderBibleImages(img) {
-  const list = (Array.isArray(img) ? img : img ? [img] : [])
-    .map((i) => (typeof i === "string" ? { src: i } : i))
-    .filter((i) => i && typeof i.src === "string" && i.src.startsWith("/") && !i.src.startsWith("//"));
-  if (!list.length) return [];
-  const gal = document.createElement("div");
-  gal.className = "bible-gallery" + (list.length === 1 ? " single" : "");
-  list.forEach((i, idx) => {
-    const alt = (i.alt && (i.alt[lang] || i.alt.en)) || "";
-    const fig = document.createElement("figure");
-    fig.className = "bible-fig";
-    fig.style.setProperty("--i", String(idx));
-    const btn = Object.assign(document.createElement("button"), { type: "button", className: "bible-fig-btn" });
-    btn.setAttribute("aria-label", alt || "Zoom");
-    const im = Object.assign(document.createElement("img"), { src: i.src, alt, loading: "lazy", decoding: "async" });
-    btn.append(im);
-    btn.onclick = () => openBibleLightbox(i.src, alt);
-    fig.append(btn);
-    if (alt) fig.append(Object.assign(document.createElement("figcaption"), { textContent: alt }));
-    gal.append(fig);
-  });
-  return [gal];
-}
-
-function openBibleLightbox(src, alt) {
-  let dlg = $("bbLightbox");
-  if (!dlg) {
-    dlg = Object.assign(document.createElement("dialog"), { id: "bbLightbox", className: "sheet bible-lightbox" });
-    const close = Object.assign(document.createElement("button"), { type: "button", className: "close", textContent: "×" });
-    close.setAttribute("aria-label", "Close");
-    close.onclick = () => dlg.close();
-    dlg.append(close, Object.assign(document.createElement("img"), { id: "bbLightboxImg" }), Object.assign(document.createElement("p"), { id: "bbLightboxCap", className: "fine" }));
-    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-    document.body.append(dlg);
-  }
-  $("bbLightboxImg").src = src;
-  $("bbLightboxImg").alt = alt || "";
-  $("bbLightboxCap").textContent = alt || "";
-  dlg.showModal();
-}
-
-let bibleObserver = null;
-function observeBibleReveal(cards) {
-  bibleObserver?.disconnect();
-  if (!("IntersectionObserver" in window)) { cards.forEach((c) => c.classList.add("in")); return; }
-  bibleObserver = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); bibleObserver.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-  cards.forEach((c) => bibleObserver.observe(c));
-}
-
 async function renderBible() {
   if (!$("bbList")) return;
   const x = BIBLE_UI[lang] || BIBLE_UI.en;
@@ -2325,14 +2251,14 @@ async function renderBible() {
     top.className = "v-card-top";
     top.append(Object.assign(document.createElement("span"), { className: "verse-ref", textContent: ref }));
     const q = Object.assign(document.createElement("q"), { className: "bible-text", textContent: text });
-    const entry = COMMENTS[`${book.id}.${bibleChapter}.${n}`]?.[bibleTab] || {};
-    const com = entry[lang] || "";
+    const com = COMMENTS[`${book.id}.${bibleChapter}.${n}`]?.[bibleTab]?.[lang] || "";
     const box = document.createElement("div");
     box.className = "bible-comment" + (com ? "" : " soon");
     const tabLabel = BIBLE_TABS.find((tb) => tb.id === bibleTab)?.label;
-    box.append(Object.assign(document.createElement("p"), { className: "block-label", textContent: tabLabel?.[lang] || tabLabel?.en || "" }));
-    if (com) box.append(...renderBibleComment(com), ...renderBibleImages(entry.img));
-    else box.append(Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: x.soon }));
+    box.append(
+      Object.assign(document.createElement("p"), { className: "block-label", textContent: tabLabel?.[lang] || tabLabel?.en || "" }),
+      Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: com || x.soon })
+    );
     const acts = document.createElement("div");
     acts.className = "daily-acts";
     const ask = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: `💬 ${x.ask}` });
@@ -2342,7 +2268,6 @@ async function renderBible() {
     cards.push(card);
   });
   $("bbList").replaceChildren(...cards);
-  observeBibleReveal(cards);
 }
 
 /* ---------- Language & Modals ---------- */

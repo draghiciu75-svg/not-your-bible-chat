@@ -1,6 +1,6 @@
 // Service worker: caches static app shell only; never caches /api or URLs with query strings.
-const CACHE = "nybc-v10";
-const SHELL = ["/", "/styles.css", "/app.js", "/dashboard-data.js", "/bible-data.js", "/bible-books.js", "/manifest.webmanifest", "/icons/icon-192.png"];
+const CACHE = "nybc-v13";
+const SHELL = ["/", "/styles.css", "/app.js", "/visuals.js", "/dashboard-data.js", "/bible-data.js", "/bible-books.js", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) =>
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))

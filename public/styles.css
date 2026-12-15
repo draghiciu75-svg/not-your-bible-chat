@@ -1433,28 +1433,29 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
 .bible-pager { margin-top: 22px; }
 .bible-pager .btn { flex: 1; }
 
-/* Bible: dynamic comments (chat bubbles, pictures, reveal) */
-.bible-verse { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--motion-mid), border-color var(--motion-mid); }
-.bible-verse.in { opacity: 1; transform: none; }
-.bible-comment-body + .bible-comment-body { margin-top: 10px; }
-.bible-comment-body + .bible-bubble, .bible-bubble + .bible-comment-body, .bible-comment-body + .bible-gallery, .bible-bubble + .bible-gallery { margin-top: 12px; }
-.bible-bubble { max-width: 88%; margin: 8px 0; padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.55; border: 1px solid var(--line); opacity: 0; transform: translateY(8px) scale(0.97); }
-.bible-bubble.bot { background: var(--surface); color: var(--ink); border-bottom-left-radius: 5px; margin-right: auto; }
-.bible-bubble.god { background: var(--accent-soft); color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); border-bottom-right-radius: 5px; margin-left: auto; }
-.bible-verse.in .bible-bubble { animation: nybc-bubble 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.28s + 0.15s); }
-@keyframes nybc-bubble { to { opacity: 1; transform: none; } }
-.bible-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.bible-gallery.single { grid-template-columns: 1fr; }
-.bible-fig { margin: 0; opacity: 0; transform: scale(0.96); }
-.bible-verse.in .bible-fig { animation: nybc-fig 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.15s + 0.1s); }
-@keyframes nybc-fig { to { opacity: 1; transform: none; } }
-.bible-fig-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg-alt); cursor: zoom-in; box-shadow: var(--shadow-soft); transition: transform var(--motion-mid), box-shadow var(--motion-mid); }
-.bible-fig-btn:hover { transform: translateY(-3px) scale(1.01); box-shadow: var(--shadow-card); }
-.bible-fig-btn img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.bible-fig figcaption { font-size: 0.74rem; color: var(--muted); margin-top: 6px; text-align: center; }
-dialog.bible-lightbox { max-width: min(92vw, 900px); padding: 18px; }
-dialog.bible-lightbox img { display: block; width: 100%; height: auto; border-radius: 14px; }
-@media (max-width: 600px) { .bible-gallery { grid-template-columns: 1fr; } .bible-bubble { max-width: 94%; } }
-@media (prefers-reduced-motion: reduce) {
-  .bible-verse, .bible-bubble, .bible-fig { opacity: 1; transform: none; animation: none !important; transition: none; }
+/* ---------- Editorial Thematic Banners ---------- */
+.nybc-banner {
+  margin: 0 0 20px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 21 / 7;
+  max-height: 220px;
+  background: var(--bg-alt);
+}
+.nybc-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nybc-plan-img {
+  aspect-ratio: 16 / 6;
+  max-height: 170px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+  .nybc-banner { aspect-ratio: 16 / 8; max-height: 170px; border-radius: 18px; }
 }
