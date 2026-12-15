@@ -46,6 +46,7 @@ jobs:
           node --check public/bible-data.js
           node --check public/bible-books.js
           node --check www/app.js
+          node --check www/bible.js
           node --check www/content.js
           node --check www/landing.js
           node --check www/landing-i18n.js
@@ -74,6 +75,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Add Bible data to the www artifact (single source of truth is public/)
+        run: |
+          cp -r public/bible www/bible
+          cp public/bible-data.js public/bible-books.js www/
       - name: Upload www artifact
         uses: actions/upload-pages-artifact@v3
         with:

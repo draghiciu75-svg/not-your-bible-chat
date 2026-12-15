@@ -1,4 +1,4 @@
-const CACHE_NAME = "nybc-v15-20261214";
+const CACHE_NAME = "nybc-v16-20261215";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,10 @@ const ASSETS = [
   "./landing.css",
   "./content.js",
   "./app.js",
+  "./bible.js",
+  "./bible.css",
+  "./bible-books.js",
+  "./bible-data.js",
   "./landing-i18n.js",
   "./landing.js",
   "./editorial-data.js",
