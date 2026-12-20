@@ -704,18 +704,22 @@ test("www/ 1-5 upgrades: offline chat fallback, journal categories/title, custom
   assert.match(content, /window\.NYBC_CHARACTERS\s*=/);
 });
 
-test("SEO hreflang, Search/Cmd+K modal, clickable tel: crisis pills, sticky bar & purpose/grief deep links", async () => {
+test("SEO: www/index.html are hreflang & Search/Cmd+K; public/index.html (PWA) are noindex,follow fără canonical/hreflang duplicat", async () => {
   const fs = await import("node:fs");
   const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
   const pubIdx = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
-  for (const html of [wwwIdx, pubIdx]) {
-    assert.match(html, /hreflang="ro"/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="de"/);
-    assert.match(html, /hreflang="x-default"/);
-    assert.match(html, /og:locale:alternate/);
-  }
-  for (const id of ["tbcCmdBtn", "tbcCmdOverlay", "tbcStickyBar"]) {
+  assert.match(wwwIdx, /hreflang="ro"/);
+  assert.match(wwwIdx, /hreflang="en"/);
+  assert.match(wwwIdx, /hreflang="de"/);
+  assert.match(wwwIdx, /hreflang="x-default"/);
+  assert.match(wwwIdx, /og:locale:alternate/);
+
+  // PWA shell (public/index.html) must be noindex,follow and must NOT declare fake ?lang= hreflang or GitHub Pages canonical
+  assert.match(pubIdx, /<meta\s+name="robots"\s+content="noindex,\s*follow"/i);
+  assert.doesNotMatch(pubIdx, /rel="canonical"/i);
+  assert.doesNotMatch(pubIdx, /hreflang=/i);
+
+  for (const id of ["tbcCmdBtn", "tbcCmdOverlay", "tbcStickyBar", "tbcResourcesDrop"]) {
     assert.match(wwwIdx, new RegExp(`id="${id}"`), `Lipsește #${id} în www/index.html`);
   }
   assert.match(wwwIdx, /href="tel:0800801200"/);
@@ -1028,4 +1032,93 @@ test("Stage 2 Redesign & Single Source of Truth: shared brand-tokens, single-row
 
   // 4. ARCHITECTURE.md documents single-source-of-truth ownership
   assert.ok(fs.existsSync(fileURLToPath(new URL("../ARCHITECTURE.md", import.meta.url))));
+});
+
+test("Cloud Sync 2-device merge: istoricul non-gol de pe 2 dispozitive se îmbină cronologic fără pierderi sau duplicate", async () => {
+  const { default: syncFn } = await import("../netlify/functions/sync.mjs");
+  const devA = await newDevice();
+  const devB = await newDevice();
+
+  // Bind both devices to the same Premium customer (cus_1)
+  stripeMock({ clientRef: common.parseToken(devA) });
+  const claimRes = await (await claim(req("/api/claim", { token: devA, body: { session_id: "cs_test_1" } }))).json();
+  const resB = await restore(req("/api/restore", { token: devB, body: { code: claimRes.restoreCode } }));
+  assert.equal(resB.status, 200);
+
+  // Device A pushes 2 messages (t=1000, t=2000)
+  const pushA = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devA,
+    body: {
+      history: [
+        { id: "m_a1", role: "user", content: "Întrebare de pe telefon", ts: 1000 },
+        { id: "m_a2", role: "assistant", content: "Răspuns telefon", ts: 2000 },
+      ],
+    },
+  }))).json();
+  assert.equal(pushA.data.history.length, 2);
+
+  // Device B has its own local conversation (t=1500, t=2500) + duplicate of m_a1 and pushes
+  const pushB = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devB,
+    body: {
+      history: [
+        { id: "m_a1", role: "user", content: "Întrebare de pe telefon", ts: 1000 },
+        { id: "m_b1", role: "user", content: "Întrebare de pe laptop", ts: 1500 },
+        { id: "m_b2", role: "assistant", content: "Răspuns laptop", ts: 2500 },
+      ],
+    },
+  }))).json();
+
+  // Must contain all 4 distinct messages in strict chronological order, zero loss, zero duplicates
+  assert.equal(pushB.data.history.length, 4);
+  assert.deepEqual(pushB.data.history.map((m) => m.id), ["m_a1", "m_b1", "m_a2", "m_b2"]);
+
+  // Device A pulls and receives all 4 merged messages
+  const pullA = await (await syncFn(req("/api/sync", { method: "GET", token: devA }))).json();
+  assert.equal(pullA.data.history.length, 4);
+  assert.deepEqual(pullA.data.history.map((m) => m.id), ["m_a1", "m_b1", "m_a2", "m_b2"]);
+});
+
+test("Consolidation: SW cache versionat offline, tokeni --nybc-* unici, cache-busting landing.js & sync onest", async () => {
+  const fs = await import("node:fs");
+
+  // 1. All 3 Service Workers allow ?v=... static assets + ignoreSearch offline match, while rejecting /api/ and auth queries
+  for (const rel of ["../public/sw.js", "../www/sw.js", "../mobile/sw.js"]) {
+    const sw = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
+    assert.match(sw, /isCacheableStatic/, `${rel} trebuie să folosească isCacheableStatic`);
+    assert.match(sw, /\\\?v=\[A-Za-z0-9\._-\]\+/, `${rel} trebuie să permită doar query static ?v=...`);
+    assert.match(sw, /ignoreSearch:\s*true/, `${rel} trebuie să folosească ignoreSearch: true la fallback offline`);
+    assert.match(sw, /\/api\//, `${rel} trebuie să excludă /api/`);
+  }
+
+  // 2. All 4 stylesheets consume var(--nybc-*) from brand-tokens.css; public & mobile have zero duplicate @font-face
+  for (const rel of ["../www/landing.css", "../www/styles.css", "../public/styles.css", "../mobile/css/app.css"]) {
+    const css = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
+    assert.match(css, /var\(--nybc-bg/, `${rel} trebuie să consume var(--nybc-bg)`);
+    assert.match(css, /var\(--nybc-ink/, `${rel} trebuie să consume var(--nybc-ink)`);
+    assert.match(css, /var\(--nybc-serif/, `${rel} trebuie să consume var(--nybc-serif)`);
+  }
+  assert.doesNotMatch(fs.readFileSync(new URL("../public/styles.css", import.meta.url), "utf8"), /@font-face/);
+  assert.doesNotMatch(fs.readFileSync(new URL("../mobile/css/app.css", import.meta.url), "utf8"), /@font-face/);
+
+  // 3. www/index.html uses updated cache-busting for landing.js & app.js + Resources dropdown + 1180px breakpoint
+  const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  assert.match(wwwIdx, /landing\.js\?v=20261220-r3/);
+  assert.match(wwwIdx, /app\.js\?v=20261220-r3/);
+  assert.match(wwwIdx, /id="tbcResourcesDrop"/);
+  const landCss = fs.readFileSync(new URL("../www/landing.css", import.meta.url), "utf8");
+  assert.match(landCss, /@media\s*\(max-width:\s*1180px\)/);
+
+  // 4. Mobile & Public clients merge chat by id+ts and report honest sync status (never blind "✓ Sync")
+  const mobApp = fs.readFileSync(new URL("../mobile/js/app.js", import.meta.url), "utf8");
+  assert.match(mobApp, /\bmergeMobileChat\b/);
+  assert.match(mobApp, /\bsyncMsgCopy\b/);
+  assert.doesNotMatch(mobApp, /await pullCloudSync\(\);\s*toast\("✓ Sync"\)/);
+
+  const pubApp = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  assert.match(pubApp, /\bmergeChatHistories\b/);
+  assert.match(pubApp, /\bsyncStatusState\b/);
+  assert.match(pubApp, /\bopenVerseReference\b/);
 });

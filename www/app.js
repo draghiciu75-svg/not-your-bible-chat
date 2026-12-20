@@ -298,8 +298,21 @@
         customCharacters = [...cm.values()].slice(0, 100);
         store.set("nybc_custom_characters", customCharacters);
       }
-      if (chatHistory.filter((m) => m.id !== "welcome").length === 0 && Array.isArray(remote.history) && remote.history.length) {
-        chatHistory = remote.history.map((m, idx) => ({ id: "sync-" + idx, role: m.role === "user" ? "user" : "bot", text: m.content }));
+      if (Array.isArray(remote.history) && remote.history.length) {
+        const msgMap = new Map();
+        let seq = 0;
+        chatHistory.filter((m) => m.id !== "welcome" && m.id !== "typing" && m.text).forEach((m) => {
+          const ts = Number(m.ts) || 0;
+          const id = m.id ? String(m.id) : `${m.role}|${ts}|${String(m.text).slice(0, 80)}`;
+          if (!msgMap.has(id)) msgMap.set(id, { ...m, id, ts: ts || (Date.now() + seq), _seq: seq++ });
+        });
+        remote.history.forEach((m) => {
+          if (!m || !m.content) return;
+          const ts = Number(m.ts) || 0;
+          const id = m.id ? String(m.id) : `${m.role}|${ts}|${String(m.content).slice(0, 80)}`;
+          if (!msgMap.has(id)) msgMap.set(id, { id, ts: ts || (Date.now() + seq), role: m.role === "user" ? "user" : "bot", text: m.content, _seq: seq++ });
+        });
+        chatHistory = [...msgMap.values()].sort((a, b) => (a.ts - b.ts) || (a._seq - b._seq)).map(({ _seq, ...m }) => m).slice(-40);
         store.set("nybc_chat", chatHistory);
       }
       renderAll();
@@ -312,7 +325,12 @@
     cloudSyncTimer = setTimeout(async () => {
       try {
         const payload = {
-          history: chatHistory.filter((m) => m.id !== "typing" && m.id !== "welcome" && m.text).slice(-40).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: String(m.text) })),
+          history: chatHistory.filter((m) => m.id !== "typing" && m.id !== "welcome" && m.text).slice(-40).map((m, i) => ({
+            id: m.id ? String(m.id) : `w-${Date.now()}-${i}`,
+            ts: Number(m.ts) || (Date.now() + i),
+            role: m.role === "user" ? "user" : "assistant",
+            content: String(m.text)
+          })),
           journal: journal.slice(0, 200).map((n) => ({ id: Number(n.id) || Date.now(), ts: Number(n.ts) || Number(n.id) || Date.now(), title: n.title || "", cat: n.cat || "journal", text: String(n.text || "") })),
           customVerses: customVerses.slice(0, 150),
           customCharacters: customCharacters.slice(0, 100),

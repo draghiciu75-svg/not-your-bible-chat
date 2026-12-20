@@ -1,31 +1,31 @@
 :root {
-  /* Shared NYBC brand tokens — aligned with landing, PWA and mobile. */
-  --bg: #f6f2e9;
-  --surface: #eee8dd;
+  /* Mapped directly to canonical shared/brand-tokens.css (--nybc-*) */
+  --bg: var(--nybc-bg, #f6f2e9);
+  --surface: var(--nybc-bg-alt, #eee8dd);
   --surface-warm: #e8dfd1;
-  --paper: #fffdf8;
-  --ink: #172638;
-  --ink-soft: #34465b;
-  --muted: #637184;
-  --gold: #b99a65;
-  --gold-hover: #a88750;
-  --gold-soft: #f1e8d8;
-  --gold-ink: #172638;
-  --forest: #172638;
-  --forest-mid: #263b53;
-  --sage: #718b7b;
-  --sage-soft: #e6ece7;
-  --coral: #a96f52;
-  --border: rgba(23, 38, 56, 0.11);
-  --border-strong: rgba(23, 38, 56, 0.19);
-  --shadow-sm: 0 1px 2px rgba(23, 38, 56, 0.05), 0 2px 8px rgba(23, 38, 56, 0.04);
-  --shadow-md: 0 10px 28px -12px rgba(23, 38, 56, 0.15), 0 2px 6px rgba(23, 38, 56, 0.05);
-  --shadow-lg: 0 28px 60px -22px rgba(23, 38, 56, 0.26), 0 8px 20px -8px rgba(23, 38, 56, 0.10);
+  --paper: var(--nybc-surface, #fffdf8);
+  --ink: var(--nybc-ink, #172638);
+  --ink-soft: var(--nybc-ink-soft, #34465b);
+  --muted: var(--nybc-muted, #637184);
+  --gold: var(--nybc-brass, #b99a65);
+  --gold-hover: var(--nybc-brass-hover, #a88750);
+  --gold-soft: var(--nybc-brass-soft, #f1e8d8);
+  --gold-ink: var(--nybc-ink, #172638);
+  --forest: var(--nybc-navy, #172638);
+  --forest-mid: var(--nybc-navy-2, #263b53);
+  --sage: var(--nybc-sage, #718b7b);
+  --sage-soft: var(--nybc-sage-soft, #e6ece7);
+  --coral: var(--nybc-terracotta, #a96f52);
+  --border: var(--nybc-border, rgba(23, 38, 56, 0.11));
+  --border-strong: var(--nybc-border-strong, rgba(23, 38, 56, 0.20));
+  --shadow-sm: var(--nybc-shadow-sm, 0 2px 10px rgba(23, 38, 56, 0.05));
+  --shadow-md: var(--nybc-shadow-md, 0 14px 36px -12px rgba(23, 38, 56, 0.14));
+  --shadow-lg: var(--nybc-shadow-lg, 0 28px 64px -18px rgba(16, 26, 40, 0.28));
   --radius: 20px;
   --radius-sm: 12px;
   --radius-pill: 999px;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--nybc-serif, "Fraunces", Georgia, "Times New Roman", serif);
+  --font-sans: var(--nybc-sans, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 

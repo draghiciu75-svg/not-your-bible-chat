@@ -1,20 +1,38 @@
+import crypto from "node:crypto";
 import { json, readJson, wrap, HttpError, requireDevice, getPlan, store } from "../../lib/common.mjs";
 
 const MAX_SYNC_BYTES = 128 * 1024;
 
 const VALID_NOTE_CATS = new Set(["journal", "prayer", "chat"]);
 
+function normalizeMsgId(m) {
+  if (typeof m.id === "string" && m.id.trim()) return m.id.trim().slice(0, 64);
+  if (typeof m.id === "number" && Number.isFinite(m.id)) return `m-${m.id}`;
+  const h = crypto
+    .createHash("sha256")
+    .update(`${m.role}|${Number(m.ts) || 0}|${String(m.content || "").trim()}`)
+    .digest("hex")
+    .slice(0, 16);
+  return `m-leg-${h}`;
+}
+
 function sanitizeSyncPayload(body) {
+  const now = Date.now();
   const history = Array.isArray(body.history)
     ? body.history
-        .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+        .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
         .slice(-40)
-        .map((m) => ({
-          role: m.role,
-          content: m.content.slice(0, 4000),
-          ...(m.crisis ? { crisis: true } : {}),
-          ...(m.offline ? { offline: true } : {}),
-        }))
+        .map((m, i) => {
+          const ts = Number.isFinite(Number(m.ts)) && Number(m.ts) > 0 ? Number(m.ts) : now + i;
+          return {
+            id: normalizeMsgId({ ...m, ts }),
+            ts,
+            role: m.role,
+            content: m.content.slice(0, 4000),
+            ...(m.crisis ? { crisis: true } : {}),
+            ...(m.offline ? { offline: true } : {}),
+          };
+        })
     : [];
 
   const journal = Array.isArray(body.journal)
@@ -107,10 +125,34 @@ function mergeSyncData(existing, incoming) {
     planDone[k] = [...new Set([...(planDone[k] || []), ...arr])].sort((a, b) => a - b);
   }
 
-  // Prefer incoming history if non-empty, otherwise keep existing
-  const history = incoming.history?.length ? incoming.history : (existing.history || []);
+  // Merge chat history across devices by unique message id (and deduplicate near-identical messages),
+  // preserving chronological order via ts so neither device overwrites the other.
+  const msgMap = new Map();
+  let seq = 0;
+  for (const list of [existing.history || [], incoming.history || []]) {
+    for (const raw of list) {
+      if (!raw || (raw.role !== "user" && raw.role !== "assistant") || typeof raw.content !== "string") continue;
+      const ts = Number.isFinite(Number(raw.ts)) && Number(raw.ts) > 0 ? Number(raw.ts) : 0;
+      const id = normalizeMsgId({ ...raw, ts });
+      if (!msgMap.has(id)) {
+        msgMap.set(id, { ...raw, id, ts, _seq: seq++ });
+      }
+    }
+  }
+  const mergedMsgs = [...msgMap.values()]
+    .sort((a, b) => (a.ts - b.ts) || (a._seq - b._seq))
+    .map(({ _seq, ...m }) => m);
+  // Deduplicate identical (role, content) within 2s window in case legacy clients lacked shared IDs
+  const history = [];
+  for (const m of mergedMsgs) {
+    const prev = history[history.length - 1];
+    if (prev && prev.role === m.role && prev.content === m.content && Math.abs((prev.ts || 0) - (m.ts || 0)) <= 2000) {
+      continue;
+    }
+    history.push(m);
+  }
 
-  return { history, journal, customVerses, customCharacters, visits, readDays, planDone, updatedAt: Date.now() };
+  return { history: history.slice(-40), journal, customVerses, customCharacters, visits, readDays, planDone, updatedAt: Date.now() };
 }
 
 // GET /api/sync  -> returns synced conversations, journal, plans & streak for Premium customers.

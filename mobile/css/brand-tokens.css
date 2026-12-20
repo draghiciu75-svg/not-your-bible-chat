@@ -15,19 +15,28 @@
 :root {
   /* Light foundation */
   --nybc-bg: #f6f2e9;
+  --nybc-bg-warm: #fbf8f2;
   --nybc-bg-alt: #eee8dd;
   --nybc-surface: #fffdf8;
+  --nybc-surface-2: #f5efe5;
   --nybc-ink: #172638;
   --nybc-ink-soft: #34465b;
   --nybc-muted: #637184;
+  --nybc-subtle: #7d8794;
   --nybc-navy: #172638;
   --nybc-navy-2: #263b53;
   --nybc-navy-deep: #101a28;
   --nybc-slate: #526c82;
   --nybc-brass: #b99a65;
+  --nybc-brass-hover: #a88750;
   --nybc-brass-2: #d0b27e;
+  --nybc-brass-bright: #c9ad7d;
   --nybc-brass-soft: #f1e8d8;
+  --nybc-sage: #718b7b;
+  --nybc-sage-soft: #e6ece7;
   --nybc-terracotta: #a96f52;
+  --nybc-danger: #a94336;
+  --nybc-line: #e5ded2;
   --nybc-border: rgba(23, 38, 56, 0.11);
   --nybc-border-strong: rgba(23, 38, 56, 0.20);
 
@@ -35,8 +44,16 @@
   --nybc-dark-bg: #101a28;
   --nybc-dark-bg-alt: #172638;
   --nybc-dark-surface: #1d2c40;
+  --nybc-dark-surface-2: #24354a;
   --nybc-dark-ink: #f5f0e7;
+  --nybc-dark-ink-soft: #dce3eb;
   --nybc-dark-muted: #a9b5c3;
+  --nybc-dark-brass: #d0b27e;
+  --nybc-dark-brass-hover: #e0c493;
+  --nybc-dark-brass-soft: #352f27;
+  --nybc-dark-line: #35445a;
+  --nybc-dark-border: rgba(255, 255, 255, 0.10);
+  --nybc-dark-danger: #ef8878;
 
   /* Typography & rhythm */
   --nybc-serif: "Fraunces", Georgia, "Times New Roman", serif;

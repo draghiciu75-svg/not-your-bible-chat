@@ -1876,6 +1876,25 @@
       }
     });
     renderCmd("");
-    document.querySelectorAll("[data-ld-lang]").forEach((b) => b.addEventListener("click", () => setTimeout(() => renderCmd(cmdInput?.value || ""), 30)));
+    const resDrop = $("tbcResourcesDrop");
+    const resLbl = $("tbcResourcesLbl");
+    const RES_LABELS = { ro: "Resurse", en: "Resources", de: "Ressourcen" };
+    function syncResourcesLabel() {
+      if (resLbl) resLbl.textContent = RES_LABELS[ldLang] || RES_LABELS.en;
+    }
+    syncResourcesLabel();
+    if (resDrop) {
+      resDrop.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { resDrop.open = false; }));
+      document.addEventListener("click", (e) => {
+        if (resDrop.open && !resDrop.contains(e.target)) resDrop.open = false;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && resDrop.open) resDrop.open = false;
+      });
+    }
+    document.querySelectorAll("[data-ld-lang]").forEach((b) => b.addEventListener("click", () => setTimeout(() => {
+      renderCmd(cmdInput?.value || "");
+      syncResourcesLabel();
+    }, 30)));
   });
 })();

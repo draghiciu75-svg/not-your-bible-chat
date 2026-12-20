@@ -59,11 +59,41 @@ const ic = (n, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="
 
 /* ---------------- state ---------------- */
 const guessLang = () => { const l = (navigator.language || "en").slice(0, 2); return ["ro", "de"].includes(l) ? l : "en"; };
-const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboarded: false, visits: [], read: {}, notes: [], plans: {}, chat: [], supporter: false, token: null, usage: { d: "", n: 0 } };
+const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboarded: false, visits: [], read: {}, notes: [], plans: {}, chat: [], supporter: false, token: null, lastSyncAt: null, usage: { d: "", n: 0 } };
 let S;
 try { S = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (_) { S = { ...defaults }; }
 if (!S.lang) S.lang = guessLang();
 let syncPushTimer = null;
+const syncState = { status: "idle", lastAt: S.lastSyncAt || null };
+const makeMsgId = () => `m-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+function mergeMobileChat(localList, remoteList) {
+  const map = new Map();
+  let seq = 0;
+  for (const m of localList || []) {
+    if (!m || m.err || !m.text) continue;
+    const ts = Number(m.ts) || 0;
+    const id = m.id ? String(m.id) : `${m.role}|${ts}|${String(m.text).slice(0, 80)}`;
+    if (!map.has(id)) map.set(id, { ...m, id, ts: ts || (Date.now() + seq), _seq: seq++ });
+  }
+  for (const rm of remoteList || []) {
+    if (!rm || !rm.content) continue;
+    const ts = Number(rm.ts) || 0;
+    const id = rm.id ? String(rm.id) : `${rm.role}|${ts}|${String(rm.content).slice(0, 80)}`;
+    if (!map.has(id)) {
+      map.set(id, { id, ts: ts || (Date.now() + seq), role: rm.role, text: rm.content, ...(rm.crisis ? { crisis: true } : {}), _seq: seq++ });
+    }
+  }
+  const sorted = [...map.values()].sort((a, b) => (a.ts - b.ts) || (a._seq - b._seq)).map(({ _seq, ...m }) => m);
+  const out = [];
+  for (const m of sorted) {
+    const prev = out[out.length - 1];
+    if (prev && prev.role === m.role && prev.text === m.text && Math.abs((prev.ts || 0) - (m.ts || 0)) <= 2000) continue;
+    out.push(m);
+  }
+  return out.slice(-60);
+}
+
 function trackMetric(event) {
   try {
     fetch(`${API}/api/metrics`, {
@@ -75,50 +105,120 @@ function trackMetric(event) {
   } catch (_) {}
 }
 
+function applyRemoteSync(remote) {
+  if (!remote || typeof remote !== "object") return;
+  if (Array.isArray(remote.journal) && remote.journal.length) {
+    const map = new Map();
+    for (const n of S.notes) map.set(String(n.id), n);
+    for (const n of remote.journal) map.set(String(n.id), { id: n.id, ts: n.ts, text: n.text });
+    S.notes = [...map.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
+  }
+  if (Array.isArray(remote.visits)) S.visits = [...new Set([...S.visits, ...remote.visits])].sort().slice(-120);
+  if (remote.readDays && typeof remote.readDays === "object") S.read = { ...S.read, ...remote.readDays };
+  if (remote.planDone && typeof remote.planDone === "object") {
+    for (const [k, arr] of Object.entries(remote.planDone)) {
+      if (Array.isArray(arr)) S.plans[k] = [...new Set([...(S.plans[k] || []), ...arr])].sort((a, b) => a - b);
+    }
+  }
+  if (Array.isArray(remote.history) && remote.history.length) {
+    S.chat = mergeMobileChat(S.chat, remote.history);
+  }
+  if (remote.updatedAt) {
+    syncState.lastAt = remote.updatedAt;
+    S.lastSyncAt = remote.updatedAt;
+  }
+  localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) }));
+  if ($("#tabbar")) renderAll();
+}
+
+function syncMsgCopy(reason) {
+  const map = {
+    ro: { ok: "✓ Sincronizat în cloud", offline: "Offline — conexiune indisponibilă", auth: "Reconectare Premium necesară", error: "Sincronizarea a eșuat — încearcă din nou", syncing: "Se sincronizează…", idle: "Nesincronizat încă" },
+    de: { ok: "✓ In der Cloud synchronisiert", offline: "Offline — keine Verbindung", auth: "Bitte Premium erneut verbinden", error: "Synchronisierung fehlgeschlagen", syncing: "Synchronisiere…", idle: "Noch nicht synchronisiert" },
+    en: { ok: "✓ Synced to cloud", offline: "Offline — connection unavailable", auth: "Reconnect Premium to sync", error: "Cloud sync failed — try again", syncing: "Syncing…", idle: "Not synced yet" },
+  };
+  return (map[S.lang] || map.en)[reason] || "";
+}
+
 async function pullCloudSync() {
-  if (!S.supporter || !S.token) return;
+  if (!S.supporter || !S.token) { syncState.status = "auth"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "auth" }; }
+  if (!navigator.onLine) { syncState.status = "offline"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "offline" }; }
+  syncState.status = "syncing";
+  if ($("#tabbar") && cur === "me") renderMe();
   try {
     const r = await fetch(`${API}/api/sync`, { headers: { "x-nybc-token": S.token } });
-    if (!r.ok) return;
+    if (r.status === 401 || r.status === 403) {
+      syncState.status = "auth";
+      if ($("#tabbar") && cur === "me") renderMe();
+      return { ok: false, reason: "auth" };
+    }
+    if (!r.ok) {
+      syncState.status = "error";
+      if ($("#tabbar") && cur === "me") renderMe();
+      return { ok: false, reason: "error" };
+    }
     const d = await r.json();
-    const remote = d?.data;
-    if (!remote) return;
-    if (Array.isArray(remote.journal) && remote.journal.length) {
-      const map = new Map();
-      for (const n of S.notes) map.set(String(n.id), n);
-      for (const n of remote.journal) map.set(String(n.id), { id: n.id, ts: n.ts, text: n.text });
-      S.notes = [...map.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
+    syncState.status = "ok";
+    syncState.lastAt = d?.data?.updatedAt || Date.now();
+    S.lastSyncAt = syncState.lastAt;
+    if (d?.data) applyRemoteSync(d.data);
+    else { localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) })); if ($("#tabbar") && cur === "me") renderMe(); }
+    return { ok: true, reason: "ok" };
+  } catch (_) {
+    syncState.status = navigator.onLine ? "error" : "offline";
+    if ($("#tabbar") && cur === "me") renderMe();
+    return { ok: false, reason: syncState.status };
+  }
+}
+
+async function pushCloudSync() {
+  if (!S.supporter || !S.token) { syncState.status = "auth"; return { ok: false, reason: "auth" }; }
+  if (!navigator.onLine) { syncState.status = "offline"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "offline" }; }
+  syncState.status = "syncing";
+  if ($("#tabbar") && cur === "me") renderMe();
+  try {
+    const payload = {
+      history: S.chat.filter((m) => !m.err && m.text).slice(-40).map((m, i) => ({
+        id: m.id || makeMsgId(),
+        ts: Number(m.ts) || (Date.now() + i),
+        role: m.role,
+        content: m.text,
+        ...(m.crisis ? { crisis: true } : {}),
+      })),
+      journal: S.notes.slice(0, 200).map((n) => ({ id: n.id, ts: n.ts, cat: "journal", text: n.text })),
+      visits: S.visits.slice(-120),
+      readDays: S.read,
+      planDone: S.plans,
+    };
+    const r = await fetch(`${API}/api/sync`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify(payload) });
+    if (r.status === 401 || r.status === 403) {
+      syncState.status = "auth";
+      if ($("#tabbar") && cur === "me") renderMe();
+      return { ok: false, reason: "auth" };
     }
-    if (Array.isArray(remote.visits)) S.visits = [...new Set([...S.visits, ...remote.visits])].sort().slice(-120);
-    if (remote.readDays && typeof remote.readDays === "object") S.read = { ...S.read, ...remote.readDays };
-    if (remote.planDone && typeof remote.planDone === "object") {
-      for (const [k, arr] of Object.entries(remote.planDone)) {
-        if (Array.isArray(arr)) S.plans[k] = [...new Set([...(S.plans[k] || []), ...arr])].sort((a, b) => a - b);
-      }
+    if (!r.ok) {
+      syncState.status = "error";
+      if ($("#tabbar") && cur === "me") renderMe();
+      return { ok: false, reason: "error" };
     }
-    if (!S.chat.length && Array.isArray(remote.history) && remote.history.length) {
-      S.chat = remote.history.map((m) => ({ role: m.role, text: m.content, ...(m.crisis ? { crisis: true } : {}) }));
-    }
-    localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) }));
-    if ($("#tabbar")) renderAll();
-  } catch (_) {}
+    const d = await r.json().catch(() => ({}));
+    syncState.status = "ok";
+    syncState.lastAt = d.updatedAt || Date.now();
+    S.lastSyncAt = syncState.lastAt;
+    if (d?.data) applyRemoteSync(d.data);
+    else { localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) })); if ($("#tabbar") && cur === "me") renderMe(); }
+    return { ok: true, reason: "ok" };
+  } catch (_) {
+    syncState.status = navigator.onLine ? "error" : "offline";
+    if ($("#tabbar") && cur === "me") renderMe();
+    return { ok: false, reason: syncState.status };
+  }
 }
 
 function scheduleCloudSync() {
   if (!S.supporter || !S.token) return;
   clearTimeout(syncPushTimer);
-  syncPushTimer = setTimeout(async () => {
-    try {
-      const payload = {
-        history: S.chat.filter((m) => !m.err).slice(-40).map((m) => ({ role: m.role, content: m.text, ...(m.crisis ? { crisis: true } : {}) })),
-        journal: S.notes.slice(0, 200).map((n) => ({ id: n.id, ts: n.ts, cat: "journal", text: n.text })),
-        visits: S.visits.slice(-120),
-        readDays: S.read,
-        planDone: S.plans,
-      };
-      await fetch(`${API}/api/sync`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify(payload) });
-    } catch (_) {}
-  }, 1600);
+  syncPushTimer = setTimeout(() => { pushCloudSync(); }, 1600);
 }
 
 const save = () => {
@@ -499,8 +599,8 @@ async function ask(text) {
   if (!text || busy) return;
   if (cur !== "chat") go("chat");
   if (!canAsk()) { openSupport(true); return; }
-  S.chat.push({ role: "user", text });
-  if (isCrisisLocal(text)) { S.chat.push({ role: "assistant", text: crisisText(), crisis: true }); trackMetric("crisis_shown"); save(); paintChat(); scrollChat(); return; }
+  S.chat.push({ id: makeMsgId(), ts: Date.now(), role: "user", text });
+  if (isCrisisLocal(text)) { S.chat.push({ id: makeMsgId(), ts: Date.now(), role: "assistant", text: crisisText(), crisis: true }); trackMetric("crisis_shown"); save(); paintChat(); scrollChat(); return; }
   trackMetric("chat_sent");
   busy = true; save(); paintChat(); scrollChat();
   const ctl = new AbortController();
@@ -532,7 +632,7 @@ async function ask(text) {
       serverSt.remaining = Number(remHdr);
     }
     const isCrisisResp = r.headers.get("x-nybc-crisis") === "1";
-    const botMsg = { role: "assistant", text: "", ...(isCrisisResp ? { crisis: true } : {}) };
+    const botMsg = { id: makeMsgId(), ts: Date.now(), role: "assistant", text: "", ...(isCrisisResp ? { crisis: true } : {}) };
     if (r.body && typeof r.body.getReader === "function") {
       const reader = r.body.getReader();
       const dec = new TextDecoder();
@@ -652,16 +752,34 @@ const LANGS = [["ro", "Română", "🇷🇴"], ["en", "English", "🇬🇧"], ["
 const toneName = (k) => t()[{ counseling: "toneCounseling", classic: "toneClassic", standup: "toneStandup" }[k]];
 function renderMe() {
   const X = t(); const prem = S.supporter;
-  const until = serverSt.periodEnd ? new Date(serverSt.periodEnd).toLocaleDateString(S.lang === "ro" ? "ro-RO" : S.lang === "de" ? "de-DE" : "en-US", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const loc = S.lang === "ro" ? "ro-RO" : S.lang === "de" ? "de-DE" : "en-US";
+  const until = serverSt.periodEnd ? new Date(serverSt.periodEnd).toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" }) : "";
   const portalLabel = S.lang === "ro" ? "Gestionează abonamentul" : S.lang === "de" ? "Abo verwalten" : "Manage subscription";
-  const syncLabel = S.lang === "ro" ? "Cloud Sync activ" : S.lang === "de" ? "Cloud-Sync aktiv" : "Cloud Sync active";
+  const lastSyncStr = syncState.lastAt
+    ? new Date(syncState.lastAt).toLocaleString(loc, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+    : "";
+  const syncStatusText = syncState.status === "syncing"
+    ? syncMsgCopy("syncing")
+    : syncState.status === "offline"
+      ? syncMsgCopy("offline")
+      : syncState.status === "auth"
+        ? syncMsgCopy("auth")
+        : syncState.status === "error"
+          ? syncMsgCopy("error")
+          : lastSyncStr
+            ? `${S.lang === "ro" ? "Ultima sincronizare" : S.lang === "de" ? "Letzte Sync" : "Last synced"}: ${lastSyncStr}`
+            : syncMsgCopy("idle");
   const premCard = `<div class="paywall" style="margin-bottom:20px">
     <div class="eyebrow" style="color:var(--gold2)">${esc(X.premium)} · ${esc(X.active)}</div>
     <h3>${esc(X.active)}</h3>
-    <p style="opacity:.82;font-size:13.5px;margin:4px 0 14px">${esc(syncLabel)}${until ? ` · ${esc(until)}` : ""}${serverSt.loaded ? ` · ${serverSt.remaining}/${serverSt.limit}` : ""}</p>
+    <div style="display:grid;gap:4px;opacity:.88;font-size:13px;margin:8px 0 14px">
+      ${until ? `<div>📅 ${esc(S.lang === "ro" ? "Perioadă până la" : S.lang === "de" ? "Laufzeit bis" : "Billing period until")}: <b>${esc(until)}</b></div>` : ""}
+      ${serverSt.loaded ? `<div>💬 ${esc(S.lang === "ro" ? "Mesaje azi" : S.lang === "de" ? "Nachrichten heute" : "Messages today")}: <b>${serverSt.remaining}/${serverSt.limit}</b></div>` : ""}
+      <div>☁️ ${esc(syncStatusText)}</div>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       ${!isNative() ? `<button class="btn gold sm" data-act="portal">${esc(portalLabel)} ${ic("right", "xs")}</button>` : ""}
-      <button class="btn ghost sm" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" data-act="syncNow">${ic("refresh", "xs")} Sync</button>
+      <button class="btn ghost sm" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" data-act="syncNow" ${syncState.status === "syncing" ? "disabled" : ""}>${ic("refresh", "xs")} ${esc(syncState.status === "syncing" ? syncMsgCopy("syncing") : "Sync")}</button>
     </div></div>`;
   $("#s-me").innerHTML = `<div class="top"><div class="hello"><h1>${esc(X.meTitle)}</h1></div></div>
     <div class="prof"><img class="avatar" src="img/ziegler.jpg" alt="" width="68" height="68"><div><h3 style="font-size:20px">Not your bible chat</h3><div class="muted" style="font-size:13px;margin-bottom:6px">Constantin Ziegler · M.A. Theology</div><span class="pill ${prem ? "gold" : ""}">${ic(prem ? "star" : "heart", "xs")} ${esc(prem ? X.active : X.free)}</span></div></div>
@@ -895,7 +1013,11 @@ const acts = {
       location.reload();
     });
   },
-  support: () => openSupport(), planPick: (b) => { planPick = b.dataset.k; openSupport(); }, redeem: () => redeem(), checkout: () => checkout(), portal: () => openPortal(), syncNow: async () => { await pullCloudSync(); toast("✓ Sync"); },
+  support: () => openSupport(), planPick: (b) => { planPick = b.dataset.k; openSupport(); }, redeem: () => redeem(), checkout: () => checkout(), portal: () => openPortal(), syncNow: async () => {
+    const res = await pushCloudSync();
+    toast(syncMsgCopy(res.ok ? "ok" : res.reason));
+    if (res.reason === "auth") openSupport();
+  },
   onbLang: (b) => { S.lang = b.dataset.v; save(); paintOnb(); }, onbTone: (b) => { S.tone = b.dataset.v; save(); paintOnb(); },
   onbTopic: (b) => { const v = b.dataset.v; S.topics = S.topics.includes(v) ? S.topics.filter((x) => x !== v) : [...S.topics, v]; save(); b.classList.toggle("on"); },
   onbNext: () => { if (onb.step >= 3) return finishOnb(); onb.step++; paintOnb(); },

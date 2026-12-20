@@ -6,35 +6,35 @@
    ========================================================================== */
 
 :root {
-  /* NYBC brand foundation: warm editorial surfaces, deep navy, restrained brass. */
-  --tbc-bg: #f6f2e9;
-  --tbc-bg-warm: #fbf8f2;
-  --tbc-bg-soft: #eee8dd;
-  --tbc-paper: #fffdf8;
-  --tbc-obsidian: #172638;
-  --tbc-obsidian-2: #263b53;
-  --tbc-ink: #172638;
-  --tbc-muted: #637184;
-  --tbc-subtle: #7d8794;
-  --tbc-gold: #b99a65;
-  --tbc-gold-bright: #c9ad7d;
-  --tbc-gold-soft: #f1e8d8;
-  --tbc-gold-ink: #172638;
-  --tbc-orange: #a96f52;
+  /* Mapped directly to canonical shared/brand-tokens.css (--nybc-*) */
+  --tbc-bg: var(--nybc-bg, #f6f2e9);
+  --tbc-bg-warm: var(--nybc-bg-warm, #fbf8f2);
+  --tbc-bg-soft: var(--nybc-bg-alt, #eee8dd);
+  --tbc-paper: var(--nybc-surface, #fffdf8);
+  --tbc-obsidian: var(--nybc-navy, #172638);
+  --tbc-obsidian-2: var(--nybc-navy-2, #263b53);
+  --tbc-ink: var(--nybc-ink, #172638);
+  --tbc-muted: var(--nybc-muted, #637184);
+  --tbc-subtle: var(--nybc-subtle, #7d8794);
+  --tbc-gold: var(--nybc-brass, #b99a65);
+  --tbc-gold-bright: var(--nybc-brass-bright, #c9ad7d);
+  --tbc-gold-soft: var(--nybc-brass-soft, #f1e8d8);
+  --tbc-gold-ink: var(--nybc-ink, #172638);
+  --tbc-orange: var(--nybc-terracotta, #a96f52);
   --tbc-orange-soft: #f5eae3;
-  --tbc-emerald: #78917f;
+  --tbc-emerald: var(--nybc-sage, #718b7b);
   --tbc-cyan-100: #e2eceb;
-  --tbc-amber-100: #f1e8d8;
-  --tbc-border: #e5ded2;
+  --tbc-amber-100: var(--nybc-brass-soft, #f1e8d8);
+  --tbc-border: var(--nybc-line, #e5ded2);
   --tbc-border-strong: #d5cbbb;
   --tbc-radius: 20px;
   --tbc-radius-sm: 12px;
-  --tbc-shadow-sm: 0 2px 10px rgba(23, 38, 56, 0.045);
-  --tbc-shadow-md: 0 12px 32px -6px rgba(23, 38, 56, 0.09), 0 2px 6px rgba(23, 38, 56, 0.035);
-  --tbc-shadow-lg: 0 24px 60px -12px rgba(23, 38, 56, 0.15), 0 4px 14px rgba(23, 38, 56, 0.05);
-  --tbc-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --tbc-shadow-sm: var(--nybc-shadow-sm, 0 2px 10px rgba(23, 38, 56, 0.05));
+  --tbc-shadow-md: var(--nybc-shadow-md, 0 14px 36px -12px rgba(23, 38, 56, 0.14));
+  --tbc-shadow-lg: var(--nybc-shadow-lg, 0 28px 64px -18px rgba(16, 26, 40, 0.28));
+  --tbc-ease: var(--nybc-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --font-sans: var(--nybc-sans, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --font-serif: var(--nybc-serif, "Fraunces", Georgia, "Times New Roman", serif);
 }
 
 html {
@@ -2865,8 +2865,71 @@ body.mode-app #landingShell {
   border-color: var(--tbc-obsidian) !important;
 }
 
-/* Responsive breakpoint: hide center nav links cleanly into drawer on tablet/mobile */
-@media (max-width: 1080px) {
+/* Desktop "Resources" dropdown menu (Articles, Podcast, Questions) */
+.tbc-nav-drop {
+  position: relative;
+}
+.tbc-nav-drop > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tbc-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+.tbc-nav-drop > summary::-webkit-details-marker { display: none; }
+.tbc-nav-drop > summary:hover,
+.tbc-nav-drop[open] > summary {
+  color: var(--tbc-ink);
+  background: var(--tbc-gold-soft);
+}
+.tbc-nav-drop > summary svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.18s var(--tbc-ease);
+}
+.tbc-nav-drop[open] > summary svg {
+  transform: rotate(180deg);
+}
+.tbc-nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 196px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--tbc-paper);
+  border: 1px solid var(--tbc-border);
+  box-shadow: var(--tbc-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+.tbc-nav-drop-menu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  color: var(--tbc-ink) !important;
+}
+.tbc-nav-drop-menu a:hover {
+  background: var(--tbc-bg-soft) !important;
+  color: var(--tbc-obsidian) !important;
+}
+
+/* Responsive breakpoint: collapse desktop center links cleanly at 1180px so 1080–1200px never crowds */
+@media (max-width: 1180px) {
   .tbc-nav-center { display: none !important; }
   .tbc-mob-toggle { display: inline-flex !important; }
 }

@@ -501,13 +501,86 @@ function formatLocalReset(ms) {
 }
 
 /* ---------- Cloud Sync (Premium cross-device) ---------- */
+let syncStatusState = { status: "idle", lastAt: lastSyncAt || null, error: null };
+
+function makeMsgId() {
+  return `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function normalizeHistoryItem(m, fallbackTs) {
+  if (!m || typeof m !== "object") return null;
+  const role = m.role === "assistant" ? "assistant" : "user";
+  const content = String(m.content || "").trim();
+  if (!content) return null;
+  const ts = Number.isFinite(Number(m.ts)) ? Number(m.ts) : fallbackTs;
+  const id = typeof m.id === "string" && m.id.trim()
+    ? m.id.trim().slice(0, 64)
+    : `legacy_${role}_${ts}_${content.slice(0, 48)}`;
+  return { id, role, content, ts, ...(m.crisis ? { crisis: true } : {}), ...(m.offline ? { offline: true } : {}) };
+}
+
+function mergeChatHistories(localList, remoteList) {
+  const byId = new Map();
+  const baseTs = Date.now() - 60_000;
+  let seq = 0;
+  for (const list of [localList || [], remoteList || []]) {
+    for (const raw of list) {
+      const m = normalizeHistoryItem(raw, baseTs + seq * 10);
+      seq++;
+      if (!m) continue;
+      const prev = byId.get(m.id);
+      if (!prev || (m.ts && (!prev.ts || m.ts < prev.ts))) byId.set(m.id, m);
+    }
+  }
+  const sorted = [...byId.values()].sort((a, b) => (a.ts - b.ts) || a.id.localeCompare(b.id));
+  const deduped = [];
+  for (const m of sorted) {
+    const prev = deduped[deduped.length - 1];
+    if (prev && prev.role === m.role && prev.content === m.content && Math.abs((m.ts || 0) - (prev.ts || 0)) <= 2000) continue;
+    deduped.push(m);
+  }
+  return deduped.slice(-40);
+}
+
+function formatSyncDateTime(ms) {
+  if (!ms) return "";
+  try {
+    const locale = lang === "ro" ? "ro-RO" : lang === "de" ? "de-DE" : "en-US";
+    return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
+  } catch {
+    return "";
+  }
+}
+
+function syncStatusMessage(reason) {
+  if (reason === "offline") {
+    return lang === "ro" ? "Offline — sincronizarea se va relua la revenirea conexiunii."
+      : lang === "de" ? "Offline — Synchronisierung startet wieder bei Verbindung."
+      : "Offline — sync will resume when you're back online.";
+  }
+  if (reason === "auth") {
+    return lang === "ro" ? "Sesiune expirată — reconectează Premium pentru sincronizare."
+      : lang === "de" ? "Sitzung abgelaufen — Premium für Sync erneut verbinden."
+      : "Session expired — reconnect Premium to sync.";
+  }
+  if (reason === "syncing") {
+    return lang === "ro" ? "Se sincronizează…" : lang === "de" ? "Synchronisiere…" : "Syncing…";
+  }
+  return lang === "ro" ? "Sincronizarea a eșuat. Verifică conexiunea și încearcă din nou."
+    : lang === "de" ? "Synchronisierung fehlgeschlagen. Bitte erneut versuchen."
+    : "Sync failed. Check your connection and try again.";
+}
+
 function applySyncedData(data) {
   if (!data || typeof data !== "object") return;
   let changed = false;
-  if (Array.isArray(data.history) && data.history.length > history.length) {
-    history = data.history.slice(-40);
-    store.set("history", history);
-    changed = true;
+  if (Array.isArray(data.history) && data.history.length) {
+    const mergedH = mergeChatHistories(history, data.history);
+    if (JSON.stringify(mergedH) !== JSON.stringify(history)) {
+      history = mergedH;
+      store.set("history", history);
+      changed = true;
+    }
   }
   if (Array.isArray(data.journal)) {
     const map = new Map();
@@ -544,7 +617,7 @@ function applySyncedData(data) {
     }
     store.set("planDone", planDone);
   }
-  if (data.updatedAt) { lastSyncAt = data.updatedAt; store.set("lastSyncAt", lastSyncAt); }
+  if (data.updatedAt) { lastSyncAt = data.updatedAt; store.set("lastSyncAt", lastSyncAt); syncStatusState.lastAt = lastSyncAt; }
   if (changed) {
     const w = $("welcome"); w.hidden = history.length > 0; $("chat").replaceChildren(w);
     restoreHistory();
@@ -557,27 +630,83 @@ function applySyncedData(data) {
 }
 
 async function pullCloudSync() {
-  if (st.plan !== "premium") return;
+  if (st.plan !== "premium") return { ok: false, reason: "auth" };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    syncStatusState = { ...syncStatusState, status: "offline", error: "offline" };
+    if (activeView === "profile") renderProfile();
+    return { ok: false, reason: "offline" };
+  }
+  syncStatusState = { ...syncStatusState, status: "syncing", error: null };
+  if (activeView === "profile") renderProfile();
   try {
     const res = await api("/api/sync");
-    if (!res.ok) return;
+    if (res.status === 401 || res.status === 403) {
+      syncStatusState = { ...syncStatusState, status: "auth", error: "auth" };
+      if (activeView === "profile") renderProfile();
+      return { ok: false, reason: "auth" };
+    }
+    if (!res.ok) {
+      syncStatusState = { ...syncStatusState, status: "error", error: `http_${res.status}` };
+      if (activeView === "profile") renderProfile();
+      return { ok: false, reason: "error" };
+    }
     const j = await res.json();
     if (j.data) applySyncedData(j.data);
-  } catch {}
+    lastSyncAt = j.updatedAt || j.data?.updatedAt || Date.now();
+    store.set("lastSyncAt", lastSyncAt);
+    syncStatusState = { status: "ok", lastAt: lastSyncAt, error: null };
+    if (activeView === "profile") renderProfile();
+    return { ok: true, reason: "ok" };
+  } catch {
+    const reason = (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "error";
+    syncStatusState = { ...syncStatusState, status: reason, error: reason };
+    if (activeView === "profile") renderProfile();
+    return { ok: false, reason };
+  }
 }
 
 async function pushCloudSync(replace = false, notify = false) {
-  if (st.plan !== "premium") return;
+  if (st.plan !== "premium") {
+    if (notify) toast(syncStatusMessage("auth"), "err", 3000);
+    return { ok: false, reason: "auth" };
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    syncStatusState = { ...syncStatusState, status: "offline", error: "offline" };
+    if (activeView === "profile") renderProfile();
+    if (notify) toast(syncStatusMessage("offline"), "err", 3000);
+    return { ok: false, reason: "offline" };
+  }
+  syncStatusState = { ...syncStatusState, status: "syncing", error: null };
+  if (activeView === "profile") renderProfile();
   try {
     const res = await api("/api/sync", { history, journal, customVerses, customCharacters, visits, readDays, planDone, replace });
-    if (!res.ok) return;
+    if (res.status === 401 || res.status === 403) {
+      syncStatusState = { ...syncStatusState, status: "auth", error: "auth" };
+      if (activeView === "profile") renderProfile();
+      if (notify) { toast(syncStatusMessage("auth"), "err", 3200); openRestore("email"); }
+      return { ok: false, reason: "auth" };
+    }
+    if (!res.ok) {
+      syncStatusState = { ...syncStatusState, status: "error", error: `http_${res.status}` };
+      if (activeView === "profile") renderProfile();
+      if (notify) toast(syncStatusMessage("error"), "err", 3000);
+      return { ok: false, reason: "error" };
+    }
     const j = await res.json();
     if (j.data) applySyncedData(j.data);
     lastSyncAt = j.updatedAt || Date.now();
     store.set("lastSyncAt", lastSyncAt);
+    syncStatusState = { status: "ok", lastAt: lastSyncAt, error: null };
     if (activeView === "profile") renderProfile();
     if (notify) toast(t().syncedOk, "ok", 2200);
-  } catch {}
+    return { ok: true, reason: "ok" };
+  } catch {
+    const reason = (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "error";
+    syncStatusState = { ...syncStatusState, status: reason, error: reason };
+    if (activeView === "profile") renderProfile();
+    if (notify) toast(syncStatusMessage(reason), "err", 3000);
+    return { ok: false, reason };
+  }
 }
 
 function scheduleCloudSync(replace = false) {
@@ -616,13 +745,47 @@ async function refreshStatus() {
 /* ---------- Safe Rich Text Formatter (pure DOM) ---------- */
 const VERSE_RE = /\b((?:[1-3]\s+)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|Geneza|Exodul|Psalmul|Psalmii|Proverbe|Isaia|Matei|Marcu|Luca|Ioan|Faptele|Romani|Corinteni|Galateni|Efeseni|Filipeni|Evrei|Iacov|Apocalipsa|Mose|Psalm|Sprüche|Jesaja|Matthäus|Markus|Lukas|Johannes|Römer|Korinther|Offenbarung)\s+\d{1,3}:\d{1,3}(?:[-–]\d{1,3})?)\b/g;
 
+function openVerseReference(refStr) {
+  const m = String(refStr || "").trim().match(/^(.+?)\s+(\d{1,3}):\d{1,3}/);
+  if (m && typeof BIBLE_BOOKS !== "undefined" && Array.isArray(BIBLE_BOOKS)) {
+    const rawBook = m[1].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    const ch = Number(m[2]) || 1;
+    const match = BIBLE_BOOKS.find((b) =>
+      [b.en, b.ro, b.de, b.name, b.id].filter(Boolean).some((n) => {
+        const norm = String(n).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return norm === rawBook || norm.startsWith(rawBook) || rawBook.startsWith(norm);
+      })
+    );
+    if (match) {
+      bibleBook = match.id;
+      bibleChapter = Math.max(1, Math.min(ch, match.chapters || ch));
+      store.set("bibleBook", bibleBook);
+      store.set("bibleChapter", bibleChapter);
+      switchView("bible");
+      return;
+    }
+  }
+  exploreTab = "verses";
+  verseQuery = refStr;
+  switchView("explore");
+  if ($("vSearch")) $("vSearch").value = refStr;
+}
+
 function appendVerseRefs(parent, text) {
   VERSE_RE.lastIndex = 0;
   let lastIdx = 0;
   let m;
   while ((m = VERSE_RE.exec(text)) !== null) {
     if (m.index > lastIdx) parent.append(document.createTextNode(text.slice(lastIdx, m.index)));
-    parent.append(Object.assign(document.createElement("span"), { className: "verse-ref", textContent: m[1] }));
+    const refText = m[1];
+    const btn = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: "verse-ref",
+      textContent: refText,
+      title: refText,
+    });
+    btn.onclick = () => openVerseReference(refText);
+    parent.append(btn);
     lastIdx = VERSE_RE.lastIndex;
   }
   if (lastIdx < text.length) parent.append(document.createTextNode(text.slice(lastIdx)));
@@ -958,6 +1121,16 @@ function createMsgActions(getText, withTime = true) {
   copyBtn.onclick = async () => {
     try { await navigator.clipboard.writeText(getText()); copyBtn.textContent = t().copied; setTimeout(() => { copyBtn.textContent = t().copy; }, 1600); } catch {}
   };
+  const shareLabel = lang === "ro" ? "Distribuie" : lang === "de" ? "Teilen" : "Share";
+  const shareBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act", textContent: shareLabel });
+  shareBtn.onclick = async () => {
+    const txt = getText();
+    try {
+      if (navigator.share) { await navigator.share({ title: "Not Your Bible Chat", text: txt }); return; }
+      await navigator.clipboard.writeText(txt);
+      toast(t().copied, "ok", 1800);
+    } catch {}
+  };
   const saveBtn = Object.assign(document.createElement("button"), { type: "button", className: "msg-act", textContent: t().saveToJournal });
   saveBtn.onclick = () => {
     journal.unshift({ id: Date.now(), ts: Date.now(), cat: "chat", text: getText() });
@@ -975,7 +1148,7 @@ function createMsgActions(getText, withTime = true) {
     reactBtn.textContent = on ? "♥" : "♡";
     if (on) { sparkBurst(reactBtn); buzz(); }
   };
-  bar.append(copyBtn, saveBtn, reactBtn);
+  bar.append(copyBtn, shareBtn, saveBtn, reactBtn);
   if (withTime) bar.append(Object.assign(document.createElement("span"), { className: "msg-time", textContent: msgTime() }));
   return bar;
 }
@@ -1082,7 +1255,7 @@ async function send(text) {
   if (navigator.onLine && st.plan !== "premium" && (st.remaining ?? 1) <= 0) return openPaywall();
   setBusy(true);
   $("input").value = ""; autoGrow(); updateCharCount(); syncSendReady();
-  history.push({ role: "user", content: text });
+  history.push({ id: makeMsgId(), role: "user", content: text, ts: Date.now() });
   addMsg("user", text);
   const bubble = addMsg("bot", "", "typing");
   const wrap = bubble.parentElement;
@@ -1101,7 +1274,7 @@ async function send(text) {
     wrap.classList.add("offline");
     renderRichText(bubble, localReply, false);
     wrap.append(createMsgActions(() => localReply));
-    history.push({ role: "assistant", content: localReply, offline: true });
+    history.push({ id: makeMsgId(), role: "assistant", content: localReply, ts: Date.now(), offline: true });
     store.set("history", history.slice(-40));
     return true;
   };
@@ -1139,7 +1312,7 @@ async function send(text) {
     }
     if (!acc.trim()) throw new Error("empty");
     wrap.append(createMsgActions(() => acc));
-    history.push({ role: "assistant", content: acc, crisis: isCrisisResp });
+    history.push({ id: makeMsgId(), role: "assistant", content: acc, ts: Date.now(), crisis: isCrisisResp });
     store.set("history", history.slice(-40));
     scheduleCloudSync();
     const remHdr = res.headers.get("x-nybc-remaining");
@@ -1151,7 +1324,7 @@ async function send(text) {
     if (e?.name === "AbortError") {
       if (acc.trim()) {
         wrap.append(createMsgActions(() => acc));
-        history.push({ role: "assistant", content: acc, crisis: isCrisisResp });
+        history.push({ id: makeMsgId(), role: "assistant", content: acc, ts: Date.now(), crisis: isCrisisResp });
         store.set("history", history.slice(-40));
       } else { wrap.remove(); history.pop(); }
     } else if (!acc.trim() && (!navigator.onLine || e?.name === "TypeError")) {
@@ -2049,10 +2222,20 @@ function renderProfile() {
   $("prExportJournal").disabled = journal.length === 0;
   $("prBackupExport").textContent = x.backupExport;
   $("prBackupImport").textContent = x.backupImport;
-  $("prSyncNow").textContent = x.syncNow;
+  $("prSyncNow").textContent = syncStatusState.status === "syncing" ? syncStatusMessage("syncing") : x.syncNow;
+  $("prSyncNow").disabled = syncStatusState.status === "syncing";
   $("prSyncNow").hidden = !prem;
-  const syncTime = lastSyncAt ? new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(new Date(lastSyncAt)) : "";
-  $("prSyncStatus").textContent = prem ? x.syncPremiumOn(syncTime) : x.syncFreeNote;
+  const syncTime = formatSyncDateTime(syncStatusState.lastAt || lastSyncAt);
+  let syncLine = prem ? x.syncPremiumOn(syncTime) : x.syncFreeNote;
+  if (prem) {
+    if (syncStatusState.status === "syncing") syncLine = syncStatusMessage("syncing");
+    else if (syncStatusState.status === "offline") syncLine = syncStatusMessage("offline");
+    else if (syncStatusState.status === "auth") syncLine = syncStatusMessage("auth");
+    else if (syncStatusState.status === "error") syncLine = syncStatusMessage("error");
+    else if (syncTime) syncLine = x.syncPremiumOn(syncTime);
+  }
+  $("prSyncStatus").textContent = syncLine;
+  $("prSyncStatus").dataset.state = prem ? syncStatusState.status : "free";
   $("prSyncStatus").hidden = !prem;
   $("prReset").textContent = x.resetBtn;
   $("lPrivacy").textContent = x.privacy;

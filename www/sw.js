@@ -1,4 +1,6 @@
-const CACHE_NAME = "nybc-v21-20261220-r2";
+// Service worker: caches static site shell & versioned (?v=...) assets only;
+// never caches /api, cloud-content.json, or URLs with sensitive/auth query strings.
+const CACHE_NAME = "nybc-v22-20261220-r3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +10,7 @@ const ASSETS = [
   "./articles/index.html",
   "./podcast/index.html",
   "./podcast/episode.html",
+  "./brand-tokens.css",
   "./styles.css",
   "./landing.css",
   "./content.js",
@@ -33,6 +36,21 @@ const ASSETS = [
   "./og-cover.jpg"
 ];
 
+function isCacheableStatic(url) {
+  if (url.origin !== self.location.origin) return false;
+  if (url.pathname.includes("/api/")) return false;
+  if (url.pathname.endsWith("cloud-content.json")) return false;
+  // Allow clean URLs or strictly static cache-busting `?v=<ver>`; reject auth/login/session queries.
+  if (url.search.length > 0 && !/^\?v=[A-Za-z0-9._-]+$/.test(url.search)) return false;
+  return true;
+}
+
+function matchWithFallback(request, allowShellFallback) {
+  return caches.match(request)
+    .then((hit) => hit || caches.match(request, { ignoreSearch: true }))
+    .then((hit) => hit || (allowShellFallback ? caches.match("./") : undefined));
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
@@ -50,16 +68,9 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (
-    event.request.method !== "GET" ||
-    url.origin !== self.location.origin ||
-    url.pathname.includes("/api/") ||
-    url.pathname.endsWith("cloud-content.json") ||
-    url.search.length > 0
-  ) {
-    return;
-  }
+  if (!isCacheableStatic(url)) return;
 
   const isFreshAsset =
     event.request.mode === "navigate" ||
@@ -79,13 +90,13 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((c) => c || caches.match("./")))
+        .catch(() => matchWithFallback(event.request, event.request.mode === "navigate"))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    matchWithFallback(event.request, false).then((cached) => {
       const fetchPromise = fetch(event.request)
         .then((res) => {
           if (res && res.ok && res.type === "basic") {

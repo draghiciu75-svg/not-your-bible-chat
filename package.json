@@ -6,6 +6,7 @@
   "description": "Chat AI biblic cu abonament Premium + aplicație mobilă (Capacitor)",
   "scripts": {
     "test": "NYBC_MEMORY=1 TOKEN_SECRET=test-secret-test-secret node --test tests/backend.test.mjs",
+    "test:e2e": "node tests/e2e-browser.mjs",
     "dev": "netlify dev",
     "dev:mock": "node tests/dev-server.mjs",
     "mobile:serve": "npx --yes serve mobile -l 8124",

@@ -65,6 +65,7 @@ jobs:
           node --check mobile/js/app.js
           node --check mobile/js/i18n.js
           node --check mobile/js/content.js
+          node --check tests/e2e-browser.mjs
       - name: Verify single-source-of-truth surface sync
         run: npm run sync:surfaces:check
       - name: Run backend test suite
@@ -72,9 +73,28 @@ jobs:
       - name: Run launch readiness check
         run: npm run check:launch
 
+  e2e:
+    name: Browser E2E (375 / 768 / 1024 / 1440px, Sync & Offline)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser E2E suite
+        run: npm run test:e2e
+
   deploy:
     if: github.event_name != 'pull_request'
-    needs: test
+    needs: [test, e2e]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
