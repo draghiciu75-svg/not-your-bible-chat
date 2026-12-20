@@ -63,7 +63,68 @@ const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboa
 let S;
 try { S = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (_) { S = { ...defaults }; }
 if (!S.lang) S.lang = guessLang();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) })); } catch (_) {} };
+let syncPushTimer = null;
+function trackMetric(event) {
+  try {
+    fetch(`${API}/api/metrics`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event, client: "mobile" }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (_) {}
+}
+
+async function pullCloudSync() {
+  if (!S.supporter || !S.token) return;
+  try {
+    const r = await fetch(`${API}/api/sync`, { headers: { "x-nybc-token": S.token } });
+    if (!r.ok) return;
+    const d = await r.json();
+    const remote = d?.data;
+    if (!remote) return;
+    if (Array.isArray(remote.journal) && remote.journal.length) {
+      const map = new Map();
+      for (const n of S.notes) map.set(String(n.id), n);
+      for (const n of remote.journal) map.set(String(n.id), { id: n.id, ts: n.ts, text: n.text });
+      S.notes = [...map.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
+    }
+    if (Array.isArray(remote.visits)) S.visits = [...new Set([...S.visits, ...remote.visits])].sort().slice(-120);
+    if (remote.readDays && typeof remote.readDays === "object") S.read = { ...S.read, ...remote.readDays };
+    if (remote.planDone && typeof remote.planDone === "object") {
+      for (const [k, arr] of Object.entries(remote.planDone)) {
+        if (Array.isArray(arr)) S.plans[k] = [...new Set([...(S.plans[k] || []), ...arr])].sort((a, b) => a - b);
+      }
+    }
+    if (!S.chat.length && Array.isArray(remote.history) && remote.history.length) {
+      S.chat = remote.history.map((m) => ({ role: m.role, text: m.content, ...(m.crisis ? { crisis: true } : {}) }));
+    }
+    localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) }));
+    if ($("#tabbar")) renderAll();
+  } catch (_) {}
+}
+
+function scheduleCloudSync() {
+  if (!S.supporter || !S.token) return;
+  clearTimeout(syncPushTimer);
+  syncPushTimer = setTimeout(async () => {
+    try {
+      const payload = {
+        history: S.chat.filter((m) => !m.err).slice(-40).map((m) => ({ role: m.role, content: m.text, ...(m.crisis ? { crisis: true } : {}) })),
+        journal: S.notes.slice(0, 200).map((n) => ({ id: n.id, ts: n.ts, cat: "journal", text: n.text })),
+        visits: S.visits.slice(-120),
+        readDays: S.read,
+        planDone: S.plans,
+      };
+      await fetch(`${API}/api/sync`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify(payload) });
+    } catch (_) {}
+  }, 1600);
+}
+
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) })); } catch (_) {}
+  scheduleCloudSync();
+};
 const t = () => window.T[S.lang] || window.T.en;
 const L = (o) => (o && (o[S.lang] || o.en || o.ro)) || {};
 const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -319,6 +380,7 @@ async function syncStatus(forceNew = false) {
       serverSt.resetAt = d.resetAt || null;
       S.supporter = serverSt.plan === "premium";
       save();
+      if (S.supporter) pullCloudSync();
       if ($("#tabbar")) { paintChat(); if (cur === "me") renderMe(); }
       return d;
     } catch (_) {
@@ -438,7 +500,8 @@ async function ask(text) {
   if (cur !== "chat") go("chat");
   if (!canAsk()) { openSupport(true); return; }
   S.chat.push({ role: "user", text });
-  if (isCrisisLocal(text)) { S.chat.push({ role: "assistant", text: crisisText(), crisis: true }); save(); paintChat(); scrollChat(); return; }
+  if (isCrisisLocal(text)) { S.chat.push({ role: "assistant", text: crisisText(), crisis: true }); trackMetric("crisis_shown"); save(); paintChat(); scrollChat(); return; }
+  trackMetric("chat_sent");
   busy = true; save(); paintChat(); scrollChat();
   const ctl = new AbortController();
   activeCtl = ctl;
@@ -610,6 +673,7 @@ function renderMe() {
 /* ---------------- Support / Premium ---------------- */
 let planPick = "annual";
 function openSupport(limit = false) {
+  trackMetric("paywall_view");
   const X = t(); const pr = window.PRICES[S.lang]; const web = !isNative();
   const codeBlock = `<div style="margin-top:14px"><div class="muted" style="font-size:13px;margin-bottom:8px;color:rgba(255,255,255,.7)">${esc(X.redeem)}</div>
     <div style="display:flex;gap:8px"><input id="codeIn" class="field" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff;text-transform:uppercase" placeholder="${esc(X.code)}" autocapitalize="characters" autocomplete="off"><button class="btn gold" style="height:52px;padding:0 18px" data-act="redeem">${esc(X.activate)}</button></div><div id="codeMsg" style="font-size:13px;margin-top:8px;min-height:18px"></div></div>`;
@@ -633,6 +697,7 @@ async function redeem() {
   if (ok) {
     await syncStatus();
     S.supporter = true; save();
+    trackMetric("restore_ok");
     msg.style.color = "#8ff0b8"; msg.textContent = X.codeOk;
     renderAll();
     setTimeout(closeSheet, 1100);
@@ -641,6 +706,7 @@ async function redeem() {
   }
 }
 async function checkout() {
+  trackMetric("checkout_start");
   const plan = planPick === "annual" ? "yearly" : planPick;
   try {
     const r = await fetch(`${API}/api/checkout`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify({ plan, lang: S.lang }) });
@@ -662,6 +728,7 @@ async function checkReturn() { // back from Stripe on web
     if (r.ok && d.ok) {
       await syncStatus();
       S.supporter = true; save();
+      trackMetric("premium_activated");
       if ($("#tabbar")) {
         renderAll();
         const label = t().premActivated || t().codeOk;

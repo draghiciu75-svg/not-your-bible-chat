@@ -946,4 +946,58 @@ test("mobile/js/app.js: migrat pe backend-ul Netlify cu token semnat, fără byp
   assert.doesNotMatch(src, /codeHashes/);
   assert.doesNotMatch(src, /\/api\/subscribe/);
   assert.match(src, /THIRD_PERSON_SUBJECT/);
+  assert.match(src, /\/api\/sync/);
+  assert.match(src, /\/api\/metrics/);
+});
+
+test("metrics: contorizare anonimă agregată (POST public allowlist, GET protejat prin ADMIN_SECRET)", async () => {
+  const { default: metrics } = await import("../netlify/functions/metrics.mjs");
+  process.env.ADMIN_SECRET = "admin-secret-xyz";
+  try {
+    // Unknown event rejected
+    const bad = await metrics(req("/api/metrics", { body: { event: "arbitrary_evil", client: "www" } }));
+    assert.equal(bad.status, 400);
+
+    // Valid events recorded anonymously
+    assert.equal((await metrics(req("/api/metrics", { body: { event: "paywall_view", client: "mobile" } }))).status, 200);
+    assert.equal((await metrics(req("/api/metrics", { body: { event: "checkout_start", client: "mobile" } }))).status, 200);
+    assert.equal((await metrics(req("/api/metrics", { body: { event: "premium_activated", client: "www" } }))).status, 200);
+
+    // GET without admin secret rejected
+    const unauth = await metrics(new Request("https://test.local/api/metrics", { method: "GET" }));
+    assert.equal(unauth.status, 401);
+
+    // GET with valid admin secret returns aggregate totals
+    const ok = await metrics(new Request("https://test.local/api/metrics?days=1", {
+      method: "GET",
+      headers: { "x-admin-token": "admin-secret-xyz" },
+    }));
+    assert.equal(ok.status, 200);
+    const body = await ok.json();
+    assert.equal(body.totals.paywall_view, 1);
+    assert.equal(body.totals.checkout_start, 1);
+    assert.equal(body.totals.premium_activated, 1);
+    assert.equal(body.totals["mobile:paywall_view"], 1);
+  } finally {
+    delete process.env.ADMIN_SECRET;
+  }
+});
+
+test("SEO întrebări biblice (36 pagini RO/EN/DE): hreflang, FAQPage JSON-LD, CSP & descriere curată", async () => {
+  const fs = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  let checked = 0;
+  for (const l of ["ro", "en", "de"]) {
+    for (let i = 1; i <= 12; i++) {
+      const f = `q${String(i).padStart(2, "0")}.html`;
+      const html = fs.readFileSync(fileURLToPath(new URL(`../www/questions/${l}/${f}`, import.meta.url)), "utf8");
+      assert.match(html, /Content-Security-Policy/, `Lipsește CSP în ${l}/${f}`);
+      assert.match(html, /hreflang="ro"/, `Lipsește hreflang ro în ${l}/${f}`);
+      assert.match(html, /hreflang="en"/, `Lipsește hreflang en în ${l}/${f}`);
+      assert.match(html, /hreflang="de"/, `Lipsește hreflang de în ${l}/${f}`);
+      assert.match(html, /"@type":"FAQPage"/, `Lipsește FAQPage JSON-LD în ${l}/${f}`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 36);
 });

@@ -14,9 +14,9 @@ Aplicație web (PWA, se instalează pe telefon) în EN / RO / DE. Funcționează
 public/                  interfața PWA Netlify (index.html, app.js, styles.css, sw.js, privacy/terms)
 www/                     landing page 7-pillar + app web (GitHub Pages → apelează API-ul Netlify cu token semnat)
 mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA → apelează API-ul Netlify cu token semnat)
-netlify/functions/       backend unic Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL legat de abonament, max 5 dispozitive active), login-request (anti-spam), login-verify, sync, notes
+netlify/functions/       backend unic Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL legat de abonament, max 5 dispozitive active), login-request (anti-spam), login-verify, sync (sincronizare cloud Premium între dispozitive), metrics (contoare agregate anonime, fără cookie-uri/PII), notes
 lib/                     common.mjs (limite, CORS, mutex per dispozitiv, token, Stripe) · safety.mjs (criză RO/EN/DE bazată pe intenție la persoana I + prompt AI)
-tests/                   backend.test.mjs (38 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
+tests/                   backend.test.mjs (40 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
 ```
 
 ## Lansare (≈ 30–40 min)
@@ -73,7 +73,7 @@ Redeploy după ce adaugi variabilele. Datele (utilizare, abonamente) se salveaz�
 ## Rulare locală
 ```
 npm install
-npm test                      # 38 teste automate backend, CORS, criză & sincronizare
+npm test                      # 40 teste automate backend, CORS, criză, sync, metrics & SEO
 npm run check:launch:strict   # verificare strictă pre-lansare (eșuează pe orice TODO/env lipsă)
 npm run dev:mock              # http://localhost:8899 cu AI și Stripe simulate
 npm run mobile:serve          # http://localhost:8124 (previzualizare aplicație mobilă)
@@ -82,7 +82,8 @@ npm run mobile:sync-content   # sincronizează www/content.js → mobile/js/cont
 
 ## Limite cunoscute (spune-le sincer clienților dacă întreabă)
 - Autentificarea merge doar pentru abonamentele plătite după această versiune și revendicate (la revenirea în aplicație după plată); abonații mai vechi folosesc codul. Dacă cineva plătește cu alt email decât cel pe care îl scrie la login, nu va fi găsit — are mesaj explicit în aplicație. Limită: 5 linkuri/zi/email.
-- Istoricul conversațiilor e doar în browserul utilizatorului (bun pentru confidențialitate, dar se pierde la schimbarea telefonului).
+- **Sincronizare conversații și jurnal:** pe planul **Gratuit**, istoricul și jurnalul rămân exclusiv local în browser; pe planul **Premium**, ultimele 40 de mesaje, până la 200 de intrări din jurnal, planurile și seria zilnică se sincronizează securizat între dispozitive (`public/`, `www/` și `mobile/`) prin `GET/POST /api/sync` (Netlify Blobs, cheie legată de ID-ul de client Stripe).
+- **Analytics fără cookie-uri:** evenimentele de conversie (chat, paywall, checkout, activare) sunt contorizate anonim și agregat pe zi prin `/api/metrics` (zero PII, zero trackere terțe; raport accesibil adminului cu `ADMIN_SECRET`).
 - Limita zilnică se resetează la miezul nopții UTC.
 - Funcțiile Netlify au timeout (≈10–26 s). Răspunsurile sunt scurte, dar dacă vezi erori de timeout, crește timeout-ul în planul Netlify.
 - Aplicația e web/PWA. Nu e în App Store/Google Play; acolo plata prin Stripe ar încălca regulile lor pentru conținut digital, deci ar necesita o versiune nativă cu abonamente in-app.

@@ -2343,10 +2343,22 @@ function renderPaywallPlans() {
   $("plans").replaceChildren(mk("yearly", true), mk("monthly", false), mk("weekly", false));
 }
 
-function openPaywall() { $("paywall").showModal(); }
+function trackMetric(event) {
+  try {
+    fetch("/api/metrics", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event, client: "public" }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {}
+}
+
+function openPaywall() { trackMetric("paywall_view"); $("paywall").showModal(); }
 function history_replace() { window.history.replaceState({}, "", location.pathname); }
 
 async function checkout(plan) {
+  trackMetric("checkout_start");
   try {
     const res = await api("/api/checkout", { plan, lang });
     const j = await res.json();
@@ -2364,7 +2376,7 @@ async function handleReturn() {
     try {
       const res = await api("/api/claim", { session_id: sid });
       const j = await res.json();
-      if (res.ok && j.restoreCode) { showCode(j.restoreCode); await refreshStatus(); return; }
+      if (res.ok && j.restoreCode) { trackMetric("premium_activated"); showCode(j.restoreCode); await refreshStatus(); return; }
     } catch {}
     await new Promise((r) => setTimeout(r, 1500));
   }
@@ -2413,7 +2425,7 @@ async function submitRestoreCode(e) {
   $("rcSubmit").disabled = true; msg.className = "fine status-msg"; msg.textContent = "…";
   try {
     const res = await api("/api/restore", { code });
-    if (res.ok) { await refreshStatus(); $("loginDlg").close(); $("rcInput").value = ""; toast(t().restored, "ok"); }
+    if (res.ok) { trackMetric("restore_ok"); await refreshStatus(); $("loginDlg").close(); $("rcInput").value = ""; toast(t().restored, "ok"); }
     else { msg.classList.add("err"); msg.textContent = res.status === 429 ? t().lgMany : t().badCode; }
   } catch { msg.classList.add("err"); msg.textContent = t().errOffline; }
   $("rcSubmit").disabled = false;

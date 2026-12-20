@@ -40,6 +40,7 @@ jobs:
           node --check netlify/functions/claim.mjs
           node --check netlify/functions/login-request.mjs
           node --check netlify/functions/login-verify.mjs
+          node --check netlify/functions/metrics.mjs
           node --check netlify/functions/portal.mjs
           node --check netlify/functions/restore.mjs
           node --check netlify/functions/sync.mjs

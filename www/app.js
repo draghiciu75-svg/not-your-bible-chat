@@ -255,6 +255,73 @@
   let nybcToken = store.get("nybc_token", "");
   const serverStatus = { loaded: false, plan: "free", limit: FREE_DAILY_AI_LIMIT, remaining: FREE_DAILY_AI_LIMIT };
   let statusSyncPromise = null;
+  let cloudSyncTimer = null;
+
+  function trackMetric(event) {
+    if (!canUseRemoteApi()) return;
+    try {
+      fetch(apiEndpoint("/api/metrics"), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ event, client: "www" }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  async function pullPremiumSync() {
+    if (!supporter.active || !nybcToken || !canUseRemoteApi()) return;
+    try {
+      const res = await fetch(apiEndpoint("/api/sync"), { headers: { "x-nybc-token": nybcToken } });
+      if (!res.ok) return;
+      const body = await res.json();
+      const remote = body?.data;
+      if (!remote) return;
+      if (Array.isArray(remote.journal) && remote.journal.length) {
+        const map = new Map();
+        journal.forEach((n) => map.set(String(n.id), n));
+        remote.journal.forEach((n) => map.set(String(n.id), { id: n.id, ts: n.ts, title: n.title || "", cat: n.cat || "journal", text: n.text, date: new Date(n.ts || Date.now()).toLocaleDateString() }));
+        journal = [...map.values()].sort((a, b) => (b.ts || b.id) - (a.ts || a.id)).slice(0, 200);
+        store.set("nybc_journal", journal);
+      }
+      if (Array.isArray(remote.customVerses) && remote.customVerses.length) {
+        const vm = new Map();
+        customVerses.forEach((v) => vm.set(String(v.id), v));
+        remote.customVerses.forEach((v) => vm.set(String(v.id), v));
+        customVerses = [...vm.values()].slice(0, 150);
+        store.set("nybc_custom_verses", customVerses);
+      }
+      if (Array.isArray(remote.customCharacters) && remote.customCharacters.length) {
+        const cm = new Map();
+        customCharacters.forEach((c) => cm.set(String(c.id), c));
+        remote.customCharacters.forEach((c) => cm.set(String(c.id), c));
+        customCharacters = [...cm.values()].slice(0, 100);
+        store.set("nybc_custom_characters", customCharacters);
+      }
+      if (chatHistory.filter((m) => m.id !== "welcome").length === 0 && Array.isArray(remote.history) && remote.history.length) {
+        chatHistory = remote.history.map((m, idx) => ({ id: "sync-" + idx, role: m.role === "user" ? "user" : "bot", text: m.content }));
+        store.set("nybc_chat", chatHistory);
+      }
+      renderAll();
+    } catch (_) {}
+  }
+
+  function schedulePremiumSync() {
+    if (!supporter.active || !nybcToken || !canUseRemoteApi()) return;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(async () => {
+      try {
+        const payload = {
+          history: chatHistory.filter((m) => m.id !== "typing" && m.id !== "welcome" && m.text).slice(-40).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: String(m.text) })),
+          journal: journal.slice(0, 200).map((n) => ({ id: Number(n.id) || Date.now(), ts: Number(n.ts) || Number(n.id) || Date.now(), title: n.title || "", cat: n.cat || "journal", text: String(n.text || "") })),
+          customVerses: customVerses.slice(0, 150),
+          customCharacters: customCharacters.slice(0, 100),
+          visits: Object.keys(rhythm?.days || {}).slice(-120)
+        };
+        await fetch(apiEndpoint("/api/sync"), { method: "POST", headers: await netlifyApiHeaders(), body: JSON.stringify(payload) });
+      } catch (_) {}
+    }, 1800);
+  }
 
   function apiEndpoint(path) {
     const base = String(publicConfig?.apiBaseUrl || "").trim().replace(/\/+$/, "");
@@ -287,6 +354,7 @@
           store.set("nybc_supporter", supporter);
         }
         updateSupporterUI();
+        if (isPrem) pullPremiumSync();
         return data;
       } catch (_) {
         return null;
@@ -1226,6 +1294,7 @@
     }
 
     if (!settings.geminiKey && canUseRemoteApi()) {
+      trackMetric("chat_sent");
       const payload = JSON.stringify({
         messages: recentMessages,
         lang,
@@ -1266,6 +1335,7 @@
             store.set("nybc_ai_usage", dailyUsage);
           }
           updateSupporterUI();
+          schedulePremiumSync();
           return {
             ref: res.headers.get("x-nybc-crisis") === "1" ? "Crisis Help" : "Not Your Bible Chat · AI",
             text: replyText,
@@ -2764,6 +2834,7 @@
   });
 
   byId("btnSubscribeNow").addEventListener("click", async () => {
+    trackMetric("checkout_start");
     const st = byId("subscribeStatus");
     st.textContent = "Se pregătește plata securizată...";
     const directMap = {
@@ -2822,6 +2893,7 @@
           await syncServerStatus();
           supporter = { active: true, plan: "RESTORE", currency: selectedCurrency };
           store.set("nybc_supporter", supporter);
+          trackMetric("restore_ok");
           st.className = "status-note";
           st.textContent = "✓ Cod activat! Accesul tău Premium este activ.";
           byId("redeemCodeInput").value = "";
@@ -2853,6 +2925,7 @@
           await syncServerStatus();
           supporter = { active: true, plan: "STRIPE", currency: curr };
           store.set("nybc_supporter", supporter);
+          trackMetric("premium_activated");
         }
       } catch (_) {}
       updateSupporterUI();
