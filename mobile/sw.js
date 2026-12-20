@@ -1,11 +1,12 @@
 // Offline shell for the web/PWA build (the store apps bundle these files already).
 // Never caches /api, external origins, non-2xx responses, or URLs with sensitive query strings.
-const V = "nybc-m2-6-brand1";
+const V = "nybc-m2-7-r2";
 const SHELL = [
   "./",
   "index.html",
   "privacy.html",
   "terms.html",
+  "css/brand-tokens.css",
   "css/app.css",
   "js/app.js",
   "js/i18n.js",

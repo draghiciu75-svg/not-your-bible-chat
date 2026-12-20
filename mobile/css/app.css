@@ -322,3 +322,9 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.5}
 .bub em{font-style:italic}
 .bub a:not(.btn){color:var(--brand3);text-decoration:underline;font-weight:600}
 .j-export{padding:8px 14px;font-size:13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+
+/* ---------- Stage 2 Redesign: Chat readability & Mobile tap targets ---------- */
+.bub{line-height:1.64;letter-spacing:-.005em}
+.m .meta button{min-height:36px;padding:0 11px}
+.cwrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 26%,transparent),var(--shadow-md)}
+.setrow{min-height:52px}

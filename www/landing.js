@@ -1055,10 +1055,27 @@
     if (chatBox) {
       const tag = activeDemoTone === "playful" ? fc.aiTagPlayful : fc.aiTagGentle;
       const reply = activeDemoTone === "playful" ? demo.playful : demo.gentle;
-      chatBox.innerHTML = `
-        <div class="tbc-bubble tbc-bubble-user">${escHtml(demo.prompt)}</div>
-        <div class="tbc-bubble tbc-bubble-ai"><span class="tbc-bubble-tag">${escHtml(tag)}</span>${escHtml(reply)}</div>
-      `;
+      const renderKey = `${ldLang}|${activeDemoIdx}|${activeDemoTone}`;
+      const isSwitch = chatBox.dataset.renderKey && chatBox.dataset.renderKey !== renderKey;
+      chatBox.dataset.renderKey = renderKey;
+      clearTimeout(chatBox._demoTimer);
+      if (isSwitch) {
+        chatBox.innerHTML = `
+          <div class="tbc-bubble tbc-bubble-user tbc-bubble-enter">${escHtml(demo.prompt)}</div>
+          <div class="tbc-bubble tbc-bubble-ai tbc-demo-typing" aria-label="Typing"><i></i><i></i><i></i></div>
+        `;
+        chatBox._demoTimer = setTimeout(() => {
+          chatBox.innerHTML = `
+            <div class="tbc-bubble tbc-bubble-user">${escHtml(demo.prompt)}</div>
+            <div class="tbc-bubble tbc-bubble-ai tbc-bubble-enter"><span class="tbc-bubble-tag">${escHtml(tag)}</span>${escHtml(reply)}</div>
+          `;
+        }, 210);
+      } else {
+        chatBox.innerHTML = `
+          <div class="tbc-bubble tbc-bubble-user">${escHtml(demo.prompt)}</div>
+          <div class="tbc-bubble tbc-bubble-ai"><span class="tbc-bubble-tag">${escHtml(tag)}</span>${escHtml(reply)}</div>
+        `;
+      }
     }
   }
 

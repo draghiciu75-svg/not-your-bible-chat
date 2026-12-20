@@ -2619,3 +2619,283 @@ body.mode-app #landingShell {
   #landingShell .tbc-tier-card,
   #landingShell .tbc-qa-row { transition: none !important; }
 }
+
+/* ==========================================================================
+   STAGE 2 REDESIGN — SINGLE-ROW NAVBAR, SPLIT EDITORIAL HERO,
+   INTERACTIVE AI PREVIEW & MOBILE ERGONOMICS (Warm Ivory · Deep Navy · Brass)
+   ========================================================================== */
+
+/* 1. Single-row translucent ivory glass navbar */
+.tbc-nav {
+  background: rgba(246, 242, 233, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(1.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45);
+  border-bottom: 1px solid rgba(23, 38, 56, 0.09) !important;
+}
+.tbc-nav-inner {
+  max-width: 1220px;
+  height: 68px;
+  gap: 14px;
+}
+.tbc-brand-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+}
+.tbc-nav-center {
+  padding: 0;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.tbc-nav-center a {
+  color: var(--tbc-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  position: relative;
+}
+.tbc-nav-center a:hover,
+.tbc-nav-center a.active-sec {
+  color: var(--tbc-ink) !important;
+  background: rgba(23, 38, 56, 0.06) !important;
+}
+.tbc-lang-pill {
+  background: rgba(23, 38, 56, 0.06);
+  border-color: rgba(23, 38, 56, 0.10);
+}
+.tbc-lang-btn.active {
+  background: var(--tbc-paper);
+  color: var(--tbc-ink);
+  box-shadow: 0 2px 6px rgba(23, 38, 56, 0.10);
+}
+.tbc-nav .tbc-btn-ghost {
+  color: var(--tbc-ink);
+  font-weight: 700;
+}
+.tbc-nav .tbc-btn-ghost:hover {
+  background: rgba(23, 38, 56, 0.07);
+}
+.tbc-nav .tbc-btn-gold {
+  background: var(--tbc-obsidian);
+  border-color: var(--tbc-obsidian);
+  color: #fffdf8;
+  box-shadow: 0 8px 20px -8px rgba(23, 38, 56, 0.45);
+}
+.tbc-nav .tbc-btn-gold:hover {
+  background: var(--tbc-obsidian-2);
+  border-color: var(--tbc-obsidian-2);
+}
+.tbc-scroll-progress {
+  background: linear-gradient(90deg, var(--tbc-obsidian), var(--tbc-gold));
+}
+.tbc-mob-drawer {
+  background: var(--tbc-paper);
+  border-top: 1px solid var(--tbc-border);
+}
+.tbc-mob-drawer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tbc-mob-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--tbc-paper);
+}
+
+/* 2. Editorial 2-column split Hero on Warm Ivory */
+.tbc-hero {
+  background:
+    radial-gradient(62% 58% at 88% 10%, rgba(185, 154, 101, 0.16), transparent 64%),
+    radial-gradient(54% 52% at 6% 96%, rgba(38, 59, 83, 0.09), transparent 62%),
+    var(--tbc-bg) !important;
+  padding: clamp(34px, 5vw, 64px) 0 clamp(56px, 7vw, 92px) !important;
+}
+.tbc-hero .tbc-wrap {
+  max-width: 1160px;
+}
+.tbc-hero-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+.tbc-hero-copy {
+  text-align: left !important;
+  align-items: flex-start !important;
+  margin: 0 !important;
+  max-width: 580px;
+}
+.tbc-cred-pill {
+  order: 0 !important;
+  background: var(--tbc-paper) !important;
+  border: 1px solid var(--tbc-border) !important;
+  padding: 6px 14px !important;
+  margin-bottom: 18px !important;
+  box-shadow: var(--tbc-shadow-sm);
+}
+.tbc-laurel-leaf {
+  width: 18px !important;
+  height: 30px !important;
+  color: var(--tbc-gold) !important;
+}
+.tbc-laurel-core {
+  flex-direction: row !important;
+  gap: 7px !important;
+  font-size: 0.78rem;
+}
+.tbc-cred-main {
+  font-size: 0.84rem !important;
+}
+.tbc-hero h1 {
+  order: 1 !important;
+  font-family: var(--font-serif) !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.15rem, 4.1vw, 3.35rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.032em !important;
+  color: var(--tbc-ink);
+  margin: 0 0 16px !important;
+}
+.tbc-hero-sub {
+  order: 2 !important;
+  color: var(--tbc-muted) !important;
+  font-weight: 500 !important;
+  font-size: clamp(1rem, 1.3vw, 1.12rem) !important;
+  line-height: 1.62 !important;
+  margin: 0 0 24px !important;
+  max-width: 540px;
+}
+.tbc-hero-cta-row {
+  order: 3;
+  justify-content: flex-start !important;
+  gap: 12px;
+}
+.tbc-hero-platforms {
+  order: 4;
+  justify-content: flex-start !important;
+  margin-top: 14px;
+}
+.tbc-hero-trust {
+  order: 5;
+  justify-content: flex-start !important;
+  text-align: left;
+  margin-top: 18px;
+}
+.tbc-hero-micro {
+  order: 6;
+  text-align: left;
+  color: var(--tbc-muted);
+}
+
+/* 3. Interactive AI Conversation Preview polish */
+.tbc-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tbc-phone-aura {
+  background: radial-gradient(circle at 50% 45%, rgba(185, 154, 101, 0.28), rgba(23, 38, 56, 0.14) 52%, transparent 72%) !important;
+}
+.tbc-device-frame {
+  border-color: #172638 !important;
+  background: linear-gradient(160deg, #263b53, #101a28) !important;
+  box-shadow: 0 34px 72px -20px rgba(16, 26, 40, 0.36), 0 0 0 1px rgba(255, 253, 248, 0.16) inset !important;
+}
+.tbc-device-screen {
+  background: var(--tbc-bg) !important;
+}
+.tbc-device-top {
+  background: rgba(255, 253, 248, 0.94) !important;
+  border-bottom: 1px solid var(--tbc-border) !important;
+}
+.tbc-bubble-user {
+  background: linear-gradient(145deg, #263b53, #172638) !important;
+  color: #fffdf8 !important;
+  border-radius: 18px 18px 5px 18px !important;
+  box-shadow: 0 8px 18px -10px rgba(23, 38, 56, 0.45);
+}
+.tbc-bubble-ai {
+  background: var(--tbc-paper) !important;
+  color: var(--tbc-ink) !important;
+  border: 1px solid var(--tbc-border) !important;
+  border-radius: 18px 18px 18px 5px !important;
+  line-height: 1.56 !important;
+  box-shadow: var(--tbc-shadow-sm);
+}
+.tbc-bubble-tag {
+  background: var(--tbc-gold-soft) !important;
+  color: var(--tbc-ink) !important;
+}
+.tbc-bubble-enter {
+  animation: tbcDemoIn 0.24s var(--tbc-ease) both;
+}
+@keyframes tbcDemoIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.tbc-demo-typing {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 16px !important;
+  min-width: 64px;
+}
+.tbc-demo-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tbc-muted);
+  display: block;
+  animation: tbcDemoDot 1.1s infinite ease-in-out;
+}
+.tbc-demo-typing i:nth-child(2) { animation-delay: 0.14s; }
+.tbc-demo-typing i:nth-child(3) { animation-delay: 0.28s; }
+@keyframes tbcDemoDot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+.tbc-device-chip.active {
+  background: var(--tbc-obsidian) !important;
+  color: #fffdf8 !important;
+  border-color: var(--tbc-obsidian) !important;
+}
+
+/* Responsive breakpoint: hide center nav links cleanly into drawer on tablet/mobile */
+@media (max-width: 1080px) {
+  .tbc-nav-center { display: none !important; }
+  .tbc-mob-toggle { display: inline-flex !important; }
+}
+@media (max-width: 960px) {
+  .tbc-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px;
+  }
+  .tbc-hero-copy {
+    text-align: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+  }
+  .tbc-hero-cta-row,
+  .tbc-hero-platforms,
+  .tbc-hero-trust {
+    justify-content: center !important;
+  }
+  .tbc-hero-micro {
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .tbc-nav-inner { padding: 0 14px; height: 60px; }
+  .tbc-brand-sub,
+  .tbc-cmd-btn span,
+  .tbc-cmd-btn kbd,
+  .tbc-nav .tbc-btn-ghost { display: none !important; }
+  .tbc-nav .tbc-btn-gold { padding: 9px 14px; font-size: 0.82rem; min-height: 40px; }
+  .tbc-hero-cta-row { flex-direction: column; width: 100%; max-width: 340px; }
+  .tbc-hero-cta-row > button { width: 100%; min-height: 48px; }
+}

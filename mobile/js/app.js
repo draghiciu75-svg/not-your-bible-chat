@@ -652,9 +652,20 @@ const LANGS = [["ro", "Română", "🇷🇴"], ["en", "English", "🇬🇧"], ["
 const toneName = (k) => t()[{ counseling: "toneCounseling", classic: "toneClassic", standup: "toneStandup" }[k]];
 function renderMe() {
   const X = t(); const prem = S.supporter;
+  const until = serverSt.periodEnd ? new Date(serverSt.periodEnd).toLocaleDateString(S.lang === "ro" ? "ro-RO" : S.lang === "de" ? "de-DE" : "en-US", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const portalLabel = S.lang === "ro" ? "Gestionează abonamentul" : S.lang === "de" ? "Abo verwalten" : "Manage subscription";
+  const syncLabel = S.lang === "ro" ? "Cloud Sync activ" : S.lang === "de" ? "Cloud-Sync aktiv" : "Cloud Sync active";
+  const premCard = `<div class="paywall" style="margin-bottom:20px">
+    <div class="eyebrow" style="color:var(--gold2)">${esc(X.premium)} · ${esc(X.active)}</div>
+    <h3>${esc(X.active)}</h3>
+    <p style="opacity:.82;font-size:13.5px;margin:4px 0 14px">${esc(syncLabel)}${until ? ` · ${esc(until)}` : ""}${serverSt.loaded ? ` · ${serverSt.remaining}/${serverSt.limit}` : ""}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${!isNative() ? `<button class="btn gold sm" data-act="portal">${esc(portalLabel)} ${ic("right", "xs")}</button>` : ""}
+      <button class="btn ghost sm" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" data-act="syncNow">${ic("refresh", "xs")} Sync</button>
+    </div></div>`;
   $("#s-me").innerHTML = `<div class="top"><div class="hello"><h1>${esc(X.meTitle)}</h1></div></div>
     <div class="prof"><img class="avatar" src="img/ziegler.jpg" alt="" width="68" height="68"><div><h3 style="font-size:20px">Not your bible chat</h3><div class="muted" style="font-size:13px;margin-bottom:6px">Constantin Ziegler · M.A. Theology</div><span class="pill ${prem ? "gold" : ""}">${ic(prem ? "star" : "heart", "xs")} ${esc(prem ? X.active : X.free)}</span></div></div>
-    ${prem ? "" : `<button class="paywall" style="width:100%;text-align:left;margin-bottom:20px" data-act="support"><div class="eyebrow" style="color:var(--gold2)">${esc(isNative() ? X.support : X.premium)}</div><h3>${esc(isNative() ? X.supportP : X.premT)}</h3><span class="btn gold sm" style="margin-top:10px">${esc(isNative() ? X.redeem : X.subscribe)} ${ic("right", "xs")}</span></button>`}
+    ${prem ? premCard : `<button class="paywall" style="width:100%;text-align:left;margin-bottom:20px" data-act="support"><div class="eyebrow" style="color:var(--gold2)">${esc(isNative() ? X.support : X.premium)}</div><h3>${esc(isNative() ? X.supportP : X.premT)}</h3><span class="btn gold sm" style="margin-top:10px">${esc(isNative() ? X.redeem : X.subscribe)} ${ic("right", "xs")}</span></button>`}
     <div class="group"><h4>${esc(X.language)} · ${esc(X.theme)}</h4><div class="list">
       <button class="setrow" data-act="langSheet">${ic("globe")}<span>${esc(X.language)}</span><span class="v">${LANGS.find((l) => l[0] === S.lang)[1]}</span></button>
       <button class="setrow" data-act="toneSheet">${ic("sliders")}<span>${esc(X.tone)}</span><span class="v">${esc(toneName(S.tone))}</span></button>
@@ -704,6 +715,14 @@ async function redeem() {
   } else {
     msg.style.color = "#ffb4a4"; msg.textContent = X.codeBad;
   }
+}
+async function openPortal() {
+  try {
+    const r = await fetch(`${API}/api/portal`, { method: "POST", headers: await apiHeaders(), body: "{}" });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.url) { location.href = d.url; return; }
+  } catch (_) {}
+  toast(t().err);
 }
 async function checkout() {
   trackMetric("checkout_start");
@@ -876,7 +895,7 @@ const acts = {
       location.reload();
     });
   },
-  support: () => openSupport(), planPick: (b) => { planPick = b.dataset.k; openSupport(); }, redeem: () => redeem(), checkout: () => checkout(),
+  support: () => openSupport(), planPick: (b) => { planPick = b.dataset.k; openSupport(); }, redeem: () => redeem(), checkout: () => checkout(), portal: () => openPortal(), syncNow: async () => { await pullCloudSync(); toast("✓ Sync"); },
   onbLang: (b) => { S.lang = b.dataset.v; save(); paintOnb(); }, onbTone: (b) => { S.tone = b.dataset.v; save(); paintOnb(); },
   onbTopic: (b) => { const v = b.dataset.v; S.topics = S.topics.includes(v) ? S.topics.filter((x) => x !== v) : [...S.topics, v]; save(); b.classList.toggle("on"); },
   onbNext: () => { if (onb.step >= 3) return finishOnb(); onb.step++; paintOnb(); },

@@ -1471,3 +1471,164 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
 @media (max-width: 600px) {
   .nybc-banner { aspect-ratio: 16 / 8; max-height: 170px; border-radius: 18px; }
 }
+
+/* ==========================================================================
+   STAGE 2 REDESIGN — MODERN DASHBOARD, PREMIUM CHAT READABILITY,
+   PROFILE & SUBSCRIPTION CARD & MOBILE ERGONOMICS
+   ========================================================================== */
+
+/* 4. Modern Dashboard & Navigation */
+.sidebar {
+  background: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.side-nav button {
+  position: relative;
+  min-height: 44px;
+  border-radius: 14px;
+  transition: background var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+}
+.side-nav button.active {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  box-shadow: 0 8px 20px -10px rgba(23, 38, 56, 0.45);
+}
+.votd {
+  background:
+    radial-gradient(90% 85% at 100% 0%, rgba(208, 178, 126, 0.24), transparent 58%),
+    linear-gradient(155deg, #263b53 0%, #172638 58%, #101a28 100%) !important;
+  color: #f5f0e7 !important;
+  border: 1px solid rgba(208, 178, 126, 0.22) !important;
+  box-shadow: var(--shadow-card);
+}
+.votd q { color: #fffdf8 !important; }
+.votd .votd-note { color: rgba(245, 240, 231, 0.80) !important; }
+.votd cite { color: #d0b27e !important; }
+.votd small { color: #d0b27e !important; }
+.votd .votd-icon {
+  background: rgba(255, 253, 248, 0.12) !important;
+  border-color: rgba(255, 253, 248, 0.20) !important;
+  color: #fffdf8 !important;
+  min-height: 36px;
+}
+.votd .votd-icon:hover {
+  background: rgba(208, 178, 126, 0.26) !important;
+  border-color: #d0b27e !important;
+}
+
+/* 5. Premium Chat Readability */
+.chat-bar {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.msg {
+  max-width: 720px;
+}
+.msg .bubble {
+  max-width: min(86%, 66ch);
+  padding: 15px 19px;
+  font-size: 0.99rem;
+  line-height: 1.72;
+  letter-spacing: -0.005em;
+}
+.msg.user .bubble {
+  background: linear-gradient(145deg, #263b53, #172638);
+  color: #fffdf8;
+  border-radius: 20px 20px 6px 20px;
+  box-shadow: 0 10px 24px -12px rgba(23, 38, 56, 0.45);
+}
+html[data-theme="dark"] .msg.user .bubble {
+  background: linear-gradient(145deg, #d0b27e, #b99a65);
+  color: #172638;
+  box-shadow: none;
+}
+.msg.bot .bubble {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 20px 6px;
+  box-shadow: var(--shadow-soft);
+}
+.msg.bot .bubble p + p {
+  margin-top: 0.78em;
+}
+.msg.bot .bubble blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--serif);
+  font-style: italic;
+}
+.composer form {
+  border-radius: 24px;
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+.composer form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent), var(--shadow-soft);
+}
+
+/* 6. Profile & Subscription Membership Card */
+.profile-account-card {
+  grid-column: 1 / -1;
+  background:
+    radial-gradient(85% 90% at 100% 0%, rgba(208, 178, 126, 0.28), transparent 58%),
+    linear-gradient(155deg, #263b53 0%, #172638 62%, #101a28 100%) !important;
+  color: #fffdf8 !important;
+  border: 1px solid rgba(208, 178, 126, 0.26) !important;
+  box-shadow: var(--shadow-card);
+  padding: 24px !important;
+}
+.profile-account-card .account-title { color: #fffdf8; }
+.profile-account-card .account-sub { color: rgba(245, 240, 231, 0.78); }
+.profile-account-card .btn:not(.ghost) {
+  background: linear-gradient(135deg, #d0b27e, #b99a65);
+  color: #172638;
+  font-weight: 700;
+}
+.profile-account-card .btn:not(.ghost):hover {
+  background: linear-gradient(135deg, #e0c493, #c9ad7d);
+}
+.profile-account-card .btn.ghost {
+  background: rgba(255, 253, 248, 0.10);
+  border-color: rgba(255, 253, 248, 0.24);
+  color: #fffdf8;
+}
+.profile-account-card .btn.ghost:hover {
+  background: rgba(255, 253, 248, 0.18);
+  border-color: #d0b27e;
+}
+
+/* 7. Mobile Ergonomics & Safe-Area Polish */
+@media (max-width: 760px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .starters { grid-template-columns: 1fr; }
+  .mood-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .mood-rail::-webkit-scrollbar { display: none; }
+  .mood-pill { flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; }
+  .bottom-nav {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav button {
+    min-height: 48px;
+  }
+  .chip,
+  .btn,
+  .composer button[type="submit"] {
+    min-height: 44px;
+  }
+  .msg .bubble {
+    max-width: 92%;
+    font-size: 0.96rem;
+    padding: 13px 16px;
+  }
+}

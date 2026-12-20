@@ -2041,3 +2041,39 @@ html.dark .chat-composer:focus-within .chat-input { border-color: var(--gold); b
   .react-chip.active { animation: none !important; }
   .chat-messages { scroll-behavior: auto; }
 }
+
+/* ==========================================================================
+   STAGE 2 REDESIGN — CHAT READABILITY, PROFILE POLISH & MOBILE ERGONOMICS
+   ========================================================================== */
+.chat-messages {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+.bubble {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  max-width: 66ch;
+}
+.chat-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(185, 154, 101, 0.24);
+}
+.nav-item.active {
+  background: var(--forest);
+  color: #fffdf8;
+}
+@media (max-width: 760px) {
+  .mobile-tabbar {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-tabbar button {
+    min-height: 48px;
+  }
+  .btn,
+  .send-btn,
+  .tone-pill,
+  .starter-chip {
+    min-height: 42px;
+  }
+}

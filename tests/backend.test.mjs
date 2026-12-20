@@ -1001,3 +1001,31 @@ test("SEO întrebări biblice (36 pagini RO/EN/DE): hreflang, FAQPage JSON-LD, C
   }
   assert.equal(checked, 36);
 });
+
+test("Stage 2 Redesign & Single Source of Truth: shared brand-tokens, single-row navbar, self-hosted fonts & mobile portal", async () => {
+  const fs = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+
+  // 1. Single-source-of-truth surface sync check passes with 0 drift
+  const syncScript = fileURLToPath(new URL("../scripts/sync-surfaces.mjs", import.meta.url));
+  assert.doesNotThrow(() => execFileSync(process.execPath, [syncScript, "--check"], { stdio: "pipe" }));
+
+  // 2. All 3 surfaces load brand-tokens.css; www/index.html has single-row navbar & 0 Google Fonts
+  const pubIdx = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  const mobIdx = fs.readFileSync(new URL("../mobile/index.html", import.meta.url), "utf8");
+  assert.match(pubIdx, /brand-tokens\.css/);
+  assert.match(wwwIdx, /brand-tokens\.css/);
+  assert.match(mobIdx, /brand-tokens\.css/);
+  assert.doesNotMatch(wwwIdx, /tbc-nav-subrow/);
+  assert.doesNotMatch(wwwIdx, /fonts\.googleapis\.com/);
+
+  // 3. Mobile Profile wires Stripe Billing Portal (/api/portal) & manual sync
+  const mobApp = fs.readFileSync(new URL("../mobile/js/app.js", import.meta.url), "utf8");
+  assert.match(mobApp, /\/api\/portal/);
+  assert.match(mobApp, /syncNow/);
+
+  // 4. ARCHITECTURE.md documents single-source-of-truth ownership
+  assert.ok(fs.existsSync(fileURLToPath(new URL("../ARCHITECTURE.md", import.meta.url))));
+});

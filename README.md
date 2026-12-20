@@ -16,7 +16,7 @@ www/                     landing page 7-pillar + app web (GitHub Pages → apele
 mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA → apelează API-ul Netlify cu token semnat)
 netlify/functions/       backend unic Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL legat de abonament, max 5 dispozitive active), login-request (anti-spam), login-verify, sync (sincronizare cloud Premium între dispozitive), metrics (contoare agregate anonime, fără cookie-uri/PII), notes
 lib/                     common.mjs (limite, CORS, mutex per dispozitiv, token, Stripe) · safety.mjs (criză RO/EN/DE bazată pe intenție la persoana I + prompt AI)
-tests/                   backend.test.mjs (40 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
+tests/                   backend.test.mjs (41 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
 ```
 
 ## Lansare (≈ 30–40 min)
@@ -73,7 +73,8 @@ Redeploy după ce adaugi variabilele. Datele (utilizare, abonamente) se salveaz�
 ## Rulare locală
 ```
 npm install
-npm test                      # 40 teste automate backend, CORS, criză, sync, metrics & SEO
+npm test                      # 41 teste automate backend, CORS, criză, sync, metrics, SEO & surface sync
+npm run sync:surfaces:check   # verifică zero divergență între public/, www/ și mobile/
 npm run check:launch:strict   # verificare strictă pre-lansare (eșuează pe orice TODO/env lipsă)
 npm run dev:mock              # http://localhost:8899 cu AI și Stripe simulate
 npm run mobile:serve          # http://localhost:8124 (previzualizare aplicație mobilă)

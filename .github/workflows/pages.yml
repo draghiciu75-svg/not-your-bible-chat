@@ -65,6 +65,8 @@ jobs:
           node --check mobile/js/app.js
           node --check mobile/js/i18n.js
           node --check mobile/js/content.js
+      - name: Verify single-source-of-truth surface sync
+        run: npm run sync:surfaces:check
       - name: Run backend test suite
         run: npm test
       - name: Run launch readiness check
