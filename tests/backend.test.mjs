@@ -1051,3 +1051,54 @@ test("Netlify security: webhook event order, restore expiry + max 5 devices, par
   const codes = [p1.status, p2.status, p3.status].sort();
   assert.deepEqual(codes, [200, 200, 429]);
 });
+
+test("CORS preflight și headere pe funcțiile Netlify pentru Capacitor & GitHub Pages", async () => {
+  // Allowed origin: Capacitor native shell
+  const optCap = await status(new Request("https://not-your-bible-chat.netlify.app/api/status", {
+    method: "OPTIONS",
+    headers: { origin: "capacitor://localhost" },
+  }));
+  assert.equal(optCap.status, 204);
+  assert.equal(optCap.headers.get("access-control-allow-origin"), "capacitor://localhost");
+  assert.match(optCap.headers.get("access-control-allow-headers") || "", /x-nybc-token/i);
+  assert.match(optCap.headers.get("access-control-expose-headers") || "", /x-nybc-remaining/i);
+
+  // Allowed origin: GitHub Pages
+  const getGh = await status(new Request("https://not-your-bible-chat.netlify.app/api/status", {
+    method: "GET",
+    headers: { origin: "https://draghiciu75-svg.github.io" },
+  }));
+  assert.equal(getGh.status, 200);
+  assert.equal(getGh.headers.get("access-control-allow-origin"), "https://draghiciu75-svg.github.io");
+
+  // Untrusted origin must NOT receive Access-Control-Allow-Origin
+  const getEvil = await status(new Request("https://not-your-bible-chat.netlify.app/api/status", {
+    method: "GET",
+    headers: { origin: "https://evil.example" },
+  }));
+  assert.equal(getEvil.status, 200);
+  assert.equal(getEvil.headers.get("access-control-allow-origin"), null);
+});
+
+test("mobile/js/app.js: migrat pe backend-ul Netlify cu token semnat, fără bypass client codeHashes", async () => {
+  const fs = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const mobAbs = fileURLToPath(new URL("../mobile/js/app.js", import.meta.url));
+  assert.doesNotThrow(
+    () => execFileSync(process.execPath, ["--check", mobAbs], { stdio: "pipe" }),
+    "Syntax error în mobile/js/app.js",
+  );
+  const src = fs.readFileSync(mobAbs, "utf8");
+  assert.match(src, /https:\/\/not-your-bible-chat\.netlify\.app/);
+  assert.doesNotMatch(src, /not-your-bible-chat\.vercel\.app/);
+  assert.match(src, /x-nybc-token/);
+  assert.match(src, /\/api\/status/);
+  assert.match(src, /\/api\/chat/);
+  assert.match(src, /\/api\/restore/);
+  assert.match(src, /\/api\/checkout/);
+  assert.match(src, /\/api\/claim/);
+  assert.doesNotMatch(src, /codeHashes/);
+  assert.doesNotMatch(src, /\/api\/subscribe/);
+  assert.match(src, /THIRD_PERSON_SUBJECT/);
+});

@@ -35,4 +35,4 @@ export default wrap(async (req) => {
   return json({ url: session.url });
 });
 
-export const config = { path: "/api/checkout", method: ["POST"] };
+export const config = { path: "/api/checkout", method: ["POST", "OPTIONS"] };

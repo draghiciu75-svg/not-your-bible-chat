@@ -137,4 +137,4 @@ export default wrap(async (req) => {
   return json({ ok: true, updatedAt: merged.updatedAt, data: merged });
 });
 
-export const config = { path: "/api/sync", method: ["GET", "POST"] };
+export const config = { path: "/api/sync", method: ["GET", "POST", "OPTIONS"] };

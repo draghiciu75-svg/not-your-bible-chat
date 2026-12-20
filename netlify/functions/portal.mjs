@@ -14,4 +14,4 @@ export default wrap(async (req) => {
   return json({ url: session.url });
 });
 
-export const config = { path: "/api/portal", method: ["POST"] };
+export const config = { path: "/api/portal", method: ["POST", "OPTIONS"] };

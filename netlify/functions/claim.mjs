@@ -35,4 +35,4 @@ export default wrap(async (req) => {
   });
 });
 
-export const config = { path: "/api/claim", method: ["POST"] };
+export const config = { path: "/api/claim", method: ["POST", "OPTIONS"] };

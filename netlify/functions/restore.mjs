@@ -37,4 +37,4 @@ export default wrap(async (req, context) => {
   return json({ ok: true, premium: plan.premium, periodEnd: plan.periodEnd || null });
 });
 
-export const config = { path: "/api/restore", method: ["POST"] };
+export const config = { path: "/api/restore", method: ["POST", "OPTIONS"] };

@@ -122,4 +122,4 @@ export default wrap(async (req, context) => {
   return json({ ok: true });
 });
 
-export const config = { path: "/api/login/request", method: ["POST"] };
+export const config = { path: "/api/login/request", method: ["POST", "OPTIONS"] };

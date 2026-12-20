@@ -26,4 +26,4 @@ export default wrap(async (req) => {
   });
 });
 
-export const config = { path: "/api/status", method: ["GET"] };
+export const config = { path: "/api/status", method: ["GET", "OPTIONS"] };

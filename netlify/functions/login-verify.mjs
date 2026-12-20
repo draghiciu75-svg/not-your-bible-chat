@@ -25,4 +25,4 @@ export default wrap(async (req) => {
   return json({ ok: true, found: true, premium: plan.premium, periodEnd: plan.periodEnd || null });
 });
 
-export const config = { path: "/api/login/verify", method: ["POST"] };
+export const config = { path: "/api/login/verify", method: ["POST", "OPTIONS"] };

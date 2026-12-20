@@ -2,7 +2,7 @@
 (() => {
 "use strict";
 
-const API = String(window.NYBC_API || "https://not-your-bible-chat.vercel.app").replace(/\/+$/, "");
+const API = String(window.NYBC_API || "https://not-your-bible-chat.netlify.app").replace(/\/+$/, "");
 const SITE = "https://draghiciu75-svg.github.io/not-your-bible-chat";
 const FREE_DAILY = 5;
 const VERSION = "2.0.0";
@@ -59,7 +59,7 @@ const ic = (n, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="
 
 /* ---------------- state ---------------- */
 const guessLang = () => { const l = (navigator.language || "en").slice(0, 2); return ["ro", "de"].includes(l) ? l : "en"; };
-const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboarded: false, visits: [], read: {}, notes: [], plans: {}, chat: [], supporter: false, usage: { d: "", n: 0 } };
+const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboarded: false, visits: [], read: {}, notes: [], plans: {}, chat: [], supporter: false, token: null, usage: { d: "", n: 0 } };
 let S;
 try { S = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (_) { S = { ...defaults }; }
 if (!S.lang) S.lang = guessLang();
@@ -78,7 +78,6 @@ const C = {
   verses: window.NYBC_VERSES || [],
   topics: window.NYBC_BUILTIN_TOPICS || [],
   trivia: window.NYBC_TRIVIA || [],
-  codeHashes: [],
 };
 const P = {
   more: { ro: "Spune-mi mai multe despre", en: "Tell me more about", de: "Erzähl mir mehr über" },
@@ -109,7 +108,6 @@ async function loadCloud() {
     const ok = (x) => x && typeof x === "object" && (x.ro || x.en || x.de);
     const merge = (dst, src) => (Array.isArray(src) ? src.filter(ok).forEach((x) => { if (!dst.some((y) => y.id && y.id === x.id)) dst.unshift(x); }) : 0);
     merge(C.daily, d.daily); merge(C.qas, d.qas); merge(C.plans, d.plans);
-    if (Array.isArray(d.publicConfig?.supporterCodeHashes)) C.codeHashes = d.publicConfig.supporterCodeHashes;
     renderAll();
   } catch (_) {}
 }
@@ -296,9 +294,49 @@ function planCard(p) {
 /* ---------------- CHAT ---------------- */
 let busy = false;
 let activeCtl = null;
+const serverSt = { loaded: false, plan: "free", limit: FREE_DAILY, remaining: FREE_DAILY, periodEnd: null, resetAt: null };
+let statusPromise = null;
 const usageToday = () => (S.usage.d === ymd() ? S.usage.n : 0);
-const canAsk = () => isNative() || S.supporter || usageToday() < FREE_DAILY;
-const bump = () => { if (isNative() || S.supporter) return; S.usage = { d: ymd(), n: usageToday() + 1 }; };
+const remainingToday = () => (serverSt.loaded ? Math.max(0, serverSt.remaining) : Math.max(0, FREE_DAILY - usageToday()));
+const canAsk = () => (serverSt.loaded ? serverSt.remaining > 0 : (S.supporter || usageToday() < FREE_DAILY));
+const bump = () => { if (S.supporter) return; S.usage = { d: ymd(), n: usageToday() + 1 }; };
+
+async function syncStatus(forceNew = false) {
+  if (statusPromise && !forceNew) return statusPromise;
+  statusPromise = (async () => {
+    try {
+      const headers = {};
+      if (S.token && !forceNew) headers["x-nybc-token"] = S.token;
+      const r = await fetch(`${API}/api/status`, { headers });
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (d.token) S.token = d.token;
+      serverSt.loaded = true;
+      serverSt.plan = d.plan || "free";
+      serverSt.limit = Number.isFinite(d.limit) ? d.limit : FREE_DAILY;
+      serverSt.remaining = Number.isFinite(d.remaining) ? d.remaining : FREE_DAILY;
+      serverSt.periodEnd = d.periodEnd || null;
+      serverSt.resetAt = d.resetAt || null;
+      S.supporter = serverSt.plan === "premium";
+      save();
+      if ($("#tabbar")) { paintChat(); if (cur === "me") renderMe(); }
+      return d;
+    } catch (_) {
+      return null;
+    } finally {
+      statusPromise = null;
+    }
+  })();
+  return statusPromise;
+}
+
+async function apiHeaders() {
+  if (!S.token) await syncStatus();
+  const h = { "content-type": "application/json" };
+  if (S.token) h["x-nybc-token"] = S.token;
+  return h;
+}
+
 function crisisText() {
   return ({
     ro: "Îmi pare sincer rău că treci prin asta. Nu ești singur și meriți sprijin uman real chiar acum, nu un răspuns AI.\n\n• România și UE: 112 (urgențe) sau TelVerde Antisuicid 0800 801 200 (apel gratuit)\n• SUA și Canada: 988 (24/7)\n• Germania: TelefonSeelsorge 0800 111 0 111 (gratuit, 24/7)\n• Internațional: https://findahelpline.com\n\nTe rog sună una dintre aceste linii sau scrie unui om de încredere chiar acum.",
@@ -306,10 +344,49 @@ function crisisText() {
     en: "I'm deeply sorry you're carrying this right now. You are not alone, and you deserve real human care immediately, not an AI answer.\n\n• US & Canada: call or text 988 (24/7)\n• EU & Romania: 112 (emergency) or 0800 801 200\n• Germany: TelefonSeelsorge 0800 111 0 111 (24/7)\n• Worldwide: https://findahelpline.com\n\nPlease reach out to one of these lines or someone you trust right now.",
   })[S.lang];
 }
-const CRISIS_RE = /\b(suicid|kill\s+myself|killing\s+myself|end\s+my\s+life|end\s+it\s+all|want\s+to\s+die|wanna\s+die|no\s+reason\s+to\s+live|don['’]?t\s+want\s+to\s+live|self[-\s]?harm|hurt\s+myself|harm\s+myself|cut\s+myself|sinucid|ma\s+omor|vreau\s+sa\s+mor|nu\s+mai\s+vreau\s+sa\s+traiesc|sa-mi\s+iau\s+viata|mi-as\s+lua\s+viata|imi\s+iau\s+viata|imi\s+pun\s+capat\s+zilelor|sa\s+ma\s+ranesc|automutil|suizid|mich\s+umbringen|will\s+sterben|mochte\s+sterben|nicht\s+mehr\s+leben|mir\s+das\s+leben\s+nehmen|selbstmord|selbstverletz)\b/i;
+const HARMLESS_IDIOMS = [
+  /\b(ma omor|mor|murit|mori)\s+de\s+ras\b/g,
+  /\b(omor|omoara)\s+timpul\b/g,
+  /\b(dying|die|died)\s+(of\s+laughter|laughing)\b/g,
+  /\b(kill|killing)\s+time\b/g,
+  /\b(lache?\s+mich\s+tot|tot\s*lachen|zum\s+sterben\s+schon)\b/g,
+];
+const EXPLICIT_CRISIS = [
+  /\b(kill myself|killing myself|end my life|ending my life|end it all|take my own life|hurt myself|harm myself|self[- ]?harm|cut myself|cutting myself)\b/,
+  /\b(want to die|wanna die|want to disappear|wanna disappear|wish i (was|were) dead|wish i('?d| had| was| were) never been born|wish i was never born|better off dead|no reason to live|nothing( left)? to live for|not worth living|done with life|done living)\b/,
+  /\bi\s+(don'?t|do not|no longer)\s+want\s+to\s+(live|be here|be alive|exist|wake up|go on)\b/,
+  /\bi\s+can'?t\s+(take (this|it) anymore|do this anymore|live like this|keep going)\b/,
+  /\bi\s+can'?t\s+go\s+on(?:\s+(?:anymore|like this|living))?(?=\s*[.!?,;:]|\s*$)/,
+  /\b(i am|i'?m|i feel|feeling|having)\s+(suicidal|thoughts of suicide|suicidal thoughts)\b/,
+  /\b(i'?m|i am|been)?\s*(thinking (of|about)|planning to|going to)\s+(commit(ting)? suicide|suicide|kill myself|end(ing)? my life)\b/,
+  /\b(sa ma omor|ma omor|vreau sa mor|as vrea sa mor|sa ma sinucid|ma sinucid|mi-as lua viata|imi iau viata|sa-mi iau viata|imi pun capat( zilelor)?|sa ma ranesc|ma tai|automutil[a-z]*)\b/,
+  /\b(vreau sa dispar|as vrea sa dispar|as vrea sa nu ma fi nascut|mai bine nu ma nasteam|m-am saturat de viata)\b/,
+  /\b(nu mai vreau|nu vreau)\s+sa\s+(traiesc|fiu aici|exist|ma mai trezesc|continui)\b/,
+  /\bnu mai pot\s+(rezista|merge mai departe|suporta viata|sa traiesc)\b/,
+  /\bnu mai pot\s+continua(?:\s+(?:asa|sa traiesc))?(?=\s*[.!?,;:]|\s*$)/,
+  /\b(nu mai are rost sa traiesc|mai bine (as fi mort|daca nu as mai fi|sa mor)|ganduri (de sinucidere|suicidare|suicidale)|vreau sa termin cu viata|vreau sa dispar de pe pamant)\b/,
+  /\b(mich umbringen|bringe mich um|bring mich um|will sterben|mochte sterben|mir das leben nehmen|nehme mir das leben|mich selbst verletzen|selbstverletz[a-z]*|ritzen)\b/,
+  /\b(ich\s+)?(will|mochte|kann)\s+nicht\s+mehr\s+(leben|hier sein|da sein|existieren|weiterleben|weiter)\b/,
+  /\b(ich\s+)?(will\s+(einfach\s+)?verschwinden|wunschte\s*,?\s*ich\s+ware\s+nie\s+geboren|bin\s+des\s+lebens\s+mude)\b/,
+  /\b(ich\s+)?(kann einfach nicht mehr|halte es nicht mehr aus|bin suizidal|suizidgedanken|denke an suizid|an selbstmord denken|keinen grund mehr zu leben|besser tot|lebensmude)\b/,
+];
+const SUICIDE_WORD = /\b(suicid[a-z]*|sinucid[a-z]*|suizid[a-z]*|selbstmord[a-z]*)\b/;
+const FIRST_PERSON = /\b(i|i'm|im|i've|ive|me|myself|eu|ma|imi|mi-as|ich|mich|mir)\b/;
+const THIRD_PERSON_SUBJECT = /\b(my friend|a friend|someone|he|she|they|judas|saul|samson|ahithophel|prieten[a-z]*|cineva|el|ea|mein freund|eine freundin|jemand)\b/;
 function isCrisisLocal(txt) {
-  const norm = String(txt || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  return CRISIS_RE.test(norm);
+  let clean = String(txt || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`]/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
+  if (!clean) return false;
+  for (const idiom of HARMLESS_IDIOMS) clean = clean.replace(idiom, " ");
+  clean = clean.replace(/\s+/g, " ").trim();
+  if (!clean) return false;
+  if (EXPLICIT_CRISIS.some((re) => re.test(clean))) return true;
+  if (SUICIDE_WORD.test(clean)) {
+    const words = clean.split(/[^a-z0-9']+/).filter(Boolean);
+    if (words.length <= 2) return true;
+    if (words.length <= 3 && /\b(help|ajutor|hilfe|now|acum|jetzt|please|te rog|bitte)\b/.test(clean)) return true;
+    if (FIRST_PERSON.test(clean) && !THIRD_PERSON_SUBJECT.test(clean)) return true;
+  }
+  return false;
 }
 function crisisCallInfo() {
   if (S.lang === "en") return { href: "988", label: "988" };
@@ -341,7 +418,7 @@ function paintChat() {
     sendBtn.disabled = !busy && !$("#cin")?.value.trim();
   }
   const q = $("#quota");
-  q.innerHTML = !isNative() && !S.supporter ? `<button class="pill gold" data-act="support">${ic("star", "xs")} ${esc(X.left(Math.max(0, FREE_DAILY - usageToday())))}</button>` : "";
+  q.innerHTML = !S.supporter ? `<button class="pill gold" data-act="support">${ic("star", "xs")} ${esc(X.left(remainingToday()))}</button>` : "";
   const box = $("#msgs");
   if (!S.chat.length && !busy) {
     box.innerHTML = `<div class="chat-empty"><img class="avatar" src="img/ziegler.jpg" alt="" width="84" height="84"><h2>${esc(X.chatEmptyT)}</h2><p>${esc(X.chatEmptyP)}</p>
@@ -367,15 +444,68 @@ async function ask(text) {
   activeCtl = ctl;
   const to = setTimeout(() => ctl.abort(), 45000);
   try {
-    const history = S.chat.slice(-7, -1).filter((m) => !m.crisis && !m.err).map((m) => ({ role: m.role, text: m.text }));
-    const r = await fetch(`${API}/api/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, lang: S.lang, humor: S.tone, history }), signal: ctl.signal });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok || !data.reply) throw new Error(data.error || "http " + r.status);
-    if (data.crisis) {
-      S.chat.push({ role: "assistant", text: data.reply, crisis: true });
-    } else {
-      S.chat.push({ role: "assistant", text: data.reply }); bump();
+    const messages = S.chat.slice(-12).filter((m) => !m.crisis && !m.err).map((m) => ({ role: m.role, content: m.text }));
+    const payload = JSON.stringify({ messages, lang: S.lang, tone: S.tone === "counseling" ? "gentle" : "playful" });
+    let r = await fetch(`${API}/api/chat`, { method: "POST", headers: await apiHeaders(), body: payload, signal: ctl.signal });
+    if (r.status === 401) {
+      S.token = null;
+      await syncStatus(true);
+      r = await fetch(`${API}/api/chat`, { method: "POST", headers: await apiHeaders(), body: payload, signal: ctl.signal });
     }
+    if (r.status === 429) {
+      if (S.chat[S.chat.length - 1]?.role === "user") S.chat.pop();
+      serverSt.loaded = true; serverSt.remaining = 0;
+      openSupport(true);
+      syncStatus();
+      return;
+    }
+    if (!r.ok) {
+      const errData = await r.json().catch(() => ({}));
+      throw new Error(errData.error || "http " + r.status);
+    }
+    const remHdr = r.headers.get("x-nybc-remaining");
+    if (remHdr != null && remHdr !== "" && Number.isFinite(Number(remHdr))) {
+      serverSt.loaded = true;
+      serverSt.remaining = Number(remHdr);
+    }
+    const isCrisisResp = r.headers.get("x-nybc-crisis") === "1";
+    const botMsg = { role: "assistant", text: "", ...(isCrisisResp ? { crisis: true } : {}) };
+    if (r.body && typeof r.body.getReader === "function") {
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let inserted = false;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = dec.decode(value, { stream: true });
+        if (!chunk) continue;
+        botMsg.text += chunk;
+        if (!inserted) {
+          inserted = true;
+          S.chat.push(botMsg);
+          const box = $("#msgs");
+          if (box) {
+            box.querySelector(".typing")?.remove();
+            box.insertAdjacentHTML("beforeend", msgHTML(botMsg, S.chat.length - 1));
+          }
+        } else {
+          const lastBub = $("#msgs .m.bot:last-child .bub");
+          if (lastBub) lastBub.innerHTML = fmt(botMsg.text);
+        }
+        scrollChat();
+      }
+      const tail = dec.decode();
+      if (tail) botMsg.text += tail;
+      if (!inserted && botMsg.text.trim()) S.chat.push(botMsg);
+    } else {
+      botMsg.text = await r.text();
+      if (botMsg.text.trim()) S.chat.push(botMsg);
+    }
+    if (!botMsg.text.trim()) {
+      if (S.chat[S.chat.length - 1] === botMsg) S.chat.pop();
+      throw new Error("empty_reply");
+    }
+    if (!isCrisisResp && !serverSt.loaded) bump();
   } catch (e) {
     if (e && e.name === "AbortError") {
       if (S.chat[S.chat.length - 1]?.role === "user") S.chat.pop();
@@ -492,34 +622,55 @@ function openSupport(limit = false) {
       <button class="btn gold block" data-act="checkout">${esc(X.subscribe)}</button><p style="text-align:center;font-size:12px;opacity:.65;margin-top:10px">${esc(X.sub7)}</p>` : `<ul style="margin-top:12px"><li>${ic("heart", "sm")}<span>${esc(X.premB[2])}</span></li></ul>`}
     ${codeBlock}</div>`, "pw");
 }
-async function sha256(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 async function redeem() {
   const X = t(); const code = ($("#codeIn").value || "").trim().toUpperCase(); const msg = $("#codeMsg"); if (!code) return;
   let ok = false;
-  try { const r = await fetch(`${API}/api/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "redeem_code", code }) }); if (r.ok) ok = !!(await r.json()).active; } catch (_) {}
-  if (!ok) { try { ok = C.codeHashes.includes(await sha256(code)); } catch (_) {} }
-  if (ok) { S.supporter = true; save(); msg.style.color = "#8ff0b8"; msg.textContent = X.codeOk; renderAll(); setTimeout(closeSheet, 1100); }
-  else { msg.style.color = "#ffb4a4"; msg.textContent = X.codeBad; }
+  try {
+    const r = await fetch(`${API}/api/restore`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify({ code }) });
+    const d = await r.json().catch(() => ({}));
+    ok = !!(r.ok && d.premium);
+  } catch (_) {}
+  if (ok) {
+    await syncStatus();
+    S.supporter = true; save();
+    msg.style.color = "#8ff0b8"; msg.textContent = X.codeOk;
+    renderAll();
+    setTimeout(closeSheet, 1100);
+  } else {
+    msg.style.color = "#ffb4a4"; msg.textContent = X.codeBad;
+  }
 }
 async function checkout() {
-  const pr = window.PRICES[S.lang];
+  const plan = planPick === "annual" ? "yearly" : planPick;
   try {
-    const r = await fetch(`${API}/api/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "checkout", currency: pr.cur, interval: planPick, lang: S.lang }) });
-    const d = await r.json(); if (d.checkoutUrl) { location.href = d.checkoutUrl; return; }
+    const r = await fetch(`${API}/api/checkout`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify({ plan, lang: S.lang }) });
+    if (r.status === 409) {
+      await syncStatus(); renderAll(); closeSheet(); toast(t().active); return;
+    }
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.url) { location.href = d.url; return; }
   } catch (_) {}
   toast(t().err);
 }
-(async function checkReturn() { // back from Stripe on web
-  const p = new URLSearchParams(location.search); if (p.get("subscribed") !== "1" || !p.get("session_id")) return;
+async function checkReturn() { // back from Stripe on web
+  const p = new URLSearchParams(location.search);
+  const sid = p.get("session_id");
+  if (!sid) return;
   try {
-    const r = await fetch(`${API}/api/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "verify_session", sessionId: p.get("session_id") }) });
-    if ((await r.json()).active) {
+    const r = await fetch(`${API}/api/claim`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify({ session_id: sid }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) {
+      await syncStatus();
       S.supporter = true; save();
-      if ($("#tabbar")) { renderAll(); toast(t().premActivated || t().codeOk); }
+      if ($("#tabbar")) {
+        renderAll();
+        const label = t().premActivated || t().codeOk;
+        toast(d.restoreCode ? `${label} · ${d.restoreCode}` : label);
+      }
     }
   } catch (_) {}
   history.replaceState({}, "", location.pathname);
-})();
+}
 
 /* ---------------- sheets for content ---------------- */
 function moodSheet(id) {
@@ -696,6 +847,7 @@ function boot() {
   setTimeout(() => $("#splash").classList.add("out"), 750);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !isNative()) navigator.serviceWorker.register("sw.js").catch(() => {});
   loadCloud();
+  syncStatus().then(() => checkReturn());
 }
 window.__nybc = { S, go, ask };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

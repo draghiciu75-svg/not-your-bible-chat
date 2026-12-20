@@ -164,4 +164,4 @@ export default wrap(async (req, context) => {
   });
 });
 
-export const config = { path: "/api/chat", method: ["POST"] };
+export const config = { path: "/api/chat", method: ["POST", "OPTIONS"] };
