@@ -24,7 +24,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.6.11",
+    "@capacitor/cli": "^9.2.0",
     "@capacitor/android": "^7.6.11",
     "@capacitor/ios": "^7.6.11"
   }
