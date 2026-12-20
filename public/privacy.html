@@ -1,31 +1,34 @@
 <!doctype html>
+<!-- Canonical Single Source of Truth: shared/privacy.html
+     Synced automatically to public/privacy.html, www/privacy.html, and mobile/privacy.html via `npm run sync:surfaces`. -->
 <html lang="ro">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; object-src 'none'" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Politica de Confidențialitate / Privacy / Datenschutz — Not Your Bible Chat</title>
+  <title>Politica de Confidențialitate / Privacy Policy / Datenschutz — Not Your Bible Chat</title>
   <style>
     :root {
-      --bg: #f7f3ea;
+      --bg: #f6f2e9;
       --card: #fffdf8;
-      --ink: #14221d;
-      --muted: #55645e;
-      --accent: #b84a2d;
-      --accent-soft: #f5e6de;
-      --border: #e4dccd;
+      --ink: #172638;
+      --muted: #556478;
+      --accent: #b99a65;
+      --accent-soft: #f1e8d8;
+      --border: #e5ded2;
       --warn-bg: #fff5e5;
       --warn-border: #e6c289;
       --warn-ink: #6e450a;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #101a15;
-        --card: #16231d;
-        --ink: #f3eee4;
-        --muted: #a6b4ad;
-        --accent: #e8825f;
-        --accent-soft: #2a1f1a;
-        --border: #25362e;
+        --bg: #101a28;
+        --card: #1d2c40;
+        --ink: #f5f0e7;
+        --muted: #a9b5c3;
+        --accent: #d0b27e;
+        --accent-soft: #2c2820;
+        --border: #35445a;
         --warn-bg: #261e12;
         --warn-border: #664c1f;
         --warn-ink: #f0ca86;
@@ -46,12 +49,12 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 32px 28px;
-      box-shadow: 0 10px 30px rgba(16, 26, 21, 0.06);
+      box-shadow: 0 10px 30px rgba(16, 26, 40, 0.08);
     }
     .eyebrow {
       display: inline-block;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -73,22 +76,14 @@
       font-size: 1.25rem;
       margin: 26px 0 8px;
     }
-    h3 {
-      font-size: 1rem;
-      margin: 18px 0 6px;
-    }
+    h3 { font-size: 1rem; margin: 18px 0 6px; }
     p, li { color: var(--muted); }
     strong { color: var(--ink); }
     a { color: var(--accent); }
     ul { padding-left: 20px; }
     li { margin: 6px 0; }
     .meta { font-size: 0.9rem; margin: 0 0 16px; }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 22px;
-    }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
     .nav a {
       text-decoration: none;
       font-size: 0.86rem;
@@ -131,8 +126,8 @@
     <span class="eyebrow">Not Your Bible Chat · GDPR &amp; Confidențialitate</span>
     <h1>Politica de Confidențialitate / Privacy Policy / Datenschutz</h1>
     <p class="meta">
-      <strong>Ultima actualizare / Last updated:</strong> 2026-12-20 ·
-      <strong>Operator / Publisher:</strong> Constantin Daniel Ziegler („Not your church”) ·
+      <strong>Ultima actualizare / Last updated / Stand:</strong> 2026-12-20 ·
+      <strong>Operator / Controller / Verantwortlicher:</strong> Constantin Daniel Ziegler („Not your church”) ·
       [TODO_LAUNCH: DENUMIRE ENTITATE JURIDICĂ (PFA/SRL), CUI/UID, ADRESĂ SEDIU, EMAIL GDPR/SUPORT]
     </p>
 
@@ -140,58 +135,55 @@
       <a href="#ro">🇷🇴 Română</a>
       <a href="#en">🇬🇧 English</a>
       <a href="#de">🇩🇪 Deutsch</a>
-      <a href="/terms.html">Termeni / Terms</a>
-      <a href="/">← Înapoi la aplicație</a>
+      <a href="./terms.html">Termeni / Terms / AGB</a>
+      <a href="./">← Înapoi la aplicație</a>
     </div>
 
     <div class="notice">
-      <strong>Notă pre-lansare comercială:</strong> Structura legală acoperă fidel arhitectura tehnică reală a aplicației
-      (inclusiv sincronizarea Premium în cloud, Stripe Tax și protecția de criză). Înainte de activarea campaniilor plătite
-      și a abonamentelor publice, completați câmpurile <code>[TODO_LAUNCH: ...]</code> cu datele fiscale și validați textul cu un avocat/consultant GDPR.
+      <strong>Notă pre-lansare comercială / Pre-launch notice:</strong> Acest document unic se aplică identic pentru versiunea Web, aplicația PWA și aplicația mobilă. Înainte de activarea abonamentelor publice și a campaniilor plătite, completați câmpurile <code>[TODO_LAUNCH: ...]</code> în <code>shared/privacy.html</code> (și rulați <code>npm run sync:surfaces</code>) cu datele fiscale ale operatorului și validați textul cu un consultant GDPR.
     </div>
 
     <!-- ==================== ROMÂNĂ ==================== -->
     <section id="ro" lang="ro">
       <h2>🇷🇴 Politica de Confidențialitate (Română)</h2>
 
-      <h3>1. Cine suntem</h3>
+      <h3>1. Cine suntem și contact GDPR</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> este un companion biblic AI construit de <strong>Constantin Daniel Ziegler („Not your church”)</strong>.
+        <strong>Not Your Bible Chat</strong> este un companion biblic AI operat de <strong>Constantin Daniel Ziegler („Not your church”)</strong>.
         Operator de date: <strong>[TODO_LAUNCH: DENUMIRE ENTITATE JURIDICĂ (PFA/SRL), CUI, ADRESĂ SEDIU]</strong>,
-        contact GDPR și suport: <strong>[TODO_LAUNCH: EMAIL GDPR/SUPORT]</strong>.
+        contact GDPR și suport: <strong>[TODO_LAUNCH: EMAIL GDPR/SUPORT]</strong> ·
+        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">„Not your church” (pagina oficială)</a>.
       </p>
 
-      <h3>2. Ce date colectăm și de ce</h3>
+      <h3>2. Plan Gratuit vs. Sincronizare Cloud Premium</h3>
       <ul>
-        <li><strong>Mesajele trimise în Chat AI:</strong> Când trimiți o întrebare, textul mesajului (și contextul recent al conversației curente) este transmis criptat (HTTPS) către furnizorul nostru AI (<strong>Anthropic</strong>) exclusiv pentru generarea răspunsului. În modul <strong>Gratuit</strong>, conversațiile nu sunt stocate pe serverele noastre, ci doar local în browserul tău.</li>
-        <li><strong>Sincronizare Cloud Premium (doar pentru abonații Premium):</strong> Dacă ai un abonament Premium activ, ultimele tale 40 de mesaje din chat, până la 200 de intrări din Jurnal, progresul din Planurile spirituale și zilele de lectură sunt sincronizate criptat în tranzit (HTTPS/TLS) prin endpointul <code>/api/sync</code> și stocate criptat în repaus pe infrastructura administrată <strong>Netlify Blobs</strong> (fără criptare end-to-end zero-knowledge la nivel de client), asociate exclusiv cu ID-ul tău intern de client Stripe (fără profilare publicitară). Poți face oricând export complet JSON din <em>Profil → Date</em> sau poți șterge instant datele din cloud prin <em>Profil → Șterge datele din cloud</em> (<code>DELETE /api/sync</code>).</li>
-        <li><strong>Identificator anonim de dispozitiv (<code>x-nybc-token</code>):</strong> Un token semnat criptografic, generat aleatoriu (fără nume, telefon sau ID de publicitate), folosit pentru contorizarea limitei zilnice (resetată la miezul nopții UTC, afișată în aplicație în fusul tău orar local) și legarea abonamentului.</li>
-        <li><strong>Protecție anti-abuz:</strong> Un hash criptografic ireversibil al adresei IP este folosit temporar pentru limitarea abuzurilor pe planul gratuit și a încercărilor brute-force pe codurile de restaurare.</li>
-        <li><strong>Plăți, facturare și restaurare acces:</strong> Plățile, calculul automat al TVA (Stripe Tax, unde este aplicabil) și gestiunea abonamentului sunt procesate de <strong>Stripe</strong>. Nu vedem și nu stocăm numărul cardului tău. Pentru autentificarea fără parolă pe alt dispozitiv (link de unică folosință prin <strong>Resend</strong>), stocăm doar un hash criptografic ireversibil al adresei tale de email, ID-ul de client Stripe, statusul abonamentului și codul de restaurare.</li>
+        <li><strong>Plan Gratuit (exclusiv local):</strong> Istoricul conversațiilor, jurnalul personal, progresul planurilor și preferințele rămân salvate <strong>strict pe dispozitivul tău</strong> (<code>localStorage</code>) și nu sunt încărcate pe serverele noastre.</li>
+        <li><strong>Plan Premium (Sincronizare Cloud):</strong> Abonații Premium activi sincronizează ultimele 40 de mesaje din chat, până la 200 de intrări din Jurnal, versetele/personajele proprii, progresul planurilor și seria zilnică prin <code>/api/sync</code> în <strong>Netlify Blobs</strong>, asociate exclusiv cu ID-ul intern de client Stripe.</li>
+        <li><strong>Criptare și confidențialitate tehnică:</strong> Datele sunt criptate <strong>în tranzit (HTTPS/TLS)</strong> și <strong>în repaus</strong> pe infrastructura cloud administrată de Netlify (nu folosim criptare end-to-end zero-knowledge la nivel de client). Textele din chat și intrările din jurnal <strong>nu sunt scrise în logurile serverului</strong> și <strong>nu sunt trimise către sisteme de analiză</strong>.</li>
+        <li><strong>Mesajele trimise în Chat AI:</strong> La fiecare întrebare, textul mesajului (împreună cu contextul recent al conversației) este transmis prin backend-ul nostru <strong>Netlify Functions</strong> către <strong>Anthropic</strong> exclusiv pentru generarea răspunsului. Te rugăm să nu introduci CNP, date medicale sau date bancare în chat.</li>
+        <li><strong>Identificator anonim de dispozitiv &amp; protecție anti-abuz:</strong> Un token semnat criptografic (<code>x-nybc-token</code>, fără nume sau ID publicitar) gestionează limita zilnică (resetată la 00:00 UTC, afișată în ora ta locală) și legarea abonamentului. Un hash criptografic ireversibil al adresei IP previne abuzurile și încercările brute-force.</li>
       </ul>
 
-      <h3>3. Ce NU facem</h3>
-      <p>
-        Nu afișăm reclame, nu vindem și nu închiriem date personale, nu folosim pixeli de urmărire publicitară și nu creăm profiluri religioase în scop de marketing. Te rugăm să nu introduci în chat date medicale, coduri numerice personale (CNP), date bancare sau alte informații strict confidențiale.
-      </p>
-
-      <h3>4. Subprocesatori și temei legal (GDPR)</h3>
+      <h3>3. Subprocesatori, temei legal și transferuri (GDPR)</h3>
       <ul>
         <li><strong>Anthropic</strong> (generare răspunsuri AI — executarea serviciului, Art. 6(1)(b) GDPR).</li>
-        <li><strong>Stripe</strong> (plăți, abonamente, facturare și TVA — executarea contractului și obligații legale/fiscale, Art. 6(1)(b) și (c) GDPR).</li>
-        <li><strong>Resend</strong> (trimiterea link-ului unic de restaurare pe email — la cererea utilizatorului, Art. 6(1)(b) GDPR).</li>
-        <li><strong>Netlify</strong> (găzduire web, funcții serverless și stocare Netlify Blobs pentru sincronizare Premium și contoare anti-abuz).</li>
+        <li><strong>Netlify</strong> (găzduire web, Netlify Functions și Netlify Blobs pentru sincronizare Premium și protecție anti-abuz — Art. 6(1)(b) și (f) GDPR).</li>
+        <li><strong>Stripe</strong> (plăți, abonamente, facturare și TVA/Stripe Tax — Art. 6(1)(b) și (c) GDPR; nu vedem și nu stocăm numărul cardului).</li>
+        <li><strong>Resend</strong> (trimiterea linkului unic de restaurare pe email — la cererea ta, Art. 6(1)(b) GDPR; stocăm doar un hash criptografic ireversibil al adresei de email, ID-ul Stripe, statusul abonamentului și codul de restaurare).</li>
       </ul>
-      <p>Transferurile internaționale de date către furnizori din afara SEE se bazează pe Clauzele Contractuale Standard (SCC) și/sau EU-US Data Privacy Framework, conform documentației fiecărui furnizor.</p>
+      <p>Nu afișăm reclame, nu vindem date personale și nu creăm profiluri religioase de marketing. Transferurile către furnizori din afara SEE se bazează pe Clauzele Contractuale Standard (SCC) și/sau EU-US Data Privacy Framework.</p>
 
-      <h3>5. Păstrare și ștergere</h3>
-      <p>
-        Datele locale din browser pot fi șterse instant din <em>Profil → Șterge datele locale</em>. Datele sincronizate în cloud pentru Premium sunt păstrate cât timp abonamentul este activ și pot fi șterse instant din <em>Profil → Șterge datele din cloud</em> sau prin cerere la <strong>[TODO_LAUNCH: EMAIL GDPR/SUPORT]</strong>. Contoarele zilnice și hash-urile anti-abuz expiră automat. Mesajele de chat și intrările din jurnal nu sunt înregistrate în logurile serverului și nu sunt trimise către sistemele de analiză. Documentele fiscale din Stripe sunt păstrate conform termenelor legale contabile.
-      </p>
+      <h3>4. Retenție după anularea Premium și ștergere instant</h3>
+      <ul>
+        <li><strong>Date locale:</strong> se șterg instant din <em>Profil → Șterge datele locale</em>.</li>
+        <li><strong>Ștergere cloud &amp; oprire sincronizare:</strong> poți șterge definitiv copia din cloud oricând din <em>Profil → Șterge cloud &amp; oprește sync</em> (<code>DELETE /api/sync</code>). Acțiunea șterge imediat datele de pe server și <strong>oprește sincronizarea automată</strong> până alegi tu conștient să o reactivezi.</li>
+        <li><strong>Retenție după expirarea / anularea abonamentului:</strong> după încetarea Premium, datele sincronizate rămân disponibile <strong>30 de zile</strong> exclusiv pentru export (<code>GET /api/sync</code>) sau ștergere manuală (<code>DELETE /api/sync</code>), chiar și fără abonament activ; după 30 de zile sunt șterse automat.</li>
+        <li><strong>Contoare anti-abuz &amp; facturi:</strong> contoarele zilnice și hash-urile IP expiră automat; documentele fiscale din Stripe se păstrează conform legii contabile.</li>
+      </ul>
 
-      <h3>6. Drepturile tale (GDPR)</h3>
+      <h3>5. Drepturile tale GDPR &amp; siguranță</h3>
       <p>
-        Ai dreptul de acces, rectificare, ștergere („dreptul de a fi uitat”), restricționare, portabilitate (inclusiv export JSON direct din aplicație) și de a depune o plângere la autoritatea națională de supraveghere (ex. ANSPDCP în România sau autoritatea din țara ta UE).
+        Ai dreptul de acces, rectificare, ștergere („dreptul de a fi uitat”), restricționare, portabilitate (inclusiv export JSON din <em>Profil</em>) și dreptul de a depune o plângere la autoritatea de supraveghere (ex. ANSPDCP). Aplicația se adresează publicului 13+ și nu înlocuiește asistența medicală, psihiatrică sau serviciile de urgență (112 / 0800 801 200).
       </p>
     </section>
 
@@ -201,30 +193,43 @@
     <section id="en" lang="en">
       <h2>🇬🇧 Privacy Policy (English)</h2>
 
-      <h3>1. Data Controller</h3>
+      <h3>1. Data Controller &amp; GDPR Contact</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> is operated by <strong>Constantin Daniel Ziegler (“Not your church”)</strong> ·
-        <strong>[TODO_LAUNCH: LEGAL ENTITY NAME, TAX/COMPANY ID, REGISTERED ADDRESS]</strong>.
-        Privacy &amp; GDPR contact: <strong>[TODO_LAUNCH: CONTACT EMAIL]</strong>.
+        <strong>Not Your Bible Chat</strong> is an AI Bible companion operated by <strong>Constantin Daniel Ziegler (“Not your church”)</strong>.
+        Data Controller: <strong>[TODO_LAUNCH: LEGAL ENTITY NAME, TAX/COMPANY ID, REGISTERED ADDRESS]</strong>,
+        GDPR &amp; support contact: <strong>[TODO_LAUNCH: CONTACT EMAIL]</strong> ·
+        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">“Not your church” (Official Website)</a>.
       </p>
 
-      <h3>2. Data We Process</h3>
+      <h3>2. Free Plan vs. Premium Cloud Sync</h3>
       <ul>
-        <li><strong>Chat Messages:</strong> Messages you submit (plus recent conversation context) are sent over HTTPS to our AI processor (<strong>Anthropic</strong>) solely to generate your reply. On the <strong>Free</strong> plan, chat history and journal entries remain strictly in your browser’s local storage.</li>
-        <li><strong>Premium Cloud Sync (Premium subscribers only):</strong> Active Premium subscribers automatically sync their last 40 chat messages, up to 200 journal entries, reading streak, and spiritual plan progress encrypted in transit (HTTPS/TLS) via <code>/api/sync</code> to managed cloud storage (<strong>Netlify Blobs</strong>, encrypted at rest by the hosting provider; not client-side zero-knowledge E2E), keyed solely to your Stripe Customer ID so your data follows you across devices. Chat and journal text are never logged or sent to analytics. You can export a full JSON backup anytime in <em>Profile → Data</em> or immediately erase your cloud copy via <em>Profile → Delete cloud data</em> (<code>DELETE /api/sync</code>).</li>
-        <li><strong>Anonymous Device Token:</strong> A randomly generated, cryptographically signed token (no name or advertising ID) used to count daily usage (reset at UTC midnight, displayed in your local timezone) and link an active subscription.</li>
-        <li><strong>Abuse Prevention:</strong> A one-way cryptographic hash of the network address is temporarily used to enforce free-tier limits and prevent brute-force attempts on restore codes.</li>
-        <li><strong>Payments &amp; Passwordless Sign-In:</strong> Subscriptions, invoices, and VAT/sales tax (via Stripe Tax where enabled) are processed by <strong>Stripe</strong>. We never see or store your card details. For one-time sign-in links sent via <strong>Resend</strong>, we store only a one-way cryptographic hash of your checkout email, your Stripe Customer ID, subscription status, and restore code.</li>
+        <li><strong>Free Plan (Local-Only):</strong> Your chat history, personal journal, spiritual plan progress, and preferences stay <strong>strictly on your device</strong> (<code>localStorage</code>) and are never uploaded to our servers.</li>
+        <li><strong>Premium Plan (Cloud Sync):</strong> Active Premium subscribers sync their last 40 chat messages, up to 200 journal entries, custom verses/characters, plan progress, and daily streak via <code>/api/sync</code> to <strong>Netlify Blobs</strong>, keyed solely to your internal Stripe Customer ID.</li>
+        <li><strong>Encryption &amp; Technical Privacy:</strong> Data is encrypted <strong>in transit (HTTPS/TLS)</strong> and <strong>at rest</strong> on Netlify's managed cloud infrastructure (not client-side zero-knowledge E2E encryption). Chat messages and journal entries are <strong>never written to server logs</strong> and <strong>never sent to analytics</strong>.</li>
+        <li><strong>AI Chat Processing:</strong> When you send a question, your message and recent conversation context are sent via our <strong>Netlify Functions</strong> backend to <strong>Anthropic</strong> solely to generate your reply. Please avoid entering government IDs, medical records, or financial credentials.</li>
+        <li><strong>Anonymous Device Token &amp; Abuse Prevention:</strong> A cryptographically signed random token (<code>x-nybc-token</code>, with no name or ad ID) tracks daily usage (reset at 00:00 UTC, displayed in your local timezone) and links your subscription. A one-way cryptographic IP hash temporarily enforces anti-abuse and brute-force limits.</li>
       </ul>
 
-      <h3>3. What We Never Do</h3>
-      <p>
-        No ads, no data brokering, no third-party ad trackers, and no profiling by religious beliefs. Please do not enter medical records, government IDs, or financial credentials into the chat.
-      </p>
+      <h3>3. Sub-Processors, Legal Basis &amp; Transfers (GDPR)</h3>
+      <ul>
+        <li><strong>Anthropic</strong> (AI reply generation — contract performance, Art. 6(1)(b) GDPR).</li>
+        <li><strong>Netlify</strong> (hosting, Netlify Functions, and Netlify Blobs for Premium Cloud Sync and abuse protection — Art. 6(1)(b) &amp; (f) GDPR).</li>
+        <li><strong>Stripe</strong> (payments, subscriptions, invoicing, and VAT/Stripe Tax — Art. 6(1)(b) &amp; (c) GDPR; we never see or store card numbers).</li>
+        <li><strong>Resend</strong> (one-time passwordless sign-in links on request — Art. 6(1)(b) GDPR; we store only a one-way cryptographic hash of your checkout email, Stripe Customer ID, subscription status, and restore code).</li>
+      </ul>
+      <p>No ads, no data brokering, and no religious marketing profiling. International transfers outside the EEA rely on Standard Contractual Clauses (SCCs) and/or the EU-US Data Privacy Framework.</p>
 
-      <h3>4. Sub-Processors &amp; GDPR Rights</h3>
+      <h3>4. Post-Cancellation Retention &amp; Instant Deletion</h3>
+      <ul>
+        <li><strong>Local data:</strong> erase anytime via <em>Profile → Reset all local data</em>.</li>
+        <li><strong>Delete cloud data &amp; pause sync:</strong> permanently erase your cloud copy anytime via <em>Profile → Delete cloud data &amp; pause sync</em> (<code>DELETE /api/sync</code>). This immediately deletes server data and <strong>pauses automatic Cloud Sync</strong> until you explicitly re-enable it.</li>
+        <li><strong>Retention after Premium ends:</strong> once a Premium subscription expires or is canceled, synced cloud data is retained for <strong>30 days</strong> solely so you can export (<code>GET /api/sync</code>) or delete it (<code>DELETE /api/sync</code>) even without an active plan; after 30 days it is automatically purged.</li>
+        <li><strong>Anti-abuse counters &amp; invoices:</strong> daily counters and IP hashes expire automatically; Stripe tax/billing records are retained as required by accounting law.</li>
+      </ul>
+
+      <h3>5. Your GDPR Rights &amp; Safety Notice</h3>
       <p>
-        Sub-processors: <strong>Anthropic</strong> (AI generation), <strong>Stripe</strong> (billing &amp; tax), <strong>Resend</strong> (transactional sign-in links), and <strong>Netlify</strong> (hosting &amp; Blobs storage). Under the GDPR you have the right to access, rectify, export, or erase your data, and to lodge a complaint with your supervisory authority. Delete local browser data anytime via <em>Profile → Clear local data</em>, or email <strong>[TODO_LAUNCH: CONTACT EMAIL]</strong> for cloud/account requests.
+        Under the GDPR you have the right to access, rectify, erase (“right to be forgotten”), restrict processing, export your data (including direct JSON backup in <em>Profile</em>), and lodge a complaint with your supervisory authority. Intended for users 13+; not a substitute for licensed medical, psychiatric, or emergency crisis care (988 / 112).
       </p>
     </section>
 
@@ -234,30 +239,49 @@
     <section id="de" lang="de">
       <h2>🇩🇪 Datenschutzerklärung (Deutsch)</h2>
 
-      <h3>1. Verantwortlicher</h3>
+      <h3>1. Verantwortlicher &amp; Datenschutz-Kontakt</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> wird betrieben von <strong>Constantin Daniel Ziegler („Not your church“)</strong> ·
-        <strong>[TODO_LAUNCH: RECHTSFORM / FIRMA, STEUERNUMMER / USt-IdNr., ANSCHRIFT]</strong>.
-        Datenschutz-Kontakt: <strong>[TODO_LAUNCH: KONTAKT-E-MAIL]</strong>.
+        <strong>Not Your Bible Chat</strong> ist ein KI-Bibelbegleiter, betrieben von <strong>Constantin Daniel Ziegler („Not your church“)</strong>.
+        Verantwortlicher: <strong>[TODO_LAUNCH: RECHTSFORM / FIRMA, STEUERNUMMER / USt-IdNr., ANSCHRIFT]</strong>,
+        Datenschutz- und Support-Kontakt: <strong>[TODO_LAUNCH: KONTAKT-E-MAIL]</strong> ·
+        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">„Not your church“ (Offizielle Website)</a>.
       </p>
 
-      <h3>2. Welche Daten wir verarbeiten</h3>
+      <h3>2. Kostenloser Plan vs. Premium Cloud-Sync</h3>
       <ul>
-        <li><strong>Chat-Nachrichten:</strong> Deine Eingaben (samt aktuellem Gesprächskontext) werden verschlüsselt per HTTPS an unseren KI-Auftragsverarbeiter (<strong>Anthropic</strong>) übermittelt, ausschließlich zur Erstellung der Antwort. Im <strong>kostenlosen</strong> Modus bleiben Chatverlauf und Tagebuch ausschließlich lokal in deinem Browser.</li>
-        <li><strong>Premium Cloud-Sync (nur mit aktivem Premium-Abo):</strong> Deine letzten 40 Chat-Nachrichten, bis zu 200 Tagebucheinträge, Lese-Serie und Plan-Fortschritte werden verschlüsselt bei der Übertragung (HTTPS/TLS) über <code>/api/sync</code> in <strong>Netlify Blobs</strong> gespeichert (Ruheverschlüsselung durch den Cloud-Anbieter, keine Ende-zu-Ende-Zero-Knowledge-Verschlüsselung; verknüpft ausschließlich über deine Stripe-Kunden-ID). Chat- und Tagebuchinhalte landen niemals in Server-Logs oder Analysedaten. Ein vollständiger JSON-Export sowie die sofortige Cloud-Löschung (<code>DELETE /api/sync</code>) sind jederzeit unter <em>Profil → Daten</em> möglich.</li>
-        <li><strong>Anonymer Geräte-Token &amp; Missbrauchsschutz:</strong> Ein zufälliger, kryptografisch signierter Token zählt dein Tageskontingent (Reset um 00:00 UTC, angezeigt in deiner lokalen Zeitzone). Eine nicht umkehrbare Hash-Signatur der IP-Adresse schützt vor Missbrauch.</li>
-        <li><strong>Zahlungen &amp; Login-Links:</strong> Abonnements, Rechnungen und ggf. Mehrwertsteuer (Stripe Tax) werden über <strong>Stripe</strong> abgewickelt. Für Einmal-Login-Links über <strong>Resend</strong> speichern wir lediglich einen kryptografischen Hash deiner E-Mail-Adresse, deine Stripe-Kunden-ID, den Abo-Status und deinen Wiederherstellungscode.</li>
+        <li><strong>Kostenloser Plan (nur lokal):</strong> Chatverlauf, Tagebuch, Planfortschritt und Einstellungen bleiben <strong>ausschließlich auf deinem Gerät</strong> (<code>localStorage</code>) und werden nicht auf unsere Server hochgeladen.</li>
+        <li><strong>Premium-Plan (Cloud-Sync):</strong> Aktive Premium-Abonnenten synchronisieren die letzten 40 Chat-Nachrichten, bis zu 200 Tagebucheinträge, eigene Verse/Personen, Pläne und Lese-Serie über <code>/api/sync</code> in <strong>Netlify Blobs</strong>, ausschließlich verknüpft mit deiner internen Stripe-Kunden-ID.</li>
+        <li><strong>Verschlüsselung &amp; technischer Datenschutz:</strong> Daten werden <strong>bei der Übertragung (HTTPS/TLS)</strong> und <strong>im Ruhezustand</strong> auf der verwalteten Cloud-Infrastruktur von Netlify verschlüsselt (keine clientseitige Zero-Knowledge-E2E-Verschlüsselung). Chat- und Tagebuchinhalte werden <strong>niemals in Server-Logs gespeichert</strong> und <strong>niemals an Analysedienste gesendet</strong>.</li>
+        <li><strong>KI-Chat-Verarbeitung:</strong> Deine Frage samt aktuellem Gesprächskontext wird über unsere <strong>Netlify Functions</strong> an <strong>Anthropic</strong> gesendet, ausschließlich zur Antwortgenerierung. Bitte gib keine Ausweisnummern, Gesundheits- oder Bankdaten ein.</li>
+        <li><strong>Anonymer Geräte-Token &amp; Missbrauchsschutz:</strong> Ein kryptografisch signierter Zufalls-Token (<code>x-nybc-token</code>, ohne Namen oder Werbe-ID) verwaltet das Tageskontingent (Reset um 00:00 UTC, angezeigt in deiner Ortszeit) und die Abo-Zuordnung. Ein nicht umkehrbarer IP-Hash schützt temporär vor Missbrauch und Brute-Force-Angriffen.</li>
       </ul>
 
-      <h3>3. Keine Werbung, deine DSGVO-Rechte</h3>
+      <h3>3. Auftragsverarbeiter, Rechtsgrundlagen &amp; Drittlandtransfer (DSGVO)</h3>
+      <ul>
+        <li><strong>Anthropic</strong> (KI-Antwortgenerierung — Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO).</li>
+        <li><strong>Netlify</strong> (Hosting, Netlify Functions und Netlify Blobs für Premium Cloud-Sync und Missbrauchsschutz — Art. 6 Abs. 1 lit. b und f DSGVO).</li>
+        <li><strong>Stripe</strong> (Zahlungen, Abonnements, Rechnungen und MwSt./Stripe Tax — Art. 6 Abs. 1 lit. b und c DSGVO; wir sehen oder speichern keine Kartendaten).</li>
+        <li><strong>Resend</strong> (Einmal-Login-Links per E-Mail auf deine Anfrage — Art. 6 Abs. 1 lit. b DSGVO; wir speichern nur einen kryptografischen Hash deiner E-Mail-Adresse, Stripe-Kunden-ID, Abo-Status und Wiederherstellungscode).</li>
+      </ul>
+      <p>Keine Werbung, kein Datenverkauf, kein religiöses Marketing-Profiling. Übermittlungen außerhalb des EWR erfolgen auf Basis von Standardvertragsklauseln (SCC) und/oder dem EU-US Data Privacy Framework.</p>
+
+      <h3>4. Speicherdauer nach Kündigung &amp; sofortige Löschung</h3>
+      <ul>
+        <li><strong>Lokale Daten:</strong> jederzeit löschbar unter <em>Profil → Lokale Daten löschen</em>.</li>
+        <li><strong>Cloud-Daten löschen &amp; Sync pausieren:</strong> deine Cloud-Kopie lässt sich jederzeit dauerhaft unter <em>Profil → Cloud-Daten löschen &amp; Sync pausieren</em> (<code>DELETE /api/sync</code>) entfernen. Die Serverdaten werden sofort gelöscht und die <strong>automatische Synchronisierung wird pausiert</strong>, bis du sie bewusst wieder aktivierst.</li>
+        <li><strong>Aufbewahrung nach Ende des Premium-Abos:</strong> Nach Kündigung oder Ablauf bleiben synchronisierte Cloud-Daten <strong>30 Tage</strong> lang ausschließlich für Export (<code>GET /api/sync</code>) oder manuelle Löschung (<code>DELETE /api/sync</code>) zugänglich (auch ohne aktives Abo); nach 30 Tagen werden sie automatisch gelöscht.</li>
+        <li><strong>Missbrauchszähler &amp; Rechnungen:</strong> Tageszähler und IP-Hashes verfallen automatisch; steuerliche Abrechnungsdaten bei Stripe unterliegen gesetzlichen Aufbewahrungsfristen.</li>
+      </ul>
+
+      <h3>5. Deine DSGVO-Rechte &amp; Sicherheitshinweis</h3>
       <p>
-        Keine Werbung, kein Datenverkauf, kein Tracking zu Marketingzwecken. Auftragsverarbeiter: <strong>Anthropic</strong>, <strong>Stripe</strong>, <strong>Resend</strong>, <strong>Netlify</strong>. Du hast gemäß DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit sowie Beschwerde bei einer Datenschutzaufsichtsbehörde. Lokale Daten kannst du jederzeit unter <em>Profil → Lokale Daten löschen</em> entfernen; für Cloud-Löschanfragen schreibe an <strong>[TODO_LAUNCH: KONTAKT-E-MAIL]</strong>.
+        Du hast gemäß DSGVO das Recht auf Auskunft, Berichtigung, Löschung („Recht auf Vergessenwerden“), Einschränkung der Verarbeitung, Datenübertragbarkeit (inkl. JSON-Export im <em>Profil</em>) sowie Beschwerde bei einer Datenschutzaufsichtsbehörde. Die App richtet sich an Nutzer ab 13 Jahren und ersetzt keine ärztliche, psychotherapeutische oder Notfallhilfe (112 / 0800 111 0 111).
       </p>
     </section>
 
     <div class="footer-links">
-      <a href="/">← Înapoi la Not Your Bible Chat</a>
-      <a href="/terms.html">Termeni de Utilizare / Terms / AGB</a>
+      <a href="./">← Înapoi la Not Your Bible Chat</a>
+      <a href="./terms.html">Termeni de Utilizare / Terms / AGB</a>
     </div>
   </main>
 </body>

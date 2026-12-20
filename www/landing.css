@@ -736,8 +736,11 @@ body.mode-app #landingShell {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 215px;
+  min-height: 230px;
   background: #ffffff;
+}
+.tbc-device-chip-row {
+  min-height: 76px;
 }
 
 .tbc-bubble {

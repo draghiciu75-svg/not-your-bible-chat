@@ -81,13 +81,26 @@
     return PHOTOS[fallbackKey] || PHOTOS.sunrise;
   }
 
-  /* 1. Hero 4-photo thematic strip (clickable to jump to matching sections) */
+  /* 1. Hero 4-photo thematic strip (rendered statically in HTML for zero CLS; wire jump clicks here) */
   function injectHeroStrip() {
+    const existing = document.getElementById("nybcHeroStrip");
+    if (existing) {
+      if (existing.dataset.wired) return;
+      existing.dataset.wired = "1";
+      existing.querySelectorAll(".nybc-hero-thumb[data-jump]").forEach((fig) => {
+        fig.addEventListener("click", () => {
+          const target = document.querySelector(fig.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      return;
+    }
     const trust = document.getElementById("tbcHeroTrust");
-    if (!trust || document.getElementById("nybcHeroStrip")) return;
+    if (!trust) return;
     const strip = document.createElement("div");
     strip.id = "nybcHeroStrip";
     strip.className = "nybc-hero-strip";
+    strip.dataset.wired = "1";
     const items = [
       { src: PHOTOS.bible,   alt: "Open Bible",         href: "#tbcLenses" },
       { src: PHOTOS.coffee,  alt: "Honest conversation", href: "#tbcFeatures" },

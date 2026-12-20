@@ -59,12 +59,12 @@ const ic = (n, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="
 
 /* ---------------- state ---------------- */
 const guessLang = () => { const l = (navigator.language || "en").slice(0, 2); return ["ro", "de"].includes(l) ? l : "en"; };
-const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboarded: false, visits: [], read: {}, notes: [], plans: {}, chat: [], supporter: false, token: null, lastSyncAt: null, usage: { d: "", n: 0 } };
+const defaults = { lang: null, tone: "classic", theme: "auto", topics: [], onboarded: false, visits: [], read: {}, notes: [], plans: {}, chat: [], supporter: false, token: null, lastSyncAt: null, cloudSyncPaused: false, chatClearedAt: 0, usage: { d: "", n: 0 } };
 let S;
 try { S = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (_) { S = { ...defaults }; }
 if (!S.lang) S.lang = guessLang();
 let syncPushTimer = null;
-const syncState = { status: "idle", lastAt: S.lastSyncAt || null };
+let syncState = { status: S.cloudSyncPaused ? "paused" : "idle", lastAt: S.lastSyncAt || null };
 const makeMsgId = () => `m-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 function isLegacyId(id) {
@@ -159,20 +159,25 @@ function applyRemoteSync(remote) {
 
 function syncMsgCopy(reason) {
   const map = {
-    ro: { ok: "✓ Sincronizat în cloud", offline: "Offline — conexiune indisponibilă", auth: "Reconectare Premium necesară", error: "Sincronizarea a eșuat — încearcă din nou", syncing: "Se sincronizează…", idle: "Nesincronizat încă" },
-    de: { ok: "✓ In der Cloud synchronisiert", offline: "Offline — keine Verbindung", auth: "Bitte Premium erneut verbinden", error: "Synchronisierung fehlgeschlagen", syncing: "Synchronisiere…", idle: "Noch nicht synchronisiert" },
-    en: { ok: "✓ Synced to cloud", offline: "Offline — connection unavailable", auth: "Reconnect Premium to sync", error: "Cloud sync failed — try again", syncing: "Syncing…", idle: "Not synced yet" },
+    ro: { ok: "✓ Sincronizat în cloud", offline: "Offline — conexiune indisponibilă", auth: "Reconectare Premium necesară", error: "Sincronizarea a eșuat — încearcă din nou", syncing: "Se sincronizează…", idle: "Nesincronizat încă", paused: "Cloud Sync oprit (doar local)" },
+    de: { ok: "✓ In der Cloud synchronisiert", offline: "Offline — keine Verbindung", auth: "Bitte Premium erneut verbinden", error: "Synchronisierung fehlgeschlagen", syncing: "Synchronisiere…", idle: "Noch nicht synchronisiert", paused: "Cloud-Sync pausiert (nur lokal)" },
+    en: { ok: "✓ Synced to cloud", offline: "Offline — connection unavailable", auth: "Reconnect Premium to sync", error: "Cloud sync failed — try again", syncing: "Syncing…", idle: "Not synced yet", paused: "Cloud Sync paused (local only)" },
   };
   return (map[S.lang] || map.en)[reason] || "";
 }
 
+let mobSyncEpoch = 0;
+
 async function pullCloudSync() {
+  if (S.cloudSyncPaused) { syncState.status = "paused"; return { ok: false, reason: "paused" }; }
   if (!S.supporter || !S.token) { syncState.status = "auth"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "auth" }; }
   if (!navigator.onLine) { syncState.status = "offline"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "offline" }; }
+  const myEpoch = mobSyncEpoch;
   syncState.status = "syncing";
   if ($("#tabbar") && cur === "me") renderMe();
   try {
     const r = await fetch(`${API}/api/sync`, { headers: { "x-nybc-token": S.token } });
+    if (myEpoch !== mobSyncEpoch || S.cloudSyncPaused) return { ok: false, reason: "paused" };
     if (r.status === 401 || r.status === 403) {
       syncState.status = "auth";
       if ($("#tabbar") && cur === "me") renderMe();
@@ -184,6 +189,7 @@ async function pullCloudSync() {
       return { ok: false, reason: "error" };
     }
     const d = await r.json();
+    if (myEpoch !== mobSyncEpoch || S.cloudSyncPaused) return { ok: false, reason: "paused" };
     syncState.status = "ok";
     syncState.lastAt = d?.data?.updatedAt || Date.now();
     S.lastSyncAt = syncState.lastAt;
@@ -191,15 +197,22 @@ async function pullCloudSync() {
     else { localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) })); if ($("#tabbar") && cur === "me") renderMe(); }
     return { ok: true, reason: "ok" };
   } catch (_) {
+    if (myEpoch !== mobSyncEpoch || S.cloudSyncPaused) return { ok: false, reason: "paused" };
     syncState.status = navigator.onLine ? "error" : "offline";
     if ($("#tabbar") && cur === "me") renderMe();
     return { ok: false, reason: syncState.status };
   }
 }
 
-async function pushCloudSync() {
+async function pushCloudSync(explicitResume = false) {
   if (!S.supporter || !S.token) { syncState.status = "auth"; return { ok: false, reason: "auth" }; }
+  if (S.cloudSyncPaused) {
+    if (!explicitResume) { syncState.status = "paused"; return { ok: false, reason: "paused" }; }
+    S.cloudSyncPaused = false;
+  }
   if (!navigator.onLine) { syncState.status = "offline"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "offline" }; }
+  const myEpoch = mobSyncEpoch;
+  const startedAt = Date.now();
   syncState.status = "syncing";
   if ($("#tabbar") && cur === "me") renderMe();
   try {
@@ -212,12 +225,20 @@ async function pushCloudSync() {
         ...(m.crisis ? { crisis: true } : {}),
       })),
       clearedAt: Number(S.chatClearedAt) || 0,
-      journal: S.notes.slice(0, 200).map((n) => ({ id: n.id, ts: n.ts, cat: "journal", text: n.text })),
+      journal: S.notes.slice(0, 200).map((n) => ({ id: String(n.id), ts: n.ts, updatedAt: n.updatedAt || n.ts, cat: "journal", text: n.text })),
       visits: S.visits.slice(-120),
       readDays: S.read,
       planDone: S.plans,
+      clientSyncStartedAt: startedAt,
     };
     const r = await fetch(`${API}/api/sync`, { method: "POST", headers: await apiHeaders(), body: JSON.stringify(payload) });
+    if (myEpoch !== mobSyncEpoch || S.cloudSyncPaused) return { ok: false, reason: "paused" };
+    if (r.status === 409) {
+      S.cloudSyncPaused = true;
+      syncState = { status: "paused", lastAt: null };
+      if ($("#tabbar") && cur === "me") renderMe();
+      return { ok: false, reason: "paused" };
+    }
     if (r.status === 401 || r.status === 403) {
       syncState.status = "auth";
       if ($("#tabbar") && cur === "me") renderMe();
@@ -229,6 +250,7 @@ async function pushCloudSync() {
       return { ok: false, reason: "error" };
     }
     const d = await r.json().catch(() => ({}));
+    if (myEpoch !== mobSyncEpoch || S.cloudSyncPaused) return { ok: false, reason: "paused" };
     syncState.status = "ok";
     syncState.lastAt = d.updatedAt || Date.now();
     S.lastSyncAt = syncState.lastAt;
@@ -236,6 +258,7 @@ async function pushCloudSync() {
     else { localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) })); if ($("#tabbar") && cur === "me") renderMe(); }
     return { ok: true, reason: "ok" };
   } catch (_) {
+    if (myEpoch !== mobSyncEpoch || S.cloudSyncPaused) return { ok: false, reason: "paused" };
     syncState.status = navigator.onLine ? "error" : "offline";
     if ($("#tabbar") && cur === "me") renderMe();
     return { ok: false, reason: syncState.status };
@@ -243,9 +266,9 @@ async function pushCloudSync() {
 }
 
 function scheduleCloudSync() {
-  if (!S.supporter || !S.token) return;
+  if (!S.supporter || !S.token || S.cloudSyncPaused) return;
   clearTimeout(syncPushTimer);
-  syncPushTimer = setTimeout(() => { pushCloudSync(); }, 1600);
+  syncPushTimer = setTimeout(() => { pushCloudSync(false); }, 1600);
 }
 
 const save = () => {
@@ -482,7 +505,7 @@ function planCard(p) {
 /* ---------------- CHAT ---------------- */
 let busy = false;
 let activeCtl = null;
-const serverSt = { loaded: false, plan: "free", limit: FREE_DAILY, remaining: FREE_DAILY, periodEnd: null, resetAt: null };
+const serverSt = { loaded: false, plan: "free", limit: FREE_DAILY, remaining: FREE_DAILY, periodEnd: null, resetAt: null, hasCloudData: false, cloudRetentionUntil: null };
 let statusPromise = null;
 const usageToday = () => (S.usage.d === ymd() ? S.usage.n : 0);
 const remainingToday = () => (serverSt.loaded ? Math.max(0, serverSt.remaining) : Math.max(0, FREE_DAILY - usageToday()));
@@ -505,9 +528,11 @@ async function syncStatus(forceNew = false) {
       serverSt.remaining = Number.isFinite(d.remaining) ? d.remaining : FREE_DAILY;
       serverSt.periodEnd = d.periodEnd || null;
       serverSt.resetAt = d.resetAt || null;
+      serverSt.hasCloudData = Boolean(d.hasCloudData);
+      serverSt.cloudRetentionUntil = d.cloudRetentionUntil || null;
       S.supporter = serverSt.plan === "premium";
       save();
-      if (S.supporter) pullCloudSync();
+      if (S.supporter && !S.cloudSyncPaused) pullCloudSync();
       if ($("#tabbar")) { paintChat(); if (cur === "me") renderMe(); }
       return d;
     } catch (_) {
@@ -761,7 +786,7 @@ function paintQuiz() {
 function renderJournal() {
   const X = t(); const fmtD = (ts) => new Date(ts).toLocaleDateString(S.lang === "ro" ? "ro-RO" : S.lang === "de" ? "de-DE" : "en-US", { day: "numeric", month: "short", year: "numeric" });
   const notes = [...S.notes].sort((a, b) => b.ts - a.ts);
-  const subTxt = S.supporter
+  const subTxt = (S.supporter && !S.cloudSyncPaused)
     ? (S.lang === "ro" ? "Privat · Sincronizat Cloud (Premium)" : S.lang === "de" ? "Privat · Cloud-Sync (Premium)" : "Private · Cloud Synced (Premium)")
     : X.jSub;
   $("#s-journal").innerHTML = `<div class="top"><div class="hello"><small>${esc(subTxt)}</small><h1>${esc(X.jTitle)}</h1></div>${notes.length ? `<button class="j-export" data-act="exportJournal">${esc(X.jExport)}</button>` : ""}</div>
@@ -788,17 +813,22 @@ function renderMe() {
   const lastSyncStr = syncState.lastAt
     ? new Date(syncState.lastAt).toLocaleString(loc, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
     : "";
-  const syncStatusText = syncState.status === "syncing"
+  const syncStatusText = S.cloudSyncPaused
+    ? syncMsgCopy("paused")
+    : syncState.status === "syncing"
+      ? syncMsgCopy("syncing")
+      : syncState.status === "offline"
+        ? syncMsgCopy("offline")
+        : syncState.status === "auth"
+          ? syncMsgCopy("auth")
+          : syncState.status === "error"
+            ? syncMsgCopy("error")
+            : lastSyncStr
+              ? `${S.lang === "ro" ? "Ultima sincronizare" : S.lang === "de" ? "Letzte Sync" : "Last synced"}: ${lastSyncStr}`
+              : syncMsgCopy("idle");
+  const syncBtnLbl = syncState.status === "syncing"
     ? syncMsgCopy("syncing")
-    : syncState.status === "offline"
-      ? syncMsgCopy("offline")
-      : syncState.status === "auth"
-        ? syncMsgCopy("auth")
-        : syncState.status === "error"
-          ? syncMsgCopy("error")
-          : lastSyncStr
-            ? `${S.lang === "ro" ? "Ultima sincronizare" : S.lang === "de" ? "Letzte Sync" : "Last synced"}: ${lastSyncStr}`
-            : syncMsgCopy("idle");
+    : (S.cloudSyncPaused ? (S.lang === "ro" ? "Reactivează Sync" : S.lang === "de" ? "Sync aktivieren" : "Re-enable Sync") : "Sync");
   const premCard = `<div class="paywall" style="margin-bottom:20px">
     <div class="eyebrow" style="color:var(--gold2)">${esc(X.premium)} · ${esc(X.active)}</div>
     <h3>${esc(X.active)}</h3>
@@ -809,7 +839,7 @@ function renderMe() {
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       ${!isNative() ? `<button class="btn gold sm" data-act="portal">${esc(portalLabel)} ${ic("right", "xs")}</button>` : ""}
-      <button class="btn ghost sm" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" data-act="syncNow" ${syncState.status === "syncing" ? "disabled" : ""}>${ic("refresh", "xs")} ${esc(syncState.status === "syncing" ? syncMsgCopy("syncing") : "Sync")}</button>
+      <button class="btn ghost sm" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" data-act="syncNow" ${syncState.status === "syncing" ? "disabled" : ""}>${ic("refresh", "xs")} ${esc(syncBtnLbl)}</button>
     </div></div>`;
   $("#s-me").innerHTML = `<div class="top"><div class="hello"><h1>${esc(X.meTitle)}</h1></div></div>
     <div class="prof"><img class="avatar" src="img/ziegler.jpg" alt="" width="68" height="68"><div><h3 style="font-size:20px">Not your bible chat</h3><div class="muted" style="font-size:13px;margin-bottom:6px">Constantin Ziegler · M.A. Theology</div><span class="pill ${prem ? "gold" : ""}">${ic(prem ? "star" : "heart", "xs")} ${esc(prem ? X.active : X.free)}</span></div></div>
@@ -824,7 +854,7 @@ function renderMe() {
       <button class="setrow" data-act="help">${ic("phone")}<span>${esc(X.help)}</span>${ic("right", "sm")}</button>
       <button class="setrow" data-act="link" data-u="privacy.html">${ic("shield")}<span>${esc(X.privacy)}</span>${ic("right", "sm")}</button>
       <button class="setrow" data-act="link" data-u="terms.html">${ic("journal")}<span>${esc(X.terms)}</span>${ic("right", "sm")}</button>
-      ${prem ? `<button class="setrow" data-act="deleteCloud" style="color:var(--coral)">${ic("trash")}<span>${esc(S.lang === "ro" ? "Șterge datele din cloud" : S.lang === "de" ? "Cloud-Daten löschen" : "Delete cloud data")}</span></button>` : ""}
+      ${(prem || serverSt.hasCloudData) ? `<button class="setrow" data-act="deleteCloud" style="color:var(--coral)">${ic("trash")}<span>${esc(S.lang === "ro" ? "Șterge cloud & oprește sync" : S.lang === "de" ? "Cloud löschen & Sync pausieren" : "Delete cloud & pause sync")}</span></button>` : ""}
       <button class="setrow" data-act="reset" style="color:var(--coral)">${ic("trash")}<span>${esc(X.reset)}</span></button>
     </div></div>
     <p class="muted" style="text-align:center;font-size:12px">${esc(X.version)} ${VERSION}</p>`;
@@ -1013,7 +1043,7 @@ const acts = {
   quizAns: (b) => { const Q = ex.quiz; if (Q.ans != null) return; Q.ans = +b.dataset.k; const ok = Q.ans === L(C.trivia[Q.order[Q.i]]).correct; Q.res[Q.i] = ok; if (ok) Q.score++; buzz(ok ? 12 : 30); paintQuiz(); },
   quizNext: () => { const Q = ex.quiz; Q.ans = null; Q.i++; if (Q.i >= Q.order.length) Q.done = true; paintQuiz(); },
   newNote: () => noteSheet(), note: (b) => noteSheet(b.dataset.id),
-  noteSave: (b) => { const v = $("#noteTx").value.trim(); if (!v) return; if (b.dataset.id) { const n = S.notes.find((x) => x.id == b.dataset.id); if (n) n.text = v; } else S.notes.push({ id: Date.now(), ts: Date.now(), text: v }); save(); renderJournal(); closeSheet(); },
+  noteSave: (b) => { const v = $("#noteTx").value.trim(); if (!v) return; const nowTs = Date.now(); if (b.dataset.id) { const n = S.notes.find((x) => String(x.id) === String(b.dataset.id)); if (n) { n.text = v; n.updatedAt = nowTs; } } else S.notes.push({ id: `n_${nowTs.toString(36)}_${Math.random().toString(36).slice(2, 6)}`, ts: nowTs, updatedAt: nowTs, text: v }); save(); renderJournal(); closeSheet(); },
   noteDel: (b) => {
     const id = b.dataset.id;
     confirmSheet(t().jDelete, t().jConfirm, t().jDelete, () => {
@@ -1040,17 +1070,22 @@ const acts = {
   link: (b) => { window.open(b.dataset.u, "_blank", "noopener,noreferrer"); },
   deleteCloud: () => {
     const ttl = S.lang === "ro" ? "Ștergi datele din cloud?" : S.lang === "de" ? "Cloud-Daten löschen?" : "Delete cloud data?";
-    const body = S.lang === "ro" ? "Șterge definitiv copia sincronizată de pe server. Datele locale rămân pe dispozitiv." : S.lang === "de" ? "Löscht deine synchronisierte Cloud-Kopie dauerhaft vom Server." : "Permanently erases your synced copy from our servers. Local device data stays untouched.";
+    const body = S.lang === "ro" ? "Șterge definitiv copia sincronizată de pe server și oprește sincronizarea automată până o reactivezi manual." : S.lang === "de" ? "Löscht deine Cloud-Kopie dauerhaft und pausiert die automatische Synchronisierung bis zur Reaktivierung." : "Permanently erases your synced copy from our servers and pauses automatic Cloud Sync until you explicitly re-enable it.";
     confirmSheet(ttl, body, t().jDelete, async () => {
       closeSheet();
+      clearTimeout(syncPushTimer);
+      mobSyncEpoch++;
+      S.cloudSyncPaused = true;
+      localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) }));
       try {
         const r = await fetch(`${API}/api/sync`, { method: "DELETE", headers: await apiHeaders() });
         if (r.ok) {
-          syncState = { status: "idle", lastAt: null };
+          syncState = { status: "paused", lastAt: null };
           S.lastSyncAt = null;
+          serverSt.hasCloudData = false;
           localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) }));
-          renderMe();
-          toast(S.lang === "ro" ? "✓ Date șterse din cloud" : S.lang === "de" ? "✓ Cloud-Daten gelöscht" : "✓ Cloud data deleted");
+          renderAll();
+          toast(S.lang === "ro" ? "✓ Date șterse & sync oprit" : S.lang === "de" ? "✓ Cloud gelöscht & pausiert" : "✓ Cloud deleted & sync paused");
         } else {
           toast(syncMsgCopy(r.status === 401 || r.status === 403 ? "auth" : "error"));
         }
@@ -1066,7 +1101,7 @@ const acts = {
     });
   },
   support: () => openSupport(), planPick: (b) => { planPick = b.dataset.k; openSupport(); }, redeem: () => redeem(), checkout: () => checkout(), portal: () => openPortal(), syncNow: async () => {
-    const res = await pushCloudSync();
+    const res = await pushCloudSync(true);
     toast(syncMsgCopy(res.ok ? "ok" : res.reason));
     if (res.reason === "auth") openSupport();
   },

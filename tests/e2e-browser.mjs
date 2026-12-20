@@ -54,6 +54,7 @@ function startServers() {
   let cloudState = null;
   let remaining = 99;
   let deleteCalls = 0;
+  let postSyncCalls = 0;
 
   const mergeHistory = (a, b, clearedAt = 0) => {
     const map = new Map();
@@ -102,6 +103,7 @@ function startServers() {
         return;
       }
       if (req.method === "POST") {
+        postSyncCalls++;
         const body = await readBody(req);
         const clearedAt = Math.max(Number(cloudState?.clearedAt) || 0, Number(body.clearedAt) || 0);
         const history = body.replace
@@ -137,6 +139,7 @@ function startServers() {
       server: pubServer,
       url: `http://127.0.0.1:${pubServer.address().port}`,
       getDeleteCalls: () => deleteCalls,
+      getPostSyncCalls: () => postSyncCalls,
       getCloudState: () => cloudState,
     }))),
   ]);
@@ -146,16 +149,23 @@ async function measureVitals(page) {
   return page.evaluate(() => new Promise((resolve) => {
     let cls = 0;
     let lcp = 0;
+    const shifts = [];
     try {
       new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) if (!e.hadRecentInput) cls += e.value;
+        for (const e of list.getEntries()) {
+          if (!e.hadRecentInput) {
+            cls += e.value;
+            const src = (e.sources || []).map((s) => s.node ? `${s.node.tagName}#${s.node.id || ""}.${s.node.className || ""}` : "?").join(", ");
+            shifts.push(`${e.value.toFixed(4)} (${src})`);
+          }
+        }
       }).observe({ type: "layout-shift", buffered: true });
       new PerformanceObserver((list) => {
         const entries = list.getEntries();
         if (entries.length) lcp = entries[entries.length - 1].startTime;
       }).observe({ type: "largest-contentful-paint", buffered: true });
     } catch {}
-    setTimeout(() => resolve({ cls: Number(cls.toFixed(4)), lcp: Math.round(lcp) }), 180);
+    setTimeout(() => resolve({ cls: Number(cls.toFixed(4)), lcp: Math.round(lcp), shifts }), 180);
   }));
 }
 
@@ -167,7 +177,7 @@ try {
   process.exit(0);
 }
 
-const [{ server: wwwServer, url: wwwUrl }, { server: pubServer, url: pubUrl, getDeleteCalls, getCloudState }] = await startServers();
+const [{ server: wwwServer, url: wwwUrl }, { server: pubServer, url: pubUrl, getDeleteCalls, getPostSyncCalls, getCloudState }] = await startServers();
 const browser = await playwright.chromium.launch({ headless: true });
 
 try {
@@ -193,9 +203,9 @@ try {
     assert.equal(errors.length, 0, `[www ${vp.name}] Uncaught JS errors: ${errors.join("; ")}`);
 
     const vitals = await measureVitals(page);
-    console.log(`  [www ${vp.name}] CLS=${vitals.cls} LCP=${vitals.lcp}ms`);
-    assert.ok(vitals.cls < 0.25, `[www ${vp.name}] CLS too high: ${vitals.cls}`);
-    assert.ok(vitals.lcp < 4500, `[www ${vp.name}] LCP too slow: ${vitals.lcp}ms`);
+    console.log(`  [www ${vp.name}] CLS=${vitals.cls} LCP=${vitals.lcp}ms${vitals.shifts.length ? ` shifts=[${vitals.shifts.join("; ")}]` : ""}`);
+    assert.ok(vitals.cls < 0.10, `[www ${vp.name}] CLS exceeds CWV Good threshold 0.10: ${vitals.cls} (${vitals.shifts.join("; ")})`);
+    assert.ok(vitals.lcp < 4000, `[www ${vp.name}] LCP too slow: ${vitals.lcp}ms`);
 
     const missingAlt = await page.evaluate(() =>
       [...document.querySelectorAll("img")]
@@ -238,7 +248,7 @@ try {
 
     const vitals = await measureVitals(page);
     console.log(`  [pwa ${vp.name}] CLS=${vitals.cls} LCP=${vitals.lcp}ms`);
-    assert.ok(vitals.cls < 0.25, `[pwa ${vp.name}] CLS too high: ${vitals.cls}`);
+    assert.ok(vitals.cls < 0.10, `[pwa ${vp.name}] CLS exceeds CWV Good threshold 0.10: ${vitals.cls}`);
 
     // Verify nav buttons have data-nav + aria-controls + keyboard navigation works
     const navScope = vp.width > 900 ? "#sideNav" : "#bottomNav";
@@ -308,6 +318,7 @@ try {
   assert.ok(getCloudState().clearedAt > 0, "Deliberate clear must record clearedAt tombstone");
 
   // GDPR Self-service Delete Cloud Data (#prDeleteCloud -> confirmDlg -> DELETE /api/sync)
+  // Must ALSO pause automatic Cloud Sync so subsequent chats do NOT silently re-upload!
   await pageB.locator("#prDeleteCloud").waitFor({ state: "visible", timeout: 5000 });
   await pageB.click("#prDeleteCloud");
   await pageB.locator("#cfOk").waitFor({ state: "visible", timeout: 5000 });
@@ -315,8 +326,18 @@ try {
   await pageB.waitForTimeout(300);
   assert.equal(getDeleteCalls(), 1, "Confirming Delete Cloud Data must call DELETE /api/sync");
   assert.equal(getCloudState(), null, "Cloud state must be permanently erased after DELETE /api/sync");
+  assert.equal(await pageB.getAttribute("#prSyncStatus", "data-state"), "paused", "Delete Cloud Data must pause automatic sync");
 
-  // Honest offline sync feedback
+  const postsBeforeChat = getPostSyncCalls();
+  await pageB.click('#sideNav button[data-nav="chat"]');
+  await pageB.fill("#input", "Private local-only message while paused");
+  await pageB.click("#send");
+  await pageB.waitForSelector(".msg.bot button.verse-ref", { timeout: 5000 });
+  await pageB.waitForTimeout(1400);
+  assert.equal(getPostSyncCalls(), postsBeforeChat, "Auto-sync must NOT re-upload while cloudSyncPaused is active");
+
+  // Honest offline sync feedback when user explicitly clicks Sync/Re-enable while offline
+  await pageB.click('#sideNav button[data-nav="profile"]');
   await devBCtx.setOffline(true);
   await pageB.click("#prSyncNow");
   await pageB.waitForTimeout(200);

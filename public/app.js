@@ -80,7 +80,9 @@ const T = {
     dayLbl: (n) => `Day ${n}`, markDone: "Mark complete", doneLbl: "Completed ✓", reflectChat: "Reflect in Chat →",
     jEyebrow: "Private · Local Only (Free)", jTitle: "Journal", jSub: "On the Free plan, your notes stay strictly in this browser. With Premium, notes sync over HTTPS to Netlify Blobs and can be deleted anytime from Profile.",
     jEyebrowPro: "Private · Cloud Synced (Premium)", jSubPro: "Synced over HTTPS to your Premium account (Netlify Blobs). Export or delete your cloud copy anytime from Profile.",
-    deleteCloudBtn: "Delete cloud data", deleteCloudTitle: "Delete all cloud data?", deleteCloudBody: "Permanently deletes your synced chat history, journal, and progress from our servers. Local data on this browser is unaffected.", cloudDeleted: "Cloud data permanently deleted ✓",
+    deleteCloudBtn: "Delete cloud data & pause sync", deleteCloudTitle: "Delete all cloud data?", deleteCloudBody: "Permanently deletes your synced chat history, journal, and progress from our servers and pauses automatic Cloud Sync until you explicitly re-enable it. Local data on this browser is unaffected.", cloudDeleted: "Cloud data deleted & Cloud Sync paused ✓",
+    syncPausedNote: "Cloud Sync paused — your data stays strictly on this browser until you re-enable sync.",
+    resumeSyncBtn: "Re-enable Cloud Sync",
     jTitlePh: "Title (optional)", jCats: { all: "All", journal: "Journal", prayer: "Prayer", chat: "From Chat" },
     jPh: "Write an honest thought, doubt, or prayer…", jPrompt: "Prompt idea", jSave: "Save note", jUpdate: "Update note", jCancel: "Cancel",
     jSearch: "Search your notes…", jEmpty: "No journal entries yet. Your first honest thought belongs here.",
@@ -173,7 +175,9 @@ const T = {
     dayLbl: (n) => `Ziua ${n}`, markDone: "Marchează finalizat", doneLbl: "Finalizat ✓", reflectChat: "Reflectează în Chat →",
     jEyebrow: "Privat · Doar pe dispozitiv (Gratuit)", jTitle: "Jurnal", jSub: "Pe planul Gratuit, notele rămân exclusiv în acest browser. Cu Premium, se sincronizează prin HTTPS în Netlify Blobs și pot fi șterse oricând din Profil.",
     jEyebrowPro: "Privat · Sincronizat în Cloud (Premium)", jSubPro: "Sincronizat criptat prin HTTPS în contul tău Premium (Netlify Blobs). Poți exporta sau șterge copia din cloud oricând din Profil.",
-    deleteCloudBtn: "Șterge datele din cloud", deleteCloudTitle: "Ștergi toate datele din cloud?", deleteCloudBody: "Șterge definitiv istoricul, jurnalul și progresul sincronizate pe server. Datele locale din acest browser rămân intacte.", cloudDeleted: "Datele din cloud au fost șterse definitiv ✓",
+    deleteCloudBtn: "Șterge cloud & oprește sync", deleteCloudTitle: "Ștergi toate datele din cloud?", deleteCloudBody: "Șterge definitiv istoricul, jurnalul și progresul sincronizate pe server și oprește sincronizarea automată până când alegi tu să o reactivezi. Datele locale din acest browser rămân intacte.", cloudDeleted: "Datele din cloud au fost șterse și sincronizarea oprită ✓",
+    syncPausedNote: "Sincronizarea în cloud este oprită — datele rămân exclusiv în acest browser până o reactivezi.",
+    resumeSyncBtn: "Reactivează Cloud Sync",
     jTitlePh: "Titlu (opțional)", jCats: { all: "Toate", journal: "Jurnal", prayer: "Rugăciune", chat: "Din Chat" },
     jPh: "Scrie un gând sincer, o îndoială sau o rugăciune…", jPrompt: "Idee de jurnal", jSave: "Salvează nota", jUpdate: "Actualizează", jCancel: "Anulează",
     jSearch: "Caută în jurnal…", jEmpty: "Încă nu ai note în jurnal. Primul gând sincer merită salvat aici.",
@@ -266,7 +270,9 @@ const T = {
     dayLbl: (n) => `Tag ${n}`, markDone: "Als erledigt markieren", doneLbl: "Erledigt ✓", reflectChat: "Im Chat vertiefen →",
     jEyebrow: "Privat · Nur lokal (Gratis)", jTitle: "Tagebuch", jSub: "Im kostenlosen Plan bleiben deine Notizen ausschließlich in diesem Browser. Mit Premium werden sie per HTTPS in Netlify Blobs synchronisiert und sind im Profil jederzeit löschbar.",
     jEyebrowPro: "Privat · Cloud-Sync aktiv (Premium)", jSubPro: "Per HTTPS mit deinem Premium-Konto (Netlify Blobs) synchronisiert. Export oder sofortige Cloud-Löschung jederzeit im Profil.",
-    deleteCloudBtn: "Cloud-Daten löschen", deleteCloudTitle: "Alle Cloud-Daten löschen?", deleteCloudBody: "Löscht deinen synchronisierten Chatverlauf, dein Tagebuch und Fortschritte dauerhaft vom Server. Lokale Daten bleiben erhalten.", cloudDeleted: "Cloud-Daten dauerhaft gelöscht ✓",
+    deleteCloudBtn: "Cloud-Daten löschen & Sync pausieren", deleteCloudTitle: "Alle Cloud-Daten löschen?", deleteCloudBody: "Löscht deinen synchronisierten Chatverlauf, dein Tagebuch und Fortschritte dauerhaft vom Server und pausiert die automatische Synchronisierung, bis du sie bewusst wieder aktivierst. Lokale Daten bleiben erhalten.", cloudDeleted: "Cloud-Daten gelöscht & Sync pausiert ✓",
+    syncPausedNote: "Cloud-Sync pausiert — deine Daten bleiben nur lokal in diesem Browser, bis du Sync wieder aktivierst.",
+    resumeSyncBtn: "Cloud-Sync wieder aktivieren",
     jTitlePh: "Titel (optional)", jCats: { all: "Alle", journal: "Tagebuch", prayer: "Gebet", chat: "Aus Chat" },
     jPh: "Schreibe einen ehrlichen Gedanken, Zweifel oder ein Gebet…", jPrompt: "Impuls-Idee", jSave: "Speichern", jUpdate: "Aktualisieren", jCancel: "Abbrechen",
     jSearch: "Notizen durchsuchen…", jEmpty: "Noch keine Einträge. Dein erster ehrlicher Gedanke gehört hierher.",
@@ -535,8 +541,11 @@ function formatLocalReset(ms) {
 }
 
 /* ---------- Cloud Sync (Premium cross-device) ---------- */
-let syncStatusState = { status: "idle", lastAt: lastSyncAt || null, error: null };
+let cloudSyncPaused = Boolean(store.get("cloudSyncPaused", false));
+let syncStatusState = { status: cloudSyncPaused ? "paused" : "idle", lastAt: lastSyncAt || null, error: null };
 let chatClearedAt = Number(store.get("chatClearedAt", 0)) || 0;
+let syncEpoch = 0;
+let activeSyncAbort = null;
 
 function makeMsgId() {
   return `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -643,23 +652,35 @@ function applySyncedData(data) {
   if (Array.isArray(data.journal)) {
     const map = new Map();
     for (const n of journal) map.set(String(n.id), n);
-    for (const n of data.journal) map.set(String(n.id), n);
-    const merged = [...map.values()].sort((a, b) => b.ts - a.ts).slice(0, 200);
-    if (merged.length !== journal.length) { journal = merged; store.set("journal", journal); changed = true; }
+    for (const n of data.journal) {
+      const key = String(n.id);
+      const prev = map.get(key);
+      if (!prev || Number(n.updatedAt || n.ts || 0) >= Number(prev.updatedAt || prev.ts || 0)) map.set(key, n);
+    }
+    const merged = [...map.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 200);
+    if (JSON.stringify(merged) !== JSON.stringify(journal)) { journal = merged; store.set("journal", journal); changed = true; }
   }
   if (Array.isArray(data.customVerses)) {
     const vMap = new Map();
     for (const v of customVerses) vMap.set(String(v.id), v);
-    for (const v of data.customVerses) vMap.set(String(v.id), v);
+    for (const v of data.customVerses) {
+      const key = String(v.id);
+      const prev = vMap.get(key);
+      if (!prev || Number(v.updatedAt || v.ts || 0) >= Number(prev.updatedAt || prev.ts || 0)) vMap.set(key, v);
+    }
     const mergedV = [...vMap.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 150);
-    if (mergedV.length !== customVerses.length) { customVerses = mergedV; store.set("customVerses", customVerses); changed = true; }
+    if (JSON.stringify(mergedV) !== JSON.stringify(customVerses)) { customVerses = mergedV; store.set("customVerses", customVerses); changed = true; }
   }
   if (Array.isArray(data.customCharacters)) {
     const cMap = new Map();
     for (const c of customCharacters) cMap.set(String(c.id), c);
-    for (const c of data.customCharacters) cMap.set(String(c.id), c);
+    for (const c of data.customCharacters) {
+      const key = String(c.id);
+      const prev = cMap.get(key);
+      if (!prev || Number(c.updatedAt || c.ts || 0) >= Number(prev.updatedAt || prev.ts || 0)) cMap.set(key, c);
+    }
     const mergedC = [...cMap.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 100);
-    if (mergedC.length !== customCharacters.length) { customCharacters = mergedC; store.set("customCharacters", customCharacters); changed = true; }
+    if (JSON.stringify(mergedC) !== JSON.stringify(customCharacters)) { customCharacters = mergedC; store.set("customCharacters", customCharacters); changed = true; }
   }
   if (Array.isArray(data.visits)) {
     visits = [...new Set([...visits, ...data.visits])].sort().slice(-120);
@@ -689,15 +710,18 @@ function applySyncedData(data) {
 
 async function pullCloudSync() {
   if (st.plan !== "premium") return { ok: false, reason: "auth" };
+  if (cloudSyncPaused) return { ok: false, reason: "paused" };
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     syncStatusState = { ...syncStatusState, status: "offline", error: "offline" };
     if (activeView === "profile") renderProfile();
     return { ok: false, reason: "offline" };
   }
+  const myEpoch = syncEpoch;
   syncStatusState = { ...syncStatusState, status: "syncing", error: null };
   if (activeView === "profile") renderProfile();
   try {
     const res = await api("/api/sync");
+    if (myEpoch !== syncEpoch || cloudSyncPaused) return { ok: false, reason: "paused" };
     if (res.status === 401 || res.status === 403) {
       syncStatusState = { ...syncStatusState, status: "auth", error: "auth" };
       if (activeView === "profile") renderProfile();
@@ -709,6 +733,7 @@ async function pullCloudSync() {
       return { ok: false, reason: "error" };
     }
     const j = await res.json();
+    if (myEpoch !== syncEpoch || cloudSyncPaused) return { ok: false, reason: "paused" };
     if (j.data) applySyncedData(j.data);
     lastSyncAt = j.updatedAt || j.data?.updatedAt || Date.now();
     store.set("lastSyncAt", lastSyncAt);
@@ -716,6 +741,7 @@ async function pullCloudSync() {
     if (activeView === "profile") renderProfile();
     return { ok: true, reason: "ok" };
   } catch {
+    if (myEpoch !== syncEpoch || cloudSyncPaused) return { ok: false, reason: "paused" };
     const reason = (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "error";
     syncStatusState = { ...syncStatusState, status: reason, error: reason };
     if (activeView === "profile") renderProfile();
@@ -723,10 +749,15 @@ async function pullCloudSync() {
   }
 }
 
-async function pushCloudSync(replace = false, notify = false) {
+async function pushCloudSync(replace = false, notify = false, explicitResume = false) {
   if (st.plan !== "premium") {
     if (notify) toast(syncStatusMessage("auth"), "err", 3000);
     return { ok: false, reason: "auth" };
+  }
+  if (cloudSyncPaused) {
+    if (!explicitResume) return { ok: false, reason: "paused" };
+    cloudSyncPaused = false;
+    store.set("cloudSyncPaused", false);
   }
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     syncStatusState = { ...syncStatusState, status: "offline", error: "offline" };
@@ -734,10 +765,34 @@ async function pushCloudSync(replace = false, notify = false) {
     if (notify) toast(syncStatusMessage("offline"), "err", 3000);
     return { ok: false, reason: "offline" };
   }
+  const myEpoch = syncEpoch;
+  const startedAt = Date.now();
+  activeSyncAbort?.abort();
+  const ac = new AbortController();
+  activeSyncAbort = ac;
   syncStatusState = { ...syncStatusState, status: "syncing", error: null };
   if (activeView === "profile") renderProfile();
   try {
-    const res = await api("/api/sync", { history, clearedAt: chatClearedAt, journal, customVerses, customCharacters, visits, readDays, planDone, replace });
+    const res = await api("/api/sync", {
+      history,
+      clearedAt: chatClearedAt,
+      journal,
+      customVerses,
+      customCharacters,
+      visits,
+      readDays,
+      planDone,
+      replace,
+      clientSyncStartedAt: startedAt,
+    }, ac.signal);
+    if (myEpoch !== syncEpoch || cloudSyncPaused) return { ok: false, reason: "paused" };
+    if (res.status === 409) {
+      cloudSyncPaused = true;
+      store.set("cloudSyncPaused", true);
+      syncStatusState = { status: "paused", lastAt: null, error: null };
+      if (activeView === "profile") renderProfile();
+      return { ok: false, reason: "paused" };
+    }
     if (res.status === 401 || res.status === 403) {
       syncStatusState = { ...syncStatusState, status: "auth", error: "auth" };
       if (activeView === "profile") renderProfile();
@@ -751,30 +806,42 @@ async function pushCloudSync(replace = false, notify = false) {
       return { ok: false, reason: "error" };
     }
     const j = await res.json();
+    if (myEpoch !== syncEpoch || cloudSyncPaused) return { ok: false, reason: "paused" };
     if (j.data) applySyncedData(j.data);
     lastSyncAt = j.updatedAt || Date.now();
     store.set("lastSyncAt", lastSyncAt);
+    st.hasCloudData = true;
     syncStatusState = { status: "ok", lastAt: lastSyncAt, error: null };
     if (activeView === "profile") renderProfile();
+    if (activeView === "journal") renderJournal();
     if (notify) toast(t().syncedOk, "ok", 2200);
     return { ok: true, reason: "ok" };
-  } catch {
+  } catch (e) {
+    if (e?.name === "AbortError" || myEpoch !== syncEpoch || cloudSyncPaused) return { ok: false, reason: "paused" };
     const reason = (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "error";
     syncStatusState = { ...syncStatusState, status: reason, error: reason };
     if (activeView === "profile") renderProfile();
     if (notify) toast(syncStatusMessage(reason), "err", 3000);
     return { ok: false, reason };
+  } finally {
+    if (activeSyncAbort === ac) activeSyncAbort = null;
   }
 }
 
 function scheduleCloudSync(replace = false) {
-  if (st.plan !== "premium") return;
+  if (st.plan !== "premium" || cloudSyncPaused) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => { pushCloudSync(replace, false); }, 1200);
 }
 
 async function deleteCloudData() {
-  if (st.plan !== "premium") return false;
+  if (st.plan !== "premium" && !st.hasCloudData) return false;
+  // Immediately pause auto-sync, cancel pending timers and abort any in-flight sync so data cannot re-upload!
+  clearTimeout(syncTimer);
+  syncEpoch++;
+  activeSyncAbort?.abort();
+  cloudSyncPaused = true;
+  store.set("cloudSyncPaused", true);
   try {
     const res = await fetch("/api/sync", {
       method: "DELETE",
@@ -785,10 +852,12 @@ async function deleteCloudData() {
       return false;
     }
     lastSyncAt = null;
+    st.hasCloudData = false;
     store.set("lastSyncAt", null);
-    syncStatusState = { status: "idle", lastAt: null, error: null };
+    syncStatusState = { status: "paused", lastAt: null, error: null };
     if (activeView === "profile") renderProfile();
-    toast(t().cloudDeleted, "ok", 2600);
+    if (activeView === "journal") renderJournal();
+    toast(t().cloudDeleted, "ok", 2800);
     return true;
   } catch {
     toast(syncStatusMessage(navigator.onLine ? "error" : "offline"), "err", 3000);
@@ -2111,10 +2180,10 @@ function renderPlansView() {
 /* ---------- 5. JOURNAL VIEW ---------- */
 function renderJournal() {
   const x = t();
-  const prem = st.plan === "premium";
-  $("jEyebrow").textContent = prem ? x.jEyebrowPro : x.jEyebrow;
+  const cloudActive = st.plan === "premium" && !cloudSyncPaused;
+  $("jEyebrow").textContent = cloudActive ? x.jEyebrowPro : x.jEyebrow;
   $("jTitle").textContent = x.jTitle;
-  $("jSub").textContent = prem ? x.jSubPro : x.jSub;
+  $("jSub").textContent = cloudActive ? x.jSubPro : (cloudSyncPaused && st.plan === "premium" ? x.syncPausedNote : x.jSub);
   $("jExport").textContent = x.exportJournal;
   $("jExport").disabled = journal.length === 0;
   if ($("jTitleInput")) $("jTitleInput").placeholder = x.jTitlePh;
@@ -2304,25 +2373,28 @@ function renderProfile() {
   $("prExportJournal").disabled = journal.length === 0;
   $("prBackupExport").textContent = x.backupExport;
   $("prBackupImport").textContent = x.backupImport;
-  $("prSyncNow").textContent = syncStatusState.status === "syncing" ? syncStatusMessage("syncing") : x.syncNow;
+  $("prSyncNow").textContent = syncStatusState.status === "syncing"
+    ? syncStatusMessage("syncing")
+    : (cloudSyncPaused ? x.resumeSyncBtn : x.syncNow);
   $("prSyncNow").disabled = syncStatusState.status === "syncing";
   $("prSyncNow").hidden = !prem;
   const syncTime = formatSyncDateTime(syncStatusState.lastAt || lastSyncAt);
   let syncLine = prem ? x.syncPremiumOn(syncTime) : x.syncFreeNote;
   if (prem) {
-    if (syncStatusState.status === "syncing") syncLine = syncStatusMessage("syncing");
+    if (cloudSyncPaused || syncStatusState.status === "paused") syncLine = x.syncPausedNote;
+    else if (syncStatusState.status === "syncing") syncLine = syncStatusMessage("syncing");
     else if (syncStatusState.status === "offline") syncLine = syncStatusMessage("offline");
     else if (syncStatusState.status === "auth") syncLine = syncStatusMessage("auth");
     else if (syncStatusState.status === "error") syncLine = syncStatusMessage("error");
     else if (syncTime) syncLine = x.syncPremiumOn(syncTime);
   }
   $("prSyncStatus").textContent = syncLine;
-  $("prSyncStatus").dataset.state = prem ? syncStatusState.status : "free";
+  $("prSyncStatus").dataset.state = prem ? (cloudSyncPaused ? "paused" : syncStatusState.status) : "free";
   $("prSyncStatus").hidden = !prem;
   $("prReset").textContent = x.resetBtn;
   if ($("prDeleteCloud")) {
     $("prDeleteCloud").textContent = x.deleteCloudBtn;
-    $("prDeleteCloud").hidden = !prem;
+    $("prDeleteCloud").hidden = !(prem || st.hasCloudData);
   }
   $("lPrivacy").textContent = x.privacy;
   $("lTerms").textContent = x.terms;
@@ -2828,10 +2900,11 @@ $("jForm").addEventListener("submit", (e) => {
   if (!txt) return;
   if (editingNoteId) {
     const n = journal.find((item) => item.id === editingNoteId);
-    if (n) { n.text = txt; n.title = title; n.cat = journalCat; }
+    if (n) { n.text = txt; n.title = title; n.cat = journalCat; n.updatedAt = Date.now(); }
     editingNoteId = null;
   } else {
-    journal.unshift({ id: Date.now(), ts: Date.now(), title, cat: journalCat, text: txt });
+    const nowTs = Date.now();
+    journal.unshift({ id: `n_${nowTs.toString(36)}_${Math.random().toString(36).slice(2, 6)}`, ts: nowTs, updatedAt: nowTs, title, cat: journalCat, text: txt });
   }
   store.set("journal", journal);
   scheduleCloudSync();
@@ -2870,7 +2943,7 @@ $("mManage").onclick = manage;
 $("mRestore").onclick = () => openRestore("email");
 $("prExportChat").onclick = exportChat;
 $("prExportJournal").onclick = exportJournal;
-$("prSyncNow").onclick = () => pushCloudSync(false, true);
+$("prSyncNow").onclick = () => pushCloudSync(false, true, true);
 $("prBackupExport").onclick = exportBackupJson;
 $("prBackupImport").onclick = () => $("prBackupFile").click();
 $("prBackupFile").addEventListener("change", (e) => {

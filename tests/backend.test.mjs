@@ -1233,4 +1233,106 @@ test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy
     const src = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
     assert.doesNotMatch(src, /console\.log\s*\(/, `${rel} nu trebuie să folosească console.log pe date ale utilizatorilor`);
   }
+
+  // 4. Single Source of Truth GDPR privacy policy: shared/privacy.html is byte-for-byte identical across all 3 surfaces & complete in RO/EN/DE
+  const canonicalPriv = fs.readFileSync(new URL("../shared/privacy.html", import.meta.url), "utf8");
+  for (const rel of ["../public/privacy.html", "../www/privacy.html", "../mobile/privacy.html"]) {
+    assert.equal(fs.readFileSync(new URL(rel, import.meta.url), "utf8"), canonicalPriv, `${rel} trebuie sincronizat identic din shared/privacy.html`);
+  }
+  const roSec = canonicalPriv.split('id="ro"')[1].split('id="en"')[0];
+  const enSec = canonicalPriv.split('id="en"')[1].split('id="de"')[0];
+  const deSec = canonicalPriv.split('id="de"')[1];
+  for (const [label, sec] of [["RO", roSec], ["EN", enSec], ["DE", deSec]]) {
+    assert.match(sec, /30/, `${label} trebuie să documenteze retenția de 30 de zile`);
+    assert.match(sec, /DELETE \/api\/sync/, `${label} trebuie să documenteze ștergerea DELETE /api/sync`);
+    assert.match(sec, /Anthropic/, `${label} trebuie să menționeze Anthropic`);
+    assert.match(sec, /Netlify Blobs/, `${label} trebuie să menționeze Netlify Blobs`);
+    assert.match(sec, /Stripe/, `${label} trebuie să menționeze Stripe`);
+    assert.match(sec, /Resend/, `${label} trebuie să menționeze Resend`);
+  }
+});
+
+test("Cloud Sync: conflict notițe (updatedAt), ștergere în timpul unui sync (409), retenție 30d + GDPR DELETE după expirare Premium & cloudSyncPaused", async () => {
+  const { default: syncFn } = await import("../netlify/functions/sync.mjs");
+  const fs = await import("node:fs");
+  const devA = await newDevice();
+  const devB = await newDevice();
+
+  stripeMock({ clientRef: common.parseToken(devA) });
+  const { restoreCode } = await (await claim(req("/api/claim", { token: devA, body: { session_id: "cs_test_1" } }))).json();
+  assert.equal((await restore(req("/api/restore", { token: devB, body: { code: restoreCode } }))).status, 200);
+
+  // 1. Two devices edit the SAME journal note (id="n_shared") -> higher updatedAt wins deterministically
+  await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devA,
+    body: { journal: [{ id: "n_shared", ts: 1000, updatedAt: 2500, cat: "journal", text: "Versiunea mai nouă de pe telefon" }] },
+  }));
+  const conflictRes = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devB,
+    body: { journal: [{ id: "n_shared", ts: 1000, updatedAt: 1500, cat: "journal", text: "Versiunea mai veche de pe laptop" }] },
+  }))).json();
+  assert.equal(conflictRes.data.journal.length, 1);
+  assert.equal(conflictRes.data.journal[0].text, "Versiunea mai nouă de pe telefon");
+
+  // 2. Delete during an in-flight sync: stale POST started BEFORE DELETE returns 409 and does NOT resurrect data!
+  const staleStartedAt = Date.now() - 500;
+  assert.equal((await syncFn(req("/api/sync", { method: "DELETE", token: devA }))).status, 200);
+  const inFlightPost = await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devB,
+    body: {
+      clientSyncStartedAt: staleStartedAt,
+      history: [{ id: "m_zombie", role: "user", content: "Nu trebuie să reînvie", ts: Date.now() }],
+    },
+  }));
+  assert.equal(inFlightPost.status, 409, "POST început înainte de DELETE trebuie respins cu 409 deleted_in_flight");
+  assert.equal((await (await syncFn(req("/api/sync", { method: "GET", token: devA }))).json()).data, null);
+
+  // Re-upload fresh data while still active, then cancel Premium subscription
+  assert.equal((await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devA,
+    body: { clientSyncStartedAt: Date.now() + 10, history: [{ id: "m_keep", role: "user", content: "Date pentru export post-anulare", ts: Date.now() }] },
+  }))).status, 200);
+
+  const tNow = Math.floor(Date.now() / 1000);
+  await webhook(signedWebhook({
+    type: "customer.subscription.deleted",
+    created: tNow + 50,
+    data: { object: { id: "sub_1", customer: "cus_1", status: "canceled", current_period_end: tNow - 3 * 86400 } },
+  }));
+
+  // 3. Former subscriber (now plan="free") MUST still see hasCloudData=true, export via GET, and erase via DELETE, while POST is blocked (403)
+  const stCanceled = await (await status(req("/api/status", { method: "GET", token: devA }))).json();
+  assert.equal(stCanceled.plan, "free");
+  assert.equal(stCanceled.hasCloudData, true, "Fostul abonat trebuie să vadă că are încă date în cloud");
+  assert.ok(stCanceled.cloudRetentionUntil > Date.now(), "Fostul abonat trebuie să aibă fereastră de retenție 30 de zile");
+
+  assert.equal((await syncFn(req("/api/sync", { method: "POST", token: devA, body: { history: [] } }))).status, 403);
+  const exportAfterCancel = await (await syncFn(req("/api/sync", { method: "GET", token: devA }))).json();
+  assert.equal(exportAfterCancel.data.history[0].id, "m_keep");
+
+  // 4. After 30-day retention window expires, GET auto-purges expired cloud data
+  const cusRec = await common.store("customers").get("cus_1");
+  cusRec.retentionUntil = Date.now() - 1000;
+  await common.store("customers").setJSON("cus_1", cusRec);
+  const purgedRes = await (await syncFn(req("/api/sync", { method: "GET", token: devA }))).json();
+  assert.equal(purgedRes.data, null);
+  assert.equal(purgedRes.purged, true, "Datele expirate după 30 de zile trebuie șterse automat");
+
+  // 5. Former subscriber can also explicitly call DELETE /api/sync anytime (within retention)
+  await common.store("sync").setJSON("cus_1", { history: [{ id: "m_del2", role: "user", content: "Șterge-mă", ts: Date.now() }] });
+  cusRec.retentionUntil = Date.now() + 10 * 86400e3;
+  await common.store("customers").setJSON("cus_1", cusRec);
+  assert.equal((await syncFn(req("/api/sync", { method: "DELETE", token: devA }))).status, 200);
+  assert.equal((await (await syncFn(req("/api/sync", { method: "GET", token: devA }))).json()).data, null);
+
+  // 6. Clients persist cloudSyncPaused on cloud delete & support partial backup JSON import
+  const pubApp = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  const mobApp = fs.readFileSync(new URL("../mobile/js/app.js", import.meta.url), "utf8");
+  assert.match(pubApp, /cloudSyncPaused\s*=\s*true/);
+  assert.match(mobApp, /S\.cloudSyncPaused\s*=\s*true/);
+  assert.match(pubApp, /!Array\.isArray\(parsed\.history\)\s*&&\s*!Array\.isArray\(parsed\.journal\)/);
 });
