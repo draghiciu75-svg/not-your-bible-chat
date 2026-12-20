@@ -221,7 +221,7 @@ function weekDots() {
 function applyTheme() {
   const dark = S.theme === "dark" || (S.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  const m = $('meta[name="theme-color"]'); if (m) m.content = dark ? "#0b1411" : "#f5f0e6";
+  const m = $('meta[name="theme-color"]'); if (m) m.content = dark ? "#101a28" : "#f6f2e9";
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
 

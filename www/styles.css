@@ -513,7 +513,7 @@ a { color: inherit; }
   overflow: hidden;
   background:
     radial-gradient(ellipse 62% 85% at 92% -12%, rgba(215, 154, 43, .22), transparent 62%),
-    linear-gradient(155deg, #122019 0%, #1b3229 60%, #22463a 100%);
+    linear-gradient(155deg, #101a28 0%, #172638 60%, #263b53 100%);
   color: #f6f3ec;
   border-radius: 24px;
   padding: 28px;
@@ -746,7 +746,7 @@ a { color: inherit; }
 }
 
 .msg-row.user .bubble {
-  background: linear-gradient(135deg, #16372c 0%, #245846 100%);
+  background: linear-gradient(135deg, #172638 0%, #263b53 100%);
   color: #ffffff;
   border-bottom-right-radius: 6px;
   box-shadow: 0 8px 18px -10px rgba(23, 61, 49, .5);
@@ -979,7 +979,7 @@ a { color: inherit; }
 }
 
 .price-card-featured {
-  background: linear-gradient(155deg, #1e4f42 0%, #0e211b 100%);
+  background: linear-gradient(155deg, #263b53 0%, #101a28 100%);
   color: #ffffff;
   border: 2px solid var(--gold);
   border-radius: 24px;
@@ -1561,8 +1561,8 @@ html.dark body.mode-app .m-tab-btn.active {
 body.mode-app {
   --app-canvas: #f5f4ee;
   --app-paper: #ffffff;
-  --app-forest: #16372c;
-  --app-forest-2: #245846;
+  --app-forest: #172638;
+  --app-forest-2: #263b53;
   --app-gold: #d7b66e;
   --app-hairline: rgba(24, 46, 36, .11);
 }
@@ -1601,7 +1601,7 @@ body.mode-app .side-nav-btn {
 body.mode-app .side-nav-btn:hover { background: #eef2ec; transform: translateX(2px); }
 body.mode-app .side-nav-btn.active {
   color: #fff;
-  background: linear-gradient(135deg, #16372c 0%, #2d624d 100%);
+  background: linear-gradient(135deg, #172638 0%, #263b53 100%);
   box-shadow: 0 10px 24px -8px rgba(23, 61, 49, .45);
 }
 body.mode-app .side-nav-btn.active svg { color: #eccf8e; }
@@ -1927,7 +1927,7 @@ html.dark .cycle-btn.active {
   border-color: var(--gold);
 }
 .msg-row.user .bubble {
-  background: linear-gradient(135deg, #245846 0%, #16342b 62%, #102a22 100%);
+  background: linear-gradient(135deg, #263b53 0%, #172638 62%, #101a28 100%);
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 14px 28px -16px rgba(22, 52, 43, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
