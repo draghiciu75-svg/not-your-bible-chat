@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",
-    "@capacitor/core": "^7.6.11"
+    "@capacitor/core": "^9.2.0"
   },
   "engines": {
     "node": ">=20"
