@@ -67,28 +67,51 @@ let syncPushTimer = null;
 const syncState = { status: "idle", lastAt: S.lastSyncAt || null };
 const makeMsgId = () => `m-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-function mergeMobileChat(localList, remoteList) {
+function isLegacyId(id) {
+  return typeof id === "string" && (id.startsWith("m-leg-") || id.startsWith("legacy_"));
+}
+
+function mergeMobileChat(localList, remoteList, clearedAt = S.chatClearedAt || 0) {
   const map = new Map();
   let seq = 0;
+  const legLocal = new Map();
   for (const m of localList || []) {
     if (!m || m.err || !m.text) continue;
-    const ts = Number(m.ts) || 0;
-    const id = m.id ? String(m.id) : `${m.role}|${ts}|${String(m.text).slice(0, 80)}`;
-    if (!map.has(id)) map.set(id, { ...m, id, ts: ts || (Date.now() + seq), _seq: seq++ });
+    const ts = Number(m.ts) || (seq + 1);
+    if (clearedAt && ts <= clearedAt) continue;
+    const lk = `${m.role}|${String(m.text).trim()}`;
+    const occ = legLocal.get(lk) || 0;
+    legLocal.set(lk, occ + 1);
+    const id = m.id ? String(m.id) : `legacy_${m.role}_${occ}_${String(m.text).slice(0, 60)}`;
+    if (!map.has(id)) map.set(id, { ...m, id, ts, _seq: seq++ });
   }
+  const legRemote = new Map();
   for (const rm of remoteList || []) {
     if (!rm || !rm.content) continue;
-    const ts = Number(rm.ts) || 0;
-    const id = rm.id ? String(rm.id) : `${rm.role}|${ts}|${String(rm.content).slice(0, 80)}`;
+    const ts = Number(rm.ts) || (seq + 1);
+    if (clearedAt && ts <= clearedAt) continue;
+    const lk = `${rm.role}|${String(rm.content).trim()}`;
+    const occ = legRemote.get(lk) || 0;
+    legRemote.set(lk, occ + 1);
+    const id = rm.id ? String(rm.id) : `legacy_${rm.role}_${occ}_${String(rm.content).slice(0, 60)}`;
     if (!map.has(id)) {
-      map.set(id, { id, ts: ts || (Date.now() + seq), role: rm.role, text: rm.content, ...(rm.crisis ? { crisis: true } : {}), _seq: seq++ });
+      map.set(id, { id, ts, role: rm.role, text: rm.content, ...(rm.crisis ? { crisis: true } : {}), _seq: seq++ });
     }
   }
   const sorted = [...map.values()].sort((a, b) => (a.ts - b.ts) || (a._seq - b._seq)).map(({ _seq, ...m }) => m);
   const out = [];
   for (const m of sorted) {
     const prev = out[out.length - 1];
-    if (prev && prev.role === m.role && prev.text === m.text && Math.abs((prev.ts || 0) - (m.ts || 0)) <= 2000) continue;
+    if (
+      prev &&
+      prev.role === m.role &&
+      prev.text === m.text &&
+      (isLegacyId(prev.id) || isLegacyId(m.id)) &&
+      Math.abs((prev.ts || 0) - (m.ts || 0)) <= 2000
+    ) {
+      if (isLegacyId(prev.id) && !isLegacyId(m.id)) out[out.length - 1] = m;
+      continue;
+    }
     out.push(m);
   }
   return out.slice(-60);
@@ -120,8 +143,11 @@ function applyRemoteSync(remote) {
       if (Array.isArray(arr)) S.plans[k] = [...new Set([...(S.plans[k] || []), ...arr])].sort((a, b) => a - b);
     }
   }
-  if (Array.isArray(remote.history) && remote.history.length) {
-    S.chat = mergeMobileChat(S.chat, remote.history);
+  if (Number(remote.clearedAt) > (S.chatClearedAt || 0)) {
+    S.chatClearedAt = Number(remote.clearedAt);
+  }
+  if (Array.isArray(remote.history) || S.chatClearedAt) {
+    S.chat = mergeMobileChat(S.chat, Array.isArray(remote.history) ? remote.history : [], S.chatClearedAt || 0);
   }
   if (remote.updatedAt) {
     syncState.lastAt = remote.updatedAt;
@@ -185,6 +211,7 @@ async function pushCloudSync() {
         content: m.text,
         ...(m.crisis ? { crisis: true } : {}),
       })),
+      clearedAt: Number(S.chatClearedAt) || 0,
       journal: S.notes.slice(0, 200).map((n) => ({ id: n.id, ts: n.ts, cat: "journal", text: n.text })),
       visits: S.visits.slice(-120),
       readDays: S.read,
@@ -734,7 +761,10 @@ function paintQuiz() {
 function renderJournal() {
   const X = t(); const fmtD = (ts) => new Date(ts).toLocaleDateString(S.lang === "ro" ? "ro-RO" : S.lang === "de" ? "de-DE" : "en-US", { day: "numeric", month: "short", year: "numeric" });
   const notes = [...S.notes].sort((a, b) => b.ts - a.ts);
-  $("#s-journal").innerHTML = `<div class="top"><div class="hello"><small>${esc(X.jSub)}</small><h1>${esc(X.jTitle)}</h1></div>${notes.length ? `<button class="j-export" data-act="exportJournal">${esc(X.jExport)}</button>` : ""}</div>
+  const subTxt = S.supporter
+    ? (S.lang === "ro" ? "Privat · Sincronizat Cloud (Premium)" : S.lang === "de" ? "Privat · Cloud-Sync (Premium)" : "Private · Cloud Synced (Premium)")
+    : X.jSub;
+  $("#s-journal").innerHTML = `<div class="top"><div class="hello"><small>${esc(subTxt)}</small><h1>${esc(X.jTitle)}</h1></div>${notes.length ? `<button class="j-export" data-act="exportJournal">${esc(X.jExport)}</button>` : ""}</div>
     ${notes.length ? `<div class="stack">${notes.map((n) => `<button class="note-card" data-act="note" data-id="${n.id}"><div class="d"><span>${esc(fmtD(n.ts))}</span>${ic("pencil", "xs")}</div><p>${esc(n.text)}</p></button>`).join("")}</div>`
       : `<div class="empty"><div class="big">📖</div><h3 style="margin-bottom:6px;color:var(--ink)">${esc(X.jEmptyT)}</h3>${esc(X.jEmptyP)}</div>`}
     <button class="fab" data-act="newNote" aria-label="${esc(X.jNew)}">${ic("plus", "lg")}</button>`;
@@ -794,6 +824,7 @@ function renderMe() {
       <button class="setrow" data-act="help">${ic("phone")}<span>${esc(X.help)}</span>${ic("right", "sm")}</button>
       <button class="setrow" data-act="link" data-u="privacy.html">${ic("shield")}<span>${esc(X.privacy)}</span>${ic("right", "sm")}</button>
       <button class="setrow" data-act="link" data-u="terms.html">${ic("journal")}<span>${esc(X.terms)}</span>${ic("right", "sm")}</button>
+      ${prem ? `<button class="setrow" data-act="deleteCloud" style="color:var(--coral)">${ic("trash")}<span>${esc(S.lang === "ro" ? "Șterge datele din cloud" : S.lang === "de" ? "Cloud-Daten löschen" : "Delete cloud data")}</span></button>` : ""}
       <button class="setrow" data-act="reset" style="color:var(--coral)">${ic("trash")}<span>${esc(X.reset)}</span></button>
     </div></div>
     <p class="muted" style="text-align:center;font-size:12px">${esc(X.version)} ${VERSION}</p>`;
@@ -959,7 +990,7 @@ const acts = {
   ask: (b) => { if (b.dataset.close) closeSheet(); ask(b.dataset.q); },
   send: () => sendMsg(),
   retry: (b) => { const i = +b.dataset.i; const m = S.chat[i]; S.chat.splice(i, 1); if (S.chat[i - 1]?.role === "user") S.chat.splice(i - 1, 1); ask(m.retry); },
-  newChat: () => { if (busy) return; S.chat = []; save(); paintChat(); },
+  newChat: () => { if (busy) return; S.chat = []; S.chatClearedAt = Date.now(); save(); paintChat(); },
   copyMsg: (b) => copyText(S.chat[+b.dataset.i].text),
   speakMsg: (b) => speak(S.chat[+b.dataset.i].text),
   shareMsg: (b) => shareText(S.chat[+b.dataset.i].text),
@@ -1007,6 +1038,27 @@ const acts = {
   theme: (b) => { S.theme = b.dataset.v; save(); applyTheme(); renderMe(); },
   about: () => sheet(`<h2>${esc(t().about)}</h2><p style="margin:12px 0;color:var(--ink2)">${esc(t().aboutP)}</p><p class="muted" style="font-size:13px">${esc(t().version)} ${VERSION}</p>`),
   link: (b) => { window.open(b.dataset.u, "_blank", "noopener,noreferrer"); },
+  deleteCloud: () => {
+    const ttl = S.lang === "ro" ? "Ștergi datele din cloud?" : S.lang === "de" ? "Cloud-Daten löschen?" : "Delete cloud data?";
+    const body = S.lang === "ro" ? "Șterge definitiv copia sincronizată de pe server. Datele locale rămân pe dispozitiv." : S.lang === "de" ? "Löscht deine synchronisierte Cloud-Kopie dauerhaft vom Server." : "Permanently erases your synced copy from our servers. Local device data stays untouched.";
+    confirmSheet(ttl, body, t().jDelete, async () => {
+      closeSheet();
+      try {
+        const r = await fetch(`${API}/api/sync`, { method: "DELETE", headers: await apiHeaders() });
+        if (r.ok) {
+          syncState = { status: "idle", lastAt: null };
+          S.lastSyncAt = null;
+          localStorage.setItem(KEY, JSON.stringify({ ...S, chat: S.chat.filter((m) => !m.err).slice(-60) }));
+          renderMe();
+          toast(S.lang === "ro" ? "✓ Date șterse din cloud" : S.lang === "de" ? "✓ Cloud-Daten gelöscht" : "✓ Cloud data deleted");
+        } else {
+          toast(syncMsgCopy(r.status === 401 || r.status === 403 ? "auth" : "error"));
+        }
+      } catch (_) {
+        toast(syncMsgCopy(navigator.onLine ? "error" : "offline"));
+      }
+    });
+  },
   reset: () => {
     confirmSheet(t().reset, t().resetQ, t().jDelete, () => {
       try { localStorage.removeItem(KEY); } catch (_) {}

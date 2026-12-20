@@ -279,10 +279,10 @@
       if (!remote) return;
       if (Array.isArray(remote.journal) && remote.journal.length) {
         const map = new Map();
-        journal.forEach((n) => map.set(String(n.id), n));
+        journalEntries.forEach((n) => map.set(String(n.id), n));
         remote.journal.forEach((n) => map.set(String(n.id), { id: n.id, ts: n.ts, title: n.title || "", cat: n.cat || "journal", text: n.text, date: new Date(n.ts || Date.now()).toLocaleDateString() }));
-        journal = [...map.values()].sort((a, b) => (b.ts || b.id) - (a.ts || a.id)).slice(0, 200);
-        store.set("nybc_journal", journal);
+        journalEntries = [...map.values()].sort((a, b) => (b.ts || b.id) - (a.ts || a.id)).slice(0, 200);
+        store.set("nybc_journal", journalEntries);
       }
       if (Array.isArray(remote.customVerses) && remote.customVerses.length) {
         const vm = new Map();
@@ -298,19 +298,28 @@
         customCharacters = [...cm.values()].slice(0, 100);
         store.set("nybc_custom_characters", customCharacters);
       }
-      if (Array.isArray(remote.history) && remote.history.length) {
+      const clearedAt = Number(remote.clearedAt) || 0;
+      if (Array.isArray(remote.history) || clearedAt > 0) {
         const msgMap = new Map();
         let seq = 0;
+        const legA = new Map();
         chatHistory.filter((m) => m.id !== "welcome" && m.id !== "typing" && m.text).forEach((m) => {
-          const ts = Number(m.ts) || 0;
-          const id = m.id ? String(m.id) : `${m.role}|${ts}|${String(m.text).slice(0, 80)}`;
-          if (!msgMap.has(id)) msgMap.set(id, { ...m, id, ts: ts || (Date.now() + seq), _seq: seq++ });
+          const ts = Number(m.ts) || (seq + 1);
+          if (clearedAt && ts <= clearedAt) return;
+          const lk = `${m.role}|${String(m.text).trim()}`;
+          const occ = legA.get(lk) || 0; legA.set(lk, occ + 1);
+          const id = m.id ? String(m.id) : `legacy_${m.role}_${occ}_${String(m.text).slice(0, 60)}`;
+          if (!msgMap.has(id)) msgMap.set(id, { ...m, id, ts, _seq: seq++ });
         });
-        remote.history.forEach((m) => {
+        const legB = new Map();
+        (remote.history || []).forEach((m) => {
           if (!m || !m.content) return;
-          const ts = Number(m.ts) || 0;
-          const id = m.id ? String(m.id) : `${m.role}|${ts}|${String(m.content).slice(0, 80)}`;
-          if (!msgMap.has(id)) msgMap.set(id, { id, ts: ts || (Date.now() + seq), role: m.role === "user" ? "user" : "bot", text: m.content, _seq: seq++ });
+          const ts = Number(m.ts) || (seq + 1);
+          if (clearedAt && ts <= clearedAt) return;
+          const lk = `${m.role}|${String(m.content).trim()}`;
+          const occ = legB.get(lk) || 0; legB.set(lk, occ + 1);
+          const id = m.id ? String(m.id) : `legacy_${m.role}_${occ}_${String(m.content).slice(0, 60)}`;
+          if (!msgMap.has(id)) msgMap.set(id, { id, ts, role: m.role === "user" ? "user" : "bot", text: m.content, _seq: seq++ });
         });
         chatHistory = [...msgMap.values()].sort((a, b) => (a.ts - b.ts) || (a._seq - b._seq)).map(({ _seq, ...m }) => m).slice(-40);
         store.set("nybc_chat", chatHistory);
@@ -331,7 +340,7 @@
             role: m.role === "user" ? "user" : "assistant",
             content: String(m.text)
           })),
-          journal: journal.slice(0, 200).map((n) => ({ id: Number(n.id) || Date.now(), ts: Number(n.ts) || Number(n.id) || Date.now(), title: n.title || "", cat: n.cat || "journal", text: String(n.text || "") })),
+          journal: journalEntries.slice(0, 200).map((n) => ({ id: Number(n.id) || Date.now(), ts: Number(n.ts) || Number(n.id) || Date.now(), title: n.title || "", cat: n.cat || "journal", text: String(n.text || "") })),
           customVerses: customVerses.slice(0, 150),
           customCharacters: customCharacters.slice(0, 100),
           visits: Object.keys(rhythm?.days || {}).slice(-120)

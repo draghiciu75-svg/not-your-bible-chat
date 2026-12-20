@@ -73,8 +73,8 @@ Redeploy după ce adaugi variabilele. Datele (utilizare, abonamente) se salveaz�
 ## Rulare locală
 ```
 npm install
-npm test                      # 43 teste automate backend, 2-device Cloud Sync, SW offline, design tokens, criză, SEO
-npm run test:e2e              # teste Playwright în browser (375/768/1024/1440px, Sync, offline, accesibilitate)
+npm test                      # 45 teste automate backend, Cloud Sync edge-cases, GDPR/privacy, SW offline, criză, SEO
+npm run test:e2e              # teste Playwright în browser (375/768/1024/1440px, CWV, Sync, DELETE cloud, a11y)
 npm run sync:surfaces:check   # verifică zero divergență între public/, www/ și mobile/
 npm run check:launch:strict   # verificare strictă pre-lansare (eșuează pe orice TODO/env lipsă)
 npm run dev:mock              # http://localhost:8899 cu AI și Stripe simulate

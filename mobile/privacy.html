@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — "Not your bible chat"</title>
+  <title>Privacy Policy / Confidențialitate / Datenschutz — "Not your bible chat"</title>
   <style>
-    :root { --bg:#faf7f2; --card:#fff; --ink:#152520; --muted:#56655f; --accent:#d94e1f; --border:#e6dfd3; }
+    :root { --bg:#f6f2e9; --card:#fffdf8; --ink:#172638; --muted:#637184; --accent:#b99a65; --border:#e5ded2; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg:#121816; --card:#1b2421; --ink:#f2ede4; --muted:#a4b0aa; --accent:#ea7a52; --border:#2b3833; }
+      :root { --bg:#101a28; --card:#1d2c40; --ink:#f5f0e7; --muted:#a9b5c3; --accent:#d0b27e; --border:#35445a; }
     }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; padding:24px 16px 64px; }
-    .wrap { max-width:780px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px 28px; }
-    h1 { margin:0 0 8px; font-size:1.7rem; }
-    h2 { margin:26px 0 8px; font-size:1.15rem; color:var(--ink); }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; padding:24px 16px 64px; }
+    .wrap { max-width:820px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px 28px; }
+    h1 { margin:0 0 8px; font-size:1.75rem; }
+    h2 { margin:26px 0 8px; font-size:1.18rem; color:var(--ink); }
     p, li { color:var(--muted); font-size:0.95rem; }
-    .badge { display:inline-block; background:#f3ece1; color:var(--accent); font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
+    strong { color:var(--ink); }
+    a { color:var(--accent); }
+    .badge { display:inline-block; background:rgba(185,154,101,0.16); color:var(--ink); font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; }
     .langs { display:flex; gap:8px; margin:16px 0 24px; flex-wrap:wrap; }
     .langs a { text-decoration:none; font-weight:700; font-size:0.84rem; padding:6px 12px; border-radius:999px; border:1px solid var(--border); color:var(--ink); }
     hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
@@ -25,66 +27,70 @@
 </head>
 <body>
   <main class="wrap">
-    <span class="badge">"Not your bible chat" · Privacy Policy</span>
+    <span class="badge">"Not your bible chat" · GDPR &amp; Privacy Policy</span>
     <h1>Privacy Policy / Confidențialitate / Datenschutz</h1>
-    <p><strong>Effective Date:</strong> December 7, 2026 · <strong>Publisher:</strong> Constantin Daniel Ziegler ("Not your church")</p>
+    <p><strong>Last Updated:</strong> December 20, 2026 · <strong>Publisher:</strong> Constantin Daniel Ziegler ("Not your church")</p>
     <div class="langs">
       <a href="#en">🇬🇧 English</a>
       <a href="#ro">🇷🇴 Română</a>
       <a href="#de">🇩🇪 Deutsch</a>
+      <a href="./terms.html">Terms / Termeni</a>
       <a href="./index.html">← Back to App</a>
     </div>
 
-    <section id="en">
-      <h2>1. Summary — Local-First &amp; Ad-Free</h2>
-      <p><strong>"Not your bible chat"</strong> is built out of passion and 20+ years of pastoral counseling care — not to harvest or sell your data. We do <strong>not</strong> require account registration, we do <strong>not</strong> display third-party ads, and we do <strong>not</strong> sell or broker personal information.</p>
+    <section id="en" lang="en">
+      <h2>1. Summary — Ad-Free, Clear Free vs. Premium Storage</h2>
+      <p><strong>"Not your bible chat"</strong> is ad-free, requires no mandatory account registration, and never sells or brokers personal data or builds religious marketing profiles.</p>
 
-      <h2>2. Data Stored on Your Device</h2>
+      <h2>2. Free Plan vs. Premium Cloud Sync</h2>
       <ul>
-        <li>Your private spiritual journal, chat history, daily reflection streak, mood check-ins, and app preferences (language, dark mode, tone) are stored <strong>locally on your device</strong>.</li>
-        <li>We do not upload your private journal to any cloud server.</li>
-        <li>You can permanently erase all local data at any time inside the app via <strong>Settings → Delete all local data</strong>, or by uninstalling the app.</li>
+        <li><strong>Free Plan (Local-Only):</strong> Your private journal, chat history, spiritual plan progress, reading streak, and app preferences stay <strong>strictly on your device</strong> in browser/app storage and are never uploaded to our servers.</li>
+        <li><strong>Premium Plan (Cloud Sync):</strong> Active Premium subscribers sync their last 40 chat messages, up to 200 journal entries, reading streak, and spiritual plan progress via <code>/api/sync</code> to <strong>Netlify Blobs</strong>, keyed solely to your internal Stripe Customer ID so your data stays in sync across devices.</li>
+        <li><strong>Encryption:</strong> All data is encrypted in transit (HTTPS/TLS) and encrypted at rest on Netlify's managed cloud infrastructure (not client-side zero-knowledge E2E encryption). Chat and journal text are never written to server logs or sent to analytics.</li>
+        <li><strong>Export &amp; Instant Deletion:</strong> Delete local data anytime via <em>Profile → Reset local data</em>. Premium subscribers can export their journal or permanently erase their cloud copy anytime via <em>Profile → Delete cloud data</em> (<code>DELETE /api/sync</code>).</li>
       </ul>
 
-      <h2>3. AI Chat Processing</h2>
+      <h2>3. AI Chat Processing &amp; Sub-Processors</h2>
       <ul>
-        <li>When you send a question in the 24/7 AI Chat, your message and up to 6 recent conversation messages are transmitted securely over HTTPS to our serverless backend (<code>not-your-bible-chat.vercel.app</code>) and processed by the <strong>Google Gemini API</strong> solely to generate your reply.</li>
-        <li>We do not attach your name, email, phone number, or device advertising ID to AI requests, and we do not maintain a database of user chat logs.</li>
-        <li>Please avoid sharing sensitive personal identifiers (such as ID numbers, banking details, or medical records) inside chat messages.</li>
+        <li><strong>Anthropic (Claude API):</strong> When you submit a chat message, the message and recent conversation context are transmitted over HTTPS through our Netlify Functions backend (<code>not-your-bible-chat.netlify.app</code>) to <strong>Anthropic</strong> solely to generate your reply. Please avoid entering sensitive IDs, medical records, or financial credentials.</li>
+        <li><strong>Netlify:</strong> Web hosting, serverless Functions, and <strong>Netlify Blobs</strong> storage for Premium Cloud Sync, anonymous daily usage counters (signed <code>x-nybc-token</code>), and temporary one-way hashed IP anti-abuse limits.</li>
+        <li><strong>Stripe:</strong> Processes optional Premium subscriptions, invoices, and VAT/sales tax (Stripe Tax where applicable). We never see or store card numbers.</li>
+        <li><strong>Resend:</strong> Delivers optional one-time passwordless sign-in links on request; we store only a one-way cryptographic hash of your checkout email, Stripe Customer ID, subscription status, and restore code.</li>
       </ul>
 
-      <h2>4. Payments (Web Only)</h2>
-      <p>Optional supporter subscriptions on the web version are processed directly by <strong>Stripe</strong>. We never receive or store your credit card information. The mobile app store editions do not collect payment information.</p>
-
-      <h2>5. Children &amp; Pastoral Safety Notice</h2>
-      <p>This app is intended for a general audience (13+). Conversations provide historical Bible context, warm humor, and spiritual reflection — they are <strong>not</strong> a substitute for licensed medical, psychiatric, or emergency crisis care. If you are in crisis, please contact your local emergency services immediately.</p>
-
-      <h2>6. Contact &amp; Data Requests</h2>
-      <p>For privacy questions or support, visit <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">"Not your church" (Official Website &amp; Contact)</a>.</p>
+      <h2>4. Retention, GDPR Rights &amp; Safety Notice</h2>
+      <p>Daily counters and anti-abuse IP hashes expire automatically. Premium cloud sync data is retained while your subscription is active or until you delete it via <em>Delete cloud data</em> or by request. Under the GDPR you have the right to access, rectify, export, or erase your data, and to lodge a complaint with a supervisory authority. This app is intended for users 13+ and is <strong>not</strong> a substitute for licensed medical, psychiatric, or emergency crisis care.</p>
+      <p><strong>Contact &amp; Data Requests:</strong> <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">"Not your church" (Official Website &amp; Contact)</a>.</p>
     </section>
 
     <hr />
 
-    <section id="ro">
+    <section id="ro" lang="ro">
       <h2>Politica de Confidențialitate (Română)</h2>
-      <p><strong>"Not your bible chat"</strong> este construit din pasiune și 20+ ani de experiență în consiliere — fără reclame, fără cont obligatoriu și fără vânzarea datelor personale.</p>
+      <p><strong>"Not your bible chat"</strong> funcționează fără reclame, fără cont obligatoriu și fără vânzarea datelor personale sau profilare publicitară.</p>
       <ul>
-        <li><strong>Stocare locală:</strong> Jurnalul spiritual, istoricul de chat, seria zilnică și preferințele tale rămân salvate <strong>doar pe dispozitivul tău</strong>. Le poți șterge definitiv oricând din <strong>Setări → Șterge toate datele locale</strong>.</li>
-        <li><strong>Chat AI:</strong> Când trimiți o întrebare în chat, mesajul tău (și ultimele maxim 6 replici ale conversației) este transmis securizat prin HTTPS către serverul nostru și procesat prin <strong>Google Gemini API</strong> exclusiv pentru a genera răspunsul. Nu păstrăm jurnale cu datele tale personale și nu atașăm date de identificare.</li>
-        <li><strong>Notă de siguranță:</strong> Aplicația oferă reflecție spirituală și context biblic; nu înlocuiește asistența medicală, psihiatrică sau serviciile de urgență (112).</li>
+        <li><strong>Plan Gratuit (exclusiv local):</strong> Jurnalul, istoricul de chat, progresul planurilor și preferințele rămân salvate <strong>exclusiv pe dispozitivul tău</strong> și nu sunt încărcate pe server.</li>
+        <li><strong>Plan Premium (Sincronizare Cloud):</strong> Abonații Premium sincronizează ultimele 40 de mesaje de chat, până la 200 de intrări din jurnal, planurile și seria zilnică prin <code>/api/sync</code> în <strong>Netlify Blobs</strong>, asociate exclusiv cu ID-ul intern de client Stripe.</li>
+        <li><strong>Criptare &amp; loguri:</strong> Datele sunt criptate în tranzit (HTTPS/TLS) și criptate în repaus pe infrastructura administrată Netlify (nu folosesc criptare end-to-end zero-knowledge la nivel de client). Textele din chat și jurnal nu intră în logurile serverului și nu ajung în sisteme de analiză.</li>
+        <li><strong>Procesare AI &amp; subprocesatori:</strong> Mesajele de chat sunt transmise prin backend-ul nostru <strong>Netlify</strong> către <strong>Anthropic</strong> exclusiv pentru generarea răspunsului. Plățile și TVA sunt procesate de <strong>Stripe</strong>, iar link-urile de restaurare pe email prin <strong>Resend</strong> (stocând doar hash ireversibil de email).</li>
+        <li><strong>Păstrare și ștergere:</strong> Datele locale se șterg din <em>Profil → Șterge datele locale</em>, iar datele din cloud pot fi șterse instant din <em>Profil → Șterge datele din cloud</em> (<code>DELETE /api/sync</code>) sau la cerere. Contoarele zilnice și hash-urile IP anti-abuz expiră automat.</li>
+        <li><strong>Drepturi GDPR &amp; siguranță:</strong> Ai dreptul de acces, rectificare, portabilitate și ștergere. Aplicația oferă reflecție spirituală și nu înlocuiește asistența medicală, psihiatrică sau serviciile de urgență (112).</li>
         <li><strong>Contact:</strong> <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">"Not your church" · Pagina oficială</a>.</li>
       </ul>
     </section>
 
     <hr />
 
-    <section id="de">
+    <section id="de" lang="de">
       <h2>Datenschutzerklärung (Deutsch)</h2>
-      <p><strong>"Not your bible chat"</strong> wird ohne Werbung, ohne Pflichtkonto und ohne Datenverkauf betrieben.</p>
+      <p><strong>"Not your bible chat"</strong> ist werbefrei, erfordert kein Pflichtkonto und verkauft keine personenbezogenen Daten.</p>
       <ul>
-        <li><strong>Lokale Speicherung:</strong> Dein Tagebuch, Chatverlauf und deine Einstellungen werden ausschließlich lokal auf deinem Gerät gespeichert und können jederzeit unter <strong>Einstellungen → Alle lokalen Daten löschen</strong> entfernt werden.</li>
-        <li><strong>KI-Chat:</strong> Deine Frage wird verschlüsselt über HTTPS an unseren Server und die <strong>Google Gemini API</strong> gesendet, ausschließlich zur Erstellung der Antwort. Es werden keine Werbe-IDs oder Nutzerkonten verknüpft.</li>
-        <li><strong>Hinweis:</strong> Die App dient der spirituellen Reflexion und ersetzt keine ärztliche, psychotherapeutische oder Notfallhilfe.</li>
+        <li><strong>Kostenloser Plan (nur lokal):</strong> Tagebuch, Chatverlauf, Planfortschritt und Einstellungen bleiben ausschließlich lokal auf deinem Gerät und werden nicht auf unsere Server hochgeladen.</li>
+        <li><strong>Premium-Plan (Cloud-Sync):</strong> Aktive Premium-Abonnenten synchronisieren die letzten 40 Chat-Nachrichten, bis zu 200 Tagebucheinträge, Pläne und Lese-Serie über <code>/api/sync</code> in <strong>Netlify Blobs</strong> (verknüpft ausschließlich mit deiner Stripe-Kunden-ID).</li>
+        <li><strong>Verschlüsselung &amp; Protokollierung:</strong> Übertragung verschlüsselt via HTTPS/TLS, Ruheverschlüsselung durch die verwaltete Cloud-Infrastruktur von Netlify (keine clientseitige Zero-Knowledge-E2E-Verschlüsselung). Chat- und Tagebuchinhalte werden niemals protokolliert oder an Analysedienste übermittelt.</li>
+        <li><strong>KI &amp; Auftragsverarbeiter:</strong> Chat-Anfragen werden über <strong>Netlify</strong> an <strong>Anthropic</strong> ausschließlich zur Antwortgenerierung gesendet. Zahlungen und Steuern laufen über <strong>Stripe</strong>, Einmal-Login-Links über <strong>Resend</strong> (nur kryptografischer E-Mail-Hash gespeichert).</li>
+        <li><strong>Speicherdauer &amp; Löschung:</strong> Lokale Daten kannst du jederzeit unter <em>Profil → Lokale Daten löschen</em> entfernen; Cloud-Daten lassen sich sofort über <em>Profil → Cloud-Daten löschen</em> (<code>DELETE /api/sync</code>) oder per Anfrage dauerhaft löschen.</li>
+        <li><strong>DSGVO &amp; Hinweis:</strong> Du hast das Recht auf Auskunft, Berichtigung, Export und Löschung. Die App ersetzt keine ärztliche, psychotherapeutische oder Notfallhilfe.</li>
         <li><strong>Kontakt:</strong> <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">"Not your church" · Offizielle Website</a>.</li>
       </ul>
     </section>

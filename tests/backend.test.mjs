@@ -1122,3 +1122,115 @@ test("Consolidation: SW cache versionat offline, tokeni --nybc-* unici, cache-bu
   assert.match(pubApp, /\bsyncStatusState\b/);
   assert.match(pubApp, /\bopenVerseReference\b/);
 });
+
+test("Cloud Sync edge cases: mesaje identice (<2s cu ID diferit), istoric legacy repetat, sync simultan, restore pierdere dispozitiv, clear & DELETE GDPR", async () => {
+  const { default: syncFn } = await import("../netlify/functions/sync.mjs");
+  const devA = await newDevice();
+  const devB = await newDevice();
+  const devC = await newDevice(); // dispozitiv nou după pierderea telefonului
+
+  // 0. Free user cannot DELETE /api/sync
+  const freeDel = await syncFn(req("/api/sync", { method: "DELETE", token: devA }));
+  assert.equal(freeDel.status, 403);
+
+  // Bind devA & devB to cus_1
+  stripeMock({ clientRef: common.parseToken(devA) });
+  const { restoreCode } = await (await claim(req("/api/claim", { token: devA, body: { session_id: "cs_test_1" } }))).json();
+  assert.equal((await restore(req("/api/restore", { token: devB, body: { code: restoreCode } }))).status, 200);
+
+  // 1. Two intentionally identical messages sent within 2 seconds with DISTINCT client IDs MUST BOTH be preserved
+  const baseTs = Date.now() - 10_000;
+  const rIdent = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devA,
+    body: {
+      history: [
+        { id: "m_user_1", role: "user", content: "Amin", ts: baseTs },
+        { id: "m_user_2", role: "user", content: "Amin", ts: baseTs + 500 },
+      ],
+    },
+  }))).json();
+  assert.equal(rIdent.data.history.length, 2, "Două mesaje identice intenționate (<2s) cu ID-uri distincte trebuie păstrate ambele");
+
+  // 2. Legacy messages without id or ts synced repeatedly MUST NOT create duplicates
+  const legacyPayload = {
+    history: [
+      { role: "user", content: "Mesaj vechi fără ID" },
+      { role: "assistant", content: "Răspuns vechi fără ID" },
+    ],
+  };
+  await syncFn(req("/api/sync", { method: "POST", token: devA, body: legacyPayload }));
+  await syncFn(req("/api/sync", { method: "POST", token: devB, body: legacyPayload }));
+  const rLeg = await (await syncFn(req("/api/sync", { method: "POST", token: devA, body: legacyPayload }))).json();
+  const legCount = rLeg.data.history.filter((m) => m.content === "Mesaj vechi fără ID").length;
+  assert.equal(legCount, 1, "Sincronizarea repetată a istoricului legacy fără ID nu trebuie să creeze duplicate");
+
+  // 3. Simultaneous 2-device sync + restore on new device (devC after lost device)
+  const [simA, simB] = await Promise.all([
+    syncFn(req("/api/sync", { method: "POST", token: devA, body: { history: [{ id: "m_sim_a", role: "user", content: "Din A", ts: baseTs + 2000 }] } })),
+    syncFn(req("/api/sync", { method: "POST", token: devB, body: { history: [{ id: "m_sim_b", role: "user", content: "Din B", ts: baseTs + 2100 }] } })),
+  ]);
+  assert.equal(simA.status, 200);
+  assert.equal(simB.status, 200);
+
+  // Restore on brand-new devC (simulating lost device recovery)
+  assert.equal((await restore(req("/api/restore", { token: devC, body: { code: restoreCode } }))).status, 200);
+  const pullC = await (await syncFn(req("/api/sync", { method: "GET", token: devC }))).json();
+  const contentsC = pullC.data.history.map((m) => m.content);
+  assert.ok(contentsC.includes("Amin"));
+  assert.ok(contentsC.includes("Din A") || contentsC.includes("Din B"));
+
+  // 4. Deliberate conversation clear (clearedAt tombstone) prevents old messages from resurrecting
+  const clearTs = baseTs + 5000;
+  await syncFn(req("/api/sync", { method: "POST", token: devA, body: { history: [], clearedAt: clearTs, replace: true } }));
+  // Old device B pushes stale message (ts < clearTs) plus a brand-new message (ts > clearTs)
+  const afterClear = await (await syncFn(req("/api/sync", {
+    method: "POST",
+    token: devB,
+    body: {
+      history: [
+        { id: "m_stale", role: "user", content: "Vechi de șters", ts: baseTs + 1000 },
+        { id: "m_fresh", role: "user", content: "Conversație nouă după ștergere", ts: clearTs + 1000 },
+      ],
+    },
+  }))).json();
+  assert.deepEqual(afterClear.data.history.map((m) => m.id), ["m_fresh"]);
+
+  // 5. GDPR self-service DELETE /api/sync permanently erases cloud copy
+  const delRes = await syncFn(req("/api/sync", { method: "DELETE", token: devC }));
+  assert.equal(delRes.status, 200);
+  const afterDel = await (await syncFn(req("/api/sync", { method: "GET", token: devC }))).json();
+  assert.equal(afterDel.data, null, "DELETE /api/sync trebuie să șteargă definitiv datele din cloud");
+});
+
+test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy.html, distincție Free/Premium, DELETE cloud & zero logging conținut", async () => {
+  const fs = await import("node:fs");
+
+  // 1. All 3 privacy policies match real architecture (Anthropic + Netlify Blobs + Stripe + Resend + DELETE /api/sync)
+  for (const rel of ["../public/privacy.html", "../www/privacy.html", "../mobile/privacy.html"]) {
+    const html = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
+    assert.doesNotMatch(html, /vercel\.app/i, `${rel} nu mai trebuie să menționeze Vercel`);
+    assert.doesNotMatch(html, /Google Gemini/i, `${rel} nu mai trebuie să menționeze Google Gemini`);
+    assert.match(html, /Anthropic/, `${rel} trebuie să declare Anthropic`);
+    assert.match(html, /Netlify Blobs/, `${rel} trebuie să declare Netlify Blobs`);
+    assert.match(html, /Stripe/, `${rel} trebuie să declare Stripe`);
+    assert.match(html, /Resend/, `${rel} trebuie să declare Resend`);
+    assert.match(html, /DELETE \/api\/sync/, `${rel} trebuie să documenteze ștergerea cloud DELETE /api/sync`);
+  }
+
+  // 2. PWA Journal & Profile: honest Free vs Premium Cloud Sync UI + Delete Cloud Data + keyboard a11y nav attributes
+  const pubApp = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  assert.match(pubApp, /jEyebrowPro/);
+  assert.match(pubApp, /jSubPro/);
+  assert.match(pubApp, /deleteCloudData/);
+  assert.match(pubApp, /b\.dataset\.nav = key/);
+  assert.match(pubApp, /aria-controls/);
+  assert.doesNotMatch(pubApp, /Never uploaded to a server\./);
+  assert.doesNotMatch(pubApp, /Nu se încarcă pe server\./);
+
+  // 3. Server functions must never console.log user chat messages or journal entries
+  for (const rel of ["../netlify/functions/sync.mjs", "../netlify/functions/chat.mjs", "../netlify/functions/metrics.mjs"]) {
+    const src = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
+    assert.doesNotMatch(src, /console\.log\s*\(/, `${rel} nu trebuie să folosească console.log pe date ale utilizatorilor`);
+  }
+});

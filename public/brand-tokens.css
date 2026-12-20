@@ -63,3 +63,9 @@
   --nybc-shadow-md: 0 14px 36px -12px rgba(23, 38, 56, 0.14), 0 2px 8px rgba(23, 38, 56, 0.04);
   --nybc-shadow-lg: 0 28px 64px -18px rgba(16, 26, 40, 0.28);
 }
+
+/* Global keyboard accessibility focus ring across all surfaces */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--nybc-brass, #b99a65);
+  outline-offset: 2px;
+}

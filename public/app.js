@@ -78,7 +78,9 @@ const T = {
     offlineNote: "Offline mode · local library (no quota used)",
     pEyebrow: "Guided Journeys", pTitle: "Spiritual Plans", pSub: "Short, realistic reflection plans — zero guilt, go at your own pace.",
     dayLbl: (n) => `Day ${n}`, markDone: "Mark complete", doneLbl: "Completed ✓", reflectChat: "Reflect in Chat →",
-    jEyebrow: "100% Private · Local Only", jTitle: "Journal", jSub: "Your notes stay strictly in this browser. Never uploaded to a server.",
+    jEyebrow: "Private · Local Only (Free)", jTitle: "Journal", jSub: "On the Free plan, your notes stay strictly in this browser. With Premium, notes sync over HTTPS to Netlify Blobs and can be deleted anytime from Profile.",
+    jEyebrowPro: "Private · Cloud Synced (Premium)", jSubPro: "Synced over HTTPS to your Premium account (Netlify Blobs). Export or delete your cloud copy anytime from Profile.",
+    deleteCloudBtn: "Delete cloud data", deleteCloudTitle: "Delete all cloud data?", deleteCloudBody: "Permanently deletes your synced chat history, journal, and progress from our servers. Local data on this browser is unaffected.", cloudDeleted: "Cloud data permanently deleted ✓",
     jTitlePh: "Title (optional)", jCats: { all: "All", journal: "Journal", prayer: "Prayer", chat: "From Chat" },
     jPh: "Write an honest thought, doubt, or prayer…", jPrompt: "Prompt idea", jSave: "Save note", jUpdate: "Update note", jCancel: "Cancel",
     jSearch: "Search your notes…", jEmpty: "No journal entries yet. Your first honest thought belongs here.",
@@ -169,7 +171,9 @@ const T = {
     offlineNote: "Mod offline · din biblioteca locală (fără consum din limită)",
     pEyebrow: "Călătorii ghidate", pTitle: "Planuri spirituale", pSub: "Planuri scurte și realiste de reflecție — fără vinovăție, în ritmul tău.",
     dayLbl: (n) => `Ziua ${n}`, markDone: "Marchează finalizat", doneLbl: "Finalizat ✓", reflectChat: "Reflectează în Chat →",
-    jEyebrow: "100% Privat · Doar pe dispozitiv", jTitle: "Jurnal", jSub: "Notele tale rămân exclusiv în acest browser. Nu se încarcă pe server.",
+    jEyebrow: "Privat · Doar pe dispozitiv (Gratuit)", jTitle: "Jurnal", jSub: "Pe planul Gratuit, notele rămân exclusiv în acest browser. Cu Premium, se sincronizează prin HTTPS în Netlify Blobs și pot fi șterse oricând din Profil.",
+    jEyebrowPro: "Privat · Sincronizat în Cloud (Premium)", jSubPro: "Sincronizat criptat prin HTTPS în contul tău Premium (Netlify Blobs). Poți exporta sau șterge copia din cloud oricând din Profil.",
+    deleteCloudBtn: "Șterge datele din cloud", deleteCloudTitle: "Ștergi toate datele din cloud?", deleteCloudBody: "Șterge definitiv istoricul, jurnalul și progresul sincronizate pe server. Datele locale din acest browser rămân intacte.", cloudDeleted: "Datele din cloud au fost șterse definitiv ✓",
     jTitlePh: "Titlu (opțional)", jCats: { all: "Toate", journal: "Jurnal", prayer: "Rugăciune", chat: "Din Chat" },
     jPh: "Scrie un gând sincer, o îndoială sau o rugăciune…", jPrompt: "Idee de jurnal", jSave: "Salvează nota", jUpdate: "Actualizează", jCancel: "Anulează",
     jSearch: "Caută în jurnal…", jEmpty: "Încă nu ai note în jurnal. Primul gând sincer merită salvat aici.",
@@ -260,7 +264,9 @@ const T = {
     offlineNote: "Offline-Modus · lokale Bibliothek (kein Kontingent verbraucht)",
     pEyebrow: "Geführte Impulse", pTitle: "Spirituelle Pläne", pSub: "Kurze, realistische Pläne — ohne Druck, in deinem Tempo.",
     dayLbl: (n) => `Tag ${n}`, markDone: "Als erledigt markieren", doneLbl: "Erledigt ✓", reflectChat: "Im Chat vertiefen →",
-    jEyebrow: "100 % Privat · Nur lokal", jTitle: "Tagebuch", jSub: "Deine Notizen bleiben nur in diesem Browser. Nichts wird hochgeladen.",
+    jEyebrow: "Privat · Nur lokal (Gratis)", jTitle: "Tagebuch", jSub: "Im kostenlosen Plan bleiben deine Notizen ausschließlich in diesem Browser. Mit Premium werden sie per HTTPS in Netlify Blobs synchronisiert und sind im Profil jederzeit löschbar.",
+    jEyebrowPro: "Privat · Cloud-Sync aktiv (Premium)", jSubPro: "Per HTTPS mit deinem Premium-Konto (Netlify Blobs) synchronisiert. Export oder sofortige Cloud-Löschung jederzeit im Profil.",
+    deleteCloudBtn: "Cloud-Daten löschen", deleteCloudTitle: "Alle Cloud-Daten löschen?", deleteCloudBody: "Löscht deinen synchronisierten Chatverlauf, dein Tagebuch und Fortschritte dauerhaft vom Server. Lokale Daten bleiben erhalten.", cloudDeleted: "Cloud-Daten dauerhaft gelöscht ✓",
     jTitlePh: "Titel (optional)", jCats: { all: "Alle", journal: "Tagebuch", prayer: "Gebet", chat: "Aus Chat" },
     jPh: "Schreibe einen ehrlichen Gedanken, Zweifel oder ein Gebet…", jPrompt: "Impuls-Idee", jSave: "Speichern", jUpdate: "Aktualisieren", jCancel: "Abbrechen",
     jSearch: "Notizen durchsuchen…", jEmpty: "Noch keine Einträge. Dein erster ehrlicher Gedanke gehört hierher.",
@@ -430,14 +436,37 @@ function applyTheme() {
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (themePref === "auto") applyTheme(); });
 
 /* ---------- Navigation ---------- */
+function bindTabKeyboard(container) {
+  if (!container || container.dataset.kbBound) return;
+  container.dataset.kbBound = "1";
+  container.addEventListener("keydown", (e) => {
+    const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx < 0) return;
+    e.preventDefault();
+    let next = idx;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % tabs.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    tabs[next].focus();
+    tabs[next].click();
+  });
+}
+
 function renderNav() {
   const x = t();
   $("sideNav").replaceChildren(...NAV_ORDER.map((key) => {
     const b = document.createElement("button");
     b.type = "button";
+    b.dataset.nav = key;
     b.className = "nav-item" + (activeView === key ? " active" : "");
     b.role = "tab";
     b.setAttribute("aria-selected", String(activeView === key));
+    b.setAttribute("aria-controls", `view-${key}`);
+    b.tabIndex = activeView === key ? 0 : -1;
     b.append(makeSvg(NAV_ICONS[key]), Object.assign(document.createElement("span"), { textContent: x.navFull[key] }));
     b.onclick = () => switchView(key);
     return b;
@@ -446,13 +475,18 @@ function renderNav() {
   $("bottomNav").replaceChildren(...NAV_ORDER.map((key) => {
     const b = document.createElement("button");
     b.type = "button";
+    b.dataset.nav = key;
     b.className = "bnav-item" + (activeView === key ? " active" : "");
     b.role = "tab";
     b.setAttribute("aria-selected", String(activeView === key));
+    b.setAttribute("aria-controls", `view-${key}`);
+    b.tabIndex = activeView === key ? 0 : -1;
     b.append(makeSvg(NAV_ICONS[key]), Object.assign(document.createElement("span"), { textContent: x.nav[key] }));
     b.onclick = () => switchView(key);
     return b;
   }));
+  bindTabKeyboard($("sideNav"));
+  bindTabKeyboard($("bottomNav"));
 }
 
 function updateViewProgress() {
@@ -502,32 +536,43 @@ function formatLocalReset(ms) {
 
 /* ---------- Cloud Sync (Premium cross-device) ---------- */
 let syncStatusState = { status: "idle", lastAt: lastSyncAt || null, error: null };
+let chatClearedAt = Number(store.get("chatClearedAt", 0)) || 0;
 
 function makeMsgId() {
   return `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function normalizeHistoryItem(m, fallbackTs) {
+function isLegacyMsgId(id) {
+  return typeof id === "string" && (id.startsWith("m-leg-") || id.startsWith("legacy_"));
+}
+
+function normalizeHistoryItem(m, fallbackTs, occ = 0) {
   if (!m || typeof m !== "object") return null;
   const role = m.role === "assistant" ? "assistant" : "user";
   const content = String(m.content || "").trim();
   if (!content) return null;
-  const ts = Number.isFinite(Number(m.ts)) ? Number(m.ts) : fallbackTs;
+  const ts = Number.isFinite(Number(m.ts)) && Number(m.ts) > 0 ? Number(m.ts) : fallbackTs;
   const id = typeof m.id === "string" && m.id.trim()
     ? m.id.trim().slice(0, 64)
-    : `legacy_${role}_${ts}_${content.slice(0, 48)}`;
+    : `legacy_${role}_${occ}_${content.slice(0, 48)}`;
   return { id, role, content, ts, ...(m.crisis ? { crisis: true } : {}), ...(m.offline ? { offline: true } : {}) };
 }
 
-function mergeChatHistories(localList, remoteList) {
+function mergeChatHistories(localList, remoteList, clearedAtCutoff = chatClearedAt) {
   const byId = new Map();
-  const baseTs = Date.now() - 60_000;
   let seq = 0;
   for (const list of [localList || [], remoteList || []]) {
+    const seenLeg = new Map();
     for (const raw of list) {
-      const m = normalizeHistoryItem(raw, baseTs + seq * 10);
+      if (!raw || !raw.content) continue;
+      const role = raw.role === "assistant" ? "assistant" : "user";
+      const legKey = `${role}|${String(raw.content).trim()}`;
+      const occ = seenLeg.get(legKey) || 0;
+      seenLeg.set(legKey, occ + 1);
+      const m = normalizeHistoryItem(raw, seq + 1, occ);
       seq++;
       if (!m) continue;
+      if (clearedAtCutoff && m.ts <= clearedAtCutoff) continue;
       const prev = byId.get(m.id);
       if (!prev || (m.ts && (!prev.ts || m.ts < prev.ts))) byId.set(m.id, m);
     }
@@ -536,7 +581,16 @@ function mergeChatHistories(localList, remoteList) {
   const deduped = [];
   for (const m of sorted) {
     const prev = deduped[deduped.length - 1];
-    if (prev && prev.role === m.role && prev.content === m.content && Math.abs((m.ts || 0) - (prev.ts || 0)) <= 2000) continue;
+    if (
+      prev &&
+      prev.role === m.role &&
+      prev.content === m.content &&
+      (isLegacyMsgId(prev.id) || isLegacyMsgId(m.id)) &&
+      Math.abs((m.ts || 0) - (prev.ts || 0)) <= 2000
+    ) {
+      if (isLegacyMsgId(prev.id) && !isLegacyMsgId(m.id)) deduped[deduped.length - 1] = m;
+      continue;
+    }
     deduped.push(m);
   }
   return deduped.slice(-40);
@@ -574,8 +628,12 @@ function syncStatusMessage(reason) {
 function applySyncedData(data) {
   if (!data || typeof data !== "object") return;
   let changed = false;
-  if (Array.isArray(data.history) && data.history.length) {
-    const mergedH = mergeChatHistories(history, data.history);
+  if (Number(data.clearedAt) > chatClearedAt) {
+    chatClearedAt = Number(data.clearedAt);
+    store.set("chatClearedAt", chatClearedAt);
+  }
+  if (Array.isArray(data.history) || chatClearedAt > 0) {
+    const mergedH = mergeChatHistories(history, Array.isArray(data.history) ? data.history : [], chatClearedAt);
     if (JSON.stringify(mergedH) !== JSON.stringify(history)) {
       history = mergedH;
       store.set("history", history);
@@ -679,7 +737,7 @@ async function pushCloudSync(replace = false, notify = false) {
   syncStatusState = { ...syncStatusState, status: "syncing", error: null };
   if (activeView === "profile") renderProfile();
   try {
-    const res = await api("/api/sync", { history, journal, customVerses, customCharacters, visits, readDays, planDone, replace });
+    const res = await api("/api/sync", { history, clearedAt: chatClearedAt, journal, customVerses, customCharacters, visits, readDays, planDone, replace });
     if (res.status === 401 || res.status === 403) {
       syncStatusState = { ...syncStatusState, status: "auth", error: "auth" };
       if (activeView === "profile") renderProfile();
@@ -713,6 +771,29 @@ function scheduleCloudSync(replace = false) {
   if (st.plan !== "premium") return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => { pushCloudSync(replace, false); }, 1200);
+}
+
+async function deleteCloudData() {
+  if (st.plan !== "premium") return false;
+  try {
+    const res = await fetch("/api/sync", {
+      method: "DELETE",
+      headers: { "content-type": "application/json", ...(token ? { "x-nybc-token": token } : {}) },
+    });
+    if (!res.ok) {
+      toast(syncStatusMessage(res.status === 401 || res.status === 403 ? "auth" : "error"), "err", 3000);
+      return false;
+    }
+    lastSyncAt = null;
+    store.set("lastSyncAt", null);
+    syncStatusState = { status: "idle", lastAt: null, error: null };
+    if (activeView === "profile") renderProfile();
+    toast(t().cloudDeleted, "ok", 2600);
+    return true;
+  } catch {
+    toast(syncStatusMessage(navigator.onLine ? "error" : "offline"), "err", 3000);
+    return false;
+  }
 }
 
 /* ---------- API ---------- */
@@ -2030,9 +2111,10 @@ function renderPlansView() {
 /* ---------- 5. JOURNAL VIEW ---------- */
 function renderJournal() {
   const x = t();
-  $("jEyebrow").textContent = x.jEyebrow;
+  const prem = st.plan === "premium";
+  $("jEyebrow").textContent = prem ? x.jEyebrowPro : x.jEyebrow;
   $("jTitle").textContent = x.jTitle;
-  $("jSub").textContent = x.jSub;
+  $("jSub").textContent = prem ? x.jSubPro : x.jSub;
   $("jExport").textContent = x.exportJournal;
   $("jExport").disabled = journal.length === 0;
   if ($("jTitleInput")) $("jTitleInput").placeholder = x.jTitlePh;
@@ -2238,6 +2320,10 @@ function renderProfile() {
   $("prSyncStatus").dataset.state = prem ? syncStatusState.status : "free";
   $("prSyncStatus").hidden = !prem;
   $("prReset").textContent = x.resetBtn;
+  if ($("prDeleteCloud")) {
+    $("prDeleteCloud").textContent = x.deleteCloudBtn;
+    $("prDeleteCloud").hidden = !prem;
+  }
   $("lPrivacy").textContent = x.privacy;
   $("lTerms").textContent = x.terms;
 
@@ -2707,6 +2793,7 @@ $("cExport").onclick = exportChat;
 $("cNew").onclick = () => {
   if (busy) activeAbort?.abort();
   history = []; store.set("history", []);
+  chatClearedAt = Date.now(); store.set("chatClearedAt", chatClearedAt);
   scheduleCloudSync(true);
   const w = $("welcome"); w.hidden = false; $("chat").replaceChildren(w);
   renderChatBar(); updateScrollUI();
@@ -2792,9 +2879,12 @@ $("prBackupFile").addEventListener("change", (e) => {
   e.target.value = "";
 });
 $("prReset").onclick = () => openConfirm(t().resetTitle, t().resetBody, t().jDel, () => {
-  ["history", "visits", "readDays", "planDone", "journal", "customVerses", "customCharacters", "denom", "trans", "tone"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+  ["history", "chatClearedAt", "visits", "readDays", "planDone", "journal", "customVerses", "customCharacters", "denom", "trans", "tone"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
   location.reload();
 });
+if ($("prDeleteCloud")) {
+  $("prDeleteCloud").onclick = () => openConfirm(t().deleteCloudTitle, t().deleteCloudBody, t().jDel, () => { deleteCloudData(); });
+}
 
 // Modal events
 $("pwRestore").onclick = () => openRestore("email");
