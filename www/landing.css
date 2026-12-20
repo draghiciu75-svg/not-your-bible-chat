@@ -743,7 +743,11 @@ body.mode-app #landingShell {
   background: #ffffff;
 }
 .tbc-device-chip-row {
-  min-height: 84px;
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+  align-content: flex-start;
+  overflow: hidden;
 }
 
 .tbc-bubble {
@@ -2726,7 +2730,7 @@ body.mode-app #landingShell {
 .tbc-hero-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(28px, 4.5vw, 56px);
 }
 .tbc-hero-copy {

@@ -1573,7 +1573,9 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function bootLanding() {
+    if (bootLanding._done) return;
+    bootLanding._done = true;
     const params = new URLSearchParams(location.search);
     const onboarded = (() => { try { return localStorage.getItem("nybc_onboarded") === "1"; } catch (_) { return false; } })();
 
@@ -1896,5 +1898,7 @@
       renderCmd(cmdInput?.value || "");
       syncResourcesLabel();
     }, 30)));
-  });
+  }
+  if (document.getElementById("tbcHero")) bootLanding();
+  else document.addEventListener("DOMContentLoaded", bootLanding);
 })();

@@ -55,6 +55,9 @@ function startServers() {
   let remaining = 99;
   let deleteCalls = 0;
   let postSyncCalls = 0;
+  let deletedAt = 0;
+  let simulatedPlan = "premium";
+  let retentionUntil = null;
 
   const mergeHistory = (a, b, clearedAt = 0) => {
     const map = new Map();
@@ -72,16 +75,21 @@ function startServers() {
   const pubServer = http.createServer(async (req, res) => {
     const u = new URL(req.url, "http://127.0.0.1");
     if (u.pathname === "/api/status") {
+      if (cloudState && simulatedPlan !== "premium" && retentionUntil && Date.now() > retentionUntil) {
+        cloudState = null;
+      }
       res.writeHead(200, { "content-type": "application/json" });
       res.end(JSON.stringify({
         token: "e2e-mock-token",
-        plan: "premium",
-        limit: 100,
-        used: 100 - remaining,
-        remaining,
+        plan: simulatedPlan,
+        limit: simulatedPlan === "premium" ? 100 : 5,
+        used: simulatedPlan === "premium" ? (100 - remaining) : 0,
+        remaining: simulatedPlan === "premium" ? remaining : 5,
         resetAt: Date.now() + 3600e3,
-        periodEnd: Date.now() + 30 * 86400e3,
+        periodEnd: simulatedPlan === "premium" ? (Date.now() + 30 * 86400e3) : null,
         cancelAtPeriodEnd: false,
+        hasCloudData: Boolean(cloudState),
+        cloudRetentionUntil: retentionUntil,
       }));
       return;
     }
@@ -97,14 +105,25 @@ function startServers() {
     if (u.pathname === "/api/sync") {
       if (req.method === "DELETE") {
         cloudState = null;
+        deletedAt = Date.now();
         deleteCalls++;
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, deleted: true }));
         return;
       }
       if (req.method === "POST") {
-        postSyncCalls++;
+        if (simulatedPlan !== "premium") {
+          res.writeHead(403, { "content-type": "application/json" });
+          res.end(JSON.stringify({ error: "premium_required" }));
+          return;
+        }
         const body = await readBody(req);
+        if (deletedAt && body.clientSyncStartedAt && Number(body.clientSyncStartedAt) < deletedAt) {
+          res.writeHead(409, { "content-type": "application/json" });
+          res.end(JSON.stringify({ error: "deleted_in_flight" }));
+          return;
+        }
+        postSyncCalls++;
         const clearedAt = Math.max(Number(cloudState?.clearedAt) || 0, Number(body.clearedAt) || 0);
         const history = body.replace
           ? mergeHistory([], body.history, clearedAt)
@@ -120,6 +139,12 @@ function startServers() {
           planDone: {},
           updatedAt: Date.now(),
         };
+      }
+      if (req.method === "GET" && cloudState && simulatedPlan !== "premium" && retentionUntil && Date.now() > retentionUntil) {
+        cloudState = null;
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: true, data: null, purged: true }));
+        return;
       }
       res.writeHead(200, { "content-type": "application/json" });
       res.end(JSON.stringify({ ok: true, data: cloudState, updatedAt: cloudState?.updatedAt || Date.now() }));
@@ -141,6 +166,7 @@ function startServers() {
       getDeleteCalls: () => deleteCalls,
       getPostSyncCalls: () => postSyncCalls,
       getCloudState: () => cloudState,
+      setSimulatedPlan: (p, retMs = null) => { simulatedPlan = p; retentionUntil = retMs; },
     }))),
   ]);
 }
@@ -177,7 +203,7 @@ try {
   process.exit(0);
 }
 
-const [{ server: wwwServer, url: wwwUrl }, { server: pubServer, url: pubUrl, getDeleteCalls, getPostSyncCalls, getCloudState }] = await startServers();
+const [{ server: wwwServer, url: wwwUrl }, { server: pubServer, url: pubUrl, getDeleteCalls, getPostSyncCalls, getCloudState, setSimulatedPlan }] = await startServers();
 const browser = await playwright.chromium.launch({ headless: true });
 
 try {
@@ -336,7 +362,40 @@ try {
   await pageB.waitForTimeout(1400);
   assert.equal(getPostSyncCalls(), postsBeforeChat, "Auto-sync must NOT re-upload while cloudSyncPaused is active");
 
-  // Honest offline sync feedback when user explicitly clicks Sync/Re-enable while offline
+  // Delayed/in-flight sync started BEFORE DELETE must receive 409 without resurrecting cloud data
+  const staleStatus = await pageB.evaluate(async () => {
+    const r = await fetch("/api/sync", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-nybc-token": "e2e-mock-token" },
+      body: JSON.stringify({ clientSyncStartedAt: Date.now() - 60000, history: [{ id: "m_stale_e2e", role: "user", content: "Zombie", ts: Date.now() }] }),
+    });
+    return r.status;
+  });
+  assert.equal(staleStatus, 409, "Delayed sync started before DELETE must be rejected with 409");
+  assert.equal(getCloudState(), null, "409 delayed sync must not resurrect deleted cloud state");
+
+  // Explicit user reactivation via #prSyncNow ("Re-enable Cloud Sync") resumes cloud sync cleanly
+  await pageB.click('#sideNav button[data-nav="profile"]');
+  await pageB.click("#prSyncNow");
+  await pageB.waitForTimeout(300);
+  assert.equal(await pageB.getAttribute("#prSyncStatus", "data-state"), "ok", "Explicit Re-enable must resume sync");
+  assert.ok(getCloudState() && getCloudState().history.length > 0, "Re-enabled sync must upload current history");
+
+  // Post-cancellation retention flow: Premium ends -> former subscriber STILL sees #prDeleteCloud and can delete cloud copy!
+  setSimulatedPlan("free", Date.now() + 29 * 86400e3);
+  await pageB.reload({ waitUntil: "networkidle" });
+  await pageB.click('#sideNav button[data-nav="profile"]');
+  await pageB.locator("#prDeleteCloud").waitFor({ state: "visible", timeout: 5000 });
+  await pageB.click("#prDeleteCloud");
+  await pageB.locator("#cfOk").waitFor({ state: "visible", timeout: 5000 });
+  await pageB.click("#cfOk");
+  await pageB.waitForTimeout(300);
+  assert.equal(getCloudState(), null, "Former subscriber must be able to erase cloud copy after cancellation");
+
+  // Restore Premium for honest offline check
+  setSimulatedPlan("premium", null);
+  await pageB.reload({ waitUntil: "networkidle" });
+  await waitPremiumReady(pageB);
   await pageB.click('#sideNav button[data-nav="profile"]');
   await devBCtx.setOffline(true);
   await pageB.click("#prSyncNow");
