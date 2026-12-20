@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#152520",
+  "background_color": "#f6f2e9",
+  "theme_color": "#172638",
   "lang": "ro",
   "categories": [
     "lifestyle",
