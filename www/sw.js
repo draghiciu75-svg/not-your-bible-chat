@@ -1,4 +1,4 @@
-const CACHE_NAME = "nybc-v18-20261220";
+const CACHE_NAME = "nybc-v19-20261220";
 const ASSETS = [
   "./",
   "./index.html",

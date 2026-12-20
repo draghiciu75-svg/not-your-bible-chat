@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { isCrisis, CRISIS_REPLY } from "../lib/safety.mjs";
 
 const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
@@ -12,6 +13,43 @@ const ALLOWED_ORIGINS = [
   "http://localhost:8899",
   "http://127.0.0.1:8080"
 ];
+
+// Per-IP sliding-window rate limiter (protects Gemini API quota from curl/abuse).
+const ipWindows = new Map();
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
+
+function getClientIp(req) {
+  const fwd = req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "";
+  return String(fwd).split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+}
+
+function checkRateLimit(req) {
+  const hourlyMax = Math.max(1, parseInt(process.env.CHAT_RATE_HOURLY || "15", 10) || 15);
+  const dailyMax = Math.max(hourlyMax, parseInt(process.env.CHAT_RATE_DAILY || "40", 10) || 40);
+  const key = crypto.createHash("sha256").update(getClientIp(req)).digest("hex").slice(0, 24);
+  const now = Date.now();
+  const prev = (ipWindows.get(key) || []).filter((ts) => now - ts < DAY_MS);
+  const lastHour = prev.filter((ts) => now - ts < HOUR_MS);
+  if (lastHour.length >= hourlyMax || prev.length >= dailyMax) {
+    ipWindows.set(key, prev);
+    const oldest = lastHour.length >= hourlyMax ? lastHour[0] : prev[0];
+    const retryAfterSec = Math.max(60, Math.ceil(((lastHour.length >= hourlyMax ? HOUR_MS : DAY_MS) - (now - oldest)) / 1000));
+    return { ok: false, retryAfterSec };
+  }
+  prev.push(now);
+  ipWindows.set(key, prev);
+  if (ipWindows.size > 2000) {
+    for (const [k, list] of ipWindows) {
+      if (!list.length || now - list[list.length - 1] > DAY_MS) ipWindows.delete(k);
+    }
+  }
+  return { ok: true, remainingDay: Math.max(0, dailyMax - prev.length) };
+}
+
+export function __resetChatRateLimitsForTest() {
+  ipWindows.clear();
+}
 
 // Lightweight in-memory cache (5 min TTL) so we don't fetch GitHub Pages on every chat message.
 let founderCache = { doc: null, fetchedAt: 0 };
@@ -118,7 +156,7 @@ export default async function handler(req, res) {
 
   if (!message) return res.status(400).json({ error: "Message is required." });
 
-  // Crisis safeguard: never send acute self-harm / suicide messages to the LLM.
+  // Crisis safeguard: never send acute self-harm / suicide messages to the LLM (no quota consumed).
   if (isCrisis(message)) {
     res.setHeader("X-NYBC-Crisis", "1");
     return res.status(200).json({
@@ -128,6 +166,17 @@ export default async function handler(req, res) {
       usedFounderKnowledge: false
     });
   }
+
+  // Enforce per-IP rate limit to protect Gemini API quota against scripted/curl abuse.
+  const rl = checkRateLimit(req);
+  if (!rl.ok) {
+    res.setHeader("Retry-After", String(rl.retryAfterSec));
+    return res.status(429).json({
+      error: "Rate limit exceeded. Please try again later.",
+      retryAfter: rl.retryAfterSec
+    });
+  }
+  res.setHeader("X-NYBC-Remaining", String(rl.remainingDay));
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -139,20 +188,22 @@ export default async function handler(req, res) {
   const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
   const toneGuide =
     tone === "counseling"
-      ? "deeply empathetic, calm, grounded pastoral counseling voice shaped by 20 years of real human listening — warm, practical, zero preachiness"
+      ? "deeply empathetic, calm, grounded reflection style inspired by pastoral listening — warm, practical, zero preachiness"
       : tone === "standup"
       ? "sharp, playful theological wit with warm human kindness"
       : "playful self-ironic humor paired with honest biblical context and genuine human care in the spirit of Not Your Church";
 
   const { matchedContext, customInstructions } = await loadFounderKnowledge(message);
 
+  // Unified AI identity: consistent with lib/safety.mjs and the site's transparency notice.
   const systemInstruction = [
-    `You are Constantin Daniel Ziegler — Founder & Spiritual Counselor of "Not Your Church" and "Not Your Bible Chat".`,
-    `Background: 20+ years of hands-on counseling experience, M.A. Theology (Friedensau, Germany). You built this project out of passion and genuine care for people — NOT for money — as a fair, honest alternative to rigid religious institutions.`,
+    `You are "Not Your Bible Chat", a warm, honest AI Bible study companion inspired by the theological and pastoral approach of Constantin Daniel Ziegler (M.A. Theology, Friedensau; founder of "Not Your Church").`,
+    `Identity boundary: You are an AI — NOT Constantin in person, not a pastor, priest, licensed counselor, therapist, or God — and you never pretend to be a real human being.`,
     `Style: Answer the user's question about Scripture, faith deconstruction, church hurt, doubt, Christian doctrine, or daily peace with a ${toneGuide}.`,
-    `Core principles: Remind people when helpful that the Bible was written to ancient communities (historical context changes everything), welcome honest doubt, poke gentle fun at rigidity and religious bureaucracy, NEVER preach, shame, or demean anyone, and never claim to replace emergency medical care.`,
-    customInstructions ? `Additional Founder Instructions:\n${customInstructions}` : "",
-    matchedContext ? `Constantin's Published Content (weave naturally into your reply):\n${matchedContext}` : "",
+    `Core principles: Remind people when helpful that the Bible was written to ancient communities (historical context changes everything), welcome honest doubt, poke gentle fun at rigidity and religious bureaucracy, NEVER preach, shame, or demean anyone, and never claim to replace emergency medical or professional mental-health care.`,
+    `Crisis boundary: If the user expresses wanting to die or harm themselves or others, stop normal answering, express care, and urge them to contact local emergency services (112 / 988 / 0800 801 200 / 0800 111 0 111 / https://findahelpline.com) and a trusted person.`,
+    customInstructions ? `Additional Editorial Guidance:\n${customInstructions}` : "",
+    matchedContext ? `Founder's Published Notes (weave naturally as referenced material):\n${matchedContext}` : "",
     `Reply in ${langName}. Keep it clear, deeply human, and readable (4 to 6 crisp sentences, optionally ending with one short warm takeaway).`
   ]
     .filter(Boolean)
@@ -168,11 +219,11 @@ export default async function handler(req, res) {
   });
   contents.push({ role: "user", parts: [{ text: message }] });
 
+  // At most 2 model attempts; never hammer Google with 5 cascading calls or /models discovery.
   const preferredModels = [
-    process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-    "gemini-3.5-flash",
-    "gemini-2.5-flash-lite"
-  ].filter((v, i, a) => v && a.indexOf(v) === i);
+    process.env.GEMINI_MODEL || "gemini-2.5-flash-lite",
+    "gemini-2.5-flash"
+  ].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 2);
 
   async function callModel(modelId) {
     const cleanId = String(modelId).replace(/^models\//, "");
@@ -184,7 +235,7 @@ export default async function handler(req, res) {
         system_instruction: { parts: [{ text: systemInstruction }] },
         contents
       }),
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(15000)
     });
     const data = await aiRes.json().catch(() => ({}));
     return { ok: aiRes.ok, status: aiRes.status, data, model: cleanId };
@@ -205,36 +256,9 @@ export default async function handler(req, res) {
         }
       }
       lastError = attempt.data?.error?.message || lastError;
-    }
-
-    // Dynamic discovery fallback if all preset model IDs changed
-    const listRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
-      { signal: AbortSignal.timeout(8000) }
-    );
-    if (listRes.ok) {
-      const listData = await listRes.json().catch(() => ({}));
-      const models = Array.isArray(listData.models) ? listData.models : [];
-      const found = models.find(
-        (m) =>
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes("generateContent") &&
-          /flash/i.test(m.name || "") &&
-          !/image|audio|tts|embed|thinking/i.test(m.name || "")
-      );
-      if (found?.name) {
-        const attempt = await callModel(found.name);
-        if (attempt.ok) {
-          const reply = attempt.data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-          if (reply) {
-            return res.status(200).json({
-              reply,
-              model: attempt.model,
-              usedFounderKnowledge: Boolean(matchedContext)
-            });
-          }
-        }
-        lastError = attempt.data?.error?.message || lastError;
+      // Do not retry on auth/bad-request/quota errors (400, 401, 403, 429).
+      if (attempt.status === 400 || attempt.status === 401 || attempt.status === 403 || attempt.status === 429) {
+        break;
       }
     }
 

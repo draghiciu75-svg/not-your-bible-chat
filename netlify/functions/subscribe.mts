@@ -19,38 +19,57 @@ interface PlanSpec {
 const PLANS: Record<CurrencyCode, PlanSpec> = {
   RON: {
     currency: "RON",
-    amount: 5,
-    minorUnits: 500,
-    label: "5 lei / lună",
-    intervalRo: "5 lei / lună",
-    intervalEn: "5 RON / month",
-    intervalDe: "5 RON / Monat",
+    amount: 20,
+    minorUnits: 2000,
+    label: "20 lei / lună",
+    intervalRo: "20 lei / lună",
+    intervalEn: "20 RON / month",
+    intervalDe: "20 RON / Monat",
     envPriceKey: "STRIPE_PRICE_RON",
     envLinkKey: "STRIPE_LINK_RON"
   },
   EUR: {
     currency: "EUR",
-    amount: 1,
-    minorUnits: 100,
-    label: "1 € / lună",
-    intervalRo: "1 € / lună",
-    intervalEn: "€1 / month",
-    intervalDe: "1 € / Monat",
+    amount: 20,
+    minorUnits: 2000,
+    label: "20 € / lună",
+    intervalRo: "20 € / lună",
+    intervalEn: "€20 / month",
+    intervalDe: "20 € / Monat",
     envPriceKey: "STRIPE_PRICE_EUR",
     envLinkKey: "STRIPE_LINK_EUR"
   },
   USD: {
     currency: "USD",
-    amount: 1,
-    minorUnits: 100,
-    label: "$1 / month",
-    intervalRo: "1 $ / lună",
-    intervalEn: "$1 / month",
-    intervalDe: "1 $ / Monat",
+    amount: 20,
+    minorUnits: 2000,
+    label: "$20 / month",
+    intervalRo: "20 $ / lună",
+    intervalEn: "$20 / month",
+    intervalDe: "20 $ / Monat",
     envPriceKey: "STRIPE_PRICE_USD",
     envLinkKey: "STRIPE_LINK_USD"
   }
 };
+
+async function checkSubRateLimit(req: Request, context: Context, bucket: string): Promise<boolean> {
+  const ip =
+    context.ip ||
+    req.headers.get("x-nf-client-connection-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown";
+  const secret = Netlify.env.get("TOKEN_SECRET") || "nybc-sub";
+  const key = `${bucket}-${crypto.createHash("sha256").update(ip + secret).digest("hex").slice(0, 20)}`;
+  const rlStore = getStore({ name: "sub-rate-limit", consistency: "strong" });
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const raw: any = await rlStore.get(key, { type: "json" }).catch(() => null);
+  const recent: number[] = Array.isArray(raw?.hits) ? raw.hits.filter((ts: number) => now - ts < windowMs) : [];
+  if (recent.length >= 5) return false;
+  recent.push(now);
+  await rlStore.setJSON(key, { hits: recent }).catch(() => {});
+  return true;
+}
 
 function safeEqual(aStr: string, bStr: string): boolean {
   const a = Buffer.from(aStr, "utf8");
@@ -84,9 +103,9 @@ export default async (req: Request, context: Context) => {
     return Response.json(
       {
         plans: {
-          RON: { currency: "RON", amount: 5, label: "5 lei / lună", ready: Boolean(stripeKey || paymentLinks.RON) },
-          EUR: { currency: "EUR", amount: 1, label: "1 € / lună", ready: Boolean(stripeKey || paymentLinks.EUR) },
-          USD: { currency: "USD", amount: 1, label: "$1 / month", ready: Boolean(stripeKey || paymentLinks.USD) }
+          RON: { currency: "RON", amount: 20, label: "20 lei / lună", ready: Boolean(stripeKey || paymentLinks.RON) },
+          EUR: { currency: "EUR", amount: 20, label: "20 € / lună", ready: Boolean(stripeKey || paymentLinks.EUR) },
+          USD: { currency: "USD", amount: 20, label: "$20 / month", ready: Boolean(stripeKey || paymentLinks.USD) }
         },
         stripeApiReady: Boolean(stripeKey),
         paymentLinksConfigured: Boolean(paymentLinks.RON || paymentLinks.EUR || paymentLinks.USD)
@@ -108,13 +127,16 @@ export default async (req: Request, context: Context) => {
 
   /* ---------- ACTION 1: REDEEM SUPPORTER / SCHOLARSHIP CODE ---------- */
   if (action === "redeem_code") {
+    if (!(await checkSubRateLimit(req, context, "redeem"))) {
+      return Response.json({ error: "Prea multe încercări. Încearcă din nou peste 15 minute." }, { status: 429 });
+    }
     const rawCode = typeof body.code === "string" ? body.code.trim().toUpperCase() : "";
-    if (!rawCode) {
-      return Response.json({ error: "Introdu un cod de susținător." }, { status: 400 });
+    if (rawCode.length < 8 || rawCode.length > 48) {
+      return Response.json({ error: "Cod invalid sau expirat." }, { status: 401 });
     }
     const envCode = (Netlify.env.get("SUPPORTER_PASS_CODE") || "").trim().toUpperCase();
     const adminCodes: string[] = Array.isArray(cfg?.supporterCodes) ? cfg.supporterCodes : [];
-    const allValid = [envCode, ...adminCodes].filter(Boolean);
+    const allValid = [envCode, ...adminCodes].filter((c) => c && c.length >= 8);
 
     const matched = allValid.some((valid) => safeEqual(rawCode, valid.toUpperCase()));
     if (!matched) {
@@ -131,20 +153,31 @@ export default async (req: Request, context: Context) => {
 
   /* ---------- ACTION 2: VERIFY STRIPE CHECKOUT SESSION ---------- */
   if (action === "verify_session") {
+    if (!(await checkSubRateLimit(req, context, "verify"))) {
+      return Response.json({ ok: false, active: false }, { status: 429 });
+    }
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";
-    if (!sessionId || !stripeKey) {
+    if (!/^cs_[A-Za-z0-9_]{6,120}$/.test(sessionId) || !stripeKey) {
       return Response.json({ ok: false, active: false });
     }
     try {
-      const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-        headers: { Authorization: `Bearer ${stripeKey}` }
-      });
+      const res = await fetch(
+        `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=subscription`,
+        {
+          headers: { Authorization: `Bearer ${stripeKey}` },
+          signal: AbortSignal.timeout(15000)
+        }
+      );
       if (!res.ok) return Response.json({ ok: false, active: false });
       const data: any = await res.json();
-      const paid = data?.payment_status === "paid" || data?.status === "complete";
+      const paid = data?.payment_status === "paid" || data?.payment_status === "no_payment_required";
+      const sub = data?.subscription && typeof data.subscription === "object" ? data.subscription : null;
+      const subAlive = sub ? ["active", "trialing"].includes(sub.status) : data?.mode !== "subscription";
       return Response.json({
         ok: true,
-        active: Boolean(paid),
+        active: Boolean(paid && subAlive),
+        status: sub?.status || data?.payment_status || "unknown",
+        periodEnd: sub?.current_period_end ? sub.current_period_end * 1000 : null,
         currency: String(data?.currency || "").toUpperCase(),
         activatedAt: new Date().toISOString()
       });
@@ -181,7 +214,7 @@ export default async (req: Request, context: Context) => {
         );
         params.set(
           "line_items[0][price_data][product_data][description]",
-          "Unlimited 24/7 AI chat, daily reflections & study plans — built out of passion and 20 years of counseling."
+          "Up to 100 AI Bible Chat messages/day, deeper context, Cloud Sync, daily reflections & study plans."
         );
         params.set("line_items[0][quantity]", "1");
       }

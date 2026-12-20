@@ -4,9 +4,9 @@ Aplicație web (PWA, se instalează pe telefon) în EN / RO / DE. Funcționează
 
 - **Gratuit:** 5 mesaje AI pe zi (setabil). La limită apare paywall-ul.
 - **Premium:** abonament săptămânal / lunar / anual prin Stripe, până la 100 de mesaje pe zi.
-- **Fără parole:** fiecare telefon primește un ID anonim semnat. Accesul Premium se recuperează pe alt telefon prin **link pe email** (magic link, valabil o dată, 15 minute) sau, ca rezervă, prin **cod de restaurare** (`NYBC-XXXX-XXXX-XXXX`) afișat după plată.
-- **Siguranță:** mesajele despre suicid/autovătămare **nu ajung la AI**; se afișează resurse de ajutor și nu se consumă din limită.
-- **Costuri sub control:** limită zilnică per dispozitiv + per adresă IP (hash) pe planul gratuit, plafon diferențiat pe răspuns (650 tokeni gratuit / 1400 tokeni Premium).
+- **Fără parole:** fiecare telefon primește un ID anonim semnat. Accesul Premium se recuperează pe alt telefon prin **link pe email** (magic link, valabil o dată, 15 minute — trimis doar către adrese cu abonament existent, anti-spam) sau, ca rezervă, prin **cod de restaurare** (`NYBC-XXXX-XXXX-XXXX`, valabil 90 de zile, maxim 5 dispozitive per abonament).
+- **Siguranță (criză):** expresiile explicite de autovătămare/suicid (RO/EN/DE) sunt interceptate local și pe server fără apel AI și fără consum din limită, în timp ce întrebările teologice/informaționale (ex. „Ce spune Biblia despre sinucidere?”) primesc răspuns normal și compasiv; prompt-ul AI include și o regulă de rezervă pentru formulări implicite.
+- **Costuri sub control:** limită zilnică per dispozitiv + per adresă IP (hash) + lock per-dispozitiv împotriva cererilor paralele pe Netlify, și rate-limit per IP (`CHAT_RATE_HOURLY` / `CHAT_RATE_DAILY`, max 2 încercări model) pe `api/chat.js` (Vercel/Gemini). Plafon diferențiat pe răspuns (650 tokeni gratuit / 1400 tokeni Premium).
 
 ## Structura
 
@@ -14,16 +14,17 @@ Aplicație web (PWA, se instalează pe telefon) în EN / RO / DE. Funcționează
 public/                  interfața PWA Netlify (index.html, app.js, styles.css, sw.js, privacy/terms)
 www/                     landing page 7-pillar + app web (GitHub Pages)
 mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA offline)
-api/                     endpoint-uri serverless Vercel (chat.js cu detecție criză, subscribe.js cu 5/20/200 + redeem_code)
-netlify/functions/       status, chat (streaming), checkout, claim, webhook, portal, restore, login-request, login-verify
-lib/                     common.mjs (limite, token, Stripe) · safety.mjs (criză RO/EN/DE + prompt AI)
-tests/                   backend.test.mjs (23 teste) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
+api/                     endpoint-uri serverless Vercel opționale (chat.js cu Gemini + rate-limit per IP + identitate AI unificată; subscribe.js cu 5/20/200, verificare abonament activ și rate-limit pe redeem_code)
+netlify/functions/       backend principal Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL 90 zile, max 5 dispozitive), login-request (anti-spam), login-verify, sync, notes
+lib/                     common.mjs (limite, mutex per dispozitiv, token, Stripe) · safety.mjs (criză RO/EN/DE cu excludere întrebări teologice + prompt AI)
+tests/                   backend.test.mjs (39 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
 ```
 
 ## Lansare (≈ 30–40 min)
 
-### 1. Cheia AI
-Creează cont pe console.anthropic.com → API Keys. **Setează o limită lunară de cheltuieli** (Billing → Limits) înainte de lansare. Modelul implicit e `claude-haiku-5-5` (ieftin și rapid); îl poți schimba cu `ANTHROPIC_MODEL`. Verifică prețul curent pe pagina de prețuri și calculează costul/mesaj înainte să fixezi prețurile.
+### 1. Cheile AI
+- **Netlify (backend principal — Anthropic):** creează cont pe console.anthropic.com → API Keys și **setează o limită lunară de cheltuieli** (Billing → Limits). Modelul implicit e `claude-haiku-5-5` (setabil prin `ANTHROPIC_MODEL`).
+- **Vercel (backend mobil opțional — Google Gemini, `api/chat.js`):** dacă folosești `GEMINI_API_KEY`, setează obligatoriu un **plafon de buget / cheltuieli în Google Cloud Billing** și poți ajusta `CHAT_RATE_HOURLY` (implicit 15) / `CHAT_RATE_DAILY` (implicit 40).
 
 ### 2. Stripe
 1. dashboard.stripe.com → **Product catalog** → creează un produs „Premium” cu **3 prețuri recurente**: săptămânal, lunar, anual. Prețurile curente din interfață și `api/subscribe.js`: **5 / 20 / 200** (RON / EUR / USD). Pentru coduri de susținător/bursă în `api/subscribe.js`, setează `SUPPORTER_CODES` sau `SUPPORTER_CODE_HASHES` (SHA-256).

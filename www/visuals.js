@@ -2,27 +2,28 @@
 // Pure visual/UI layer: adds content-matched photography, hover motion, scroll reveals & lightbox.
 // Zero editorial text added or modified.
 (() => {
+  const localPhoto = (name) => new URL(`./img/editorial/${name}.webp`, document.baseURI).href;
   const PHOTOS = {
-    sunrise:   "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    coffee:    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80",
-    bible:     "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
-    library:   "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80",
-    forest:    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
-    journal:   "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
-    community: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80",
-    healing:   "https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=1200&q=80",
-    morning:   "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=80",
-    study:     "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80",
-    ocean:     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-    talk:      "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1200&q=80",
-    mountain:  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
-    candle:    "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
-    podcast:   "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80",
-    rain:      "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1200&q=80",
-    friends:   "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
-    field:     "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
-    stars:     "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=80",
-    books:     "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
+    sunrise:   localPhoto("sunrise"),
+    coffee:    localPhoto("coffee"),
+    bible:     localPhoto("bible"),
+    library:   localPhoto("library"),
+    forest:    localPhoto("forest"),
+    journal:   localPhoto("journal"),
+    community: localPhoto("community"),
+    healing:   localPhoto("healing"),
+    morning:   localPhoto("morning"),
+    study:     localPhoto("study"),
+    ocean:     localPhoto("ocean"),
+    talk:      localPhoto("talk"),
+    mountain:  localPhoto("mountain"),
+    candle:    localPhoto("candle"),
+    podcast:   localPhoto("podcast"),
+    rain:      localPhoto("rain"),
+    friends:   localPhoto("friends"),
+    field:     localPhoto("field"),
+    stars:     localPhoto("stars"),
+    books:     localPhoto("books"),
   };
 
   function openLightbox(src, alt) {

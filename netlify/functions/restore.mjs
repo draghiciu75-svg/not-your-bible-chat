@@ -20,8 +20,11 @@ export default wrap(async (req, context) => {
 
   const ref = await store("codes").get(clean);
   if (!ref?.customerId) throw new HttpError(404, "unknown_code");
+  if (ref.expiresAt && ref.expiresAt < Date.now()) {
+    throw new HttpError(410, "code_expired");
+  }
 
-  await bindDevice(deviceId, ref.customerId);
+  await bindDevice(deviceId, ref.customerId, { enforceLimit: true });
   const plan = await getPlan(deviceId);
   return json({ ok: true, premium: plan.premium, periodEnd: plan.periodEnd || null });
 });

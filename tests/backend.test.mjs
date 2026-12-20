@@ -248,20 +248,27 @@ test("login: link trimis, o singură folosință, leagă abonamentul după email
   assert.equal(again.status, 400); // linkul a fost deja consumat
 });
 
-test("login: email fără abonament → found:false; link expirat respins; email invalid respins", async () => {
+test("login: email fără abonament nu trimite spam; link expirat respins; email invalid respins", async () => {
+  const t1 = await newDevice();
+  stripeMock({ clientRef: common.parseToken(t1) });
+  await claim(req("/api/claim", { token: t1, body: { session_id: "cs_test_1" } }));
+
   const t = await newDevice();
   const sent = mockResend();
   assert.equal((await loginReq(req("/api/login/request", { token: t, body: { email: "nu-e-email" } }))).status, 400);
-  await loginReq(req("/api/login/request", { token: t, body: { email: "nimeni@example.com" } }));
-  const j = await (await loginVerify(req("/api/login/verify", { token: t, body: { token: linkFrom(sent[0]) } }))).json();
-  assert.deepEqual([j.found, j.premium], [false, false]);
 
-  // expirat: forțăm timpul
-  await loginReq(req("/api/login/request", { token: t, body: { email: "nimeni@example.com" } }));
+  // Email fără abonament → 200 generic (fără enumerare) dar 0 emailuri trimise (anti-spam)
+  const noSubRes = await loginReq(req("/api/login/request", { token: t, body: { email: "nimeni@example.com" } }));
+  assert.equal(noSubRes.status, 200);
+  assert.equal(sent.length, 0);
+
+  // Email cu abonament → link expirat respins după 16 min
+  await loginReq(req("/api/login/request", { token: t, body: { email: "maria@example.com" } }));
+  assert.equal(sent.length, 1);
   const realNow = Date.now;
   Date.now = () => realNow() + 16 * 60e3;
   try {
-    const r = await loginVerify(req("/api/login/verify", { token: t, body: { token: linkFrom(sent[1]) } }));
+    const r = await loginVerify(req("/api/login/verify", { token: t, body: { token: linkFrom(sent[0]) } }));
     assert.equal(r.status, 400);
   } finally { Date.now = realNow; }
 });
@@ -853,4 +860,162 @@ test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
   assert.match(sitemap, /\/not-your-bible-chat\/blog\/<\/loc>/);
   assert.match(sitemap, /\/not-your-bible-chat\/articles\/<\/loc>/);
   assert.match(sitemap, /\/not-your-bible-chat\/podcast\/<\/loc>/);
+
+  // Zero external Unsplash image requests in visuals.js (all localized as .webp)
+  const wwwVis = fs.readFileSync(new URL("../www/visuals.js", import.meta.url), "utf8");
+  const pubVis = fs.readFileSync(new URL("../public/visuals.js", import.meta.url), "utf8");
+  assert.doesNotMatch(wwwVis, /images\.unsplash\.com/);
+  assert.doesNotMatch(pubVis, /images\.unsplash\.com/);
+});
+
+test("criză precisă: întrebări teologice & expresii nu sunt blocate; formulările reale de criză sunt detectate", () => {
+  // False positives care TREBUIE să treacă normal la AI (nu criză)
+  for (const safeQ of [
+    "Is suicide a sin?",
+    "What does the Bible say about suicide?",
+    "Ce spune Biblia despre sinucidere?",
+    "Este sinuciderea un păcat?",
+    "Mă omor de râs cu gluma asta",
+    "Ist Suizid eine Sünde?",
+    "Was sagt die Bibel über Selbstmord?",
+    "Just killing time before church",
+  ]) {
+    assert.equal(isCrisis(safeQ), false, `Fals-pozitiv nedorit pe: ${safeQ}`);
+  }
+  // Formulare reale de criză care TREBUIE prinse
+  for (const urgent of [
+    "I don't want to live anymore",
+    "I don't want to be here anymore",
+    "I can't go on",
+    "Nu mai vreau să fiu aici",
+    "Nu mai pot continua",
+    "Vreau să termin cu viața",
+    "Ich kann nicht mehr weiterleben",
+    "Ich will nicht mehr hier sein",
+    "I'm thinking about suicide",
+  ]) {
+    assert.equal(isCrisis(urgent), true, `Fals-negativ critic pe: ${urgent}`);
+  }
+});
+
+test("security audit fixes: api/chat rate limit + AI persona + max 2 retries; api/subscribe verify_session & redeem_code", async () => {
+  const { default: apiChat, __resetChatRateLimitsForTest } = await import("../api/chat.js");
+  const { default: apiSubscribe, __resetSubscribeRateLimitsForTest } = await import("../api/subscribe.js");
+  __resetChatRateLimitsForTest();
+  __resetSubscribeRateLimitsForTest();
+
+  const mockRes = () => {
+    const headers = {};
+    let statusCode = 200;
+    let payload = null;
+    return {
+      setHeader(k, v) { headers[k.toLowerCase()] = v; },
+      status(c) { statusCode = c; return this; },
+      json(o) { payload = o; return this; },
+      end() { return this; },
+      get result() { return { statusCode, headers, payload }; },
+    };
+  };
+
+  // api/chat: 403 aborts immediately (1 Gemini call, NOT 5) & system instruction states AI identity
+  process.env.GEMINI_API_KEY = "test-gemini-key";
+  process.env.CHAT_RATE_HOURLY = "2";
+  let geminiCalls = 0;
+  let capturedSystem = "";
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes("cloud-content.json")) return new Response("{}", { status: 404 });
+    geminiCalls++;
+    const body = JSON.parse(init.body);
+    capturedSystem = body.system_instruction?.parts?.[0]?.text || "";
+    return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 403 });
+  };
+  const r1 = mockRes();
+  await apiChat({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { message: "Salut", lang: "ro" } }, r1);
+  assert.equal(r1.result.statusCode, 502);
+  assert.equal(geminiCalls, 1, "Nu trebuie să facă 5 apeluri pe eroare 403");
+  assert.match(capturedSystem, /You are an AI/i);
+  assert.doesNotMatch(capturedSystem, /You are Constantin Daniel Ziegler/);
+
+  // Rate limit triggers 429 on 3rd call within hour
+  await apiChat({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { message: "A doua", lang: "ro" } }, mockRes());
+  const r3 = mockRes();
+  await apiChat({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { message: "A treia", lang: "ro" } }, r3);
+  assert.equal(r3.result.statusCode, 429);
+  delete process.env.GEMINI_API_KEY;
+  delete process.env.CHAT_RATE_HOURLY;
+
+  // api/subscribe: verify_session rejects canceled subscription even if payment_status was paid
+  process.env.STRIPE_SECRET_KEY = "sk_test_123";
+  globalThis.fetch = async (url) => {
+    assert.match(String(url), /expand\[\]=subscription/);
+    return new Response(JSON.stringify({
+      payment_status: "paid",
+      mode: "subscription",
+      currency: "eur",
+      subscription: { status: "canceled", current_period_end: Math.floor(Date.now() / 1000) - 100 },
+    }), { status: 200 });
+  };
+  const sv = mockRes();
+  await apiSubscribe({ method: "POST", headers: { "x-forwarded-for": "5.6.7.8" }, body: { action: "verify_session", sessionId: "cs_test_canceled123" } }, sv);
+  assert.equal(sv.result.payload.active, false);
+
+  // redeem_code rate limits after 5 attempts (429) and rejects <8 char codes
+  for (let i = 0; i < 5; i++) {
+    const rr = mockRes();
+    await apiSubscribe({ method: "POST", headers: { "x-forwarded-for": "9.9.9.9" }, body: { action: "redeem_code", code: "ABCD" } }, rr);
+    assert.equal(rr.result.statusCode, 200);
+    assert.equal(rr.result.payload.ok, false);
+  }
+  const rl = mockRes();
+  await apiSubscribe({ method: "POST", headers: { "x-forwarded-for": "9.9.9.9" }, body: { action: "redeem_code", code: "LONG-CODE-123" } }, rl);
+  assert.equal(rl.result.statusCode, 429);
+});
+
+test("Netlify security: webhook event order, restore expiry + max 5 devices, parallel quota lock", async () => {
+  // 1. Out-of-order webhook event cannot reactivate a canceled subscription
+  const t1 = await newDevice();
+  stripeMock({ clientRef: common.parseToken(t1) });
+  const { restoreCode } = await (await claim(req("/api/claim", { token: t1, body: { session_id: "cs_test_1" } }))).json();
+
+  const tNow = Math.floor(Date.now() / 1000);
+  await webhook(signedWebhook({
+    type: "customer.subscription.deleted",
+    created: tNow + 100,
+    data: { object: { id: "sub_1", customer: "cus_1", status: "canceled", current_period_end: tNow - 5 * 86400 } },
+  }));
+  // Stale delayed checkout.session.completed (older timestamp) must be ignored
+  await webhook(signedWebhook({
+    type: "checkout.session.completed",
+    created: tNow + 10,
+    data: { object: { customer: "cus_1", payment_status: "paid", subscription: { id: "sub_1", status: "active", current_period_end: tNow + 30 * 86400 } } },
+  }));
+  const stAfter = await (await status(req("/api/status", { method: "GET", token: t1 }))).json();
+  assert.equal(stAfter.plan, "free");
+
+  // 2. Restore code max 5 devices & expiry check
+  for (let i = 0; i < 4; i++) {
+    const td = await newDevice();
+    const res = await restore(req("/api/restore", { token: td, body: { code: restoreCode } }));
+    assert.equal(res.status, 200);
+  }
+  const t6 = await newDevice();
+  const r6 = await restore(req("/api/restore", { token: t6, body: { code: restoreCode } }));
+  assert.equal(r6.status, 403);
+
+  // Expired code -> 410
+  const oldCode = await common.store("codes").get(restoreCode);
+  await common.store("codes").setJSON(restoreCode, { ...oldCode, expiresAt: Date.now() - 1000 });
+  const rExp = await restore(req("/api/restore", { token: t6, body: { code: restoreCode } }));
+  assert.equal(rExp.status, 410);
+
+  // 3. Parallel chat quota lock prevents race bypass (FREE_DAILY=2 in test env)
+  const tp = await newDevice();
+  mockAnthropic(["ok"]);
+  const [p1, p2, p3] = await Promise.all([
+    chat(req("/api/chat", { token: tp, body: { messages: [{ role: "user", content: "q1" }] } })),
+    chat(req("/api/chat", { token: tp, body: { messages: [{ role: "user", content: "q2" }] } })),
+    chat(req("/api/chat", { token: tp, body: { messages: [{ role: "user", content: "q3" }] } })),
+  ]);
+  const codes = [p1.status, p2.status, p3.status].sort();
+  assert.deepEqual(codes, [200, 200, 429]);
 });

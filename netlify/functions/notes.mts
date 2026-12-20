@@ -89,6 +89,29 @@ function verifyAdminPassword(provided: string | null): boolean {
   return crypto.timingSafeEqual(a, b);
 }
 
+async function checkAdminRateLimit(req: Request, context: Context): Promise<{ allowed: boolean; recordFailure: () => Promise<void> }> {
+  const ip =
+    context.ip ||
+    req.headers.get("x-nf-client-connection-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown";
+  const secret = Netlify.env.get("TOKEN_SECRET") || Netlify.env.get("ADMIN_PASSWORD") || "nybc-admin";
+  const key = "admin-rl-" + crypto.createHash("sha256").update(ip + secret).digest("hex").slice(0, 24);
+  const windowMs = 15 * 60 * 1000;
+  const maxFails = 5;
+  const rlStore = getStore({ name: "admin-rate-limit", consistency: "strong" });
+  const now = Date.now();
+  const raw: any = await rlStore.get(key, { type: "json" }).catch(() => null);
+  const recent: number[] = Array.isArray(raw?.fails) ? raw.fails.filter((ts: number) => now - ts < windowMs) : [];
+  return {
+    allowed: recent.length < maxFails,
+    recordFailure: async () => {
+      recent.push(Date.now());
+      await rlStore.setJSON(key, { fails: recent }).catch(() => {});
+    },
+  };
+}
+
 function openContentStore(context: Context) {
   const isProd = !context.deploy?.context || context.deploy.context === "production";
   const storeName = isProd ? "pastor-notes-prod" : "pastor-notes-preview";
@@ -172,8 +195,16 @@ export default async (req: Request, context: Context) => {
   }
 
   if (req.method === "POST") {
+    const rl = await checkAdminRateLimit(req, context);
+    if (!rl.allowed) {
+      return Response.json(
+        { error: "Prea multe încercări eșuate. Încearcă din nou peste 15 minute." },
+        { status: 429, headers: { "Retry-After": "900" } }
+      );
+    }
     const providedPassword = req.headers.get("x-admin-password");
     if (!verifyAdminPassword(providedPassword)) {
+      await rl.recordFailure();
       return Response.json({ error: "Parolă de Admin incorectă." }, { status: 401 });
     }
 

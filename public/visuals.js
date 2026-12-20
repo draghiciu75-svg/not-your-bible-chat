@@ -1,47 +1,48 @@
 // Editorial thematic banners & trilingual video player for Not Your Bible Chat (RO / EN / DE)
 (() => {
+  const localPhoto = (name) => new URL(`./img/editorial/${name}.webp`, document.baseURI).href;
   const BANNERS = {
     home: {
-      src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("sunrise"),
       alt: { ro: "Răsărit liniștit în natură", en: "Peaceful sunrise in nature", de: "Ruhiger Sonnenaufgang in der Natur" }
     },
     chat: {
-      src: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("coffee"),
       alt: { ro: "Cafea și conversație sinceră", en: "Coffee and honest conversation", de: "Kaffee und ehrliches Gespräch" }
     },
     bible: {
-      src: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("bible"),
       alt: { ro: "Biblie deschisă", en: "Open Bible", de: "Aufgeschlagene Bibel" }
     },
     explore: {
-      src: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("library"),
       alt: { ro: "Bibliotecă și studiu", en: "Library and study", de: "Bibliothek und Studium" }
     },
     plans: {
-      src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("forest"),
       alt: { ro: "Cărare liniștită prin pădure", en: "Quiet forest path", de: "Ruhiger Waldweg" }
     },
     journal: {
-      src: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("journal"),
       alt: { ro: "Jurnal personal", en: "Personal journal", de: "Persönliches Tagebuch" }
     },
     profile: {
-      src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80",
+      src: localPhoto("community"),
       alt: { ro: "Comunitate umană", en: "Human community", de: "Menschliche Gemeinschaft" }
     }
   };
 
   const PLAN_IMGS = [
     {
-      src: "https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=900&q=80",
+      src: localPhoto("healing"),
       alt: { ro: "Vindecare și lumină caldă", en: "Healing and warm light", de: "Heilung und warmes Licht" }
     },
     {
-      src: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80",
+      src: localPhoto("morning"),
       alt: { ro: "Liniște și pace la răsărit", en: "Calm and peace at sunrise", de: "Ruhe und Frieden bei Sonnenaufgang" }
     },
     {
-      src: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80",
+      src: localPhoto("study"),
       alt: { ro: "Studiu biblic onest", en: "Honest Bible study", de: "Ehrliches Bibelstudium" }
     }
   ];

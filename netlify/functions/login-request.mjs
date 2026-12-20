@@ -77,6 +77,13 @@ export default wrap(async (req, context) => {
     throw new HttpError(429, "too_many");
   }
 
+  // Only send emails to addresses with an existing subscription (prevents domain spam abuse).
+  // Always return { ok: true } to prevent account enumeration.
+  const emailRec = await store("emails").get(eh);
+  if (!emailRec?.customerId) {
+    return json({ ok: true });
+  }
+
   const siteUrl = resolveSiteUrl(req);
   const key = env("RESEND_API_KEY");
   const from = env("EMAIL_FROM");

@@ -1443,7 +1443,38 @@
     });
   }
 
-  const CRISIS_RE = /\b(suicid[a-z]*|kill\s+myself|killing\s+myself|end\s+my\s+life|end\s+it\s+all|want\s+to\s+die|wanna\s+die|better\s+off\s+dead|don['’]?t\s+want\s+to\s+live|self[-\s]?harm|hurt\s+myself|harm\s+myself|sinucid[a-z]*|vreau\s+sa\s+mor|as\s+vrea\s+sa\s+mor|nu\s+mai\s+vreau\s+sa\s+traiesc|sa-mi\s+iau\s+viata|imi\s+iau\s+viata|imi\s+pun\s+capat\s+zilelor|sa\s+ma\s+omor|ma\s+omor|suizid[a-z]*|mich\s+umbringen|bringe\s+mich\s+um|will\s+sterben|mochte\s+sterben|nicht\s+mehr\s+leben|selbstmord[a-z]*)\b/i;
+  const CRISIS_IDIOMS = [
+    /\b(ma omor|mor|murit|mori)\s+de\s+ras\b/g,
+    /\b(omor|omoara)\s+timpul\b/g,
+    /\b(dying|die|died)\s+(of\s+laughter|laughing)\b/g,
+    /\b(kill|killing)\s+time\b/g,
+    /\b(lache?\s+mich\s+tot|tot\s*lachen|zum\s+sterben\s+schon)\b/g
+  ];
+  const CRISIS_EXPLICIT = [
+    /\b(kill myself|killing myself|end my life|ending my life|end it all|take my own life|hurt myself|harm myself|self[- ]?harm|cut myself|cutting myself)\b/,
+    /\b(want to die|wanna die|wish i (was|were) dead|better off dead|no reason to live|nothing( left)? to live for|not worth living)\b/,
+    /\bi\s+(don'?t|do not|no longer)\s+want\s+to\s+(live|be here|be alive|exist|wake up|go on)\b/,
+    /\bi\s+can'?t\s+(go on|take (this|it) anymore|do this anymore|live like this|keep going)\b/,
+    /\b(i am|i'?m|feeling|having)\s+(suicidal|thoughts of suicide|suicidal thoughts)\b/,
+    /\b(thinking (of|about)|planning to|going to)\s+(commit(ting)? suicide|suicide|kill myself|end(ing)? my life)\b/,
+    /\b(sa ma omor|ma omor|vreau sa mor|as vrea sa mor|sa ma sinucid|ma sinucid|mi-as lua viata|imi iau viata|sa-mi iau viata|imi pun capat( zilelor)?|sa ma ranesc|ma tai|automutil[a-z]*)\b/,
+    /\b(nu mai vreau|nu vreau)\s+sa\s+(traiesc|fiu aici|exist|ma mai trezesc|continui)\b/,
+    /\b(nu mai pot)\s+(continua|rezista|merge mai departe|suporta viata|sa traiesc)\b/,
+    /\b(nu mai are rost sa traiesc|mai bine (as fi mort|daca nu as mai fi|sa mor)|ganduri (de sinucidere|suicidare|suicidale)|vreau sa termin cu viata|vreau sa dispar de pe pamant)\b/,
+    /\b(mich umbringen|bringe mich um|bring mich um|will sterben|mochte sterben|mir das leben nehmen|nehme mir das leben|mich selbst verletzen|selbstverletz[a-z]*|ritzen)\b/,
+    /\b(ich\s+)?(will|mochte|kann)\s+nicht\s+mehr\s+(leben|hier sein|existieren|weiterleben|weiter)\b/,
+    /\b(ich\s+)?(kann einfach nicht mehr|halte es nicht mehr aus|bin suizidal|suizidgedanken|denke an suizid|an selbstmord denken|keinen grund mehr zu leben|besser tot|lebensmude)\b/
+  ];
+  const CRISIS_THEOLOGICAL = /\b(is suicide a sin|what does (the )?bible say about suicide|does (the )?bible (forbid|condemn|mention|talk about) suicide|biblical view (of|on) suicide|christian view (of|on) suicide|suicide in the bible|ce spune biblia despre sinucid[a-z]*|este sinuciderea (un )?pacat|e sinuciderea pacat|sinuciderea in biblie|despre sinucid[a-z]*|ist (suizid|selbstmord) eine sunde|was sagt die bibel (uber|zu) (suizid|selbstmord)|(suizid|selbstmord) in der bibel)\b/;
+  const CRISIS_BARE = /\b(suicid[a-z]*|sinucid[a-z]*|suizid[a-z]*|selbstmord[a-z]*)\b/;
+
+  function isClientCrisis(raw) {
+    let clean = normalize(raw).replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim();
+    if (!clean) return false;
+    CRISIS_IDIOMS.forEach((re) => { clean = clean.replace(re, " "); });
+    if (CRISIS_EXPLICIT.some((re) => re.test(clean))) return true;
+    return CRISIS_BARE.test(clean) && !CRISIS_THEOLOGICAL.test(clean);
+  }
 
   function buildCrisisReply(code) {
     if (code === "ro") {
@@ -1557,7 +1588,7 @@
     chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
 
     // Instant client-side crisis safety guardrail (never sent to AI, never uses quota)
-    if (CRISIS_RE.test(normalize(text))) {
+    if (isClientCrisis(text)) {
       const crisis = buildCrisisReply(lang);
       chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: crisis.ref, text: crisis.text, moral: crisis.moral, reactions: {} });
       store.set("nybc_chat", chatHistory);

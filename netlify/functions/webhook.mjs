@@ -20,6 +20,7 @@ export default wrap(async (req) => {
   }
 
   const customers = store("customers");
+  const eventCreated = typeof event.created === "number" ? event.created : null;
 
   switch (event.type) {
     case "checkout.session.completed": {
@@ -36,6 +37,7 @@ export default wrap(async (req) => {
           sub: subObj,
           email: s.customer_details?.email || s.customer_email || "",
           deviceId: s.client_reference_id || "",
+          eventCreated,
         });
       }
       break;
@@ -50,6 +52,7 @@ export default wrap(async (req) => {
           customerId: sub.customer,
           sub,
           deviceId: sub.metadata?.device || "",
+          eventCreated,
         });
       }
       break;
@@ -59,10 +62,12 @@ export default wrap(async (req) => {
       const inv = event.data?.object;
       if (inv?.customer) {
         const rec = (await customers.get(inv.customer)) || {};
+        if (eventCreated !== null && rec.lastEventCreated && eventCreated < rec.lastEventCreated) break;
         const lineEnd = inv.lines?.data?.[0]?.period?.end;
         rec.active = true;
         rec.status = "active";
         if (lineEnd) rec.periodEnd = lineEnd * 1000;
+        if (eventCreated !== null) rec.lastEventCreated = eventCreated;
         rec.updatedAt = Date.now();
         await customers.setJSON(inv.customer, rec);
       }
@@ -73,7 +78,9 @@ export default wrap(async (req) => {
       const inv = event.data?.object;
       const rec = inv?.customer ? await customers.get(inv.customer) : null;
       if (rec) {
+        if (eventCreated !== null && rec.lastEventCreated && eventCreated < rec.lastEventCreated) break;
         rec.status = "past_due";
+        if (eventCreated !== null) rec.lastEventCreated = eventCreated;
         rec.updatedAt = Date.now();
         await customers.setJSON(inv.customer, rec);
       }

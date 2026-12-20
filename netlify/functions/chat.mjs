@@ -1,5 +1,5 @@
 import {
-  env, cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage, nextResetAtMs, API_HEADERS,
+  env, cfg, json, readJson, wrap, HttpError, requireDevice, quotaFor, addUsage, addIpUsage, nextResetAtMs, withDeviceLock, API_HEADERS,
 } from "../../lib/common.mjs";
 import { isCrisis, CRISIS_REPLY, systemPrompt } from "../../lib/safety.mjs";
 
@@ -55,30 +55,39 @@ export default wrap(async (req, context) => {
   if (isCrisis(last)) return crisisResponse(CRISIS_REPLY[body.lang]);
 
   const c = cfg();
-  const q = await quotaFor(deviceId);
   const resetAt = nextResetAtMs();
-  if (q.remaining <= 0) {
-    return json({ error: "limit", plan: q.plan.premium ? "premium" : "free", limit: q.limit, resetAt }, 429);
-  }
-
   const key = env("ANTHROPIC_API_KEY");
   if (!key) throw new HttpError(500, "ai_not_configured");
 
-  if (!q.plan.premium) {
-    const ipN = await addIpUsage(req, 1, context);
-    if (ipN > c.freeIpDaily) {
-      await addIpUsage(req, -1, context);
-      return json({ error: "limit", plan: "free", limit: q.limit, resetAt }, 429);
+  // Serialize quota reservation per device to prevent parallel race-condition bypasses.
+  const reservation = await withDeviceLock(deviceId, async () => {
+    const q = await quotaFor(deviceId);
+    if (q.remaining <= 0) {
+      return { blocked: true, q };
     }
-  }
+    if (!q.plan.premium) {
+      const ipN = await addIpUsage(req, 1, context);
+      if (ipN > c.freeIpDaily) {
+        await addIpUsage(req, -1, context);
+        return { blocked: true, q };
+      }
+    }
+    await addUsage(deviceId, 1);
+    return { blocked: false, q };
+  });
 
-  await addUsage(deviceId, 1);
+  const q = reservation.q;
+  if (reservation.blocked) {
+    return json({ error: "limit", plan: q.plan.premium ? "premium" : "free", limit: q.limit, resetAt }, 429);
+  }
   let refunded = false;
   const refund = async () => {
     if (refunded) return;
     refunded = true;
-    await addUsage(deviceId, -1);
-    if (!q.plan.premium) await addIpUsage(req, -1, context);
+    await withDeviceLock(deviceId, async () => {
+      await addUsage(deviceId, -1);
+      if (!q.plan.premium) await addIpUsage(req, -1, context);
+    });
   };
 
   const maxTokens = q.plan.premium ? c.premiumMaxTokens : c.freeMaxTokens;

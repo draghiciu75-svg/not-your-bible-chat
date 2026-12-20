@@ -1,5 +1,29 @@
 import crypto from "node:crypto";
 
+// Per-IP brute-force guard for redeem_code & verify_session (max 5 attempts / 15 min).
+const redeemAttempts = new Map();
+const REDEEM_WINDOW_MS = 15 * 60 * 1000;
+const REDEEM_MAX = 5;
+
+function checkBruteLimit(req, bucket) {
+  const fwd = req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "";
+  const ip = String(fwd).split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+  const key = `${bucket}:${crypto.createHash("sha256").update(ip).digest("hex").slice(0, 20)}`;
+  const now = Date.now();
+  const list = (redeemAttempts.get(key) || []).filter((ts) => now - ts < REDEEM_WINDOW_MS);
+  if (list.length >= REDEEM_MAX) {
+    redeemAttempts.set(key, list);
+    return false;
+  }
+  list.push(now);
+  redeemAttempts.set(key, list);
+  return true;
+}
+
+export function __resetSubscribeRateLimitsForTest() {
+  redeemAttempts.clear();
+}
+
 const ALLOWED_ORIGINS = [
   "https://draghiciu75-svg.github.io",
   "https://localhost",
@@ -76,8 +100,11 @@ export default async function handler(req, res) {
   const action = typeof body.action === "string" ? body.action : "checkout";
 
   if (action === "redeem_code") {
+    if (!checkBruteLimit(req, "redeem")) {
+      return res.status(429).json({ ok: false, active: false, error: "Too many attempts. Try again later." });
+    }
     const rawCode = typeof body.code === "string" ? body.code.trim().toUpperCase() : "";
-    if (rawCode.length < 4 || rawCode.length > 48) {
+    if (rawCode.length < 8 || rawCode.length > 48) {
       return res.status(200).json({ ok: false, active: false });
     }
     const digest = crypto.createHash("sha256").update(rawCode).digest("hex");
@@ -88,7 +115,7 @@ export default async function handler(req, res) {
     const envCodes = String(process.env.SUPPORTER_CODES || "")
       .split(",")
       .map((s) => s.trim().toUpperCase())
-      .filter(Boolean)
+      .filter((c) => c.length >= 8)
       .map((c) => crypto.createHash("sha256").update(c).digest("hex"));
     const allHashes = [...envHashes, ...envCodes];
     const matched = allHashes.some((h) =>
@@ -98,21 +125,34 @@ export default async function handler(req, res) {
   }
 
   if (action === "verify_session") {
+    if (!checkBruteLimit(req, "verify")) {
+      return res.status(429).json({ ok: false, active: false, error: "Too many attempts. Try again later." });
+    }
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim() : "";
     if (!/^cs_[A-Za-z0-9_]{6,120}$/.test(sessionId) || !stripeKey) {
       return res.status(200).json({ ok: false, active: false });
     }
     try {
-      const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-        headers: { Authorization: `Bearer ${stripeKey}` },
-        signal: AbortSignal.timeout(15000)
-      });
+      const r = await fetch(
+        `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=subscription`,
+        {
+          headers: { Authorization: `Bearer ${stripeKey}` },
+          signal: AbortSignal.timeout(15000)
+        }
+      );
       if (!r.ok) return res.status(200).json({ ok: false, active: false });
       const data = await r.json();
-      const paid = data?.payment_status === "paid" || data?.payment_status === "no_payment_required" || data?.status === "complete";
+      const paid = data?.payment_status === "paid" || data?.payment_status === "no_payment_required";
+      const sub = data?.subscription && typeof data.subscription === "object" ? data.subscription : null;
+      const subAlive = sub
+        ? ["active", "trialing"].includes(sub.status)
+        : data?.mode !== "subscription";
+      const isActive = Boolean(paid && subAlive);
       return res.status(200).json({
         ok: true,
-        active: Boolean(paid),
+        active: isActive,
+        status: sub?.status || data?.payment_status || "unknown",
+        periodEnd: sub?.current_period_end ? sub.current_period_end * 1000 : null,
         currency: String(data?.currency || "").toUpperCase()
       });
     } catch {
@@ -151,7 +191,7 @@ export default async function handler(req, res) {
         params.set("line_items[0][price_data][product_data][name]", `Not Your Bible Chat Pro (${tier.label})`);
         params.set(
           "line_items[0][price_data][product_data][description]",
-          "Unlimited 24/7 Bible Chat, daily reflections & study plans — built by Constantin Ziegler (20+ years counseling)."
+          "Up to 100 AI Bible Chat messages/day, deeper context, Cloud Sync, daily reflections & study plans."
         );
       }
       if (tier.trialDays > 0) {
