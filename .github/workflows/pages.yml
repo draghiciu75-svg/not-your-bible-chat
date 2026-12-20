@@ -51,6 +51,7 @@ jobs:
           node --check www/content.js
           node --check www/landing.js
           node --check www/landing-i18n.js
+          node --check www/visuals.js
           node --check www/editorial-data.js
           node --check www/editorial-render.js
           node --check www/sw.js

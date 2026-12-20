@@ -1,0 +1,378 @@
+/* Not Your Bible Chat — Dynamic Photography & Motion Layer (visual-only, zero editorial changes) */
+
+/* ---------- Scroll Reveal Motion ---------- */
+.nybc-reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.nybc-reveal.nybc-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hero Photo Strip & Ambient Depth ---------- */
+#tbcHero {
+  position: relative;
+}
+#tbcHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 55% at 82% 20%, rgba(217, 164, 65, 0.14), transparent 70%);
+  z-index: 0;
+}
+#tbcHero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.nybc-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+  max-width: 540px;
+}
+.nybc-hero-thumb {
+  position: relative;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(27, 38, 31, 0.12);
+  box-shadow: 0 8px 22px -12px rgba(16, 26, 20, 0.3);
+  cursor: pointer;
+  background: #16342b;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+}
+.nybc-hero-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+.nybc-hero-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 30, 24, 0) 40%, rgba(16, 30, 24, 0.36) 100%);
+  pointer-events: none;
+}
+.nybc-hero-thumb:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 32px -12px rgba(16, 26, 20, 0.42);
+}
+.nybc-hero-thumb:hover img {
+  transform: scale(1.1);
+}
+
+/* ---------- Feature Demo Card Photographic Headers ---------- */
+.nybc-feat-photo {
+  position: relative;
+  margin: -6px -6px 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  border: 1px solid rgba(27, 38, 31, 0.1);
+  background: #16342b;
+  cursor: zoom-in;
+}
+.nybc-feat-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nybc-feat-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 24, 19, 0.04) 20%, rgba(12, 24, 19, 0.32) 100%);
+  pointer-events: none;
+}
+.tbc-demo-card:hover .nybc-feat-photo img,
+.nybc-feat-photo:hover img {
+  transform: scale(1.06);
+}
+
+/* ---------- Dynamic Cross-Fading Lens Photo Backdrop ---------- */
+.tbc-lens-verse-card {
+  position: relative;
+  overflow: hidden;
+}
+.nybc-lens-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: saturate(1.08) contrast(1.04);
+  transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.tbc-lens-verse-card:hover .nybc-lens-bg {
+  transform: scale(1.05);
+  opacity: 0.34;
+}
+.tbc-lens-verse-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(16, 36, 29, 0.86) 0%, rgba(18, 42, 34, 0.72) 55%, rgba(12, 24, 19, 0.88) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.tbc-lens-verse-card > *:not(.nybc-lens-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Editorial Library / Guide Cards Cover Photos ---------- */
+.nybc-guide-cover {
+  position: relative;
+  margin: -18px -18px 14px;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #16342b;
+}
+.nybc-guide-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nybc-guide-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 28, 22, 0.05) 30%, rgba(14, 28, 22, 0.35) 100%);
+  pointer-events: none;
+}
+.tbc-lesson-card {
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+.tbc-lesson-card:hover {
+  transform: translateY(-5px);
+}
+.tbc-lesson-card:hover .nybc-guide-cover img {
+  transform: scale(1.08);
+}
+
+/* ---------- Blog Hub Cards Real Photography Layer ---------- */
+.tbc-blog-card {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+}
+.tbc-blog-card:hover {
+  transform: translateY(-5px);
+}
+.tbc-blog-art {
+  position: relative;
+  overflow: hidden;
+}
+.nybc-blog-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+  mix-blend-mode: luminosity;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.tbc-blog-card:hover .nybc-blog-photo {
+  transform: scale(1.09);
+  opacity: 0.72;
+  mix-blend-mode: normal;
+  filter: brightness(0.74);
+}
+.tbc-blog-art > *:not(.nybc-blog-photo) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Editorial Banners (Mission, Questions, Final CTA, Newsletter, App Views) ---------- */
+.nybc-section-banner {
+  position: relative;
+  margin: 0 0 22px;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 21 / 6;
+  min-height: 120px;
+  max-height: 230px;
+  border: 1px solid rgba(27, 38, 31, 0.11);
+  box-shadow: 0 14px 36px -18px rgba(16, 26, 20, 0.35);
+  background: #16342b;
+  cursor: zoom-in;
+}
+.nybc-section-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nybc-section-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 24, 19, 0.04) 25%, rgba(12, 24, 19, 0.3) 100%);
+  pointer-events: none;
+}
+.nybc-section-banner:hover img {
+  transform: scale(1.045);
+}
+
+.nybc-app-banner {
+  position: relative;
+  margin: 0 0 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 148px;
+  border: 1px solid var(--border, rgba(27, 38, 31, 0.1));
+  box-shadow: var(--shadow-sm);
+  background: #16342b;
+  cursor: zoom-in;
+}
+.nybc-app-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nybc-app-banner:hover img {
+  transform: scale(1.05);
+}
+.nybc-plan-photo {
+  margin: -18px -18px 14px;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  height: 132px;
+  background: #16342b;
+}
+.nybc-plan-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover > .nybc-plan-photo img {
+  transform: scale(1.06);
+}
+
+/* Final CTA & Story visual depth */
+.tbc-final-banner {
+  position: relative;
+  overflow: hidden;
+}
+.nybc-cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 1.2s ease;
+}
+.tbc-final-banner:hover .nybc-cta-bg {
+  transform: scale(1.04);
+}
+.tbc-final-banner > *:not(.nybc-cta-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Photo Lightbox ---------- */
+dialog.nybc-photo-lightbox {
+  max-width: min(92vw, 980px);
+  width: fit-content;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  background: #0f1d18;
+  color: #f6f3ec;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+dialog.nybc-photo-lightbox::backdrop {
+  background: rgba(8, 16, 13, 0.72);
+  backdrop-filter: blur(6px);
+}
+dialog.nybc-photo-lightbox img {
+  display: block;
+  max-width: min(88vw, 940px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  object-fit: contain;
+}
+.nybc-lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(12, 24, 19, 0.78);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.nybc-lb-close:hover {
+  background: #d9a441;
+  color: #1b261f;
+}
+
+@media (max-width: 720px) {
+  .nybc-hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+  }
+  .nybc-section-banner {
+    aspect-ratio: 16 / 7;
+  }
+  .nybc-app-banner {
+    height: 118px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nybc-reveal,
+  .nybc-hero-thumb,
+  .nybc-hero-thumb img,
+  .nybc-feat-photo img,
+  .nybc-lens-bg,
+  .nybc-guide-cover img,
+  .tbc-lesson-card,
+  .tbc-blog-card,
+  .nybc-blog-photo,
+  .nybc-section-banner img,
+  .nybc-app-banner img,
+  .nybc-plan-photo img,
+  .nybc-cta-bg {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

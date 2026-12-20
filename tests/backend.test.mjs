@@ -832,6 +832,7 @@ test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
     "../www/editorial-render.js",
     "../www/app.js",
     "../www/bible.js",
+    "../www/visuals.js",
     "../www/content.js",
     "../www/sw.js",
     "../public/visuals.js",
