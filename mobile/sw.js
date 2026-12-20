@@ -1,6 +1,6 @@
 // Offline shell for the web/PWA build (the store apps bundle these files already).
 // Never caches /api, external origins, non-2xx responses, or URLs with sensitive query strings.
-const V = "nybc-m2-5";
+const V = "nybc-m2-6-brand1";
 const SHELL = [
   "./",
   "index.html",
