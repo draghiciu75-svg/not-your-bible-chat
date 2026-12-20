@@ -1,5 +1,5 @@
 import {
-  env, json, wrap, HttpError, store, verifyStripeSignature, upsertCustomerSubscription,
+  env, json, wrap, HttpError, store, verifyStripeSignature, upsertCustomerSubscription, computeRestoreExpiry,
 } from "../../lib/common.mjs";
 
 // POST /api/webhook — Stripe subscription lifecycle sync:
@@ -70,6 +70,14 @@ export default wrap(async (req) => {
         if (eventCreated !== null) rec.lastEventCreated = eventCreated;
         rec.updatedAt = Date.now();
         await customers.setJSON(inv.customer, rec);
+        // Renew restore code expiry on every paid renewal invoice.
+        if (rec.restoreCode) {
+          const codeRec = (await store("codes").get(rec.restoreCode)) || { customerId: inv.customer, createdAt: Date.now() };
+          await store("codes").setJSON(rec.restoreCode, {
+            ...codeRec,
+            expiresAt: Math.max(codeRec.expiresAt || 0, computeRestoreExpiry(rec.periodEnd || 0)),
+          });
+        }
       }
       break;
     }

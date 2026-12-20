@@ -1,5 +1,5 @@
 import {
-  json, readJson, wrap, HttpError, requireDevice, store, bindDevice, getPlan, today, ipHash, bumpRateLimit,
+  json, readJson, wrap, HttpError, requireDevice, store, bindDevice, getPlan, computeRestoreExpiry, today, ipHash, bumpRateLimit,
 } from "../../lib/common.mjs";
 
 // POST /api/restore {code} — binds a device to an existing subscription via restore code (rate-limited).
@@ -20,8 +20,16 @@ export default wrap(async (req, context) => {
 
   const ref = await store("codes").get(clean);
   if (!ref?.customerId) throw new HttpError(404, "unknown_code");
+
+  const cus = await store("customers").get(ref.customerId);
+  const subAlive = Boolean(cus?.active && (!cus.periodEnd || cus.periodEnd + 2 * 86400e3 > Date.now()));
   if (ref.expiresAt && ref.expiresAt < Date.now()) {
-    throw new HttpError(410, "code_expired");
+    if (!subAlive) throw new HttpError(410, "code_expired");
+    // Subscription is still active (e.g. annual plan or renewed): extend code expiry automatically.
+    await store("codes").setJSON(clean, {
+      ...ref,
+      expiresAt: computeRestoreExpiry(cus.periodEnd || 0),
+    });
   }
 
   await bindDevice(deviceId, ref.customerId, { enforceLimit: true });

@@ -868,11 +868,16 @@ test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
   assert.doesNotMatch(pubVis, /images\.unsplash\.com/);
 });
 
-test("criză precisă: întrebări teologice & expresii nu sunt blocate; formulările reale de criză sunt detectate", () => {
+test("criză precisă: întrebări teologice, terți & expresii nu sunt blocate; formulările reale de criză sunt detectate", () => {
   // False positives care TREBUIE să treacă normal la AI (nu criză)
   for (const safeQ of [
     "Is suicide a sin?",
     "What does the Bible say about suicide?",
+    "Why did Judas commit suicide?",
+    "Ce spune Biblia despre Saul și sinuciderea lui?",
+    "My friend is suicidal, how can I help?",
+    "I can't go on vacation this year",
+    "Nu mai pot continua cu această traducere",
     "Ce spune Biblia despre sinucidere?",
     "Este sinuciderea un păcat?",
     "Mă omor de râs cu gluma asta",
@@ -882,17 +887,23 @@ test("criză precisă: întrebări teologice & expresii nu sunt blocate; formul�
   ]) {
     assert.equal(isCrisis(safeQ), false, `Fals-pozitiv nedorit pe: ${safeQ}`);
   }
-  // Formulare reale de criză care TREBUIE prinse
+  // Formulări reale de criză care TREBUIE prinse
   for (const urgent of [
     "I don't want to live anymore",
     "I don't want to be here anymore",
     "I can't go on",
+    "I can't go on anymore.",
+    "I want to disappear",
+    "I wish I'd never been born",
     "Nu mai vreau să fiu aici",
     "Nu mai pot continua",
+    "Vreau să dispar",
     "Vreau să termin cu viața",
+    "Ich will nicht mehr da sein",
     "Ich kann nicht mehr weiterleben",
     "Ich will nicht mehr hier sein",
     "I'm thinking about suicide",
+    "suicide",
   ]) {
     assert.equal(isCrisis(urgent), true, `Fals-negativ critic pe: ${urgent}`);
   }
@@ -983,16 +994,19 @@ test("Netlify security: webhook event order, restore expiry + max 5 devices, par
     created: tNow + 100,
     data: { object: { id: "sub_1", customer: "cus_1", status: "canceled", current_period_end: tNow - 5 * 86400 } },
   }));
-  // Stale delayed checkout.session.completed (older timestamp) must be ignored
+  // Stale delayed checkout.session.completed (older timestamp) must NOT reactivate,
+  // BUT must still save email -> customer mapping so magic-link login works!
   await webhook(signedWebhook({
     type: "checkout.session.completed",
     created: tNow + 10,
-    data: { object: { customer: "cus_1", payment_status: "paid", subscription: { id: "sub_1", status: "active", current_period_end: tNow + 30 * 86400 } } },
+    data: { object: { customer: "cus_1", payment_status: "paid", customer_details: { email: "delayed@example.com" }, subscription: { id: "sub_1", status: "active", current_period_end: tNow + 30 * 86400 } } },
   }));
   const stAfter = await (await status(req("/api/status", { method: "GET", token: t1 }))).json();
   assert.equal(stAfter.plan, "free");
+  const delayedMap = await common.store("emails").get(common.hashEmail("delayed@example.com"));
+  assert.equal(delayedMap?.customerId, "cus_1");
 
-  // 2. Restore code max 5 devices & expiry check
+  // 2. Restore code max 5 active devices, stale (>30d) device eviction & expiry tied to sub
   for (let i = 0; i < 4; i++) {
     const td = await newDevice();
     const res = await restore(req("/api/restore", { token: td, body: { code: restoreCode } }));
@@ -1002,11 +1016,29 @@ test("Netlify security: webhook event order, restore expiry + max 5 devices, par
   const r6 = await restore(req("/api/restore", { token: t6, body: { code: restoreCode } }));
   assert.equal(r6.status, 403);
 
-  // Expired code -> 410
+  // If an old device slot is >30d stale, it gets evicted automatically so user is not locked out
+  const cusRec = await common.store("customers").get("cus_1");
+  cusRec.boundDevices[0].lastSeen = Date.now() - 35 * 86400e3;
+  await common.store("customers").setJSON("cus_1", cusRec);
+  const r6Evict = await restore(req("/api/restore", { token: t6, body: { code: restoreCode } }));
+  assert.equal(r6Evict.status, 200);
+
+  // Expired code on canceled sub -> 410; on active annual sub -> auto-extended (200)
   const oldCode = await common.store("codes").get(restoreCode);
   await common.store("codes").setJSON(restoreCode, { ...oldCode, expiresAt: Date.now() - 1000 });
   const rExp = await restore(req("/api/restore", { token: t6, body: { code: restoreCode } }));
   assert.equal(rExp.status, 410);
+
+  // Reactivate via newer invoice.paid -> renews restoreCode expiry automatically!
+  await webhook(signedWebhook({
+    type: "invoice.paid",
+    created: tNow + 200,
+    data: { object: { customer: "cus_1", lines: { data: [{ period: { end: tNow + 365 * 86400 } }] } } },
+  }));
+  const renewedCode = await common.store("codes").get(restoreCode);
+  assert.ok(renewedCode.expiresAt > Date.now() + 360 * 86400e3, "Codul anual trebuie reînnoit prin invoice.paid");
+  const rAfterRenew = await restore(req("/api/restore", { token: t6, body: { code: restoreCode } }));
+  assert.equal(rAfterRenew.status, 200);
 
   // 3. Parallel chat quota lock prevents race bypass (FREE_DAILY=2 in test env)
   const tp = await newDevice();

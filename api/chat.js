@@ -14,7 +14,7 @@ const ALLOWED_ORIGINS = [
   "http://127.0.0.1:8080"
 ];
 
-// Per-IP sliding-window rate limiter (protects Gemini API quota from curl/abuse).
+// Per-IP sliding-window rate limiter (in-memory per serverless instance; reduces curl/abuse).
 const ipWindows = new Map();
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -25,8 +25,8 @@ function getClientIp(req) {
 }
 
 function checkRateLimit(req) {
-  const hourlyMax = Math.max(1, parseInt(process.env.CHAT_RATE_HOURLY || "15", 10) || 15);
-  const dailyMax = Math.max(hourlyMax, parseInt(process.env.CHAT_RATE_DAILY || "40", 10) || 40);
+  const hourlyMax = Math.max(1, parseInt(process.env.CHAT_RATE_HOURLY || "40", 10) || 40);
+  const dailyMax = Math.max(hourlyMax, parseInt(process.env.CHAT_RATE_DAILY || "100", 10) || 100);
   const key = crypto.createHash("sha256").update(getClientIp(req)).digest("hex").slice(0, 24);
   const now = Date.now();
   const prev = (ipWindows.get(key) || []).filter((ts) => now - ts < DAY_MS);
