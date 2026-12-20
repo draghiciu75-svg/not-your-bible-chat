@@ -2119,11 +2119,34 @@ let bibleReq = 0;
 async function loadBibleBook(code, lg) {
   const key = `${lg}/${code}`;
   if (bibleCache.has(key)) return bibleCache.get(key);
-  const r = await fetch(`/bible/${lg}/${code}.json`);
+  const url = new URL(`./bible/${lg}/${code}.json`, document.baseURI).href;
+  const r = await fetch(url);
   if (!r.ok) throw new Error(String(r.status));
   const data = await r.json();
   bibleCache.set(key, data);
   return data;
+}
+
+function renderBibleComment(text) {
+  const out = [];
+  for (const raw of String(text).split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const isBot = line.startsWith("🤖");
+    const isGod = line.startsWith("✨");
+    if (isBot || isGod) {
+      out.push(Object.assign(document.createElement("div"), {
+        className: `bible-bubble ${isBot ? "bot" : "god"}`,
+        textContent: line,
+      }));
+    } else {
+      out.push(Object.assign(document.createElement("p"), {
+        className: "bible-comment-body",
+        textContent: line,
+      }));
+    }
+  }
+  return out;
 }
 
 function ensureBibleView() {
@@ -2131,6 +2154,7 @@ function ensureBibleView() {
   const host = document.querySelector(".views") || document.querySelector(".main-col");
   if (!host) return;
   const sec = document.createElement("section");
+  sec.id = "view-bible";
   sec.className = "view view-bible";
   sec.dataset.view = "bible";
   const inner = document.createElement("div");
@@ -2255,10 +2279,9 @@ async function renderBible() {
     const box = document.createElement("div");
     box.className = "bible-comment" + (com ? "" : " soon");
     const tabLabel = BIBLE_TABS.find((tb) => tb.id === bibleTab)?.label;
-    box.append(
-      Object.assign(document.createElement("p"), { className: "block-label", textContent: tabLabel?.[lang] || tabLabel?.en || "" }),
-      Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: com || x.soon })
-    );
+    box.append(Object.assign(document.createElement("p"), { className: "block-label", textContent: tabLabel?.[lang] || tabLabel?.en || "" }));
+    if (com) box.append(...renderBibleComment(com));
+    else box.append(Object.assign(document.createElement("p"), { className: "bible-comment-body", textContent: x.soon }));
     const acts = document.createElement("div");
     acts.className = "daily-acts";
     const ask = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: `💬 ${x.ask}` });
@@ -2489,6 +2512,7 @@ $("cExport").onclick = exportChat;
 $("cNew").onclick = () => {
   if (busy) activeAbort?.abort();
   history = []; store.set("history", []);
+  scheduleCloudSync(true);
   const w = $("welcome"); w.hidden = false; $("chat").replaceChildren(w);
   renderChatBar(); updateScrollUI();
 };
@@ -2615,4 +2639,4 @@ await refreshStatus();
 await handleReturn();
 await handleLogin();
 await handleTopic();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});

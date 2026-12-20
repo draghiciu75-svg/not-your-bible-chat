@@ -1427,6 +1427,11 @@ html[data-theme="dark"] .plan .tag { color: #172820; }
 .bible-comment { background: var(--sage-soft); border: 1px solid color-mix(in srgb, var(--sage) 14%, transparent); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
 .bible-comment .block-label { margin-bottom: 6px; color: var(--sage); }
 .bible-comment-body { margin: 0; white-space: pre-wrap; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
+.bible-comment-body + .bible-comment-body { margin-top: 10px; }
+.bible-comment-body + .bible-bubble, .bible-bubble + .bible-comment-body { margin-top: 12px; }
+.bible-bubble { max-width: 90%; margin: 8px 0; padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.55; border: 1px solid var(--line); color: var(--ink); }
+.bible-bubble.bot { background: var(--surface); border-bottom-left-radius: 5px; margin-right: auto; }
+.bible-bubble.god { background: var(--accent-soft); border-bottom-right-radius: 5px; margin-left: auto; }
 .bible-comment.soon .bible-comment-body { color: var(--muted); font-style: italic; }
 @media (max-width: 600px) { .bible-tools { grid-template-columns: 1fr; } .bnav-item { font-size: 0.6rem; } }
 .bible-ver { text-align: left; margin: 0 0 14px; }
