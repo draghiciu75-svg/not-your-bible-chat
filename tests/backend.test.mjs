@@ -831,8 +831,10 @@ test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
     "../www/editorial-data.js",
     "../www/editorial-render.js",
     "../www/app.js",
+    "../www/bible.js",
     "../www/content.js",
     "../www/sw.js",
+    "../public/visuals.js",
   ]) {
     const abs = fileURLToPath(new URL(rel, import.meta.url));
     assert.doesNotThrow(
@@ -840,6 +842,11 @@ test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
       `Syntax error în ${rel}`,
     );
   }
+  const wwwBible = fs.readFileSync(new URL("../www/bible.js", import.meta.url), "utf8");
+  assert.match(wwwBible, /gen-1-1-ro\.mp4/);
+  assert.match(wwwBible, /john-1-1-cosmos\.svg/);
+  const pagesWf = fs.readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  assert.match(pagesWf, /cp -r public\/media www\/media/);
   const sitemap = fs.readFileSync(new URL("../www/sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemap, /\/not-your-bible-chat\/offers\.html<\/loc>/);
   assert.match(sitemap, /\/not-your-bible-chat\/blog\/<\/loc>/);

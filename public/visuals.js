@@ -52,6 +52,8 @@
     de: "/media/gen-1-1-de.mp4"
   };
 
+  const resolveAsset = (p) => new URL(String(p).replace(/^\/+/, "./"), document.baseURI).href;
+
   const getLang = () => {
     const l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
     return ["ro", "en", "de"].includes(l) ? l : "en";
@@ -122,7 +124,8 @@
     if (!firstCard) return;
 
     const lg = getLang();
-    const wantedSrc = GEN1_VIDEOS[lg] || GEN1_VIDEOS.ro;
+    const fallbackSrc = resolveAsset(GEN1_VIDEOS.ro);
+    const wantedSrc = resolveAsset(GEN1_VIDEOS[lg] || GEN1_VIDEOS.ro);
     let wrap = firstCard.querySelector(".nybc-bible-video");
 
     if (!wrap) {
@@ -137,8 +140,8 @@
       vid.dataset.lang = lg;
       vid.src = wantedSrc;
       vid.onerror = () => {
-        if (!vid.src.endsWith("/media/gen-1-1-ro.mp4")) {
-          vid.src = "/media/gen-1-1-ro.mp4";
+        if (vid.src !== fallbackSrc) {
+          vid.src = fallbackSrc;
         }
       };
       wrap.appendChild(vid);
@@ -162,8 +165,18 @@
     injectGen1Video();
   }
 
-  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
-  new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  let rafScheduled = false;
+  function scheduleRun() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    requestAnimationFrame(() => {
+      rafScheduled = false;
+      run();
+    });
+  }
+
+  new MutationObserver(scheduleRun).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(scheduleRun).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();
@@ -181,9 +194,10 @@ function nybcGetLang() {
 }
 
 function nybcSyncJohnIllustrations() {
-  const isJohn1 =
-    /ioan\s*1[:.,]|john\s*1[:.,]|johannes\s*1[:.,]/i.test(document.body.innerText) ||
-    document.querySelector("video[src*=\"gen-1-1\"]") !== null;
+  const bookVal = document.getElementById("bbBook")?.value;
+  const chVal = document.getElementById("bbChapter")?.value;
+  const firstCard = document.querySelector("#bbList .bible-verse");
+  const isJohn1 = bookVal === "JHN" && chVal === "1" && !!firstCard;
 
   const existing = document.getElementById("nybc-jhn-illustrations");
   if (!isJohn1) {
@@ -198,12 +212,12 @@ function nybcSyncJohnIllustrations() {
   };
   const labels = captions[nybcGetLang()] || captions.ro;
   const imgs = [
-    "/bible/img/john-1-1-cosmos.svg",
-    "/bible/img/john-1-1-fridge.svg",
-    "/bible/img/john-1-1-agi.svg",
+    new URL("./bible/img/john-1-1-cosmos.svg", document.baseURI).href,
+    new URL("./bible/img/john-1-1-fridge.svg", document.baseURI).href,
+    new URL("./bible/img/john-1-1-agi.svg", document.baseURI).href,
   ];
 
-  if (existing) {
+  if (existing && firstCard.contains(existing)) {
     const figures = existing.querySelectorAll("figure");
     figures.forEach((fig, i) => {
       const img = fig.querySelector("img");
@@ -213,10 +227,10 @@ function nybcSyncJohnIllustrations() {
     });
     return;
   }
+  if (existing) existing.remove();
 
-  const videoWrap = document.querySelector(".nybc-bible-video");
-  const targetParent = videoWrap ? videoWrap.parentElement : document.querySelector("main");
-  if (!targetParent) return;
+  const videoWrap = firstCard.querySelector(".nybc-bible-video");
+  const acts = firstCard.querySelector(".daily-acts");
 
   const strip = document.createElement("div");
   strip.id = "nybc-jhn-illustrations";
@@ -240,8 +254,10 @@ function nybcSyncJohnIllustrations() {
 
   if (videoWrap) {
     videoWrap.insertAdjacentElement("afterend", strip);
+  } else if (acts) {
+    firstCard.insertBefore(strip, acts);
   } else {
-    targetParent.prepend(strip);
+    firstCard.appendChild(strip);
   }
 }
 

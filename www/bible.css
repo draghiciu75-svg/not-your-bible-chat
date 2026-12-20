@@ -23,7 +23,10 @@
 .bible-bubble.god { background: var(--gold-soft); border-bottom-right-radius: 5px; margin-left: auto; }
 .bible-verse.in .bible-bubble { animation: bb-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.28s + 0.15s); }
 @keyframes bb-pop { to { opacity: 1; transform: none; } }
-.bible-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.bible-video { margin: 0 0 14px; width: 100%; max-width: 360px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; box-shadow: var(--shadow-sm); }
+.bible-video video { width: 100%; height: auto; display: block; object-fit: contain; }
+.bible-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.bible-comment .bible-gallery { margin-top: 14px; margin-bottom: 0; }
 .bible-gallery.single { grid-template-columns: 1fr; }
 .bible-fig { margin: 0; opacity: 0; transform: scale(0.96); }
 .bible-verse.in .bible-fig { animation: bb-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.15s + 0.1s); }

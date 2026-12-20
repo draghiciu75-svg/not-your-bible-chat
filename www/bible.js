@@ -88,6 +88,47 @@ function renderComment(text) {
   return out;
 }
 
+const VERSE_MEDIA = {
+  "JHN.1.1": {
+    videos: {
+      ro: "/media/gen-1-1-ro.mp4",
+      en: "/media/gen-1-1-en.mp4",
+      de: "/media/gen-1-1-de.mp4",
+    },
+    gallery: [
+      { src: "/bible/img/john-1-1-cosmos.svg", alt: { ro: "Cosmos & Big Bang", en: "Cosmos & Big Bang", de: "Kosmos & Urknall" } },
+      { src: "/bible/img/john-1-1-fridge.svg", alt: { ro: "Frigiderul filosofic", en: "Philosophical Fridge", de: "Philosophischer Kühlschrank" } },
+      { src: "/bible/img/john-1-1-agi.svg", alt: { ro: "Audit AGI pe Ioan 1:1", en: "AGI Audit on John 1:1", de: "AGI-Audit zu Johannes 1,1" } },
+    ],
+  },
+};
+
+function renderVerseMedia(verseKey) {
+  const media = VERSE_MEDIA[verseKey];
+  if (!media) return [];
+  const lg = getLang();
+  const nodes = [];
+  if (media.videos) {
+    const fallbackSrc = asset(media.videos.ro);
+    const wantedSrc = asset(media.videos[lg] || media.videos.ro);
+    const wrap = el("div", { className: "bible-video" });
+    const vid = document.createElement("video");
+    vid.controls = true;
+    vid.playsInline = true;
+    vid.preload = "metadata";
+    vid.src = wantedSrc;
+    vid.onerror = () => {
+      if (vid.src !== fallbackSrc) vid.src = fallbackSrc;
+    };
+    wrap.append(vid);
+    nodes.push(wrap);
+  }
+  if (media.gallery?.length) {
+    nodes.push(...renderImages(media.gallery));
+  }
+  return nodes;
+}
+
 function renderImages(img) {
   const lg = getLang();
   const list = (Array.isArray(img) ? img : img ? [img] : [])
@@ -183,7 +224,8 @@ async function render() {
   (data[chapter - 1] || []).forEach((text, idx) => {
     if (!text) return;
     const n = idx + 1, ref = `${name} ${chapter}:${n}`;
-    const entry = COMMENTS[`${bk.id}.${chapter}.${n}`]?.[tab] || {};
+    const verseKey = `${bk.id}.${chapter}.${n}`;
+    const entry = COMMENTS[verseKey]?.[tab] || {};
     const com = entry[lg] || "";
     const tabLabel = BIBLE_TABS.find((t) => t.id === tab)?.label;
     const box = el("div", { className: "bible-comment" + (com ? "" : " soon") }, el("p", { className: "bible-label", textContent: tabLabel?.[lg] || tabLabel?.en || "" }));
@@ -191,7 +233,7 @@ async function render() {
     else box.append(el("p", { className: "bible-comment-body", textContent: x.soon }));
     const ask = el("button", { type: "button", className: "btn btn-outline btn-sm", textContent: `💬 ${x.ask}` });
     ask.onclick = () => askInChat(x.askPrompt(ref, text));
-    cards.push(el("article", { className: "card bible-verse" }, el("span", { className: "bible-ref", textContent: ref }), el("q", { className: "bible-text", textContent: text }), box, el("div", { className: "bible-acts" }, ask)));
+    cards.push(el("article", { className: "card bible-verse" }, el("span", { className: "bible-ref", textContent: ref }), el("q", { className: "bible-text", textContent: text }), box, ...renderVerseMedia(verseKey), el("div", { className: "bible-acts" }, ask)));
   });
   $("bbList").replaceChildren(...cards);
   observeReveal(cards);

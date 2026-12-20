@@ -45,6 +45,7 @@ jobs:
           node --check public/dashboard-data.js
           node --check public/bible-data.js
           node --check public/bible-books.js
+          node --check public/visuals.js
           node --check www/app.js
           node --check www/bible.js
           node --check www/content.js
@@ -78,6 +79,7 @@ jobs:
       - name: Add Bible data to the www artifact (single source of truth is public/)
         run: |
           cp -r public/bible www/bible
+          cp -r public/media www/media
           cp public/bible-data.js public/bible-books.js www/
       - name: Upload www artifact
         uses: actions/upload-pages-artifact@v3
