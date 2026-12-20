@@ -8,14 +8,15 @@
 
 /* ============ Tokens — warm, calm, premium faith palette ============ */
 :root{
-  --bg:#f8f4ec; --bg2:#efe8da; --card:#fffdf9; --card2:#f7f1e6;
-  --ink:#1b261f; --ink2:#33413a; --muted:#6c7a72; --line:rgba(27,38,31,.10);
-  --brand:#16342b; --brand2:#215044; --brand3:#2f7a63;
-  --gold:#d9a441; --gold2:#f0cf88; --gold-ink:#5a3d05; --on-gold:#3a2600;
-  --coral:#d2553a; --sage:#e6efe7; --sage-ink:#1d4a3d;
-  --shadow-sm:0 1px 2px rgba(24,36,29,.05),0 6px 18px rgba(24,36,29,.06);
-  --shadow-md:0 2px 6px rgba(24,36,29,.05),0 18px 40px rgba(24,36,29,.10);
-  --shadow-lg:0 30px 70px rgba(8,22,18,.28);
+  /* Shared NYBC palette: warm ivory, deep navy and muted brass. */
+  --bg:#f6f2e9; --bg2:#eee8dd; --card:#fffdf8; --card2:#f5efe5;
+  --ink:#172638; --ink2:#34465b; --muted:#637184; --line:rgba(23,38,56,.11);
+  --brand:#172638; --brand2:#263b53; --brand3:#526c82;
+  --gold:#b99a65; --gold2:#c9ad7d; --gold-ink:#172638; --on-gold:#172638;
+  --coral:#a96f52; --sage:#e6ece7; --sage-ink:#344b3d;
+  --shadow-sm:0 1px 2px rgba(23,38,56,.05),0 6px 18px rgba(23,38,56,.06);
+  --shadow-md:0 2px 6px rgba(23,38,56,.05),0 18px 40px rgba(23,38,56,.10);
+  --shadow-lg:0 30px 70px rgba(12,26,42,.22);
   --r-sm:14px; --r:20px; --r-lg:28px; --r-xl:34px;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -24,11 +25,11 @@
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#0c1512; --bg2:#12201b; --card:#152420; --card2:#1a2c25;
-  --ink:#eef3ee; --ink2:#cdd9d1; --muted:#93a79d; --line:rgba(255,255,255,.09);
-  --brand:#123129; --brand2:#1d4437; --brand3:#3f9377;
-  --gold:#e6b24a; --gold2:#f3d489; --gold-ink:#f5d58b; --on-gold:#2a1c00;
-  --sage:#1b3129; --sage-ink:#bfe3d3;
+  --bg:#101a28; --bg2:#172638; --card:#1d2c40; --card2:#24354a;
+  --ink:#f5f0e7; --ink2:#dce3eb; --muted:#a9b5c3; --line:rgba(255,255,255,.10);
+  --brand:#172638; --brand2:#263b53; --brand3:#7890a6;
+  --gold:#d0b27e; --gold2:#e0c493; --gold-ink:#f5f0e7; --on-gold:#172638;
+  --coral:#e39a7d; --sage:#263b36; --sage-ink:#c9d9cf;
   --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.32);
   --shadow-md:0 2px 6px rgba(0,0,0,.4),0 20px 46px rgba(0,0,0,.42);
   --shadow-lg:0 30px 70px rgba(0,0,0,.55);
