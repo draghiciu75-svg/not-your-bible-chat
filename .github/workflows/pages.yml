@@ -37,10 +37,14 @@ jobs:
           node --check netlify/functions/status.mjs
           node --check netlify/functions/chat.mjs
           node --check netlify/functions/checkout.mjs
+          node --check netlify/functions/claim.mjs
+          node --check netlify/functions/login-request.mjs
+          node --check netlify/functions/login-verify.mjs
+          node --check netlify/functions/portal.mjs
+          node --check netlify/functions/restore.mjs
           node --check netlify/functions/sync.mjs
+          node --check netlify/functions/webhook.mjs
           node --check scripts/check-launch.mjs
-          node --check api/chat.js
-          node --check api/subscribe.js
           node --check public/app.js
           node --check public/dashboard-data.js
           node --check public/bible-data.js

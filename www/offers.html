@@ -2,6 +2,7 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://not-your-bible-chat.netlify.app; base-uri 'self'; form-action 'self'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#16342b" />
   <title>"Not your bible chat" — Android, iPhone &amp; Oferte</title>
@@ -671,7 +672,26 @@
         ios: "",
         android: ""
       };
-      var API_BASE = "https://not-your-bible-chat.vercel.app";
+      var API_BASE = "https://not-your-bible-chat.netlify.app";
+      async function getApiHeaders() {
+        var tok = "";
+        try { tok = JSON.parse(localStorage.getItem("nybc_token") || '""') || ""; } catch (_) {}
+        if (!tok) {
+          try {
+            var sr = await fetch(API_BASE + "/api/status");
+            if (sr.ok) {
+              var sd = await sr.json();
+              if (sd && sd.token) {
+                tok = sd.token;
+                try { localStorage.setItem("nybc_token", JSON.stringify(tok)); } catch (_) {}
+              }
+            }
+          } catch (_) {}
+        }
+        var h = { "content-type": "application/json" };
+        if (tok) h["x-nybc-token"] = tok;
+        return h;
+      }
 
       var PRICES = {
         RON: { w: ["5 lei", "/ săpt."], m: ["20 lei", "/ lună"], a: ["200 lei", "/ an"] },
@@ -897,10 +917,11 @@
           st.textContent = I18N[lang].redirecting;
           btn.disabled = true;
           try {
-            var res = await fetch(API_BASE + "/api/subscribe", {
+            var plan = interval === "annual" ? "yearly" : interval;
+            var res = await fetch(API_BASE + "/api/checkout", {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ currency: curr, interval: interval })
+              headers: await getApiHeaders(),
+              body: JSON.stringify({ plan: plan, lang: lang })
             });
             var data = await res.json().catch(function () { return {}; });
             if (res.ok && data.url) {
@@ -919,14 +940,14 @@
         var st = document.getElementById("checkoutStatus");
         if (!code) return;
         try {
-          var res = await fetch(API_BASE + "/api/subscribe", {
+          var res = await fetch(API_BASE + "/api/restore", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "redeem_code", code: code })
+            headers: await getApiHeaders(),
+            body: JSON.stringify({ code: code })
           });
           var data = await res.json().catch(function () { return {}; });
-          if (res.ok && data.active) {
-            try { localStorage.setItem("nybc_supporter", JSON.stringify({ active: true, plan: "CODE", currency: curr })); } catch (_) {}
+          if (res.ok && data.premium) {
+            try { localStorage.setItem("nybc_supporter", JSON.stringify({ active: true, plan: "RESTORE", currency: curr })); } catch (_) {}
             st.textContent = I18N[lang].codeOk;
             setTimeout(function () { location.href = "./index.html?app=1"; }, 900);
             return;

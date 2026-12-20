@@ -3,6 +3,7 @@
 
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";
   const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
+  const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const TIERS = {
     RON: {
@@ -1001,14 +1002,14 @@
       a.href = item.href;
       a.className = "tbc-lesson-card";
       a.innerHTML = `
-        <div class="tbc-lesson-thumb" style="background:${item.bg};">
-          <span>${item.tag}</span>
-          <span class="tbc-lesson-readtime">${fc.libReadTime}</span>
+        <div class="tbc-lesson-thumb" style="background:${escHtml(item.bg)};">
+          <span>${escHtml(item.tag)}</span>
+          <span class="tbc-lesson-readtime">${escHtml(fc.libReadTime)}</span>
         </div>
         <div class="tbc-lesson-body">
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-          <div class="tbc-lesson-foot"><span>${item.author}</span><strong>${fc.libReadLink}</strong></div>
+          <h3>${escHtml(item.title)}</h3>
+          <p>${escHtml(item.desc)}</p>
+          <div class="tbc-lesson-foot"><span>${escHtml(item.author)}</span><strong>${escHtml(fc.libReadLink)}</strong></div>
         </div>`;
       grid.appendChild(a);
     });
@@ -1055,8 +1056,8 @@
       const tag = activeDemoTone === "playful" ? fc.aiTagPlayful : fc.aiTagGentle;
       const reply = activeDemoTone === "playful" ? demo.playful : demo.gentle;
       chatBox.innerHTML = `
-        <div class="tbc-bubble tbc-bubble-user">${demo.prompt}</div>
-        <div class="tbc-bubble tbc-bubble-ai"><span class="tbc-bubble-tag">${tag}</span>${reply}</div>
+        <div class="tbc-bubble tbc-bubble-user">${escHtml(demo.prompt)}</div>
+        <div class="tbc-bubble tbc-bubble-ai"><span class="tbc-bubble-tag">${escHtml(tag)}</span>${escHtml(reply)}</div>
       `;
     }
   }
@@ -1133,10 +1134,10 @@
     setTxt("tbc_pricingSafety", fc.pricingSafety);
 
     if ($("tbcHeroTrust")) {
-      $("tbcHeroTrust").innerHTML = fc.heroTrust.map((li) => `<li>${li}</li>`).join("");
+      $("tbcHeroTrust").innerHTML = fc.heroTrust.map((li) => `<li>${escHtml(li)}</li>`).join("");
     }
     [["tbc_f1Bullets", fc.f1Bullets], ["tbc_f2Bullets", fc.f2Bullets], ["tbc_f3Bullets", fc.f3Bullets], ["tbc_f4Bullets", fc.f4Bullets]].forEach(([id, arr]) => {
-      if ($(id) && Array.isArray(arr)) $(id).innerHTML = arr.map((li) => `<li>${li}</li>`).join("");
+      if ($(id) && Array.isArray(arr)) $(id).innerHTML = arr.map((li) => `<li>${escHtml(li)}</li>`).join("");
     });
   }
 
@@ -1167,7 +1168,7 @@
       const pill = document.createElement("button");
       pill.type = "button";
       pill.className = "tbc-neo-pill";
-      pill.innerHTML = `<span>${pText}</span><span>→</span>`;
+      pill.innerHTML = `<span>${escHtml(pText)}</span><span>→</span>`;
       pill.addEventListener("click", () => enterAppWithPrompt(pText, ""));
       bubblesEl.appendChild(pill);
     });
@@ -1188,11 +1189,11 @@
     const wk = getLocalizedTier("weekly");
     const an = getLocalizedTier("annual");
     const mo = getLocalizedTier("monthly");
-    if ($("ldWeeklyPrice")) $("ldWeeklyPrice").innerHTML = `${wk.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${wk.period}</span>`;
+    if ($("ldWeeklyPrice")) $("ldWeeklyPrice").innerHTML = `${escHtml(wk.price)} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${escHtml(wk.period)}</span>`;
     if ($("ldWeeklyNote")) $("ldWeeklyNote").textContent = wk.note;
-    if ($("ldAnnualPrice")) $("ldAnnualPrice").innerHTML = `${an.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${an.period}</span>`;
+    if ($("ldAnnualPrice")) $("ldAnnualPrice").innerHTML = `${escHtml(an.price)} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${escHtml(an.period)}</span>`;
     if ($("ldAnnualNote")) $("ldAnnualNote").textContent = an.note;
-    if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${mo.price} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${mo.period}</span>`;
+    if ($("ldMonthlyPrice")) $("ldMonthlyPrice").innerHTML = `${escHtml(mo.price)} <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">${escHtml(mo.period)}</span>`;
     if ($("ldMonthlyNote")) $("ldMonthlyNote").textContent = mo.note;
 
     document.querySelectorAll(".tbc-curr-btn").forEach((b) => {
@@ -1333,7 +1334,7 @@
       "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"Not your church\""
     ];
     const doubled = items.concat(items, items, items);
-    track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${txt}</span>`).join("");
+    track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${escHtml(txt)}</span>`).join("");
   }
 
   function restartLiveTyping() {

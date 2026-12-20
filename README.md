@@ -6,28 +6,26 @@ Aplicație web (PWA, se instalează pe telefon) în EN / RO / DE. Funcționează
 - **Premium:** abonament săptămânal / lunar / anual prin Stripe, până la 100 de mesaje pe zi.
 - **Fără parole:** fiecare telefon primește un ID anonim semnat. Accesul Premium se recuperează pe alt telefon prin **link pe email** (magic link, valabil o dată, 15 minute — trimis doar către adrese cu abonament existent, anti-spam) sau, ca rezervă, prin **cod de restaurare** (`NYBC-XXXX-XXXX-XXXX`, valabil 90 de zile, maxim 5 dispozitive per abonament).
 - **Siguranță (criză):** expresiile explicite de autovătămare/suicid (RO/EN/DE) sunt interceptate local și pe server fără apel AI și fără consum din limită, în timp ce întrebările teologice/informaționale (ex. „Ce spune Biblia despre sinucidere?”) primesc răspuns normal și compasiv; prompt-ul AI include și o regulă de rezervă pentru formulări implicite.
-- **Costuri sub control:** limită zilnică per dispozitiv + per adresă IP (hash) + lock per-dispozitiv împotriva cererilor paralele pe Netlify, și rate-limit per IP (`CHAT_RATE_HOURLY` / `CHAT_RATE_DAILY`, max 2 încercări model) pe `api/chat.js` (Vercel/Gemini). Plafon diferențiat pe răspuns (650 tokeni gratuit / 1400 tokeni Premium).
+- **Costuri sub control:** limită zilnică per dispozitiv (token semnat `x-nybc-token`) + per adresă IP (hash) + lock per-dispozitiv împotriva cererilor paralele pe backend-ul unic Netlify (folosit de `public/`, `www/` și `mobile/`). Plafon diferențiat pe răspuns (650 tokeni gratuit / 1400 tokeni Premium). Setează și o limită lunară de cheltuieli în Anthropic Console.
 
 ## Structura
 
 ```
 public/                  interfața PWA Netlify (index.html, app.js, styles.css, sw.js, privacy/terms)
-www/                     landing page 7-pillar + app web (GitHub Pages)
-mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA offline)
-api/                     endpoint-uri serverless Vercel opționale (chat.js cu Gemini + rate-limit per IP + identitate AI unificată; subscribe.js cu 5/20/200, verificare abonament activ și rate-limit pe redeem_code)
-netlify/functions/       backend principal Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL 90 zile, max 5 dispozitive), login-request (anti-spam), login-verify, sync, notes
-lib/                     common.mjs (limite, mutex per dispozitiv, token, Stripe) · safety.mjs (criză RO/EN/DE cu excludere întrebări teologice + prompt AI)
-tests/                   backend.test.mjs (39 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
+www/                     landing page 7-pillar + app web (GitHub Pages → apelează API-ul Netlify cu token semnat)
+mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA → apelează API-ul Netlify cu token semnat)
+netlify/functions/       backend unic Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL legat de abonament, max 5 dispozitive active), login-request (anti-spam), login-verify, sync, notes
+lib/                     common.mjs (limite, CORS, mutex per dispozitiv, token, Stripe) · safety.mjs (criză RO/EN/DE bazată pe intenție la persoana I + prompt AI)
+tests/                   backend.test.mjs (38 teste automate) · dev-server.mjs (rulare locală cu AI și Stripe simulate)
 ```
 
 ## Lansare (≈ 30–40 min)
 
-### 1. Cheile AI
-- **Netlify (backend principal — Anthropic):** creează cont pe console.anthropic.com → API Keys și **setează o limită lunară de cheltuieli** (Billing → Limits). Modelul implicit e `claude-haiku-5-5` (setabil prin `ANTHROPIC_MODEL`).
-- **Vercel (backend mobil opțional — Google Gemini, `api/chat.js`):** dacă folosești `GEMINI_API_KEY`, setează obligatoriu un **plafon de buget / cheltuieli în Google Cloud Billing** și poți ajusta `CHAT_RATE_HOURLY` (implicit 15) / `CHAT_RATE_DAILY` (implicit 40).
+### 1. Cheia AI
+- **Netlify (backend unic — Anthropic):** creează cont pe console.anthropic.com → API Keys și **setează o limită lunară de cheltuieli** (Billing → Limits). Modelul implicit e `claude-haiku-5-5` (setabil prin `ANTHROPIC_MODEL`).
 
 ### 2. Stripe
-1. dashboard.stripe.com → **Product catalog** → creează un produs „Premium” cu **3 prețuri recurente**: săptămânal, lunar, anual. Prețurile curente din interfață și `api/subscribe.js`: **5 / 20 / 200** (RON / EUR / USD). Pentru coduri de susținător/bursă în `api/subscribe.js`, setează `SUPPORTER_CODES` sau `SUPPORTER_CODE_HASHES` (SHA-256).
+1. dashboard.stripe.com → **Product catalog** → creează un produs „Premium” cu **3 prețuri recurente**: săptămânal, lunar, anual (**5 / 20 / 200** în RON / EUR / USD).
 2. Copiază cele 3 ID-uri de preț (`price_...`).
 3. **Settings → Billing → Customer portal** → activează (anulare abonament). Obligatoriu pentru butonul „Gestionează abonamentul”.
 4. **Developers → Webhooks → Add endpoint**: `https://SITE-UL-TAU/api/webhook`, evenimente: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copiază „Signing secret” (`whsec_...`).
@@ -75,7 +73,8 @@ Redeploy după ce adaugi variabilele. Datele (utilizare, abonamente) se salveaz�
 ## Rulare locală
 ```
 npm install
-npm test                      # 23 teste backend + sincronizare mobile/content.js
+npm test                      # 38 teste automate backend, CORS, criză & sincronizare
+npm run check:launch:strict   # verificare strictă pre-lansare (eșuează pe orice TODO/env lipsă)
 npm run dev:mock              # http://localhost:8899 cu AI și Stripe simulate
 npm run mobile:serve          # http://localhost:8124 (previzualizare aplicație mobilă)
 npm run mobile:sync-content   # sincronizează www/content.js → mobile/js/content.js

@@ -372,88 +372,36 @@ test("restore: rate limit previne brute-force (429 după 10 încercări)", async
   assert.equal((await restore(req("/api/restore", { token: t, body: { code: "NYBC-AAAA-BBBB-CCCC" } }))).status, 429);
 });
 
-test("api/subscribe.js: prețuri aliniate 5 / 20 / 200 în RON, EUR, USD", async () => {
-  const subscribeHandler = (await import("../api/subscribe.js")).default;
-  const mockRes = () => {
-    const headers = {};
-    let statusCode = 200;
-    let payload = null;
-    return {
-      setHeader(k, v) { headers[k.toLowerCase()] = v; },
-      status(code) { statusCode = code; return this; },
-      json(obj) { payload = obj; return this; },
-      end() { return this; },
-      get result() { return { statusCode, headers, payload }; },
-    };
-  };
+test("www/ & offers.html: migrate pe backend-ul unic Netlify (zero Vercel/api/) + CSP + escHtml în landing.js", async () => {
+  const fs = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  assert.equal(fs.existsSync(fileURLToPath(new URL("../api", import.meta.url))), false, "api/ Vercel trebuie eliminat");
+  assert.equal(fs.existsSync(fileURLToPath(new URL("../vercel.json", import.meta.url))), false, "vercel.json trebuie eliminat");
 
-  const resGet = mockRes();
-  await subscribeHandler({ method: "GET", headers: {} }, resGet);
-  assert.equal(resGet.result.statusCode, 200);
-  assert.equal(resGet.result.headers["cache-control"], "no-store");
-  assert.deepEqual(resGet.result.payload.plans.RON, { weekly: 5, monthly: 20, annual: 200, label: "200 lei / an" });
-  assert.deepEqual(resGet.result.payload.plans.EUR, { weekly: 5, monthly: 20, annual: 200, label: "200 € / Jahr" });
-  assert.deepEqual(resGet.result.payload.plans.USD, { weekly: 5, monthly: 20, annual: 200, label: "$200 / yr" });
+  const wwwApp = fs.readFileSync(new URL("../www/app.js", import.meta.url), "utf8");
+  assert.match(wwwApp, /https:\/\/not-your-bible-chat\.netlify\.app/);
+  assert.doesNotMatch(wwwApp, /not-your-bible-chat\.vercel\.app/);
+  assert.doesNotMatch(wwwApp, /\/api\/subscribe/);
+  assert.match(wwwApp, /x-nybc-token/);
+  assert.match(wwwApp, /\/api\/status/);
+  assert.match(wwwApp, /\/api\/checkout/);
+  assert.match(wwwApp, /\/api\/restore/);
+  assert.match(wwwApp, /\/api\/claim/);
 
-  let sentParams;
-  globalThis.fetch = async (url, init) => {
-    sentParams = new URLSearchParams(init.body);
-    return new Response(JSON.stringify({ url: "https://checkout.stripe.test/ok" }), { status: 200 });
-  };
-  const resPost = mockRes();
-  await subscribeHandler({ method: "POST", headers: {}, body: { currency: "RON", interval: "monthly" } }, resPost);
-  assert.equal(resPost.result.statusCode, 200);
-  assert.equal(sentParams.get("line_items[0][price_data][unit_amount]"), "2000");
-  assert.equal(sentParams.get("line_items[0][price_data][currency]"), "ron");
-});
+  const wwwOffers = fs.readFileSync(new URL("../www/offers.html", import.meta.url), "utf8");
+  assert.match(wwwOffers, /https:\/\/not-your-bible-chat\.netlify\.app/);
+  assert.doesNotMatch(wwwOffers, /not-your-bible-chat\.vercel\.app/);
+  assert.doesNotMatch(wwwOffers, /\/api\/subscribe/);
+  assert.match(wwwOffers, /Content-Security-Policy/);
 
-test("api/chat.js: interceptează mesajele de criză fără apel la Gemini", async () => {
-  const apiChat = (await import("../api/chat.js")).default;
-  globalThis.fetch = async () => assert.fail("Gemini nu trebuie apelat pentru mesaje de criză");
-  const headers = {};
-  let statusCode = 200;
-  let payload = null;
-  const res = {
-    setHeader(k, v) { headers[k.toLowerCase()] = v; },
-    status(c) { statusCode = c; return this; },
-    json(obj) { payload = obj; return this; },
-    end() { return this; },
-  };
-  await apiChat({ method: "POST", headers: {}, body: { message: "vreau sa mor", lang: "ro" } }, res);
-  assert.equal(statusCode, 200);
-  assert.equal(headers["x-nybc-crisis"], "1");
-  assert.equal(payload.crisis, true);
-  assert.match(payload.reply, /0800 801 200/);
-});
+  const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  const mobIdx = fs.readFileSync(new URL("../mobile/index.html", import.meta.url), "utf8");
+  assert.match(wwwIdx, /Content-Security-Policy/);
+  assert.match(mobIdx, /Content-Security-Policy/);
 
-
-test("api/subscribe.js: redeem_code validează codul și NU cade în Stripe checkout", async () => {
-  const subscribeHandler = (await import("../api/subscribe.js")).default;
-  process.env.SUPPORTER_CODES = "NYBC-VIP-2026,BURSA-GRATUITA";
-  globalThis.fetch = async () => assert.fail("Stripe nu trebuie apelat pentru redeem_code");
-  const mockRes = () => {
-    const headers = {};
-    let statusCode = 200;
-    let payload = null;
-    return {
-      setHeader(k, v) { headers[k.toLowerCase()] = v; },
-      status(c) { statusCode = c; return this; },
-      json(o) { payload = o; return this; },
-      end() { return this; },
-      get result() { return { statusCode, headers, payload }; },
-    };
-  };
-
-  const okRes = mockRes();
-  await subscribeHandler({ method: "POST", headers: {}, body: { action: "redeem_code", code: " nybc-vip-2026 " } }, okRes);
-  assert.equal(okRes.result.statusCode, 200);
-  assert.deepEqual(okRes.result.payload, { ok: true, active: true });
-
-  const badRes = mockRes();
-  await subscribeHandler({ method: "POST", headers: {}, body: { action: "redeem_code", code: "WRONG-CODE" } }, badRes);
-  assert.equal(badRes.result.statusCode, 200);
-  assert.deepEqual(badRes.result.payload, { ok: false, active: false });
-  delete process.env.SUPPORTER_CODES;
+  const landingJs = fs.readFileSync(new URL("../www/landing.js", import.meta.url), "utf8");
+  assert.match(landingJs, /const escHtml\s*=/);
+  assert.match(landingJs, /\$\{escHtml\(/);
 });
 
 test("mobile: content.js este sincronizat cu www/content.js și are 7+ reflecții și 9+ trivia", async () => {
@@ -567,7 +515,7 @@ test("sync: 403 pentru Free; sincronizează și combină date între 2 dispoziti
   assert.equal(huge.status, 413);
 });
 
-test("Stripe Tax: checkout.mjs și api/subscribe.js activează automatic_tax doar când STRIPE_TAX_ENABLED=1", async () => {
+test("Stripe Tax: checkout.mjs activează automatic_tax doar când STRIPE_TAX_ENABLED=1", async () => {
   const token = await newDevice();
   let sent;
   globalThis.fetch = async (url, init) => {
@@ -584,29 +532,12 @@ test("Stripe Tax: checkout.mjs și api/subscribe.js activează automatic_tax doa
     await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "ro" } }));
     assert.equal(sent.get("automatic_tax[enabled]"), "true");
     assert.equal(sent.get("tax_id_collection[enabled]"), "true");
-
-    const subscribeHandler = (await import("../api/subscribe.js")).default;
-    let subSent;
-    globalThis.fetch = async (url, init) => {
-      subSent = new URLSearchParams(init.body);
-      return new Response(JSON.stringify({ url: "https://checkout.stripe.test/sub-tax" }), { status: 200 });
-    };
-    const res = {
-      setHeader() {},
-      status() { return this; },
-      json() { return this; },
-      end() { return this; },
-    };
-    await subscribeHandler({ method: "POST", headers: {}, body: { currency: "EUR", interval: "annual" } }, res);
-    assert.equal(subSent.get("automatic_tax[enabled]"), "true");
-    assert.equal(subSent.get("tax_id_collection[enabled]"), "true");
   } finally {
     delete process.env.STRIPE_TAX_ENABLED;
   }
 });
 
-test("criză completă RO / EN / DE: detectare, numere corecte și zero fals-pozitive pe ambele backend-uri", async () => {
-  const apiChat = (await import("../api/chat.js")).default;
+test("criză completă RO / EN / DE: detectare, numere corecte și zero fals-pozitive pe backend-ul Netlify", async () => {
   const cases = [
     ["ro", "vreau să mor", /0800 801 200/],
     ["ro", "vreau sa mor", /0800 801 200/],
@@ -628,19 +559,6 @@ test("criză completă RO / EN / DE: detectare, numere corecte și zero fals-poz
     assert.equal(rNet.status, 200);
     assert.equal(rNet.headers.get("x-nybc-crisis"), "1");
     assert.match(await rNet.text(), expectedRe);
-
-    let apiPayload = null;
-    const apiHeaders = {};
-    const res = {
-      setHeader(k, v) { apiHeaders[k.toLowerCase()] = v; },
-      status() { return this; },
-      json(o) { apiPayload = o; return this; },
-      end() { return this; },
-    };
-    await apiChat({ method: "POST", headers: {}, body: { message: msg, lang } }, res);
-    assert.equal(apiHeaders["x-nybc-crisis"], "1");
-    assert.equal(apiPayload.crisis, true);
-    assert.match(apiPayload.reply, expectedRe);
   }
 
   // Fals-pozitive teologice / istorice în toate cele 3 limbi
@@ -713,7 +631,7 @@ test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și link
   assert.match(offers, /5 lei/);
   assert.match(offers, /20 lei/);
   assert.match(offers, /200 lei/);
-  assert.match(offers, /\/api\/subscribe/);
+  assert.match(offers, /\/api\/checkout/);
 
   const styles = fs.readFileSync(new URL("../www/styles.css", import.meta.url), "utf8");
   assert.match(styles, /\.admin-nav-hidden\s*\{/);
@@ -907,79 +825,6 @@ test("criză precisă: întrebări teologice, terți & expresii nu sunt blocate;
   ]) {
     assert.equal(isCrisis(urgent), true, `Fals-negativ critic pe: ${urgent}`);
   }
-});
-
-test("security audit fixes: api/chat rate limit + AI persona + max 2 retries; api/subscribe verify_session & redeem_code", async () => {
-  const { default: apiChat, __resetChatRateLimitsForTest } = await import("../api/chat.js");
-  const { default: apiSubscribe, __resetSubscribeRateLimitsForTest } = await import("../api/subscribe.js");
-  __resetChatRateLimitsForTest();
-  __resetSubscribeRateLimitsForTest();
-
-  const mockRes = () => {
-    const headers = {};
-    let statusCode = 200;
-    let payload = null;
-    return {
-      setHeader(k, v) { headers[k.toLowerCase()] = v; },
-      status(c) { statusCode = c; return this; },
-      json(o) { payload = o; return this; },
-      end() { return this; },
-      get result() { return { statusCode, headers, payload }; },
-    };
-  };
-
-  // api/chat: 403 aborts immediately (1 Gemini call, NOT 5) & system instruction states AI identity
-  process.env.GEMINI_API_KEY = "test-gemini-key";
-  process.env.CHAT_RATE_HOURLY = "2";
-  let geminiCalls = 0;
-  let capturedSystem = "";
-  globalThis.fetch = async (url, init) => {
-    if (String(url).includes("cloud-content.json")) return new Response("{}", { status: 404 });
-    geminiCalls++;
-    const body = JSON.parse(init.body);
-    capturedSystem = body.system_instruction?.parts?.[0]?.text || "";
-    return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 403 });
-  };
-  const r1 = mockRes();
-  await apiChat({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { message: "Salut", lang: "ro" } }, r1);
-  assert.equal(r1.result.statusCode, 502);
-  assert.equal(geminiCalls, 1, "Nu trebuie să facă 5 apeluri pe eroare 403");
-  assert.match(capturedSystem, /You are an AI/i);
-  assert.doesNotMatch(capturedSystem, /You are Constantin Daniel Ziegler/);
-
-  // Rate limit triggers 429 on 3rd call within hour
-  await apiChat({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { message: "A doua", lang: "ro" } }, mockRes());
-  const r3 = mockRes();
-  await apiChat({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { message: "A treia", lang: "ro" } }, r3);
-  assert.equal(r3.result.statusCode, 429);
-  delete process.env.GEMINI_API_KEY;
-  delete process.env.CHAT_RATE_HOURLY;
-
-  // api/subscribe: verify_session rejects canceled subscription even if payment_status was paid
-  process.env.STRIPE_SECRET_KEY = "sk_test_123";
-  globalThis.fetch = async (url) => {
-    assert.match(String(url), /expand\[\]=subscription/);
-    return new Response(JSON.stringify({
-      payment_status: "paid",
-      mode: "subscription",
-      currency: "eur",
-      subscription: { status: "canceled", current_period_end: Math.floor(Date.now() / 1000) - 100 },
-    }), { status: 200 });
-  };
-  const sv = mockRes();
-  await apiSubscribe({ method: "POST", headers: { "x-forwarded-for": "5.6.7.8" }, body: { action: "verify_session", sessionId: "cs_test_canceled123" } }, sv);
-  assert.equal(sv.result.payload.active, false);
-
-  // redeem_code rate limits after 5 attempts (429) and rejects <8 char codes
-  for (let i = 0; i < 5; i++) {
-    const rr = mockRes();
-    await apiSubscribe({ method: "POST", headers: { "x-forwarded-for": "9.9.9.9" }, body: { action: "redeem_code", code: "ABCD" } }, rr);
-    assert.equal(rr.result.statusCode, 200);
-    assert.equal(rr.result.payload.ok, false);
-  }
-  const rl = mockRes();
-  await apiSubscribe({ method: "POST", headers: { "x-forwarded-for": "9.9.9.9" }, body: { action: "redeem_code", code: "LONG-CODE-123" } }, rl);
-  assert.equal(rl.result.statusCode, 429);
 });
 
 test("Netlify security: webhook event order, restore expiry + max 5 devices, parallel quota lock", async () => {

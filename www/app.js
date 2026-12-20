@@ -226,7 +226,7 @@
   let cloudDaily = [];
   let cloudQas = [];
   let cloudPlans = [];
-  const DEFAULT_API_BASE = "https://not-your-bible-chat.vercel.app";
+  const DEFAULT_API_BASE = "https://not-your-bible-chat.netlify.app";
   const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
   const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
   // Optional: paste your Formspree URL (e.g. "https://formspree.io/f/xxxxxxx") to switch from Web3Forms
@@ -252,11 +252,56 @@
 
   let publicConfig = { apiBaseUrl: DEFAULT_API_BASE, aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, stripeApiReady: false };
 
+  let nybcToken = store.get("nybc_token", "");
+  const serverStatus = { loaded: false, plan: "free", limit: FREE_DAILY_AI_LIMIT, remaining: FREE_DAILY_AI_LIMIT };
+  let statusSyncPromise = null;
+
   function apiEndpoint(path) {
     const base = String(publicConfig?.apiBaseUrl || "").trim().replace(/\/+$/, "");
-    if (base && /^https?:\/\//i.test(base)) return `${base}${path}`;
+    if (base && /^https?:\/\//i.test(base) && !/vercel\.app/i.test(base)) return `${base}${path}`;
     if (isNativeApp() || location.hostname.endsWith("github.io")) return `${DEFAULT_API_BASE}${path}`;
     return path;
+  }
+
+  async function syncServerStatus(forceNew = false) {
+    if (!canUseRemoteApi()) return null;
+    if (statusSyncPromise && !forceNew) return statusSyncPromise;
+    statusSyncPromise = (async () => {
+      try {
+        const headers = {};
+        if (nybcToken && !forceNew) headers["x-nybc-token"] = nybcToken;
+        const res = await fetch(apiEndpoint("/api/status"), { headers });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.token) {
+          nybcToken = data.token;
+          store.set("nybc_token", nybcToken);
+        }
+        serverStatus.loaded = true;
+        serverStatus.plan = data.plan || "free";
+        serverStatus.limit = Number.isFinite(data.limit) ? data.limit : FREE_DAILY_AI_LIMIT;
+        serverStatus.remaining = Number.isFinite(data.remaining) ? data.remaining : FREE_DAILY_AI_LIMIT;
+        const isPrem = serverStatus.plan === "premium";
+        if (supporter.active !== isPrem) {
+          supporter = isPrem ? { active: true, plan: supporter.plan || "STRIPE", currency: selectedCurrency } : { active: false, plan: "", currency: selectedCurrency };
+          store.set("nybc_supporter", supporter);
+        }
+        updateSupporterUI();
+        return data;
+      } catch (_) {
+        return null;
+      } finally {
+        statusSyncPromise = null;
+      }
+    })();
+    return statusSyncPromise;
+  }
+
+  async function netlifyApiHeaders() {
+    if (!nybcToken) await syncServerStatus();
+    const h = { "content-type": "application/json" };
+    if (nybcToken) h["x-nybc-token"] = nybcToken;
+    return h;
   }
 
   let adminPassword = store.get("nybc_admin_pass", "");
@@ -980,10 +1025,12 @@
 
   /* ==================== CHAT ENGINE ==================== */
   function hasUnlimitedAI() {
-    return Boolean(isNativeApp() || supporter.active || adminUnlocked || settings.geminiKey);
+    if (serverStatus.loaded) return Boolean(serverStatus.plan === "premium" || adminUnlocked || settings.geminiKey);
+    return Boolean(supporter.active || adminUnlocked || settings.geminiKey);
   }
 
   function remainingFreeAI() {
+    if (serverStatus.loaded) return Math.max(0, serverStatus.remaining);
     if (dailyUsage.date !== todayKey()) {
       dailyUsage = { date: todayKey(), count: 0 };
       store.set("nybc_ai_usage", dailyUsage);
@@ -1170,28 +1217,58 @@
       return { limitHit: true };
     }
 
-    const recentHistory = chatHistory
-      .filter((m) => m.id !== "typing" && m.id !== "welcome")
-      .slice(-6)
-      .map((m) => ({ role: m.role, text: m.text }));
+    const recentMessages = chatHistory
+      .filter((m) => m.id !== "typing" && m.id !== "welcome" && m.text)
+      .slice(-10)
+      .map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: String(m.text) }));
+    if (!recentMessages.length || recentMessages[recentMessages.length - 1].role !== "user" || recentMessages[recentMessages.length - 1].content !== question) {
+      recentMessages.push({ role: "user", content: question });
+    }
 
     if (!settings.geminiKey && canUseRemoteApi()) {
-      const res = await fetch(apiEndpoint("/api/chat"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: question, lang, humor: settings.humor, history: recentHistory })
+      const payload = JSON.stringify({
+        messages: recentMessages,
+        lang,
+        tone: settings.humor === "counseling" ? "gentle" : "playful"
       });
+      let res = await fetch(apiEndpoint("/api/chat"), {
+        method: "POST",
+        headers: await netlifyApiHeaders(),
+        body: payload
+      });
+      if (res.status === 401) {
+        nybcToken = "";
+        store.set("nybc_token", "");
+        await syncServerStatus(true);
+        res = await fetch(apiEndpoint("/api/chat"), {
+          method: "POST",
+          headers: await netlifyApiHeaders(),
+          body: payload
+        });
+      }
+      if (res.status === 429) {
+        serverStatus.loaded = true;
+        serverStatus.remaining = 0;
+        updateSupporterUI();
+        syncServerStatus();
+        return { limitHit: true };
+      }
       if (res.ok) {
-        const data = await res.json();
-        if (data && data.reply) {
-          if (!hasUnlimitedAI()) {
+        const remHdr = res.headers.get("x-nybc-remaining");
+        if (remHdr != null && remHdr !== "" && Number.isFinite(Number(remHdr))) {
+          serverStatus.loaded = true;
+          serverStatus.remaining = Number(remHdr);
+        }
+        const replyText = (await res.text()).trim();
+        if (replyText) {
+          if (!serverStatus.loaded && !hasUnlimitedAI()) {
             dailyUsage.count += 1;
             store.set("nybc_ai_usage", dailyUsage);
-            updateSupporterUI();
           }
+          updateSupporterUI();
           return {
-            ref: data.usedFounderKnowledge ? "Constantin Ziegler · Cloud AI" : "Constantin Ziegler · AI Live",
-            text: data.reply,
+            ref: res.headers.get("x-nybc-crisis") === "1" ? "Crisis Help" : "Not Your Bible Chat · AI",
+            text: replyText,
             moral: ""
           };
         }
@@ -2697,15 +2774,21 @@
 
     try {
       const interval = localStorage.getItem("nybc_cycle") || "annual";
-      const res = await fetch(apiEndpoint("/api/subscribe"), {
+      const plan = interval === "annual" ? "yearly" : interval;
+      const res = await fetch(apiEndpoint("/api/checkout"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "checkout", currency: selectedCurrency, interval, lang })
+        headers: await netlifyApiHeaders(),
+        body: JSON.stringify({ plan, lang })
       });
+      if (res.status === 409) {
+        await syncServerStatus();
+        st.textContent = "✓ Abonamentul tău Premium este deja activ.";
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
-        if (data && data.checkoutUrl) {
-          window.location.href = data.checkoutUrl;
+        if (data && data.url) {
+          window.location.href = data.url;
           return;
         }
       }
@@ -2726,20 +2809,21 @@
     const st = byId("redeemStatus");
     if (!code) return;
 
-    // Try server endpoint first (Netlify/Vercel)
+    // Server-verified restore code via Netlify /api/restore (no client-side bypass)
     try {
-      const res = await fetch(apiEndpoint("/api/subscribe"), {
+      const res = await fetch(apiEndpoint("/api/restore"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "redeem_code", code })
+        headers: await netlifyApiHeaders(),
+        body: JSON.stringify({ code })
       });
       if (res.ok) {
-        const data = await res.json();
-        if (data.active) {
-          supporter = { active: true, plan: "CODE", currency: selectedCurrency };
+        const data = await res.json().catch(() => ({}));
+        if (data.premium) {
+          await syncServerStatus();
+          supporter = { active: true, plan: "RESTORE", currency: selectedCurrency };
           store.set("nybc_supporter", supporter);
           st.className = "status-note";
-          st.textContent = "✓ Cod activat! Ai acum acces nelimitat la AI Chat.";
+          st.textContent = "✓ Cod activat! Accesul tău Premium este activ.";
           byId("redeemCodeInput").value = "";
           updateSupporterUI();
           return;
@@ -2747,48 +2831,30 @@
       }
     } catch (_) {}
 
-    // Fallback: SHA-256 verification against cloud-content.json (GitHub Pages)
-    try {
-      const hashes = Array.isArray(publicConfig?.supporterCodeHashes) ? publicConfig.supporterCodeHashes : [];
-      const h = await sha256Hex(code);
-      if (hashes.includes(h)) {
-        supporter = { active: true, plan: "CODE", currency: selectedCurrency };
-        store.set("nybc_supporter", supporter);
-        st.className = "status-note";
-        st.textContent = "✓ Cod activat! Ai acum acces nelimitat.";
-        byId("redeemCodeInput").value = "";
-        updateSupporterUI();
-        return;
-      }
-    } catch (_) {}
-
     st.className = "status-note error";
     st.textContent = "Cod invalid sau expirat.";
   });
 
-  // Check Stripe return query params (?subscribed=1&session_id=...)
+  // Sync server status & check Stripe return query params (?session_id=...)
   (async function checkSubscriptionReturn() {
+    await syncServerStatus();
     const params = new URLSearchParams(location.search);
-    if (params.get("subscribed") === "1") {
-      const sessionId = params.get("session_id") || "";
+    const sessionId = params.get("session_id") || "";
+    if (sessionId && location.protocol.startsWith("http")) {
       const curr = params.get("currency") || selectedCurrency;
-      if (sessionId && location.protocol.startsWith("http")) {
-        try {
-          const res = await fetch(apiEndpoint("/api/subscribe"), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "verify_session", sessionId })
-          });
-          const data = await res.json();
-          if (data?.active) {
-            supporter = { active: true, plan: "STRIPE", currency: curr };
-            store.set("nybc_supporter", supporter);
-          }
-        } catch (_) {}
-      } else {
-        supporter = { active: true, plan: "STRIPE_LINK", currency: curr };
-        store.set("nybc_supporter", supporter);
-      }
+      try {
+        const res = await fetch(apiEndpoint("/api/claim"), {
+          method: "POST",
+          headers: await netlifyApiHeaders(),
+          body: JSON.stringify({ session_id: sessionId })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data?.ok) {
+          await syncServerStatus();
+          supporter = { active: true, plan: "STRIPE", currency: curr };
+          store.set("nybc_supporter", supporter);
+        }
+      } catch (_) {}
       updateSupporterUI();
       history.replaceState({}, "", location.pathname);
     }
