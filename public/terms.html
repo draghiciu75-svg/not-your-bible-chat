@@ -1,31 +1,34 @@
 <!doctype html>
+<!-- Canonical Single Source of Truth: shared/terms.html
+     Synced automatically to public/terms.html, www/terms.html, and mobile/terms.html via `npm run sync:surfaces`. -->
 <html lang="ro">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; object-src 'none'" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Termeni de Utilizare / Terms / Nutzungsbedingungen — Not Your Bible Chat</title>
+  <title>Termeni de Utilizare / Terms of Use / Nutzungsbedingungen — Not Your Bible Chat</title>
   <style>
     :root {
-      --bg: #f7f3ea;
+      --bg: #f6f2e9;
       --card: #fffdf8;
-      --ink: #14221d;
-      --muted: #55645e;
-      --accent: #b84a2d;
-      --accent-soft: #f5e6de;
-      --border: #e4dccd;
+      --ink: #172638;
+      --muted: #556478;
+      --accent: #b99a65;
+      --accent-soft: #f1e8d8;
+      --border: #e5ded2;
       --warn-bg: #fff5e5;
       --warn-border: #e6c289;
       --warn-ink: #6e450a;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #101a15;
-        --card: #16231d;
-        --ink: #f3eee4;
-        --muted: #a6b4ad;
-        --accent: #e8825f;
-        --accent-soft: #2a1f1a;
-        --border: #25362e;
+        --bg: #101a28;
+        --card: #1d2c40;
+        --ink: #f5f0e7;
+        --muted: #a9b5c3;
+        --accent: #d0b27e;
+        --accent-soft: #2c2820;
+        --border: #35445a;
         --warn-bg: #261e12;
         --warn-border: #664c1f;
         --warn-ink: #f0ca86;
@@ -46,12 +49,12 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 32px 28px;
-      box-shadow: 0 10px 30px rgba(16, 26, 21, 0.06);
+      box-shadow: 0 10px 30px rgba(16, 26, 40, 0.08);
     }
     .eyebrow {
       display: inline-block;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -73,22 +76,14 @@
       font-size: 1.25rem;
       margin: 26px 0 8px;
     }
-    h3 {
-      font-size: 1rem;
-      margin: 18px 0 6px;
-    }
+    h3 { font-size: 1rem; margin: 18px 0 6px; }
     p, li { color: var(--muted); }
     strong { color: var(--ink); }
     a { color: var(--accent); }
     ul { padding-left: 20px; }
     li { margin: 6px 0; }
     .meta { font-size: 0.9rem; margin: 0 0 16px; }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 22px;
-    }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
     .nav a {
       text-decoration: none;
       font-size: 0.86rem;
@@ -131,8 +126,8 @@
     <span class="eyebrow">Not Your Bible Chat · Termeni &amp; Condiții</span>
     <h1>Termeni de Utilizare / Terms of Use / Nutzungsbedingungen</h1>
     <p class="meta">
-      <strong>Ultima actualizare / Last updated:</strong> 2026-12-14 ·
-      <strong>Operator / Publisher:</strong> Constantin Daniel Ziegler („Not your church”) ·
+      <strong>Ultima actualizare / Last updated / Stand:</strong> 2026-12-20 ·
+      <strong>Operator / Publisher / Betreiber:</strong> Constantin Daniel Ziegler („Not your church”) ·
       [TODO_LAUNCH: DENUMIRE ENTITATE JURIDICĂ (PFA/SRL), CUI/UID, ADRESĂ SEDIU, JURISDICȚIE, EMAIL SUPORT]
     </p>
 
@@ -140,13 +135,12 @@
       <a href="#ro">🇷🇴 Română</a>
       <a href="#en">🇬🇧 English</a>
       <a href="#de">🇩🇪 Deutsch</a>
-      <a href="/privacy.html">Confidențialitate / Privacy</a>
-      <a href="/">← Înapoi la aplicație</a>
+      <a href="./privacy.html">Confidențialitate / Privacy / Datenschutz</a>
+      <a href="./">← Înapoi la aplicație</a>
     </div>
 
     <div class="notice">
-      <strong>Notă pre-lansare comercială:</strong> Completați câmpurile <code>[TODO_LAUNCH: ...]</code> cu forma juridică,
-      CUI/UID, jurisdicția și adresa oficială de contact, și solicitați verificarea finală a unui avocat înainte de activarea plăților și a reclamelor.
+      <strong>Notă pre-lansare comercială / Pre-launch notice:</strong> Acest document unic se aplică identic pentru versiunea Web, aplicația PWA și aplicația mobilă. Completați câmpurile <code>[TODO_LAUNCH: ...]</code> în <code>shared/terms.html</code> (și rulați <code>npm run sync:surfaces</code>) cu forma juridică, CUI/UID, jurisdicția și adresa oficială de contact, apoi validați textul cu un avocat înainte de activarea plăților publice.
     </div>
 
     <!-- ==================== ROMÂNĂ ==================== -->
@@ -155,31 +149,31 @@
 
       <h3>1. Ce este Not Your Bible Chat (și ce NU este)</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> este un instrument AI educațional și de reflecție spirituală inspirat din Biblie (cu versete zilnice, planuri ghidate, jurnal și chat AI).
-        <strong>Nu este</strong> pastor, psiholog, psihiatru, medic sau avocat, iar răspunsurile generate de AI pot conține erori. Nu te baza pe aplicație pentru decizii medicale, psihologice, juridice sau de viață și moarte.
+        <strong>Not Your Bible Chat</strong> este un instrument educațional și de reflecție spirituală asistat de inteligență artificială (<strong>Anthropic Claude</strong>, prin backend-ul nostru <strong>Netlify</strong>), cu versete zilnice, planuri ghidate, jurnal și chat AI 24/7.
+        <strong>Nu este</strong> pastor, psiholog, psihiatru, medic sau avocat, iar răspunsurile generate de AI pot conține inexactități. Nu te baza pe aplicație pentru decizii medicale, psihologice, juridice sau de urgență.
       </p>
       <p>
         <strong>Situații de criză:</strong> Dacă treci printr-o criză emoțională severă sau ai gânduri de auto-vătămare, oprește conversația cu AI și contactează imediat un om real: în România sună la <strong>112</strong> sau la Linia TelVerde Antisuicid <strong>0800 801 200</strong> (gratuit), iar internațional caută ajutor pe <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
       </p>
 
-      <h3>2. Planul Gratuit și Abonamentele Premium</h3>
+      <h3>2. Planul Gratuit, Abonamentele Premium și Sincronizarea Cloud</h3>
       <ul>
-        <li><strong>Plan Gratuit:</strong> Include acces la Acasă, Explorează, Planuri spirituale, Jurnal local și o limită zilnică de mesaje AI (resetată la 00:00 UTC; aplicația afișează ora exactă în fusul tău orar local).</li>
-        <li><strong>Planuri Premium (Săptămânal / Lunar / Anual):</strong> Oferă până la 100 mesaje AI/zi cu răspunsuri extinse și sincronizare cloud între dispozitive. Facturarea se face în avans prin <strong>Stripe</strong>, cu reînnoire automată până la anulare. Taxele aplicabile (TVA/VAT) sunt calculate transparent în Stripe Checkout, conform legislației din țara ta.</li>
-        <li><strong>Anulare oricând:</strong> Poți anula în 2 click-uri din <em>Profil → Administrează abonamentul</em> (Stripe Customer Portal). Accesul Premium continuă până la finalul perioadei deja plătite.</li>
-        <li><strong>Dreptul de retragere (UE — 14 zile):</strong> Consumatorii din UE beneficiază de dreptul legal de retragere în 14 zile, cu excepția cazului în care solicită livrarea imediată a serviciului digital și își exprimă acordul că își pierd dreptul de retragere odată cu începerea prestării. Pentru rambursări sau suport, scrie la <strong>[TODO_LAUNCH: EMAIL SUPORT]</strong>.</li>
+        <li><strong>Plan Gratuit:</strong> Include acces la Acasă, Explorează, Planuri spirituale, Jurnal exclusiv local și o limită zilnică de mesaje AI (resetată la 00:00 UTC; aplicația afișează ora exactă în fusul tău orar local).</li>
+        <li><strong>Planuri Premium (Săptămânal / Lunar / Anual):</strong> Oferă până la 100 de mesaje AI/zi cu răspunsuri extinse și sincronizare cloud securizată (<strong>Netlify Blobs</strong>) între dispozitive. Facturarea se face în avans prin <strong>Stripe</strong>, cu reînnoire automată până la anulare; taxele aplicabile (TVA/VAT) sunt calculate transparent în Stripe Checkout (Stripe Tax, unde este activat).</li>
+        <li><strong>Anulare oricând &amp; retenție 30 de zile:</strong> Poți anula oricând din <em>Profil → Gestionează abonamentul</em> (Stripe Customer Portal). Accesul Premium continuă până la finalul perioadei plătite. După expirare, datele sincronizate rămân disponibile <strong>30 de zile</strong> pentru export sau ștergere manuală (<code>DELETE /api/sync</code>), după care sunt șterse automat. Detalii complete în <a href="./privacy.html#ro">Politica de Confidențialitate</a>.</li>
+        <li><strong>Dreptul de retragere (UE — 14 zile):</strong> Consumatorii din UE beneficiază de dreptul legal de retragere în 14 zile, cu excepția cazului în care solicită livrarea imediată a serviciului digital și confirmă pierderea dreptului de retragere odată cu începerea prestării. Contact suport: <strong>[TODO_LAUNCH: EMAIL SUPORT]</strong>.</li>
       </ul>
 
       <h3>3. Utilizare acceptabilă și vârstă minimă</h3>
       <p>
-        Serviciul este destinat utilizatorilor cu vârsta de cel puțin 13 ani (sau 16 ani / acord parental, conform legislației din țara ta UE). Nu ai voie să abuzezi API-ul, să folosești roboți automați pentru a ocoli limitele, să hărțuiești sau să generezi conținut ilegal. Putem suspenda accesul în caz de abuz.
+        Serviciul se adresează utilizatorilor de cel puțin 13 ani (sau 16 ani / cu acord parental, conform legii din țara ta UE). Este interzis să abuzezi API-ul, să folosești scripturi automate pentru a ocoli limitele, să hărțuiești sau să generezi conținut ilegal. Putem suspenda accesul în caz de abuz.
       </p>
 
-      <h3>4. Proprietate intelectuală și limitarea răspunderii</h3>
+      <h3>4. Proprietate intelectuală, limitarea răspunderii și legea aplicabilă</h3>
       <p>
         Reflecțiile originale, planurile și materialele editoriale aparțin lui <strong>Constantin Daniel Ziegler („Not your church”)</strong>. Serviciul este oferit „așa cum este” („as is”). În limita permisă de lege, operatorul nu răspunde pentru deciziile luate pe baza răspunsurilor generate de AI.
       </p>
-      <p><strong>Legea aplicabilă și jurisdicție:</strong> [TODO_LAUNCH: LEGEA APLICABILĂ ȘI INSTANȚA COMPETENTĂ, EX. ROMÂNIA / GERMANIA], fără a aduce atingere drepturilor imperative ale consumatorilor din UE.</p>
+      <p><strong>Legea aplicabilă și jurisdicție:</strong> [TODO_LAUNCH: LEGEA APLICABILĂ ȘI INSTANȚA COMPETENTĂ], fără a aduce atingere drepturilor imperative ale consumatorilor din UE.</p>
     </section>
 
     <hr />
@@ -190,25 +184,31 @@
 
       <h3>1. Nature of the Service &amp; Crisis Notice</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> is an AI-assisted Bible exploration, daily reflection, reading-plan, and journaling tool. It is <strong>not</strong> a pastor, therapist, physician, or lawyer, and AI responses may be inaccurate. Do not rely on it for medical, psychological, legal, or emergency decisions.
+        <strong>Not Your Bible Chat</strong> is an educational Bible exploration, daily reflection, reading-plan, journaling, and 24/7 AI chat tool powered by <strong>Anthropic Claude</strong> via our <strong>Netlify</strong> backend.
+        It is <strong>not</strong> a pastor, therapist, physician, or lawyer, and AI responses may contain inaccuracies. Do not rely on it for medical, psychological, legal, or emergency decisions.
       </p>
       <p>
-        <strong>If you are in crisis:</strong> Call your local emergency number (<strong>112</strong> / <strong>911</strong> / <strong>999</strong>), call or text <strong>988</strong> (US/Canada), <strong>116 123</strong> (UK/IE), or visit <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+        <strong>If you are in crisis:</strong> Stop chatting with AI and contact real human help immediately — call <strong>112</strong> / <strong>911</strong> / <strong>999</strong>, call or text <strong>988</strong> (US/Canada), <strong>116 123</strong> (UK/IE), or visit <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
       </p>
 
-      <h3>2. Subscriptions, Billing &amp; Cancellation</h3>
+      <h3>2. Free Tier, Premium Subscriptions &amp; Cloud Sync</h3>
       <ul>
-        <li><strong>Free Tier:</strong> Includes daily reflections, Explore, Plans, local Journal, and a daily AI message allowance (reset at 00:00 UTC, shown in your local time inside the app).</li>
-        <li><strong>Premium Plans (Weekly / Monthly / Yearly):</strong> Unlocks higher daily AI limits, deeper answers, and cross-device Cloud Sync. Billed in advance via <strong>Stripe</strong> (including applicable VAT/sales tax where Stripe Tax is enabled) and renews automatically until cancelled.</li>
-        <li><strong>Self-Service Cancellation:</strong> Cancel anytime via <em>Profile → Manage subscription</em>. Access remains active until the end of the current paid period.</li>
-        <li><strong>EU 14-Day Right of Withdrawal:</strong> EU consumers have a 14-day withdrawal right unless they explicitly request immediate access to digital services and acknowledge that the right is waived once delivery begins. Support: <strong>[TODO_LAUNCH: CONTACT EMAIL]</strong>.</li>
+        <li><strong>Free Tier:</strong> Includes Home, Explore, Spiritual Plans, strictly local Journal, and a daily AI message allowance (reset at 00:00 UTC, shown in your local timezone inside the app).</li>
+        <li><strong>Premium Plans (Weekly / Monthly / Yearly):</strong> Unlocks up to 100 AI messages/day with deeper replies and cross-device Cloud Sync (<strong>Netlify Blobs</strong>). Billed in advance via <strong>Stripe</strong> (including applicable VAT/sales tax via Stripe Tax where enabled) and renews automatically until cancelled.</li>
+        <li><strong>Cancel Anytime &amp; 30-Day Retention:</strong> Cancel anytime via <em>Profile → Manage subscription</em> (Stripe Customer Portal). Access remains active through the end of the paid period. After expiration, synced cloud data remains available for <strong>30 days</strong> for export or self-service deletion (<code>DELETE /api/sync</code>) before automatic purge. Full details in our <a href="./privacy.html#en">Privacy Policy</a>.</li>
+        <li><strong>EU 14-Day Right of Withdrawal:</strong> EU consumers have a 14-day withdrawal right unless they explicitly request immediate delivery of digital services and acknowledge waiver upon start. Support: <strong>[TODO_LAUNCH: CONTACT EMAIL]</strong>.</li>
       </ul>
 
-      <h3>3. Acceptable Use &amp; Liability</h3>
+      <h3>3. Acceptable Use &amp; Minimum Age</h3>
       <p>
-        Minimum age is 13 (or 16 / parental consent where required by local law). Do not scrape, automate, bypass rate limits, or generate unlawful or harmful content. The service is provided “as is”. To the maximum extent permitted by applicable law, we are not liable for decisions made based on AI outputs.
+        Minimum age is 13 (or 16 / with parental consent where required by EU/local law). Do not scrape, automate, bypass rate limits, or generate unlawful or harmful content. We may suspend abusive access.
       </p>
-      <p><strong>Operator &amp; Jurisdiction:</strong> [TODO_LAUNCH: LEGAL ENTITY NAME, ADDRESS, GOVERNING LAW &amp; JURISDICTION].</p>
+
+      <h3>4. Intellectual Property, Liability &amp; Governing Law</h3>
+      <p>
+        Original reflections, plans, and editorial materials belong to <strong>Constantin Daniel Ziegler (“Not your church”)</strong>. The service is provided “as is”. To the maximum extent permitted by law, we are not liable for decisions made based on AI outputs.
+      </p>
+      <p><strong>Operator &amp; Jurisdiction:</strong> [TODO_LAUNCH: LEGAL ENTITY NAME, ADDRESS, GOVERNING LAW &amp; JURISDICTION], without affecting mandatory EU consumer rights.</p>
     </section>
 
     <hr />
@@ -219,29 +219,36 @@
 
       <h3>1. Zweck der App &amp; Notfallhinweis</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> ist ein KI-gestütztes Angebot für Bibelkontext, tägliche Impulse, Lesepläne und ein persönliches Tagebuch. Es ersetzt <strong>keine</strong> seelsorgerliche Krisenbegleitung, Psychotherapie, ärztliche Behandlung oder Rechtsberatung; KI-Antworten können Fehler enthalten.
+        <strong>Not Your Bible Chat</strong> ist ein KI-gestütztes Bildungs- und Reflexionsangebot (betrieben mit <strong>Anthropic Claude</strong> über unser <strong>Netlify</strong>-Backend) mit Bibelkontext, täglichen Impulsen, Leseplänen, Tagebuch und 24/7-KI-Chat.
+        Es ersetzt <strong>keine</strong> seelsorgerliche Krisenbegleitung, Psychotherapie, ärztliche Behandlung oder Rechtsberatung; KI-Antworten können Fehler enthalten.
       </p>
       <p>
-        <strong>In einer akuten Krise:</strong> Bitte wende dich sofort an reale Hilfe — TelefonSeelsorge (DE): <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong> (kostenlos &amp; anonym), Notruf <strong>112</strong>, oder weltweit <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+        <strong>In einer akuten Krise:</strong> Bitte beende den KI-Chat und wende dich sofort an echte Hilfe — TelefonSeelsorge (DE): <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong> (kostenlos &amp; anonym), Notruf <strong>112</strong>, oder weltweit <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
       </p>
 
-      <h3>2. Abonnements, Steuern &amp; Kündigung</h3>
+      <h3>2. Kostenloser Plan, Premium-Abos &amp; Cloud-Sync</h3>
       <ul>
-        <li><strong>Kostenlose Nutzung:</strong> Tagesimpulse, Entdecken, Lesepläne, lokales Tagebuch sowie ein tägliches KI-Nachrichtenkontingent (Reset 00:00 UTC, Anzeige in deiner Ortszeit).</li>
-        <li><strong>Premium (Wöchentlich / Monatlich / Jährlich):</strong> Erhöhtes Tageslimit, ausführlichere Antworten und Cloud-Sync zwischen Geräten. Abrechnung im Voraus über <strong>Stripe</strong> inkl. anfallender MwSt./USt. (sofern Stripe Tax aktiviert ist); automatische Verlängerung bis zur Kündigung.</li>
-        <li><strong>Kündigung &amp; Widerrufsrecht:</strong> Kündigung jederzeit über <em>Profil → Abo verwalten</em> zum Ende des laufenden Abrechnungszeitraums. EU-Verbraucher haben ein 14-tägiges Widerrufsrecht, das bei ausdrücklicher Zustimmung zur sofortigen Ausführung digitaler Dienste vorzeitig erlöschen kann. Kontakt: <strong>[TODO_LAUNCH: KONTAKT-E-MAIL]</strong>.</li>
+        <li><strong>Kostenlose Nutzung:</strong> Tagesimpulse, Entdecken, Lesepläne, ausschließlich lokales Tagebuch sowie ein tägliches KI-Nachrichtenkontingent (Reset 00:00 UTC, Anzeige in deiner Ortszeit).</li>
+        <li><strong>Premium (Wöchentlich / Monatlich / Jährlich):</strong> Bis zu 100 KI-Nachrichten/Tag, ausführlichere Antworten und Cloud-Sync zwischen Geräten (<strong>Netlify Blobs</strong>). Abrechnung im Voraus über <strong>Stripe</strong> inkl. anfallender MwSt./USt. (Stripe Tax, sofern aktiviert); automatische Verlängerung bis zur Kündigung.</li>
+        <li><strong>Kündigung jederzeit &amp; 30 Tage Aufbewahrung:</strong> Kündigung jederzeit über <em>Profil → Abo verwalten</em> (Stripe-Kundenportal) zum Ende des bezahlten Zeitraums. Nach Ablauf bleiben synchronisierte Cloud-Daten <strong>30 Tage</strong> lang für Export oder manuelle Löschung (<code>DELETE /api/sync</code>) verfügbar und werden danach automatisch gelöscht. Details in der <a href="./privacy.html#de">Datenschutzerklärung</a>.</li>
+        <li><strong>EU-Widerrufsrecht (14 Tage):</strong> EU-Verbraucher haben ein 14-tägiges Widerrufsrecht, das bei ausdrücklicher Zustimmung zur sofortigen Ausführung digitaler Dienste vorzeitig erlöschen kann. Kontakt: <strong>[TODO_LAUNCH: KONTAKT-E-MAIL]</strong>.</li>
       </ul>
 
-      <h3>3. Zulässige Nutzung &amp; Haftung</h3>
+      <h3>3. Zulässige Nutzung &amp; Mindestalter</h3>
       <p>
-        Kein Missbrauch, kein Umgehen von Limits, keine rechtswidrigen Inhalte. Der Dienst wird „wie besehen“ bereitgestellt; zwingende gesetzliche Haftungs- und Verbraucherrechte bleiben unberührt.
-        <strong>Betreiber &amp; Rechtsordnung:</strong> [TODO_LAUNCH: RECHTSFORM / FIRMA, ANSCHRIFT, ANWENDBARES RECHT].
+        Mindestalter ist 13 Jahre (bzw. 16 Jahre / mit Einwilligung der Erziehungsberechtigten je nach Landesrecht). Kein Missbrauch, kein automatisiertes Umgehen von Limits, keine rechtswidrigen Inhalte. Bei Missbrauch kann der Zugang gesperrt werden.
       </p>
+
+      <h3>4. Urheberrecht, Haftung &amp; anwendbares Recht</h3>
+      <p>
+        Originale Impulse, Pläne und redaktionelle Inhalte gehören <strong>Constantin Daniel Ziegler („Not your church“)</strong>. Der Dienst wird „wie besehen“ bereitgestellt; zwingende gesetzliche Haftungs- und EU-Verbraucherrechte bleiben unberührt.
+      </p>
+      <p><strong>Betreiber &amp; Rechtsordnung:</strong> [TODO_LAUNCH: RECHTSFORM / FIRMA, ANSCHRIFT, ANWENDBARES RECHT].</p>
     </section>
 
     <div class="footer-links">
-      <a href="/">← Înapoi la Not Your Bible Chat</a>
-      <a href="/privacy.html">Politica de Confidențialitate / Privacy / Datenschutz</a>
+      <a href="./">← Înapoi la Not Your Bible Chat</a>
+      <a href="./privacy.html">Politica de Confidențialitate / Privacy / Datenschutz</a>
     </div>
   </main>
 </body>

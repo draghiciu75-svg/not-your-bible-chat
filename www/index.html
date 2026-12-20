@@ -81,9 +81,15 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
-  <link rel="stylesheet" href="./brand-tokens.css?v=20261220-r4" />
-  <link rel="stylesheet" href="./styles.css?v=20261220-r4" />
-  <link rel="stylesheet" href="./landing.css?v=20261220-r4" />
+  <!-- Preload primary local UI & display fonts (from PR #15 + Fraunces) to eliminate font-swap CLS -->
+  <link rel="preload" href="./fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/fraunces-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="./brand-tokens.css?v=20261220-r5" />
+  <link rel="stylesheet" href="./styles.css?v=20261220-r5" />
+  <link rel="stylesheet" href="./landing.css?v=20261220-r5" />
   <link rel="stylesheet" href="./bible.css?v=20261220-b2" />
   <link rel="stylesheet" href="./visuals.css?v=20261220-v2" />
 </head>

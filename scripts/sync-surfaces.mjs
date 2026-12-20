@@ -65,11 +65,16 @@ for (const file of fs.readdirSync(fontsDir).filter((f) => f.endsWith(".woff2")).
 const wwwContent = fs.readFileSync(path.join(ROOT, "www/content.js"), "utf8");
 syncText("mobile/js/content.js", wwwContent, "www/content.js");
 
-// 4. Canonical unified GDPR privacy policy: shared/privacy.html -> public/, www/, mobile/
+// 4. Canonical unified GDPR privacy policy & terms: shared/*.html -> public/, www/, mobile/
 const privacyHtml = fs.readFileSync(path.join(ROOT, "shared/privacy.html"), "utf8");
 syncText("public/privacy.html", privacyHtml, "shared/privacy.html");
 syncText("www/privacy.html", privacyHtml, "shared/privacy.html");
 syncText("mobile/privacy.html", privacyHtml, "shared/privacy.html");
+
+const termsHtml = fs.readFileSync(path.join(ROOT, "shared/terms.html"), "utf8");
+syncText("public/terms.html", termsHtml, "shared/terms.html");
+syncText("www/terms.html", termsHtml, "shared/terms.html");
+syncText("mobile/terms.html", termsHtml, "shared/terms.html");
 
 if (CHECK) {
   if (drifted > 0) {

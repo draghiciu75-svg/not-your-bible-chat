@@ -1250,6 +1250,33 @@ test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy
     assert.match(sec, /Stripe/, `${label} trebuie să menționeze Stripe`);
     assert.match(sec, /Resend/, `${label} trebuie să menționeze Resend`);
   }
+
+  // 5. Single Source of Truth Terms of Use: shared/terms.html is byte-for-byte identical across all 3 surfaces & complete in RO/EN/DE
+  const canonicalTerms = fs.readFileSync(new URL("../shared/terms.html", import.meta.url), "utf8");
+  for (const rel of ["../public/terms.html", "../www/terms.html", "../mobile/terms.html"]) {
+    const tHtml = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
+    assert.equal(tHtml, canonicalTerms, `${rel} trebuie sincronizat identic din shared/terms.html`);
+    assert.doesNotMatch(tHtml, /Google Gemini|vercel\.app/i, `${rel} nu mai trebuie să menționeze Gemini/Vercel`);
+  }
+  const tRo = canonicalTerms.split('id="ro"')[1].split('id="en"')[0];
+  const tEn = canonicalTerms.split('id="en"')[1].split('id="de"')[0];
+  const tDe = canonicalTerms.split('id="de"')[1];
+  for (const [label, sec] of [["RO", tRo], ["EN", tEn], ["DE", tDe]]) {
+    assert.match(sec, /Anthropic/, `Terms ${label} trebuie să menționeze Anthropic`);
+    assert.match(sec, /Stripe/, `Terms ${label} trebuie să menționeze Stripe`);
+    assert.match(sec, /30/, `Terms ${label} trebuie să menționeze retenția 30 zile`);
+    assert.match(sec, /DELETE \/api\/sync/, `Terms ${label} trebuie să menționeze DELETE /api/sync`);
+  }
+
+  // 6. Anti-CLS font preloads (Plus Jakarta Sans + Fraunces), metric-matched fallbacks & fixed demo chat height
+  const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
+  assert.match(wwwIdx, /rel="preload"[^>]*plus-jakarta-sans-latin-wght-normal\.woff2/);
+  assert.match(wwwIdx, /rel="preload"[^>]*fraunces-latin-wght-normal\.woff2/);
+  const tokens = fs.readFileSync(new URL("../shared/brand-tokens.css", import.meta.url), "utf8");
+  assert.match(tokens, /Fraunces Fallback/);
+  assert.match(tokens, /Plus Jakarta Fallback/);
+  const landCss = fs.readFileSync(new URL("../www/landing.css", import.meta.url), "utf8");
+  assert.match(landCss, /\.tbc-device-chat\s*\{[^}]*height:\s*292px/s);
 });
 
 test("Cloud Sync: conflict notițe (updatedAt), ștergere în timpul unui sync (409), retenție 30d + GDPR DELETE după expirare Premium & cloudSyncPaused", async () => {
