@@ -17,7 +17,6 @@
     ocean:     localPhoto("ocean"),
     talk:      localPhoto("talk"),
     mountain:  localPhoto("mountain"),
-    candle:    localPhoto("candle"),
     podcast:   localPhoto("podcast"),
     rain:      localPhoto("rain"),
     friends:   localPhoto("friends"),
