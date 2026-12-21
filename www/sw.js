@@ -1,6 +1,6 @@
 // Service worker: caches static site shell & versioned (?v=...) assets only;
 // never caches /api, cloud-content.json, or URLs with sensitive/auth query strings.
-const CACHE_NAME = "nybc-v23-20261221-m1";
+const CACHE_NAME = "nybc-v25-20261221-m3";
 const ASSETS = [
   "./",
   "./index.html",

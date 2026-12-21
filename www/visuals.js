@@ -333,8 +333,59 @@
     parScan();
   }
 
+  /* Store-style screenshot strip (like an app-store listing): real captures of the app, no text. */
+  function injectStoreStrip() {
+    if (document.getElementById("nybcStore")) return;
+    const hero = document.getElementById("tbcHero");
+    if (!hero) return;
+    const shots = ["today", "chat", "explore", "supporter"];
+    const sec = document.createElement("section");
+    sec.id = "nybcStore";
+    sec.className = "nybc-store";
+    sec.setAttribute("aria-hidden", "true");
+    sec.innerHTML =
+      '<div class="nybc-store-track" id="nybcStoreTrack">' +
+      shots.concat(shots).map((k, i) =>
+        '<figure class="nybc-shot' + (i >= shots.length ? " nybc-shot-dup" : "") + '">' +
+        '<img src="./img/screens/app-' + k + '.webp" alt="" width="390" height="844" loading="lazy" decoding="async" draggable="false"></figure>'
+      ).join("") +
+      "</div>";
+    hero.insertAdjacentElement("afterend", sec);
+    const track = sec.querySelector(".nybc-store-track");
+    const open = () => { const b = document.querySelector("#tbcHero [data-enter-app]"); if (b) b.click(); };
+    let down = false, sx = 0, sl = 0, moved = 0;
+    track.addEventListener("pointerdown", (e) => { down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; });
+    window.addEventListener("pointerup", () => { down = false; });
+    track.addEventListener("pointermove", (e) => {
+      if (!down || e.pointerType === "touch") return;
+      moved = Math.abs(e.clientX - sx); track.scrollLeft = sl - (e.clientX - sx);
+    });
+    track.addEventListener("click", (e) => { if (moved < 6 && e.target.closest(".nybc-shot")) open(); });
+    // Endless loop: when the first set has scrolled past, jump back seamlessly.
+    if (!REDUCED_MOTION) track.addEventListener("scroll", () => {
+      const half = track.scrollWidth / 2;
+      if (track.scrollLeft >= half) track.scrollLeft -= half;
+      else if (track.scrollLeft <= 0 && half) track.scrollLeft += half;
+    }, { passive: true });
+    if (!REDUCED_MOTION) {
+      track.scrollLeft = 1;
+      let paused = false, last = 0;
+      sec.addEventListener("pointerenter", () => { paused = true; });
+      sec.addEventListener("pointerleave", () => { paused = false; });
+      track.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+      const vis = { on: false };
+      new IntersectionObserver((en) => { vis.on = en[0].isIntersecting; }).observe(sec);
+      const step = (t) => {
+        if (vis.on && !paused && !down && t - last > 16) { track.scrollLeft += 0.5; last = t; }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }
+
   function run() {
     injectHeroStrip();
+    injectStoreStrip();
     injectFeaturePhotos();
     syncLensPhoto();
     syncGuideCovers();
