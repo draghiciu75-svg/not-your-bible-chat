@@ -1079,6 +1079,58 @@ function renderHome() {
   kids.push(vFoot);
   $("votd").replaceChildren(...kids);
 
+  // Today's Journey — 0–100% visual progress across 3 real daily steps (zero new editorial text)
+  const jCard = $("todayJourney");
+  if (jCard) {
+    const todayKey = ymd();
+    const stepRead = !!readDays[todayKey];
+    const stepJournal = journal.some((e) => {
+      const ts = e.updatedAt || e.createdAt || e.ts || (e.date ? Date.parse(e.date) : 0);
+      return ts ? ymd(new Date(ts)) === todayKey : String(e.date || "").slice(0, 10) === todayKey;
+    });
+    const stepChat = history.some((m) => m.role === "user" && m.ts && ymd(new Date(m.ts)) === todayKey);
+    const steps = [
+      { done: stepRead, label: x.reflection, fn: () => $("dailyCard")?.scrollIntoView({ behavior: "smooth", block: "center" }) },
+      { done: stepJournal, label: x.nav.journal, fn: () => switchView("journal") },
+      { done: stepChat, label: x.nav.chat, fn: () => switchView("chat") },
+    ];
+    const doneCount = steps.filter((s) => s.done).length;
+    const pct = Math.round((doneCount / steps.length) * 100);
+    const jHead = document.createElement("div");
+    jHead.className = "journey-head";
+    jHead.append(
+      Object.assign(document.createElement("span"), { className: "journey-meta", textContent: `🔥 ${streakCount()} · ${doneCount}/${steps.length}` }),
+      Object.assign(document.createElement("strong"), { className: "journey-pct", textContent: `${pct}%` })
+    );
+    const jTrack = document.createElement("div");
+    jTrack.className = "journey-track";
+    jTrack.setAttribute("role", "progressbar");
+    jTrack.setAttribute("aria-valuenow", String(pct));
+    jTrack.setAttribute("aria-valuemin", "0");
+    jTrack.setAttribute("aria-valuemax", "100");
+    const jFill = document.createElement("span");
+    jFill.className = "journey-fill";
+    jFill.style.width = `${pct}%`;
+    jTrack.appendChild(jFill);
+
+    const jSteps = document.createElement("div");
+    jSteps.className = "journey-steps";
+    steps.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "journey-step" + (s.done ? " done" : "");
+      btn.append(
+        Object.assign(document.createElement("span"), { className: "journey-check", textContent: s.done ? "✓" : String(idx + 1) }),
+        Object.assign(document.createElement("span"), { className: "journey-lbl", textContent: s.label }),
+        Object.assign(document.createElement("span"), { className: "journey-arr", textContent: s.done ? "" : "→" })
+      );
+      btn.onclick = s.fn;
+      jSteps.appendChild(btn);
+    });
+    jCard.classList.toggle("complete", pct === 100);
+    jCard.replaceChildren(jHead, jTrack, jSteps);
+  }
+
   // Mood rail
   $("moodRail").replaceChildren(...MOODS.map((m) => {
     const b = Object.assign(document.createElement("button"), {
@@ -2355,6 +2407,7 @@ function renderProfile() {
   $("prDataNote").textContent = x.prDataNote;
   $("prDataNote").hidden = prem;
   $("installApp").textContent = x.installApp;
+  if ($("pwaInstallBtn")) $("pwaInstallBtn").textContent = `📲 ${x.installApp}`;
   $("prHelpTitle").textContent = x.prHelp;
   $("prHelpBody").textContent = x.prHelpBody;
   $("lTone").textContent = x.toneLabel;
@@ -2976,14 +3029,47 @@ document.querySelectorAll("dialog.sheet").forEach((dlg) => {
 });
 
 /* ---------- PWA installation ---------- */
+let pwaBarDismissed = false;
+try { pwaBarDismissed = sessionStorage.getItem("nybc_pwa_bar_dismissed") === "1"; } catch {}
+let userInteracted = false;
+
+function maybeShowPwaBar() {
+  const bar = $("pwaInstallBar");
+  const btn = $("pwaInstallBtn");
+  if (!bar || !btn) return;
+  if (deferredInstallPrompt && userInteracted && !pwaBarDismissed) {
+    btn.textContent = `📲 ${t().installApp}`;
+    bar.hidden = false;
+  } else {
+    bar.hidden = true;
+  }
+}
+
+function markUserInteraction() {
+  if (userInteracted) return;
+  userInteracted = true;
+  maybeShowPwaBar();
+}
+document.addEventListener("pointerdown", markUserInteraction, { once: true, passive: true });
+document.addEventListener("keydown", markUserInteraction, { once: true, passive: true });
+
+if ($("pwaInstallBtn")) $("pwaInstallBtn").onclick = () => $("installApp").click();
+if ($("pwaInstallClose")) $("pwaInstallClose").onclick = () => {
+  pwaBarDismissed = true;
+  try { sessionStorage.setItem("nybc_pwa_bar_dismissed", "1"); } catch {}
+  maybeShowPwaBar();
+};
+
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
   $("installApp").hidden = false;
+  maybeShowPwaBar();
 });
 window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
   $("installApp").hidden = true;
+  maybeShowPwaBar();
   toast(t().installed, "ok", 2200);
 });
 

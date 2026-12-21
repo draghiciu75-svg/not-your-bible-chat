@@ -2996,3 +2996,132 @@ body.mode-app #landingShell {
   .tbc-hero-cta-row { flex-direction: column; width: 100%; max-width: 340px; }
   .tbc-hero-cta-row > button { width: 100%; min-height: 48px; }
 }
+
+/* ===== Store-grade UX Polish: CTA hierarchy, Phone Journey/Bottom Nav, Quiz Live & Mood Check-in ===== */
+.tbc-hero-cta-row .tbc-btn-dark {
+  background: linear-gradient(145deg, #213650, #132133) !important;
+  color: #fffdf8 !important;
+  border: 1px solid rgba(185, 154, 101, 0.35) !important;
+  box-shadow: 0 14px 30px -12px rgba(23, 38, 56, 0.55), 0 1px 0 rgba(255, 255, 255, 0.14) inset !important;
+  padding: 16px 34px !important;
+  font-size: 1.04rem !important;
+  font-weight: 800 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.tbc-hero-cta-row .tbc-btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px -12px rgba(23, 38, 56, 0.62), 0 0 0 2px rgba(185, 154, 101, 0.28) !important;
+}
+.tbc-hero-cta-row .tbc-btn-ghost {
+  background: transparent !important;
+  color: var(--tbc-ink-soft) !important;
+  border: 1px solid var(--tbc-border) !important;
+  box-shadow: none !important;
+  padding: 14px 22px !important;
+  font-size: 0.92rem !important;
+  font-weight: 650 !important;
+}
+.tbc-hero-cta-row .tbc-btn-ghost:hover {
+  background: rgba(23, 38, 56, 0.04) !important;
+  color: var(--tbc-ink) !important;
+  border-color: rgba(23, 38, 56, 0.24) !important;
+}
+
+/* Demo Phone: Today's Journey mini progress bar + native bottom tab bar */
+.tbc-device-journey {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.tbc-device-journey span {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(23, 38, 56, 0.12);
+}
+.tbc-device-journey span.done {
+  background: linear-gradient(90deg, var(--tbc-gold, #b99a65), #d0b27e);
+}
+.tbc-device-bnav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 14px 10px;
+  background: rgba(255, 253, 248, 0.96);
+  border-top: 1px solid var(--tbc-border);
+}
+.tbc-db-ico {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 10px;
+  color: var(--tbc-muted);
+}
+.tbc-db-ico svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tbc-db-ico.active {
+  background: var(--tbc-gold-soft, #f1e8d8);
+  color: var(--tbc-ink, #172638);
+}
+
+/* Mini Quiz Live: visual progress bar + emerald/coral states */
+.tbc-quiz-card { padding: 26px !important; }
+.tbc-quiz-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(23, 38, 56, 0.08);
+  overflow: hidden;
+  margin: 2px 0 4px;
+}
+.tbc-quiz-bar > span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: #10b981;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+.tbc-quiz-bar > span[data-state="wrong"] { background: #d97706; }
+.tbc-neo-pill.wrong {
+  background: #fef2f2 !important;
+  border-color: #ef4444 !important;
+  color: #991b1b !important;
+}
+#tbcQuizFeedback[data-state="wrong"] { color: #b45309 !important; }
+#tbcQuizFeedback[data-state="correct"] { color: #059669 !important; }
+
+/* Landing Mood Check-in: larger tactile pills + smooth reply reveal */
+.tbc-mood-tabs { gap: 10px !important; }
+.tbc-mood-btn {
+  min-height: 44px;
+  padding: 10px 16px !important;
+  font-size: 0.88rem !important;
+  border: 1.5px solid rgba(23, 38, 56, 0.14) !important;
+  box-shadow: 0 2px 8px -4px rgba(23, 38, 56, 0.14);
+}
+.tbc-mood-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--tbc-gold, #b99a65) !important;
+}
+.tbc-mood-btn.active {
+  background: var(--tbc-obsidian, #172638) !important;
+  color: #fffdf8 !important;
+  border-color: var(--tbc-obsidian, #172638) !important;
+  box-shadow: 0 0 0 3px rgba(185, 154, 101, 0.25), 0 8px 18px -10px rgba(23, 38, 56, 0.45);
+}
+.tbc-mood-reply {
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  border: 1px solid rgba(185, 154, 101, 0.32) !important;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbc-quiz-bar > span, .tbc-mood-btn, .tbc-hero-cta-row .tbc-btn-dark { transition: none !important; transform: none !important; }
+}

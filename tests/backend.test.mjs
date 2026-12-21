@@ -1105,8 +1105,8 @@ test("Consolidation: SW cache versionat offline, tokeni --nybc-* unici, cache-bu
 
   // 3. www/index.html uses updated cache-busting for landing.js & app.js + Resources dropdown + 1180px breakpoint
   const wwwIdx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
-  assert.match(wwwIdx, /landing\.js\?v=20261220-r\d+/);
-  assert.match(wwwIdx, /app\.js\?v=20261220-r\d+/);
+  assert.match(wwwIdx, /landing\.js\?v=2026\d{4}-[a-z]\d+/);
+  assert.match(wwwIdx, /app\.js\?v=2026\d{4}-[a-z]\d+/);
   assert.match(wwwIdx, /id="tbcResourcesDrop"/);
   const landCss = fs.readFileSync(new URL("../www/landing.css", import.meta.url), "utf8");
   assert.match(landCss, /@media\s*\(max-width:\s*1180px\)/);

@@ -1284,8 +1284,19 @@
       }
     }
 
-    if ($("tbcQuizFeedback")) $("tbcQuizFeedback").textContent = "";
-    document.querySelectorAll("[data-quiz-opt]").forEach((x) => x.classList.remove("correct"));
+    if ($("tbcQuizFeedback")) {
+      $("tbcQuizFeedback").textContent = "";
+      $("tbcQuizFeedback").dataset.state = "";
+    }
+    if ($("tbcQuizBarFill")) {
+      $("tbcQuizBarFill").style.width = "0%";
+      $("tbcQuizBarFill").dataset.state = "";
+    }
+    document.querySelectorAll("[data-quiz-opt]").forEach((x) => {
+      x.classList.remove("correct", "wrong");
+      const mark = x.querySelector("span:last-child");
+      if (mark) mark.textContent = "○";
+    });
     document.querySelectorAll("[data-ld-lang]").forEach((b) => b.classList.toggle("active", b.dataset.ldLang === ldLang));
 
     // Onboarding options
@@ -1611,13 +1622,30 @@
       btn.addEventListener("click", () => {
         const correct = btn.dataset.quizOpt === "correct";
         const fb = $("tbcQuizFeedback");
+        const bar = $("tbcQuizBarFill");
         const full = getFullDict();
-        document.querySelectorAll("[data-quiz-opt]").forEach((x) => x.classList.remove("correct"));
+        document.querySelectorAll("[data-quiz-opt]").forEach((x) => {
+          x.classList.remove("correct", "wrong");
+          const mark = x.querySelector("span:last-child");
+          if (mark) mark.textContent = "○";
+        });
+        const ownMark = btn.querySelector("span:last-child");
         if (correct) {
           btn.classList.add("correct");
-          if (fb) fb.textContent = (full && full.features && full.features.quizCorrect) || "✓ Corect! Ioan 11:35 — «Isus plângea.»";
+          if (ownMark) ownMark.textContent = "✓";
+          if (bar) { bar.style.width = "100%"; bar.dataset.state = "correct"; }
+          if (fb) {
+            fb.dataset.state = "correct";
+            fb.textContent = (full && full.features && full.features.quizCorrect) || "✓ Corect! Ioan 11:35 — «Isus plângea.»";
+          }
         } else {
-          if (fb) fb.textContent = (full && full.features && full.features.quizWrong) || "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.";
+          btn.classList.add("wrong");
+          if (ownMark) ownMark.textContent = "✕";
+          if (bar) { bar.style.width = "45%"; bar.dataset.state = "wrong"; }
+          if (fb) {
+            fb.dataset.state = "wrong";
+            fb.textContent = (full && full.features && full.features.quizWrong) || "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.";
+          }
         }
       });
     });

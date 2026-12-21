@@ -1,6 +1,6 @@
 // Service worker: caches static app shell & versioned (?v=...) assets only;
 // never caches /api or URLs with sensitive/auth query strings.
-const CACHE = "nybc-v17-20261220-r3";
+const CACHE = "nybc-v18-20261221-m6";
 const SHELL = ["./", "./brand-tokens.css", "./styles.css", "./app.js", "./visuals.js", "./dashboard-data.js", "./bible-data.js", "./bible-books.js", "./manifest.webmanifest", "./icons/icon-192.png"];
 
 function isCacheableStatic(u) {
