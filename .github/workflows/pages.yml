@@ -103,7 +103,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Add Bible data to the www artifact (single source of truth is public/)
         run: |
           cp -r public/bible www/bible
