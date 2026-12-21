@@ -17,7 +17,8 @@
     "sync:cloud": "node scripts/sync-cloud-to-public.mjs",
     "sync:cloud:replace": "node scripts/sync-cloud-to-public.mjs --replace",
     "check:launch": "node scripts/check-launch.mjs",
-    "check:launch:strict": "node scripts/check-launch.mjs --strict"
+    "check:launch:strict": "node scripts/check-launch.mjs --strict",
+    "check:store": "node scripts/check-store.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",

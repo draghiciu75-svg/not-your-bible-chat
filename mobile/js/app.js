@@ -1067,7 +1067,18 @@ const acts = {
   lang: (b) => { S.lang = b.dataset.v; save(); closeSheet(); renderAll(); },
   theme: (b) => { S.theme = b.dataset.v; save(); applyTheme(); renderMe(); },
   about: () => sheet(`<h2>${esc(t().about)}</h2><p style="margin:12px 0;color:var(--ink2)">${esc(t().aboutP)}</p><p class="muted" style="font-size:13px">${esc(t().version)} ${VERSION}</p>`),
-  link: (b) => { window.open(b.dataset.u, "_blank", "noopener,noreferrer"); },
+  link: (b) => {
+    const u = b.dataset.u || "";
+    if (/^(privacy|terms)\.html$/i.test(u)) {
+      const title = u.toLowerCase().startsWith("privacy") ? t().privacy : t().terms;
+      sheet(
+        `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 style="font-size:20px;margin:0">${esc(title)}</h2><button class="icon-btn" data-act="closeSheet" aria-label="Close">${ic("x", "sm")}</button></div>` +
+        `<iframe src="${esc(u)}" title="${esc(title)}" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;background:var(--bg)"></iframe>`
+      );
+      return;
+    }
+    window.open(u, "_blank", "noopener,noreferrer");
+  },
   deleteCloud: () => {
     const ttl = S.lang === "ro" ? "Ștergi datele din cloud?" : S.lang === "de" ? "Cloud-Daten löschen?" : "Delete cloud data?";
     const body = S.lang === "ro" ? "Șterge definitiv copia sincronizată de pe server și oprește sincronizarea automată până o reactivezi manual." : S.lang === "de" ? "Löscht deine Cloud-Kopie dauerhaft und pausiert die automatische Synchronisierung bis zur Reaktivierung." : "Permanently erases your synced copy from our servers and pauses automatic Cloud Sync until you explicitly re-enable it.";
@@ -1122,6 +1133,7 @@ try {
   window.Capacitor?.Plugins?.App?.addListener?.("backButton", () => {
     if (sheetOpen) closeSheet();
     else if (cur !== "home") go("home");
+    else window.Capacitor?.Plugins?.App?.exitApp?.();
   });
 } catch (_) {}
 

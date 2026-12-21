@@ -1,6 +1,6 @@
 // Offline shell for the web/PWA build (the store apps bundle these files already).
 // Caches static shell & versioned (?v=...) assets; never caches /api or sensitive query strings.
-const V = "nybc-m2-8-20261220-r3";
+const V = "nybc-m2-9-20261221-s1";
 const SHELL = [
   "./",
   "index.html",

@@ -3,19 +3,31 @@
   "appName": "Not Your Bible Chat",
   "webDir": "mobile",
   "bundledWebRuntime": false,
-  "backgroundColor": "#f5f0e6",
+  "backgroundColor": "#f6f2e9",
   "server": {
     "androidScheme": "https",
     "iosScheme": "capacitor"
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#f5f0e6"
+    "backgroundColor": "#f6f2e9"
   },
   "ios": {
     "contentInset": "never",
     "allowsLinkPreview": false,
-    "backgroundColor": "#f5f0e6",
+    "backgroundColor": "#f6f2e9",
     "scrollEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "launchAutoHide": true,
+      "backgroundColor": "#f6f2e9",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DEFAULT",
+      "backgroundColor": "#f6f2e9"
+    }
   }
 }

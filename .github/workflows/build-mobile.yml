@@ -1,5 +1,8 @@
 name: Build Android & iOS Store Packages
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:
@@ -34,6 +37,12 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Verify tests, surface sync & store readiness
+        run: |
+          npm run sync:surfaces:check
+          npm run check:store
+          npm test
+
       - name: Add & sync Capacitor Android project
         run: |
           npx cap add android
@@ -43,10 +52,32 @@ jobs:
         run: |
           npx --yes @capacitor/assets generate \
             --android \
-            --iconBackgroundColor '#14302a' \
-            --iconBackgroundColorDark '#0e211b' \
-            --splashBackgroundColor '#f5f0e6' \
-            --splashBackgroundColorDark '#0e211b'
+            --iconBackgroundColor '#172638' \
+            --iconBackgroundColorDark '#101a28' \
+            --splashBackgroundColor '#f6f2e9' \
+            --splashBackgroundColorDark '#101a28'
+
+      - name: Harden Android manifest & target SDK 35+ (Google Play requirement)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          vars_file = pathlib.Path("android/variables.gradle")
+          if vars_file.exists():
+              txt = vars_file.read_text(encoding="utf-8")
+              txt = re.sub(r"compileSdkVersion\s*=\s*\d+", "compileSdkVersion = 35", txt)
+              txt = re.sub(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 35", txt)
+              vars_file.write_text(txt, encoding="utf-8")
+          man = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          if man.exists():
+              xml = man.read_text(encoding="utf-8")
+              xml = re.sub(r'android:allowBackup="true"', 'android:allowBackup="false"', xml)
+              if 'android:allowBackup=' not in xml:
+                  xml = xml.replace('<application', '<application android:allowBackup="false"', 1)
+              if 'android:usesCleartextTraffic=' not in xml:
+                  xml = xml.replace('<application', '<application android:usesCleartextTraffic="false"', 1)
+              man.write_text(xml, encoding="utf-8")
+          print("Android SDK 35 & manifest hardening applied.")
+          PY
 
       - name: Set Android versionCode and versionName
         env:
@@ -111,21 +142,29 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Verify surface sync & store readiness
+        run: |
+          npm run sync:surfaces:check
+          npm run check:store
+
       - name: Add & sync Capacitor iOS project
         run: |
           npx cap add ios
           npx cap sync ios
 
+      - name: Inject Apple Privacy Manifest (PrivacyInfo.xcprivacy)
+        run: python3 scripts/inject-ios-privacy.py
+
       - name: Generate iOS AppIcon & launch splash screens
         run: |
           npx --yes @capacitor/assets generate \
             --ios \
-            --iconBackgroundColor '#14302a' \
-            --iconBackgroundColorDark '#0e211b' \
-            --splashBackgroundColor '#f5f0e6' \
-            --splashBackgroundColorDark '#0e211b'
+            --iconBackgroundColor '#172638' \
+            --iconBackgroundColorDark '#101a28' \
+            --splashBackgroundColor '#f6f2e9' \
+            --splashBackgroundColorDark '#101a28'
 
-      - name: Configure iOS version & Export Compliance in Info.plist
+      - name: Configure iOS version, Localizations & Export Compliance in Info.plist
         env:
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
@@ -135,6 +174,11 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${VERSION_CODE}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${VERSION_CODE}" "$PLIST"
           /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Not Your Bible Chat" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Not Your Bible Chat" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string en" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:1 string ro" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:2 string de" "$PLIST"
 
       - name: Build iOS (Signed .ipa + TestFlight if Apple secrets set, else unsigned verification build)
         env:
