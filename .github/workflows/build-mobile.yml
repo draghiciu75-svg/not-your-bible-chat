@@ -153,7 +153,9 @@ jobs:
           npx cap sync ios
 
       - name: Inject Apple Privacy Manifest (PrivacyInfo.xcprivacy)
-        run: python3 scripts/inject-ios-privacy.py
+        run: |
+          python3 scripts/inject-ios-privacy.py
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj
 
       - name: Generate iOS AppIcon & launch splash screens
         run: |
@@ -191,11 +193,15 @@ jobs:
           ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
         run: |
           mkdir -p dist-ios
-          if [ -d "ios/App/App.xcworkspace" ]; then
+          if [ -f "ios/App/Podfile" ] && [ ! -d "ios/App/Pods" ]; then
+            (cd ios/App && pod install)
+          fi
+          if [ -d "ios/App/App.xcworkspace" ] && [ -d "ios/App/Pods" ]; then
             XCODE_TARGET="-workspace ios/App/App.xcworkspace"
           else
             XCODE_TARGET="-project ios/App/App.xcodeproj"
           fi
+          echo "Using Xcode target: $XCODE_TARGET"
 
           if [ -n "$CERT_B64" ] && [ -n "$PROFILE_B64" ] && [ -n "$TEAM_ID" ]; then
             echo "Apple signing secrets detected — archiving signed .ipa..."
@@ -220,11 +226,13 @@ jobs:
               -scheme App \
               -configuration Release \
               -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
               -archivePath "$RUNNER_TEMP/App.xcarchive" \
               DEVELOPMENT_TEAM="$TEAM_ID" \
               CODE_SIGN_STYLE="Manual" \
               PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
               CODE_SIGN_IDENTITY="Apple Distribution" \
+              ENABLE_USER_SCRIPT_SANDBOXING=NO \
               archive
 
             python3 -c 'import os, plistlib; p={"method":"app-store-connect","teamID":os.environ["TEAM_ID"],"signingStyle":"manual","provisioningProfiles":{"app.notyourchurch.biblechat":os.environ["PROFILE_NAME"]}}; plistlib.dump(p, open(os.path.join(os.environ["RUNNER_TEMP"], "ExportOptions.plist"), "wb"))'
@@ -247,8 +255,13 @@ jobs:
               -scheme App \
               -configuration Release \
               -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              CODE_SIGN_IDENTITY="" \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
+              DEVELOPMENT_TEAM="" \
+              PROVISIONING_PROFILE_SPECIFIER="" \
+              ENABLE_USER_SCRIPT_SANDBOXING=NO \
               build
             zip -rq dist-ios/not-your-bible-chat-ios-xcode-project.zip ios/
             echo "Verified iOS Xcode project compiles cleanly and zipped into dist-ios/."

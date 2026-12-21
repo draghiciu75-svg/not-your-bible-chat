@@ -30,14 +30,14 @@ BUILD_FILE_ID = "99B2C3D4E5F60718293A4B5C"
 # 1. PBXBuildFile
 text, n1 = re.subn(
     r"(/\* Begin PBXBuildFile section \*/\n)",
-    rf"\1\t\t{BUILD_FILE_ID} /* PrivacyInfo.xcprivacy in Resources */ = {{isa = PBXBuildFile; fileRef = {FILE_REF_ID} /* PrivacyInfo.xcprivacy */; }};\n",
+    rf'\1\t\t{BUILD_FILE_ID} /* PrivacyInfo.xcprivacy in Resources */ = {{isa = PBXBuildFile; fileRef = {FILE_REF_ID} /* PrivacyInfo.xcprivacy */; }};\n',
     text,
     count=1,
 )
 # 2. PBXFileReference
 text, n2 = re.subn(
     r"(/\* Begin PBXFileReference section \*/\n)",
-    rf"\1\t\t{FILE_REF_ID} /* PrivacyInfo.xcprivacy */ = {{isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = \"<group>\"; }};\n",
+    rf'\1\t\t{FILE_REF_ID} /* PrivacyInfo.xcprivacy */ = {{isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; }};\n',
     text,
     count=1,
 )
