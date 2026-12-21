@@ -1,6 +1,6 @@
 // Service worker: caches static site shell & versioned (?v=...) assets only;
 // never caches /api, cloud-content.json, or URLs with sensitive/auth query strings.
-const CACHE_NAME = "nybc-v28-20261221-m6";
+const CACHE_NAME = "nybc-v29-20261221-pwa1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -19,8 +19,6 @@ const ASSETS = [
   "./bible.css",
   "./visuals.css",
   "./visuals.js",
-  "./bible-books.js",
-  "./bible-data.js",
   "./landing-i18n.js",
   "./landing.js",
   "./editorial-data.js",
@@ -40,8 +38,10 @@ function isCacheableStatic(url) {
   if (url.origin !== self.location.origin) return false;
   if (url.pathname.includes("/api/")) return false;
   if (url.pathname.endsWith("cloud-content.json")) return false;
-  // Allow clean URLs or strictly static cache-busting `?v=<ver>`; reject auth/login/session queries.
-  if (url.search.length > 0 && !/^\?v=[A-Za-z0-9._-]+$/.test(url.search)) return false;
+  // Allow clean URLs, static cache-busting `?v=<ver>`, or PWA start_url (`?app=1` / `?lang=...`); reject auth/session queries.
+  const isStaticVersion = /^\?v=[A-Za-z0-9._-]+$/.test(url.search);
+  const isPwaStart = url.search === "?app=1" || /^\?lang=(ro|en|de)$/.test(url.search);
+  if (url.search.length > 0 && !isStaticVersion && !isPwaStart) return false;
   return true;
 }
 
@@ -53,7 +53,9 @@ function matchWithFallback(request, allowShellFallback) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS.map((u) => cache.add(u).catch(() => {})))
+    )
   );
   self.skipWaiting();
 });

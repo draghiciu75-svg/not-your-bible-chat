@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "\"Not your bible chat\" — Constantin Ziegler",
+  "name": "Not Your Bible Chat",
   "short_name": "Not Your Bible",
   "description": "A thoughtful spiritual companion for honest questions, Scripture exploration and daily reflection. Available in Romanian, English and German.",
   "start_url": "./?app=1",
@@ -49,6 +49,20 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./img/screens/app-today.webp",
+      "sizes": "390x844",
+      "type": "image/webp",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./img/screens/app-chat.webp",
+      "sizes": "390x844",
+      "type": "image/webp",
+      "form_factor": "narrow"
     }
   ]
 }
