@@ -378,3 +378,42 @@ dialog.nybc-photo-lightbox img {
     animation: none !important;
   }
 }
+
+/* ================= Header fix, contrast fix & motion (visual only) ================= */
+
+/* Header: the centre links used to overflow onto the logo. Tighter links, search collapses to its icon on mid widths,
+   and the hamburger takes over earlier so nothing can collide. */
+.tbc-nav-inner { max-width: 1480px; }
+.tbc-nav-center { flex: 0 1 auto; min-width: 0; margin: 0; }
+.tbc-nav-center a { padding: 8px 9px; font-size: .82rem; }
+@media (max-width: 1560px) {
+  .tbc-cmd-btn #tbcCmdBtnLbl, .tbc-cmd-btn kbd { display: none; }
+}
+@media (max-width: 1360px) {
+  .tbc-nav-center { display: none !important; }
+  .tbc-mob-toggle { display: inline-flex !important; }
+}
+
+/* The dark "question" box had a dark heading on a dark background */
+.tbc-questions-cta h3 { color: #fff; }
+
+/* Scroll progress + header depth */
+.nybc-scroll-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--tbc-gold, #b99a65), var(--tbc-orange, #a96f52));
+  z-index: 120; pointer-events: none;
+}
+.tbc-nav { transition: box-shadow .3s ease; }
+.tbc-nav.nybc-scrolled { box-shadow: 0 12px 30px -20px rgba(23, 38, 56, .5); }
+
+/* Parallax: banner photos follow the scroll (object-position is driven from visuals.js) */
+.nybc-section-banner img, .nybc-cta-bg, .nybc-app-banner img { object-position: 50% var(--nybc-par, 50%); }
+
+/* Slow drift on the final call-to-action photo */
+.nybc-cta-bg { animation: nybcDrift 30s ease-in-out infinite alternate; }
+@keyframes nybcDrift { from { scale: 1.02; } to { scale: 1.1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nybc-cta-bg { animation: none !important; }
+  .nybc-scroll-bar { transition: none; }
+}

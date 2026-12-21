@@ -287,6 +287,52 @@
     });
   }
 
+
+  /* 9. Motion: reading-progress bar, header depth and gentle photo parallax (all skipped for reduced motion) */
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let parScan = null;
+  function initMotion() {
+    const header = document.querySelector(".tbc-nav");
+    if (header && !header.dataset.nybcScroll) {
+      header.dataset.nybcScroll = "1";
+      const bar = document.createElement("div");
+      bar.className = "nybc-scroll-bar";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.prepend(bar);
+      const upd = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = `${max > 20 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+        header.classList.toggle("nybc-scrolled", window.scrollY > 8);
+      };
+      window.addEventListener("scroll", upd, { passive: true });
+      upd();
+    }
+    if (REDUCED_MOTION || !("IntersectionObserver" in window)) return;
+    if (!parScan) {
+      const sel = ".nybc-section-banner img, .nybc-cta-bg, .nybc-app-banner img";
+      const live = new Set();
+      const seen = new WeakSet();
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const vh = window.innerHeight;
+        live.forEach((el) => {
+          const r = (el.parentElement || el).getBoundingClientRect();
+          const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+          el.style.setProperty("--nybc-par", `${(50 + p * 30).toFixed(1)}%`);
+        });
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+        update();
+      }, { rootMargin: "15% 0px" });
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener("resize", update);
+      parScan = () => document.querySelectorAll(sel).forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
+    }
+    parScan();
+  }
+
   function run() {
     injectHeroStrip();
     injectFeaturePhotos();
@@ -296,6 +342,7 @@
     injectLandingBanners();
     injectAppBanners();
     wireReveals();
+    initMotion();
   }
 
   let raf = false;
