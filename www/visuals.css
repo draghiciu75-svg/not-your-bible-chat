@@ -417,3 +417,26 @@ dialog.nybc-photo-lightbox img {
   .nybc-cta-bg { animation: none !important; }
   .nybc-scroll-bar { transition: none; }
 }
+
+/* ===== Store-style screenshot strip ===== */
+.nybc-store { padding: 8px 0 36px; background: var(--tbc-bg, #f6f2e9); position: relative; }
+.nybc-store::before, .nybc-store::after { content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 2; pointer-events: none; }
+.nybc-store::before { left: 0; background: linear-gradient(90deg, var(--tbc-bg, #f6f2e9), transparent); }
+.nybc-store::after { right: 0; background: linear-gradient(270deg, var(--tbc-bg, #f6f2e9), transparent); }
+.nybc-store-track { display: flex; gap: 18px; overflow-x: auto; padding: 18px 28px 26px; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.nybc-store-track::-webkit-scrollbar { display: none; }
+.nybc-store-track:active { cursor: grabbing; }
+.nybc-shot { flex: 0 0 auto; width: 208px; margin: 0; border-radius: 28px; padding: 6px; background: #172638; box-shadow: 0 18px 40px -16px rgba(23,38,56,.45), 0 2px 0 rgba(255,255,255,.08) inset; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; user-select: none; }
+.nybc-shot:nth-child(even) { margin-top: 18px; }
+.nybc-shot:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 26px 48px -16px rgba(23,38,56,.55); }
+.nybc-shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 22px; object-fit: cover; object-position: top; background: #eee8dd; -webkit-user-drag: none; }
+@media (max-width: 640px) { .nybc-shot { width: 160px; border-radius: 24px; } .nybc-store-track { gap: 14px; padding-inline: 18px; } }
+@media (prefers-reduced-motion: reduce) { .nybc-shot { transition: none; } .nybc-shot:hover { transform: none; } .nybc-store-track { scroll-snap-type: x mandatory; } .nybc-shot { scroll-snap-align: center; } .nybc-shot-dup { display: none; } }
+
+/* ===== Store-listing card feel: softer borders, real depth, gentle lift ===== */
+.tbc-demo-card { border: 1px solid rgba(23,38,56,.10); border-radius: 26px; box-shadow: 0 1px 2px rgba(23,38,56,.05), 0 22px 48px -22px rgba(23,38,56,.28); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.tbc-demo-card:hover { transform: translateY(-6px); box-shadow: 0 1px 2px rgba(23,38,56,.05), 0 30px 56px -22px rgba(23,38,56,.36); }
+.tbc-lenses-band .tbc-neo-pill { border: 1px solid rgba(23,38,56,.14); box-shadow: 0 1px 2px rgba(23,38,56,.05); transition: transform .25s, box-shadow .25s; }
+.tbc-lenses-band .tbc-neo-pill:hover { transform: translateX(4px); box-shadow: 0 10px 24px -14px rgba(23,38,56,.35); }
+.tbc-lens-verse-card { border: 0; box-shadow: 0 22px 48px -22px rgba(17,19,24,.55); }
+@media (prefers-reduced-motion: reduce) { .tbc-demo-card, .tbc-lenses-band .tbc-neo-pill { transition: none; } .tbc-demo-card:hover, .tbc-lenses-band .tbc-neo-pill:hover { transform: none; } }
