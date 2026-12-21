@@ -334,23 +334,28 @@
 
   /* Store-style screenshot strip (like an app-store listing): real captures of the app, no text. */
   function injectStoreStrip() {
-    if (document.getElementById("nybcStore")) return;
-    const hero = document.getElementById("tbcHero");
-    if (!hero) return;
-    const shots = ["today", "chat", "explore", "supporter"];
-    const sec = document.createElement("section");
-    sec.id = "nybcStore";
-    sec.className = "nybc-store";
-    sec.setAttribute("aria-hidden", "true");
-    sec.innerHTML =
-      '<div class="nybc-store-track" id="nybcStoreTrack">' +
-      shots.concat(shots).map((k, i) =>
-        '<figure class="nybc-shot' + (i >= shots.length ? " nybc-shot-dup" : "") + '">' +
-        '<img src="./img/screens/app-' + k + '.webp" alt="" width="390" height="844" loading="lazy" decoding="async" draggable="false"></figure>'
-      ).join("") +
-      "</div>";
-    hero.insertAdjacentElement("afterend", sec);
+    let sec = document.getElementById("nybcStore");
+    if (sec && sec.dataset.wired) return;
+    if (!sec) {
+      const hero = document.getElementById("tbcHero");
+      if (!hero) return;
+      const shots = ["today", "chat", "explore", "supporter"];
+      sec = document.createElement("section");
+      sec.id = "nybcStore";
+      sec.className = "nybc-store";
+      sec.setAttribute("aria-hidden", "true");
+      sec.innerHTML =
+        '<div class="nybc-store-track" id="nybcStoreTrack">' +
+        shots.concat(shots).map((k, i) =>
+          '<figure class="nybc-shot' + (i >= shots.length ? " nybc-shot-dup" : "") + '">' +
+          '<img src="./img/screens/app-' + k + '.webp" alt="" width="390" height="844" loading="lazy" decoding="async" draggable="false"></figure>'
+        ).join("") +
+        "</div>";
+      hero.insertAdjacentElement("afterend", sec);
+    }
+    sec.dataset.wired = "1";
     const track = sec.querySelector(".nybc-store-track");
+    if (!track) return;
     const open = () => { const b = document.querySelector("#tbcHero [data-enter-app]"); if (b) b.click(); };
     let down = false, sx = 0, sl = 0, moved = 0;
     track.addEventListener("pointerdown", (e) => { down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; });

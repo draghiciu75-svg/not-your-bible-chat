@@ -1451,13 +1451,16 @@ body.mode-app #landingShell {
   box-shadow: var(--tbc-shadow-md);
 }
 
-.tbc-video-card video {
+.tbc-video-card video,
+.tbc-video-card .tbc-mission-cover {
   width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
   max-height: 360px;
   border-radius: 16px;
-  background: #000000;
+  background: #172638;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 /* Editorial Community Q&A list with clean horizontal dividers */
@@ -2820,8 +2823,29 @@ body.mode-app #landingShell {
   background: var(--tbc-bg) !important;
 }
 .tbc-device-top {
-  background: rgba(255, 253, 248, 0.94) !important;
+  background: rgba(255, 253, 248, 0.96) !important;
+  color: var(--tbc-ink) !important;
   border-bottom: 1px solid var(--tbc-border) !important;
+}
+.tbc-device-status {
+  color: var(--tbc-muted) !important;
+}
+.tbc-device-title {
+  color: var(--tbc-ink) !important;
+}
+.tbc-device-sub {
+  color: var(--tbc-muted) !important;
+}
+.tbc-tone-toggle {
+  background: rgba(23, 38, 56, 0.08) !important;
+  border: 1px solid var(--tbc-border);
+}
+.tbc-tone-opt {
+  color: var(--tbc-ink-soft) !important;
+}
+.tbc-tone-opt.active {
+  background: var(--tbc-ink) !important;
+  color: #fffdf8 !important;
 }
 .tbc-bubble-user {
   background: linear-gradient(145deg, #263b53, #172638) !important;
