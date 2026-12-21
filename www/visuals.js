@@ -416,8 +416,15 @@
       sec.classList.add("nybc-panel");
       sec.setAttribute("role", "tabpanel");
       const b = document.createElement("button");
-      b.type = "button"; b.className = "nybc-tab"; b.setAttribute("role", "tab"); b.dataset.panel = id;
-      inner.appendChild(b); btns[id] = b;
+      b.type = "button";
+      b.id = "nybcTab-" + id;
+      b.className = "nybc-tab";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", id);
+      b.dataset.panel = id;
+      sec.setAttribute("aria-labelledby", b.id);
+      inner.appendChild(b);
+      btns[id] = b;
     });
     const syncLabels = () => defs.forEach(([id, sel]) => {
       const el = document.querySelector(".tbc-nav " + sel);
@@ -431,6 +438,13 @@
     document.documentElement.classList.add("nybc-tabbed");
 
     const ids = defs.map((d) => d[0]);
+    const resolvePanelId = (rawId) => {
+      if (!rawId) return null;
+      if (ids.includes(rawId)) return rawId;
+      const target = document.getElementById(rawId);
+      const panel = target && target.closest(".nybc-panel");
+      return panel && ids.includes(panel.id) ? panel.id : null;
+    };
     let current = null;
     function show(id, scroll) {
       if (!ids.includes(id)) return false;
@@ -443,9 +457,15 @@
         btns[k].setAttribute("aria-selected", on ? "true" : "false");
         btns[k].tabIndex = on ? 0 : -1;
       });
-      btns[id].scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" });
+      // Center the active pill inside the horizontal tablist only (never jerk vertical window scroll on load).
+      if (scroll || changed && window.scrollY > 0) {
+        const b = btns[id];
+        const targetLeft = Math.max(0, b.offsetLeft - (inner.clientWidth - b.offsetWidth) / 2);
+        inner.scrollTo({ left: targetLeft, behavior: REDUCED_MOTION || !scroll ? "auto" : "smooth" });
+      }
       if (scroll) {
-        const top = bar.getBoundingClientRect().top + window.scrollY - 68;
+        const navH = (nav && nav.offsetHeight) || 64;
+        const top = bar.getBoundingClientRect().top + window.scrollY - navH;
         if (window.scrollY > top || changed) window.scrollTo({ top: Math.max(0, top), behavior: REDUCED_MOTION ? "auto" : "smooth" });
       }
       window.dispatchEvent(new Event("scroll"));
@@ -463,16 +483,16 @@
       const id = ids[(i + ids.length) % ids.length];
       show(id, false); btns[id].focus(); e.preventDefault();
     });
-    // Any in-page link to a section (header nav, hero thumbs, footer…) opens the right tab first.
+    // Any in-page link to a section or nested anchor (header nav, hero thumbs, footer…) opens the right tab first.
     document.addEventListener("click", (e) => {
       const el = e.target.closest('a[href^="#tbc"], [data-jump^="#tbc"]');
       if (!el) return;
-      const id = (el.getAttribute("href") || el.dataset.jump || "").slice(1);
-      if (ids.includes(id)) show(id, false);
+      const panelId = resolvePanelId((el.getAttribute("href") || el.dataset.jump || "").slice(1));
+      if (panelId) show(panelId, false);
     }, true);
-    const fromHash = (scroll) => { const id = location.hash.slice(1); if (ids.includes(id)) show(id, scroll); };
+    const fromHash = (scroll) => { const panelId = resolvePanelId(location.hash.slice(1)); if (panelId) show(panelId, scroll); };
     window.addEventListener("hashchange", () => fromHash(false));
-    show(ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0], false);
+    show(resolvePanelId(location.hash.slice(1)) || ids[0], false);
   }
 
   function run() {
