@@ -121,7 +121,7 @@ jobs:
           fi
 
       - name: Upload Android artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: not-your-bible-chat-android-v${{ inputs.version_name }}-b${{ inputs.version_code }}
           path: dist-android/*
@@ -255,7 +255,7 @@ jobs:
           fi
 
       - name: Upload iOS artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: not-your-bible-chat-ios-v${{ inputs.version_name }}-b${{ inputs.version_code }}
           path: dist-ios/*
