@@ -132,6 +132,7 @@ test("checkout: cere plan valid, creează sesiune Stripe cu client_reference_id"
   assert.equal((await ok.json()).url, "https://checkout.stripe.test/x");
   assert.equal(sent.get("client_reference_id"), common.parseToken(token));
   assert.equal(sent.get("line_items[0][price]"), "price_m");
+  assert.equal(sent.get("subscription_data[trial_period_days]"), "7", "monthly has the advertised 7-day trial");
 });
 
 function stripeMock({ clientRef, paid = true, status = "active" }) {

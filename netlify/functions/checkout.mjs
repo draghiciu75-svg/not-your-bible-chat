@@ -27,6 +27,8 @@ export default wrap(async (req) => {
     locale: LOCALES[body.lang] || "auto",
     "subscription_data[metadata][device]": deviceId,
   };
+  // The pricing pages promise a 7-day free trial on Monthly and Annual.
+  if (body.plan !== "weekly") params["subscription_data[trial_period_days]"] = "7";
   if (env("STRIPE_TAX_ENABLED") === "1") {
     params["automatic_tax[enabled]"] = "true";
     params["tax_id_collection[enabled]"] = "true";
