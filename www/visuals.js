@@ -387,9 +387,98 @@
     }
   }
 
+  /* Store-style tabs: one section at a time instead of a single endless page.
+     Labels mirror the header nav (so translations follow); without JS everything stays visible. */
+  function initTabs() {
+    if (document.getElementById("nybcTabs")) return;
+    const defs = [
+      ["tbcFeatures", 'a[href="#tbcFeatures"]'],
+      ["tbcLenses", 'a[href="#tbcLenses"]'],
+      ["tbcLessons", 'a[href="#tbcLessons"]'],
+      ["tbcBlog", "[data-blog-nav]"],
+      ["tbcQuestions", "[data-questions-nav]"],
+      ["tbcPricing", 'a[href="#tbcPricing"]'],
+      ["tbcFaq", 'a[href="#tbcFaq"]']
+    ].filter(([id]) => document.getElementById(id));
+    const anchor = document.getElementById("nybcStore") || document.getElementById("tbcHero");
+    if (!defs.length || !anchor) return;
+    const bar = document.createElement("nav");
+    bar.id = "nybcTabs";
+    bar.className = "nybc-tabs";
+    bar.setAttribute("aria-label", "Sections");
+    const inner = document.createElement("div");
+    inner.className = "nybc-tabs-inner";
+    inner.setAttribute("role", "tablist");
+    bar.appendChild(inner);
+    const btns = {};
+    defs.forEach(([id]) => {
+      const sec = document.getElementById(id);
+      sec.classList.add("nybc-panel");
+      sec.setAttribute("role", "tabpanel");
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "nybc-tab"; b.setAttribute("role", "tab"); b.dataset.panel = id;
+      inner.appendChild(b); btns[id] = b;
+    });
+    const syncLabels = () => defs.forEach(([id, sel]) => {
+      const el = document.querySelector(".tbc-nav " + sel);
+      const t = el && el.textContent.replace(/\s+/g, " ").trim();
+      if (t && btns[id].textContent !== t) btns[id].textContent = t;
+    });
+    syncLabels();
+    const nav = document.querySelector(".tbc-nav");
+    if (nav) new MutationObserver(syncLabels).observe(nav, { subtree: true, childList: true, characterData: true });
+    anchor.insertAdjacentElement("afterend", bar);
+    document.documentElement.classList.add("nybc-tabbed");
+
+    const ids = defs.map((d) => d[0]);
+    let current = null;
+    function show(id, scroll) {
+      if (!ids.includes(id)) return false;
+      const changed = id !== current;
+      current = id;
+      ids.forEach((k) => {
+        const on = k === id;
+        document.getElementById(k).classList.toggle("nybc-on", on);
+        btns[k].classList.toggle("is-active", on);
+        btns[k].setAttribute("aria-selected", on ? "true" : "false");
+        btns[k].tabIndex = on ? 0 : -1;
+      });
+      btns[id].scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" });
+      if (scroll) {
+        const top = bar.getBoundingClientRect().top + window.scrollY - 68;
+        if (window.scrollY > top || changed) window.scrollTo({ top: Math.max(0, top), behavior: REDUCED_MOTION ? "auto" : "smooth" });
+      }
+      window.dispatchEvent(new Event("scroll"));
+      return true;
+    }
+    inner.addEventListener("click", (e) => {
+      const b = e.target.closest(".nybc-tab");
+      if (!b) return;
+      show(b.dataset.panel, true);
+      try { history.replaceState(null, "", "#" + b.dataset.panel); } catch (_) {}
+    });
+    inner.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = ids.indexOf(current) + (e.key === "ArrowRight" ? 1 : -1);
+      const id = ids[(i + ids.length) % ids.length];
+      show(id, false); btns[id].focus(); e.preventDefault();
+    });
+    // Any in-page link to a section (header nav, hero thumbs, footer…) opens the right tab first.
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest('a[href^="#tbc"], [data-jump^="#tbc"]');
+      if (!el) return;
+      const id = (el.getAttribute("href") || el.dataset.jump || "").slice(1);
+      if (ids.includes(id)) show(id, false);
+    }, true);
+    const fromHash = (scroll) => { const id = location.hash.slice(1); if (ids.includes(id)) show(id, scroll); };
+    window.addEventListener("hashchange", () => fromHash(false));
+    show(ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0], false);
+  }
+
   function run() {
     injectHeroStrip();
     injectStoreStrip();
+    initTabs();
     injectFeaturePhotos();
     syncLensPhoto();
     syncGuideCovers();
