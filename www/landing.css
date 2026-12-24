@@ -3125,3 +3125,14 @@ body.mode-app #landingShell {
 @media (prefers-reduced-motion: reduce) {
   .tbc-quiz-bar > span, .tbc-mood-btn, .tbc-hero-cta-row .tbc-btn-dark { transition: none !important; transform: none !important; }
 }
+
+/* Phones: keep the brand clear of the language switch */
+@media (max-width: 480px) {
+  .tbc-nav-inner { gap: 8px; }
+  .tbc-nav-left { flex: 1 1 auto; min-width: 0; }
+  .tbc-brand { flex: 0 1 auto; min-width: 0; }
+  .tbc-brand-stack { min-width: 0; }
+  .tbc-brand-name { white-space: normal; font-size: .84rem; line-height: 1.15; }
+  .tbc-nav-right { gap: 6px; flex: 0 0 auto; }
+  .tbc-lang-btn { padding-left: 7px; padding-right: 7px; }
+}

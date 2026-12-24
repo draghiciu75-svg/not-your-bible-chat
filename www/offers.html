@@ -350,6 +350,13 @@
       .phone.android { display: none; }
       .store-btn { flex: 1 1 100%; justify-content: center; }
     }
+    /* Phones: header fits the screen (the hero keeps the "open app" button) */
+    @media (max-width: 520px) {
+      .nav-in { padding: 0 14px; gap: 8px; }
+      .nav-right .btn { display: none; }
+      .brand strong { font-size: .9rem; }
+      .brand small { display: none; }
+    }
   </style>
 </head>
 <body>
