@@ -3147,3 +3147,10 @@ body.mode-app #landingShell {
 [data-tab="chat"], #view-chat, .tbc-feat-row:has(#tbc_f1Num), .store-btn, .tbc-store-badge,
 #platforms, a[href*="offers.html"], a[href="#platforms"], #directContactForm { display: none !important; }
 .tbc-hero-platforms, #tbcHeroTrust li:first-child { display: none !important; }
+
+/* Guiding thought */
+.guiding-thought{box-sizing:border-box;max-width:860px;margin:24px auto;padding:16px 22px;border-radius:16px;background:#1f1b3a;color:#fff!important;border-left:5px solid #f5b942;font-size:1.08rem;line-height:1.55;font-weight:600;text-align:left;width:calc(100% - 32px)}
+.guiding-thought span{display:none;color:#fff!important}
+.guiding-thought span[data-gl="en"]{display:block}
+html[lang^="ro"] .guiding-thought span[data-gl="ro"],html[lang^="de"] .guiding-thought span[data-gl="de"]{display:block}
+html[lang^="ro"] .guiding-thought span[data-gl="ro"]~span[data-gl="en"],html[lang^="de"] .guiding-thought span[data-gl="en"]{display:none}
