@@ -2105,3 +2105,515 @@ html.dark .chat-composer:focus-within .chat-input { border-color: var(--gold); b
 [data-tab="chat"], #view-chat, .tbc-feat-row:has(#tbc_f1Num), .store-btn, .tbc-store-badge,
 #platforms, a[href*="offers.html"], a[href="#platforms"], #directContactForm { display: none !important; }
 .tbc-hero-platforms, #tbcHeroTrust li:first-child { display: none !important; }
+/* ===== CHAT DINAMIC & ATRĂGĂTOR ===== */
+
+/* Fundal animat pentru zona de chat */
+.chat-container,
+#chatMessages,
+.chat-messages {
+  background: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 50%, #fdf4ff 100%);
+  background-size: 400% 400%;
+  animation: chatBgShift 20s ease infinite;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+@keyframes chatBgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Bulle de mesaj animate */
+.chat-message,
+.message,
+.bubble {
+  animation: messagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-message:hover,
+.message:hover,
+.bubble:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+}
+
+@keyframes messagePop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Butonul de trimitere — gradient vibrant + puls */
+.send-button,
+button[type="submit"],
+.chat-send {
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+  background-size: 200% 200%;
+  animation: sendBtnGradient 4s ease infinite;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+}
+
+.send-button:hover,
+button[type="submit"]:hover,
+.chat-send:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(168, 85, 247, 0.5);
+}
+
+.send-button:active,
+button[type="submit"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes sendBtnGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Input cu focus animat */
+.chat-input,
+textarea,
+input[type="text"] {
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  font-size: 1rem;
+}
+
+.chat-input:focus,
+textarea:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+  animation: inputGlow 2s ease-in-out infinite;
+}
+
+@keyframes inputGlow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0.08); }
+}
+
+/* Chip-uri / sugestii rapide */
+.chip,
+.quick-reply,
+.suggestion {
+  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  border: 1px solid #e0e7ff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover,
+.quick-reply:hover,
+.suggestion:hover {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
+}
+
+/* Indicator de typing animat */
+.typing-indicator,
+.loading-dots {
+  display: inline-flex;
+  gap: 6px;
+  padding: 8px 16px;
+}
+
+.typing-indicator span,
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a855f7;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Scrollbar elegant */
+.chat-container::-webkit-scrollbar,
+#chatMessages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-container::-webkit-scrollbar-track,
+#chatMessages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-container::-webkit-scrollbar-thumb,
+#chatMessages::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #6366f1);
+  border-radius: 999px;
+}/* ===== CHAT DINAMIC & ATRĂGĂTOR (clase reale) ===== */
+
+/* Shell-ul chat-ului — fundal animat */
+.chat-shell {
+  background: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 50%, #fdf4ff 100%);
+  background-size: 400% 400%;
+  animation: chatBgShift 20s ease infinite;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.12);
+}
+
+@keyframes chatBgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Topbar-ul chat-ului */
+.chat-topbar {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.35);
+}
+
+/* Zona de mesaje */
+.chat-messages {
+  background: transparent;
+  padding: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #a855f7 transparent;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #6366f1);
+  border-radius: 999px;
+}
+
+/* Composer-ul (input + buton) */
+.chat-composer {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #e0e7ff;
+  border-radius: 0 0 20px 20px;
+  padding: 12px;
+}
+
+/* Input-ul */
+.chat-input {
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+  animation: inputGlow 2s ease-in-out infinite;
+}
+
+@keyframes inputGlow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0.08); }
+}
+
+/* Chip-urile / sugestiile rapide */
+.chips-bar {
+  background: transparent;
+  padding: 8px 0;
+}
+
+.chips-bar button,
+.chips-bar .chip,
+.chips-bar a {
+  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  border: 1px solid #e0e7ff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #4c1d95;
+  font-weight: 600;
+}
+
+.chips-bar button:hover,
+.chips-bar .chip:hover,
+.chips-bar a:hover {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+/* Butoanele din chat */
+.chat-shell .btn,
+.chat-composer .btn {
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+  background-size: 200% 200%;
+  animation: sendBtnGradient 4s ease infinite;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+}
+
+.chat-shell .btn:hover,
+.chat-composer .btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(168, 85, 247, 0.5);
+}
+
+.chat-shell .btn:active,
+.chat-composer .btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes sendBtnGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Bulle de mesaj (dacă există) */
+.chat-messages > * {
+  animation: messagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-messages > *:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+@keyframes messagePop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Cardurile din pagina (păstrează stilul, doar hover) */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.15);
+}
+
+/* Butoanele gold — păstrează culoarea, doar hover */
+.btn-gold {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+/* ===== SITE MAI DINAMIC & ATRĂGĂTOR ===== */
+
+/* 1. Fundal animat global (gradient viu) */
+body {
+  background: linear-gradient(-45deg, #f8f9ff, #eef2ff, #fdf4ff, #f0f9ff) !important;
+  background-size: 400% 400% !important;
+  animation: globalBgShift 25s ease infinite !important;
+}
+
+@keyframes globalBgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. Tranziții fine pe toate elementele interactive */
+a, button, .btn, .card, .chip, input, textarea, .cycle-btn, .curr-btn {
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* 3. Butoane cu efect de "lift" + gradient animat */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn:hover::after {
+  transform: translateX(100%);
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.25);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 4. Carduri cu hover elegant */
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.15);
+}
+
+/* 5. Chat-shell dinamic */
+.chat-shell {
+  background: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 50%, #fdf4ff 100%);
+  background-size: 400% 400%;
+  animation: chatBgShift 20s ease infinite;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.12);
+}
+
+@keyframes chatBgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 6. Mesaje care "pop" la apariție */
+.chat-messages > * {
+  animation: messagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes messagePop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 7. Input cu glow la focus */
+.chat-input:focus,
+textarea:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15) !important;
+  animation: inputGlow 2s ease-in-out infinite;
+}
+
+@keyframes inputGlow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0.08); }
+}
+
+/* 8. Chips-bar cu hover colorat */
+.chips-bar button,
+.chips-bar .chip,
+.chips-bar a {
+  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  border: 1px solid #e0e7ff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #4c1d95;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.chips-bar button:hover,
+.chips-bar .chip:hover,
+.chips-bar a:hover {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+/* 9. Scrollbar elegant */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #6366f1);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6366f1, #ec4899);
+}
+
+/* 10. Animație de fade-in la încărcare */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section, .card, .chat-shell {
+  animation: fadeInUp 0.6s ease both;
+}
+
+/* 11. Puls subtil pe elementele importante */
+@keyframes subtlePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+}
+
+.btn-gold,
+.btn-dark {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
+/* 12. Titluri cu gradient text */
+h1, h2 {
+  background: linear-gradient(135deg, #1e1b4b, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: titleGradient 8s ease infinite;
+}
+
+@keyframes titleGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
