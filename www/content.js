@@ -19,12 +19,12 @@ window.NYBC_UI = {
     progressLabel: "Progres azi",
     stepRead: "Citește reflecția zilei",
     stepJournal: "Notează un gând",
-    stepChat: "Întreabă în Chat",
+    stepChat: "Scrie-mi pe e-mail",
     listenBtn: "🔊 Ascultă",
     stopBtn: "⏹ Oprește",
     markReadBtn: "Marchează citit ✓",
     markedReadBtn: "Citit azi ✓",
-    discussBtn: "Discută în Chat →",
+    discussBtn: "Scrie-mi pe e-mail →",
     shareBtn: "Distribuie",
     copiedBtn: "Copiat!",
     lensesTitle: "Explorează viața & credința fără tabuuri",
@@ -94,7 +94,7 @@ window.NYBC_UI = {
       "Reflecția & versetul zilnic al lui Constantin",
       "Toată biblioteca de Biblie, Doctrine, Întrebări Tabu & Quiz",
       "Planuri ghidate & Jurnal spiritual privat",
-      "Chat gratuit din bibliotecă"
+      "Bibliotecă gratuită"
     ],
     proTierList: [
       "Până la 100 de mesaje AI pe zi cu vocea și conținutul lui Constantin",
@@ -197,7 +197,7 @@ window.NYBC_UI = {
     stopBtn: "⏹ Stop",
     markReadBtn: "Mark as read ✓",
     markedReadBtn: "Read today ✓",
-    discussBtn: "Discuss in Chat →",
+    discussBtn: "Email me →",
     shareBtn: "Share",
     copiedBtn: "Copied!",
     lensesTitle: "Explore life & faith without taboos",
@@ -267,7 +267,7 @@ window.NYBC_UI = {
       "Constantin's daily reflection & verse of the day",
       "Full library of Bible, Doctrines, Taboo Q&As & Quizzes",
       "Guided study plans & private Spiritual Journal",
-      "Free library chat"
+      "Free library"
     ],
     proTierList: [
       "Unlimited 24/7 AI conversations shaped by Constantin's content & voice",
@@ -370,7 +370,7 @@ window.NYBC_UI = {
     stopBtn: "⏹ Stopp",
     markReadBtn: "Als gelesen markieren ✓",
     markedReadBtn: "Heute gelesen ✓",
-    discussBtn: "Im Chat besprechen →",
+    discussBtn: "Schreib mir →",
     shareBtn: "Teilen",
     copiedBtn: "Kopiert!",
     lensesTitle: "Leben & Glaube ohne Tabus entdecken",
@@ -440,7 +440,7 @@ window.NYBC_UI = {
       "Constantins täglicher Impuls & Vers des Tages",
       "Komplette Bibliothek: Bibel, Lehren, Tabu-Fragen & Quiz",
       "Begleitpläne & privates spirituelles Journal",
-      "Kostenloser Bibliotheks-Chat"
+      "Kostenlose Bibliothek"
     ],
     proTierList: [
       "Unbegrenzte 24/7 KI-Gespräche mit Constantins Stimme & Inhalten",

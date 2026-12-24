@@ -363,6 +363,10 @@
 [data-tab="supporter"], [data-jump="supporter"], #view-supporter, #chatQuotaPill,
 .side-supporter-card, #plans, #compare, a[href="#plans"], a[href="#compare"],
 #aiOptHybrid, #aiOptAi, .supporter-mini, .web-only-billing { display: none !important; }
+
+/* Contact is by email only: no chat, no store buttons, no offers links */
+[data-tab="chat"], #view-chat, .tbc-feat-row:has(#tbc_f1Num), .store-btn, .tbc-store-badge,
+#platforms, a[href*="offers.html"], a[href="#platforms"], #directContactForm { display: none !important; }
   </style>
 </head>
 <body>
@@ -402,7 +406,7 @@
             <span class="eyebrow" data-i="eyebrow">iOS · Android · Web · RO · EN · DE</span>
             <h1 data-i="heroTitle">Liniște sufletească și răspunsuri sincere — pe iPhone, Android și Web.</h1>
             <p class="hero-sub" data-i="heroSub">
-              Chat din biblioteca biblică cu umor sănătos, reflecții de 3 minute, quiz interactiv și jurnal privat — construite din peste 20 de ani de consiliere reală de Constantin Ziegler.
+              Umor sănătos, reflecții de 3 minute, quiz interactiv și jurnal privat — construite din peste 20 de ani de consiliere reală de Constantin Ziegler.
             </p>
             <div class="store-grid">
               <a href="#ios" id="heroIosBtn" class="store-btn">
@@ -419,7 +423,7 @@
               <a href="./index.html?start=1" class="btn btn-ghost" data-i="heroWebCta">Începe gratuit în Web App ↗</a>
             </div>
             <ul class="trust-list">
-              <li data-i="t1">Chat gratuit din bibliotecă · 0 reclame</li>
+              <li data-i="t1">Bibliotecă gratuită · 0 reclame</li>
               <li data-i="t2">3 tonuri: Autoironie · Blând · Consiliere</li>
               <li data-i="t3">Privat, fără vinovăție · iOS, Android &amp; Web</li>
             </ul>
@@ -643,7 +647,7 @@
         <div class="faq-list">
           <details class="faq" open>
             <summary data-i="fq1">Pot folosi aplicația gratuit?</summary>
-            <p data-i="fa1">Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și chatul din bibliotecă sunt gratuite mereu, fără reclame.</p>
+            <p data-i="fa1">Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat sunt gratuite mereu, fără reclame.</p>
           </details>
           <details class="faq">
             <summary data-i="fq2">Cum funcționează perioada de probă de 7 zile și anularea?</summary>
@@ -715,10 +719,10 @@
           navPlat: "Android & iPhone", navPlans: "Oferte", navCompare: "Gratuit vs. Pro", navFaq: "FAQ", navOpen: "Deschide App →",
           eyebrow: "iOS · Android · Web · RO · EN · DE",
           heroTitle: "Liniște sufletească și răspunsuri sincere — pe iPhone, Android și Web.",
-          heroSub: "Chat din biblioteca biblică cu umor sănătos, reflecții de 3 minute, quiz interactiv și jurnal privat — construite din peste 20 de ani de consiliere reală de Constantin Ziegler.",
+          heroSub: "Umor sănătos, reflecții de 3 minute, quiz interactiv și jurnal privat — construite din peste 20 de ani de consiliere reală de Constantin Ziegler.",
           iosSmall: "iPhone & iPad", andSmall: "Android App",
           heroOffersCta: "Vezi ofertele (5 / 20 / 200) →", heroWebCta: "Începe gratuit în Web App ↗",
-          t1: "Chat gratuit din bibliotecă · 0 reclame", t2: "3 tonuri: Autoironie · Blând · Consiliere", t3: "Privat, fără vinovăție · iOS, Android & Web",
+          t1: "Bibliotecă gratuită · 0 reclame", t2: "3 tonuri: Autoironie · Blând · Consiliere", t3: "Privat, fără vinovăție · iOS, Android & Web",
           pVerseTag: "Versetul zilei", pVerseQ: "„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.”",
           pUserQ: "De ce pare uneori că Dumnezeu tace?", pBotA: "Psalmii pun exact această întrebare — onestitatea ta are loc deplin în Scriptură.",
           pAndQ: "M-a rănit biserica, ce fac?", pAndA: "Să fii epuizat de rigiditate nu înseamnă că ai renunțat la adevăr sau la pace.",
@@ -748,7 +752,7 @@
           c2: "3 tonuri (Autoironie · Blând · Consiliere)", c3: "Reflecția Zilei, Audio & Card Story PNG", c4: "Versete pe stări, Respirație 60s & Quiz Biblic",
           c5: "Jurnal privat 100% offline", c6: "Răspunsuri aprofundate & toate planurile ghidate", c7: "Zero reclame & protecție automată de criză",
           faqTitle: "Întrebări frecvente",
-          fq1: "Pot folosi aplicația gratuit?", fa1: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și chatul din bibliotecă sunt gratuite mereu, fără reclame.",
+          fq1: "Pot folosi aplicația gratuit?", fa1: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat sunt gratuite mereu, fără reclame.",
           fq2: "Cum funcționează perioada de probă de 7 zile și anularea?", fa2: "La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.",
           fq3: "Funcționează pe iPhone, Android și calculator?", fa3: "Da — funcționează instant în browser pe orice dispozitiv și poate fi instalată pe ecranul principal al telefonului (PWA) exact ca o aplicație nativă, în Română, Engleză și Germană.",
           fq4: "Este aplicația un înlocuitor pentru psihoterapie sau ajutor medical?", fa4: "Nu. \"Not your bible chat\" oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. Dacă treci printr-o criză acută, apelează imediat serviciile de urgență: 112 (RO/UE), 988 (SUA/Canada) sau 0800 111 0 111 (Germania).",
@@ -759,10 +763,10 @@
           navPlat: "Android & iPhone", navPlans: "Offers", navCompare: "Free vs. Pro", navFaq: "FAQ", navOpen: "Open App →",
           eyebrow: "iOS · Android · Web · EN · RO · DE",
           heroTitle: "Peace of mind and honest answers — on iPhone, Android, and Web.",
-          heroSub: "Bible library chat with warm humor, 3-minute daily reflections, interactive quiz, and a private offline journal — shaped by Constantin Ziegler's 20+ years of real counseling.",
+          heroSub: "Bible library with warm humor, 3-minute daily reflections, interactive quiz, and a private offline journal — shaped by Constantin Ziegler's 20+ years of real counseling.",
           iosSmall: "iPhone & iPad", andSmall: "Android App",
           heroOffersCta: "See offers ($5 / $20 / $200) →", heroWebCta: "Start free in Web App ↗",
-          t1: "Free library chat · 0 ads", t2: "3 tones: Playful · Gentle · Counseling", t3: "Private, guilt-free · iOS, Android & Web",
+          t1: "Free library · 0 ads", t2: "3 tones: Playful · Gentle · Counseling", t3: "Private, guilt-free · iOS, Android & Web",
           pVerseTag: "Verse of the day", pVerseQ: "“Come to me, all you who are weary and burdened, and I will give you rest.”",
           pUserQ: "Why does God feel silent sometimes?", pBotA: "The Psalms ask that exact question — honest doubt has a home in Scripture.",
           pAndQ: "I was hurt by church. Where do I start?", pAndA: "Being tired of rigid systems does not mean you gave up on truth or peace.",
@@ -773,7 +777,7 @@
           iosS1: "Open the app in Safari on your iPhone or iPad.", iosS2: "Tap the Share (↑) button in the bottom bar.", iosS3: "Choose Add to Home Screen — launches full-screen with the official icon.",
           iosCta: "Open on iPhone →", openChatBtn: "Open Chat ↗",
           andMeta: "Android App · 1-tap install",
-          andS1: "Open the app in Chrome on your Android phone.", andS2: "Tap Install on Android below (or menu ⋮ → Install app / Add to Home screen).", andS3: "Enjoy offline Journal, Daily Reflections, and a Bible library chat.",
+          andS1: "Open the app in Chrome on your Android phone.", andS2: "Tap Install on Android below (or menu ⋮ → Install app / Add to Home screen).", andS3: "Enjoy offline Journal, Daily Reflections, and a Bible library.",
           andInstall: "Install on Android →", andWeb: "Open in Chrome ↗",
           plansEyebrow: "7-day free trial · Cancel in 1 click", plansTitle: "Simple, transparent plans — zero pressure",
           plansSub: "Start free today. When you want higher daily limits and all guided plans, pick the rhythm that fits you.",
@@ -788,11 +792,11 @@
           ctaWeek: "Choose weekly →", ctaTrial: "Start 7 days free →",
           redeemTitle: "Have an access or scholarship code?", redeemSub: "Unlock Pro access immediately on this device.", redeemBtn: "Redeem",
           cmpEyebrow: "Clear comparison", cmpTitle: "Free vs. Pro", cmpFeat: "Feature", cmpFree: "Free ($0)", cmpPro: "Pro ($5 / $20 / $200)",
-          c1: "Bible Library Chat (EN · RO · DE)", c1p: "Up to 100 / day",
+          c1: "Bible Library (EN · RO · DE)", c1p: "Up to 100 / day",
           c2: "3 tones (Playful · Gentle · Counseling)", c3: "Daily Reflection, Audio & PNG Story Card", c4: "Mood Verses, 60s Breathing & Bible Quiz",
           c5: "100% private offline Journal", c6: "Deeper answers & all guided plans", c7: "Zero ads & automatic crisis safety",
           faqTitle: "Frequently Asked Questions",
-          fq1: "Can I use the app for free?", fa1: "Yes! Daily reflections, mood verses, core library, Bible quiz, 60-second breathing, private journal, and the library chat are free forever, with zero ads.",
+          fq1: "Can I use the app for free?", fa1: "Yes! Daily reflections, mood verses, core library, Bible quiz, 60-second breathing, and private journal are free forever, with zero ads.",
           fq2: "How do the 7-day free trial and cancellation work?", fa2: "Monthly and Annual plans include a 7-day free trial. Cancel anytime in 1 click with zero hidden contracts — and free scholarship codes are always available if money is tight.",
           fq3: "Does it work on iPhone, Android, and desktop?", fa3: "Yes — works instantly in any browser and installs right onto your Home Screen (PWA) like a native app, in English, Romanian, and German.",
           fq4: "Is this a substitute for therapy or medical care?", fa4: "No. \"Not your bible chat\" offers spiritual reflection and biblical context — never medical or psychiatric diagnosis. In crisis, call 988 (US/CA), 112 (EU), or 0800 111 0 111 (DE).",
@@ -803,10 +807,10 @@
           navPlat: "Android & iPhone", navPlans: "Angebote", navCompare: "Gratis vs. Pro", navFaq: "FAQ", navOpen: "App öffnen →",
           eyebrow: "iOS · Android · Web · DE · EN · RO",
           heroTitle: "Innere Ruhe und ehrliche Antworten — auf iPhone, Android und Web.",
-          heroSub: "Bibliotheks-Chat mit warmem Humor, 3-Minuten-Impulsen, Quiz und privatem Tagebuch — aus über 20 Jahren echter Seelsorge von Constantin Ziegler.",
+          heroSub: "Bibliothek mit warmem Humor, 3-Minuten-Impulsen, Quiz und privatem Tagebuch — aus über 20 Jahren echter Seelsorge von Constantin Ziegler.",
           iosSmall: "iPhone & iPad", andSmall: "Android App",
           heroOffersCta: "Angebote ansehen (5 / 20 / 200 €) →", heroWebCta: "Gratis in der Web-App starten ↗",
-          t1: "Kostenloser Bibliotheks-Chat · 0 Werbung", t2: "3 Töne: Humorvoll · Sanft · Seelsorge", t3: "Privat, ohne Schuldgefühle · iOS, Android & Web",
+          t1: "Kostenlose Bibliothek · 0 Werbung", t2: "3 Töne: Humorvoll · Sanft · Seelsorge", t3: "Privat, ohne Schuldgefühle · iOS, Android & Web",
           pVerseTag: "Vers des Tages", pVerseQ: "„Kommt her zu mir, alle, die ihr mühselig und beladen seid; ich will euch erquicken.“",
           pUserQ: "Warum fühlt sich Gott manchmal still an?", pBotA: "Genau diese Frage stellen die Psalmen — ehrlicher Zweifel gehört mitten in die Bibel.",
           pAndQ: "Die Kirche hat mich verletzt — was nun?", pAndA: "Von starren Systemen erschöpft zu sein bedeutet nicht, dass du Wahrheit oder Frieden aufgegeben hast.",
@@ -817,12 +821,12 @@
           iosS1: "Öffne die App in Safari auf deinem iPhone oder iPad.", iosS2: "Tippe unten auf das Teilen-Symbol (↑).", iosS3: "Wähle „Zum Home-Bildschirm“ — startet im Vollbild mit dem offiziellen Icon.",
           iosCta: "Auf iPhone öffnen →", openChatBtn: "Chat öffnen ↗",
           andMeta: "Android App · 1-Tap-Installation",
-          andS1: "Öffne die App in Chrome auf deinem Android-Handy.", andS2: "Tippe unten auf „Auf Android installieren“ (oder Menü ⋮ → App installieren).", andS3: "Nutze Tagebuch, Tagesimpulse und Bibliotheks-Chat auch unterwegs.",
+          andS1: "Öffne die App in Chrome auf deinem Android-Handy.", andS2: "Tippe unten auf „Auf Android installieren“ (oder Menü ⋮ → App installieren).", andS3: "Nutze Tagebuch, Tagesimpulse und Bibliothek auch unterwegs.",
           andInstall: "Auf Android installieren →", andWeb: "In Chrome öffnen ↗",
           plansEyebrow: "7 Tage gratis · Mit 1 Klick kündbar", plansTitle: "Klare, faire Pläne — ohne Druck",
           plansSub: "Starte heute kostenlos. Wenn du ein höheres Tageslimit und alle Lesepläne möchtest, wähle deinen Rhythmus.",
           freeTitle: "🎁 Kostenloser Plan — dauerhaft 0 €",
-          freeDesc: "Enthält den Bibliotheks-Chat, Tagesimpuls, Stimmungs-Verse, Bibel-Quiz und privates Offline-Tagebuch. Werbefrei.",
+          freeDesc: "Enthält den Bibliothek, Tagesimpuls, Stimmungs-Verse, Bibel-Quiz und privates Offline-Tagebuch. Werbefrei.",
           freeBtn: "Kostenlos starten →",
           wName: "Wöchentlich", wSub: "Bis zu 100 Nachrichten/Tag · Jederzeit kündbar",
           aName: "Jährlich", aSub: "Bester Preis · 7 Tage gratis · Mit 1 Klick kündbar", bestBadge: "EMPFOHLEN · BESTER PREIS",
@@ -832,11 +836,11 @@
           ctaWeek: "Wöchentlich wählen →", ctaTrial: "7 Tage gratis testen →",
           redeemTitle: "Hast du einen Zugangs- oder Stipendiumscode?", redeemSub: "Schalte Pro sofort auf diesem Gerät frei.", redeemBtn: "Einlösen",
           cmpEyebrow: "Klarer Vergleich", cmpTitle: "Gratis vs. Pro", cmpFeat: "Funktion", cmpFree: "Gratis (0 €)", cmpPro: "Pro (5 / 20 / 200 €)",
-          c1: "Bibliotheks-Chat (DE · EN · RO)", c1p: "Bis zu 100 / Tag",
+          c1: "Bibliothek (DE · EN · RO)", c1p: "Bis zu 100 / Tag",
           c2: "3 Töne (Humorvoll · Sanft · Seelsorge)", c3: "Tagesimpuls, Audio & PNG-Story-Karte", c4: "Stimmungs-Verse, 60s Atemübung & Quiz",
           c5: "100 % privates Offline-Tagebuch", c6: "Tiefere Antworten & alle geführten Pläne", c7: "Werbefrei & automatischer Krisenschutz",
           faqTitle: "Häufige Fragen",
-          fq1: "Kann ich die App kostenlos nutzen?", fa1: "Ja! Tagesimpuls, Stimmungs-Verse, Basis-Bibliothek, Bibel-Quiz, 60s-Atemübung, privates Tagebuch und der Bibliotheks-Chat sind dauerhaft kostenlos und werbefrei.",
+          fq1: "Kann ich die App kostenlos nutzen?", fa1: "Ja! Tagesimpuls, Stimmungs-Verse, Basis-Bibliothek, Bibel-Quiz, 60s-Atemübung, privates Tagebuch sind dauerhaft kostenlos und werbefrei.",
           fq2: "Wie funktionieren 7-Tage-Test und Kündigung?", fa2: "Bei Monats- und Jahresabo testest du 7 Tage gratis und kannst jederzeit mit 1 Klick kündigen. Bei knapper Kasse gibt es kostenlose Stipendiumscodes.",
           fq3: "Funktioniert es auf iPhone, Android und Computer?", fa3: "Ja — sofort im Browser und als PWA direkt auf dem Startbildschirm auf Deutsch, Englisch und Rumänisch.",
           fq4: "Ersetzt die App Therapie oder ärztliche Hilfe?", fa4: "Nein. Bei akuten Krisen rufe bitte sofort Hilfe: 0800 111 0 111 (DE TelefonSeelsorge), 112 (EU) oder 988 (US/CA).",

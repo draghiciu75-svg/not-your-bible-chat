@@ -365,7 +365,7 @@
       navOpenApp: "Intră în App",
       navCta: "Începe gratuit",
       heroH1: "Liniște sufletească și răspunsuri sincere — la o atingere distanță.",
-      heroSub: "Reflecții zilnice de 3 minute, versete pe stări și chat din biblioteca biblică fără predici și fără vinovăție — construite din peste 20 de ani de consiliere reală.",
+      heroSub: "Reflecții zilnice de 3 minute, versete pe stări fără predici și fără vinovăție — construite din peste 20 de ani de consiliere reală.",
       laurelMain: "20+ ani · M.A. Teologie",
       laurelSub: "Constantin Ziegler · RO · EN · DE · Fără reclame",
       heroCta: "Începe gratuit →",
@@ -376,7 +376,7 @@
       hubTitle: "Crești în liniște și onestitate cu fiecare atingere",
       hubSub: "Tot ce ai nevoie pentru un ritm zilnic de 3 minute — într-o singură aplicație curată, fără zgomot.",
       featTitle: "Descoperă funcțiile \"Not your bible chat\"",
-      featSub: "Combinăm simplitatea aplicațiilor moderne de Bible Chat cu vocea onestă și căldura unui teolog real.",
+      featSub: "Combinăm simplitatea aplicațiilor biblice moderne cu vocea onestă și căldura unui teolog real.",
       featBridge: "Primește răspunsuri la cele mai grele întrebări →",
       lessonsTitle: "Explorează lecțiile & ghidurile lui Constantin",
       lessonsSub: "Ghiduri scurte, practice și fără limbaj de lemn pe temele care ne frământă cel mai des.",
@@ -419,7 +419,7 @@
       navOpenApp: "Open App",
       navCta: "Get started",
       heroH1: "Honest answers and daily peace — one tap away.",
-      heroSub: "3-minute daily reflections, emotion-based Scripture guides, and a Bible library chat with zero guilt and zero sermons — shaped by 20+ years of real counseling.",
+      heroSub: "3-minute daily reflections, emotion-based Scripture guides, and a Bible library with zero guilt and zero sermons — shaped by 20+ years of real counseling.",
       laurelMain: "20+ yrs · M.A. Theology",
       laurelSub: "Constantin Ziegler · EN · RO · DE · Zero ads",
       heroCta: "Get started →",
@@ -430,7 +430,7 @@
       hubTitle: "Grow in peace and honesty with every tap",
       hubSub: "Everything you need for a calm 3-minute daily rhythm in one focused, ad-free app.",
       featTitle: "Discover \"Not your bible chat\"’s Top Features",
-      featSub: "Combining the effortless UX of modern Bible Chat apps with the warmth and honesty of a real theologian.",
+      featSub: "Combining the effortless UX of modern Bible apps with the warmth and honesty of a real theologian.",
       featBridge: "Get answers to your deepest questions →",
       lessonsTitle: "Explore Constantin’s Guides & Reflections",
       lessonsSub: "Short, grounded reading on church-hurt, anxiety, doubt, grief, and real-life boundaries.",
@@ -473,7 +473,7 @@
       navOpenApp: "App öffnen",
       navCta: "Kostenlos starten",
       heroH1: "Ehrliche Antworten und tägliche Ruhe — einen Fingertipp entfernt.",
-      heroSub: "3-Minuten-Tagesimpulse, Bibelverse nach Stimmung und Bibliotheks-Chat ohne Predigt und ohne Schuldgefühle — aus über 20 Jahren echter Beratung.",
+      heroSub: "3-Minuten-Tagesimpulse, Bibelverse nach Stimmung und Bibliothek ohne Predigt und ohne Schuldgefühle — aus über 20 Jahren echter Beratung.",
       laurelMain: "20+ J. · M.A. Theologie",
       laurelSub: "Constantin Ziegler · DE · EN · RO · Werbefrei",
       heroCta: "Kostenlos starten →",
@@ -484,7 +484,7 @@
       hubTitle: "Wachse in Ruhe und Ehrlichkeit mit jedem Klick",
       hubSub: "Alles für deinen ruhigen 3-Minuten-Tagesrhythmus in einer klaren, werbefreien App.",
       featTitle: "Entdecke die Top-Funktionen von \"Not your bible chat\"",
-      featSub: "Moderne Bible-Chat-Einfachheit verbunden mit der Wärme eines echten Theologen.",
+      featSub: "Moderne Bibel-App-Einfachheit verbunden mit der Wärme eines echten Theologen.",
       featBridge: "Erhalte Antworten auf deine tiefsten Fragen →",
       lessonsTitle: "Entdecke Constantins Ratgeber & Impulse",
       lessonsSub: "Klare Texte zu Kirchenverletzung, Angst, Zweifel, Trauer und gesunden Grenzen.",
@@ -677,10 +677,10 @@
 
   const FLAGSHIP_COPY = {
     ro: {
-      heroSecondary: "Deschide direct Chat-ul ↗",
+      heroSecondary: "Scrie-mi pe e-mail ↗",
       heroTrust: [
         "3 tonuri: Autoironie · Blând · Consiliere",
-        "Chat gratuit din bibliotecă · 0 reclame",
+        "Bibliotecă gratuită · 0 reclame",
         "Privat, fără vinovăție · Web, iOS & Android"
       ],
       deviceStatus: "Demo",
@@ -770,10 +770,10 @@
       ]
     },
     en: {
-      heroSecondary: "Open Chat Directly ↗",
+      heroSecondary: "Email me ↗",
       heroTrust: [
         "3 tones: Self-Irony · Gentle · Counseling",
-        "Free library chat · 0 ads",
+        "Free library · 0 ads",
         "Private, guilt-free · Web, iOS & Android"
       ],
       deviceStatus: "Demo",
@@ -863,10 +863,10 @@
       ]
     },
     de: {
-      heroSecondary: "Direkt in den Chat ↗",
+      heroSecondary: "Schreib mir ↗",
       heroTrust: [
         "3 Töne: Selbstironie · Sanft · Seelsorge",
-        "Kostenloser Bibliotheks-Chat · 0 Werbung",
+        "Kostenlose Bibliothek · 0 Werbung",
         "Privat & schuldfrei · Web, iOS & Android"
       ],
       deviceStatus: "Demo",
@@ -931,7 +931,7 @@
       ],
       videoTag: "Warum es diese App gibt",
       freeStripTitle: "🎁 Kostenlos-Plan — 0 € dauerhaft",
-      freeStripDesc: "Enthält den Bibliotheks-Chat, Tagesimpuls, Stimmungsverse, Bibel-Quiz und privates Offline-Journal. Ohne Werbung.",
+      freeStripDesc: "Enthält den Bibliothek, Tagesimpuls, Stimmungsverse, Bibel-Quiz und privates Offline-Journal. Ohne Werbung.",
       freeStripBtn: "Kostenlos starten →",
       pricingSafety: "🛡️ KI kann Fehler machen und ersetzt keine Psychotherapie. Bei akuten Krisen: 0800 111 0 111 (DE), 112 (EU) oder 988 (US).",
       demos: [

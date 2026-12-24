@@ -149,7 +149,7 @@
         q1: "Cum diferă \"Not your bible chat\" de aplicațiile clasice de Bible Chat?",
         a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Pot folosi aplicația gratuit?",
-        a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și chatul din bibliotecă sunt gratuite mereu, fără reclame.",
+        a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat sunt gratuite mereu, fără reclame.",
         q3: "Cum funcționează perioada de probă de 7 zile și anularea?",
         a3: "La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.",
         q4: "Funcționează pe iPhone, Android și calculator?",
@@ -160,7 +160,7 @@
       newsPh: "adresa.ta@email.ro",
       newsBtnIcon: "✉ Abonează-te",
       footer: {
-        tagline: "Reflecții zilnice de 3 minute, versete pe stări și chat din biblioteca biblică fără predici — creat de Constantin Ziegler (M.A. Teologie · 20+ ani experiență).",
+        tagline: "Reflecții zilnice de 3 minute, versete pe stări, fără predici — creat de Constantin Ziegler (M.A. Teologie · 20+ ani experiență).",
         col1: "Aplicație",
         c1l1: "Începe gratuit (Onboarding)",
         c1l2: "Deschide aplicația",
@@ -230,7 +230,7 @@
     },
 
     en: {
-      docTitle: "\"Not your bible chat\" — Daily Peace & Honest Bible Chat Without Sermons",
+      docTitle: "\"Not your bible chat\" — Daily Peace & an Honest Bible Library Without Sermons",
       nav: {
         mission: "Mission",
         hub: "Daily Rhythm",
@@ -376,7 +376,7 @@
         q1: "How is \"Not your bible chat\" different from mainstream Bible Chat apps?",
         a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Can I use the app for free?",
-        a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and the library chat are always free — with zero ads.",
+        a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, and private journal are always free — with zero ads.",
         q3: "How do the 7-day free trial and cancellation work?",
         a3: "On Monthly and Annual plans you can try everything free for 7 days and cancel anytime with 1 click, with zero hidden contracts. If you’re going through a tough financial season, you can always request a free scholarship code.",
         q4: "Does it work on iPhone, Android, and desktop?",
@@ -387,7 +387,7 @@
       newsPh: "your.email@example.com",
       newsBtnIcon: "✉ Subscribe",
       footer: {
-        tagline: "3-minute daily reflections, emotion-based verses, and a Bible library chat without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
+        tagline: "3-minute daily reflections, emotion-based verses, and a Bible library without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
         col1: "App",
         c1l1: "Get started free (Onboarding)",
         c1l2: "Open app",
@@ -489,7 +489,7 @@
       hub: {
         l1t: "Tagesimpuls & Tagesvers",
         l1s: "Text, Audio und teilbare Story-PNG-Karte",
-        l2t: "Bibliotheks-Chat ohne Tabus",
+        l2t: "Bibliothek ohne Tabus",
         l2s: "Ehrliche Antworten auf jede echte Frage",
         l3t: "60-Sekunden-Atemübung",
         l3s: "Schnelle Ruhe in unruhigen Momenten",
@@ -603,7 +603,7 @@
         q1: "Wie unterscheidet sich \"Not your bible chat\" von klassischen Bible-Chat-Apps?",
         a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Kann ich die App kostenlos nutzen?",
-        a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch und der Bibliotheks-Chat sind dauerhaft kostenlos — ohne Werbung.",
+        a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch sind dauerhaft kostenlos — ohne Werbung.",
         q3: "Wie funktionieren die 7 Tage gratis und die Kündigung?",
         a3: "Beim Monats- und Jahresabo testest du 7 Tage kostenlos und kannst jederzeit mit 1 Klick kündigen, ohne versteckte Laufzeiten. Bei finanziellen Engpässen erhältst du auf Anfrage einen kostenlosen Stipendium-Code.",
         q4: "Funktioniert die App auf iPhone, Android und Computer?",
@@ -614,7 +614,7 @@
       newsPh: "deine.email@beispiel.de",
       newsBtnIcon: "✉ Abonnieren",
       footer: {
-        tagline: "3-Minuten-Tagesimpulse, Verse nach Stimmung und Bibliotheks-Chat ohne Predigt — entwickelt von Constantin Ziegler (M.A. Theologie · 20+ Jahre Erfahrung).",
+        tagline: "3-Minuten-Tagesimpulse, Verse nach Stimmung und Bibliothek ohne Predigt — entwickelt von Constantin Ziegler (M.A. Theologie · 20+ Jahre Erfahrung).",
         col1: "App",
         c1l1: "Kostenlos starten (Onboarding)",
         c1l2: "App öffnen",

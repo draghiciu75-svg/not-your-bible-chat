@@ -2398,6 +2398,7 @@
 
   /* ==================== NAVIGATION & LANGUAGE ==================== */
   function switchTab(tabName) {
+    if (tabName === "chat") tabName = "today"; // the chat was removed, contact is by email
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     const target = byId(`view-${tabName}`);
     if (target) target.classList.add("active");
@@ -3455,3 +3456,16 @@
   loadCloudContent();
   if (adminPassword) verifyAdminPass(adminPassword, true).then(() => renderAdminLists());
 })();
+
+// Contact is by email only: buttons that used to open the chat now open the mail app.
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("button, a");
+  if (!b) return;
+  const label = (b.textContent || "").trim();
+  const isMail = /^(💬\s*)?(Scrie-mi|Email me|Schreib mir)/.test(label) || b.matches("[data-ask-prompt], #tbc_heroSecondary, #stepPillChat");
+  if (!isMail || b.matches('a[href^="mailto:"]')) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const subject = b.dataset.askPrompt || b.dataset.prompt || "Not Your Bible Chat";
+  location.href = "mailto:11constantindan@gmail.com?subject=" + encodeURIComponent(subject);
+}, true);

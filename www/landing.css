@@ -3142,3 +3142,8 @@ body.mode-app #landingShell {
 [data-tab="supporter"], [data-jump="supporter"], #view-supporter, #chatQuotaPill,
 .side-supporter-card, #plans, #compare, a[href="#plans"], a[href="#compare"],
 #aiOptHybrid, #aiOptAi, .supporter-mini, .web-only-billing { display: none !important; }
+
+/* Contact is by email only: no chat, no store buttons, no offers links */
+[data-tab="chat"], #view-chat, .tbc-feat-row:has(#tbc_f1Num), .store-btn, .tbc-store-badge,
+#platforms, a[href*="offers.html"], a[href="#platforms"], #directContactForm { display: none !important; }
+.tbc-hero-platforms, #tbcHeroTrust li:first-child { display: none !important; }
