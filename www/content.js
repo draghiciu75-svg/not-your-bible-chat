@@ -5,7 +5,7 @@ window.NYBC_UI = {
   ro: {
     brandSub: "Constantin Ziegler · 20+ ani Counseling",
     navToday: "Astăzi",
-    navChat: "Chat 24/7",
+    navChat: "Chat",
     navExplore: "Explorează",
     navSupporter: "Susținător",
     navAdmin: "Admin Studio",
@@ -94,7 +94,7 @@ window.NYBC_UI = {
       "Reflecția & versetul zilnic al lui Constantin",
       "Toată biblioteca de Biblie, Doctrine, Întrebări Tabu & Quiz",
       "Planuri ghidate & Jurnal spiritual privat",
-      "5 conversații AI live gratuite în fiecare zi"
+      "Chat gratuit din bibliotecă"
     ],
     proTierList: [
       "Până la 100 de mesaje AI pe zi cu vocea și conținutul lui Constantin",
@@ -150,7 +150,7 @@ window.NYBC_UI = {
     switchSaveText: "Construit de un teolog cu peste 20 de ani experiență pastorală — fără vinovăție, fără reclame agresive.",
     darkModeBtn: "🌙 Mod Noapte",
     lightModeBtn: "☀️ Mod Zi",
-    humanBannerTitle: "Ai nevoie să vorbești cu un om real, nu doar cu un AI?",
+    humanBannerTitle: "Ai nevoie să vorbești cu un om real?",
     humanBannerDesc: "Intră într-un cerc mic pe Zoom sau cere o discuție 1-la-1 cu Constantin Ziegler (20+ ani counseling).",
     humanBannerBtn: "\"Not your church\" ↗",
     humanWriteBtn: "Scrie-i direct lui Constantin ↓",
@@ -178,7 +178,7 @@ window.NYBC_UI = {
   en: {
     brandSub: "Constantin Ziegler · 20+ Yrs Counseling",
     navToday: "Today",
-    navChat: "Chat 24/7",
+    navChat: "Chat",
     navExplore: "Explore",
     navSupporter: "Supporter",
     navAdmin: "Admin Studio",
@@ -267,7 +267,7 @@ window.NYBC_UI = {
       "Constantin's daily reflection & verse of the day",
       "Full library of Bible, Doctrines, Taboo Q&As & Quizzes",
       "Guided study plans & private Spiritual Journal",
-      "5 free live AI conversations every day"
+      "Free library chat"
     ],
     proTierList: [
       "Unlimited 24/7 AI conversations shaped by Constantin's content & voice",
@@ -323,7 +323,7 @@ window.NYBC_UI = {
     switchSaveText: "Built by a theologian with 20+ years of pastoral listening — honest room for doubt, zero guilt, real human backup.",
     darkModeBtn: "🌙 Night Mode",
     lightModeBtn: "☀️ Day Mode",
-    humanBannerTitle: "Need to talk to a real human — not just an AI?",
+    humanBannerTitle: "Need to talk to a real human?",
     humanBannerDesc: "Join a small judgment-free Zoom circle or book a 1-on-1 talk with Constantin Ziegler (20+ yrs counseling).",
     humanBannerBtn: "\"Not your church\" ↗",
     humanWriteBtn: "Message Constantin directly ↓",
@@ -351,7 +351,7 @@ window.NYBC_UI = {
   de: {
     brandSub: "Constantin Ziegler · 20+ Jahre Beratung",
     navToday: "Heute",
-    navChat: "Chat 24/7",
+    navChat: "Chat",
     navExplore: "Entdecken",
     navSupporter: "Unterstützer",
     navAdmin: "Admin Studio",
@@ -440,7 +440,7 @@ window.NYBC_UI = {
       "Constantins täglicher Impuls & Vers des Tages",
       "Komplette Bibliothek: Bibel, Lehren, Tabu-Fragen & Quiz",
       "Begleitpläne & privates spirituelles Journal",
-      "5 kostenlose Live-KI-Gespräche jeden Tag"
+      "Kostenloser Bibliotheks-Chat"
     ],
     proTierList: [
       "Unbegrenzte 24/7 KI-Gespräche mit Constantins Stimme & Inhalten",
@@ -496,7 +496,7 @@ window.NYBC_UI = {
     switchSaveText: "Spare über 90 % pro Jahr — aus Leidenschaft und 20 Jahren Beratung gebaut, ohne Abo-Fallen.",
     darkModeBtn: "🌙 Nachtmodus",
     lightModeBtn: "☀️ Tagmodus",
-    humanBannerTitle: "Brauchst du ein Gespräch mit einem echten Menschen — nicht nur KI?",
+    humanBannerTitle: "Brauchst du ein Gespräch mit einem echten Menschen?",
     humanBannerDesc: "Komm in eine kleine Zoom-Runde oder sprich 1-zu-1 mit Constantin Ziegler (20+ Jahre Beratung).",
     humanBannerBtn: "\"Not your church\" ↗",
     humanWriteBtn: "Direkt an Constantin schreiben ↓",

@@ -3136,3 +3136,9 @@ body.mode-app #landingShell {
   .tbc-nav-right { gap: 6px; flex: 0 0 auto; }
   .tbc-lang-btn { padding-left: 7px; padding-right: 7px; }
 }
+
+/* No AI server (GitHub Pages only): hide subscriptions, quotas and AI settings */
+#tbcPricing, a[href="#tbcPricing"], #nybcTab-tbcPricing,
+[data-tab="supporter"], [data-jump="supporter"], #view-supporter, #chatQuotaPill,
+.side-supporter-card, #plans, #compare, a[href="#plans"], a[href="#compare"],
+#aiOptHybrid, #aiOptAi, .supporter-mini, .web-only-billing { display: none !important; }

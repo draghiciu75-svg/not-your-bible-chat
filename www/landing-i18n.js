@@ -3,7 +3,7 @@
 
   window.NYBC_FULL_I18N = {
     ro: {
-      docTitle: "\"Not your bible chat\" — Liniște zilnică & Chat Biblic 24/7 fără predici",
+      docTitle: "\"Not your bible chat\" — Liniște zilnică & Chat din biblioteca biblică, fără predici",
       nav: {
         mission: "Misiune",
         hub: "Ritm Zilnic",
@@ -35,7 +35,7 @@
       hub: {
         l1t: "Reflecția & Versetul zilei",
         l1s: "Text, Audio și Card PNG de distribuit",
-        l2t: "Chat Biblic 24/7 fără tabuuri",
+        l2t: "Chat din biblioteca biblică fără tabuuri",
         l2s: "Răspunsuri sincere pentru orice întrebare",
         l3t: "Respirație ghidată 60s",
         l3s: "Calm rapid în momentele de anxietate",
@@ -136,7 +136,7 @@
         noteWeek: "Anulezi oricând · Fără obligații",
         noteMonth: "7 zile gratuit · Cel mai flexibil",
         noteYear: "2 luni gratuit · 7 zile gratuit · Anulezi cu 1 clic",
-        li1: "Chat 24/7 nelimitat în toate cele 3 tonuri",
+        li1: "Chat în toate cele 3 tonuri",
         li2: "Toate planurile ghidate & biblioteca completă",
         li3: "Audio, Carduri PNG & Jurnal privat offline",
         li4Week: "Fără reclame · Anulezi oricând",
@@ -149,7 +149,7 @@
         q1: "Cum diferă \"Not your bible chat\" de aplicațiile clasice de Bible Chat?",
         a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Pot folosi aplicația gratuit?",
-        a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și 5 conversații AI live în fiecare zi sunt gratuite mereu, fără reclame.",
+        a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și chatul din bibliotecă sunt gratuite mereu, fără reclame.",
         q3: "Cum funcționează perioada de probă de 7 zile și anularea?",
         a3: "La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.",
         q4: "Funcționează pe iPhone, Android și calculator?",
@@ -160,7 +160,7 @@
       newsPh: "adresa.ta@email.ro",
       newsBtnIcon: "✉ Abonează-te",
       footer: {
-        tagline: "Reflecții zilnice de 3 minute, versete pe stări și chat biblic 24/7 fără predici — creat de Constantin Ziegler (M.A. Teologie · 20+ ani experiență).",
+        tagline: "Reflecții zilnice de 3 minute, versete pe stări și chat din biblioteca biblică fără predici — creat de Constantin Ziegler (M.A. Teologie · 20+ ani experiență).",
         col1: "Aplicație",
         c1l1: "Începe gratuit (Onboarding)",
         c1l2: "Deschide aplicația",
@@ -213,7 +213,7 @@
           "Este îndoiala un păcat sau onestitate?"
         ],
         marqueeItems: [
-          "✦ 24/7 fără predici",
+          "✦ Fără predici",
           "✦ Zero vinovăție",
           "✦ 3 minute de liniște zilnic",
           "✦ \"Not your bible chat\"",
@@ -230,7 +230,7 @@
     },
 
     en: {
-      docTitle: "\"Not your bible chat\" — Daily Peace & 24/7 Honest Bible Chat Without Sermons",
+      docTitle: "\"Not your bible chat\" — Daily Peace & Honest Bible Chat Without Sermons",
       nav: {
         mission: "Mission",
         hub: "Daily Rhythm",
@@ -262,7 +262,7 @@
       hub: {
         l1t: "Daily Reflection & Verse",
         l1s: "Text, Audio, and shareable Story PNG card",
-        l2t: "24/7 Taboo-Free Bible Chat",
+        l2t: "Taboo-Free Library Chat",
         l2s: "Honest answers to any real-life question",
         l3t: "60-Second Guided Breath",
         l3s: "Fast grounding calm in anxious moments",
@@ -363,7 +363,7 @@
         noteWeek: "Cancel anytime · Zero commitment",
         noteMonth: "7-day free trial · Most flexible",
         noteYear: "2 months free · 7-day free trial · Cancel in 1 click",
-        li1: "Unlimited 24/7 chat across all 3 voices",
+        li1: "Chat across all 3 voices",
         li2: "All guided plans & complete library",
         li3: "Audio, Story PNG cards & private offline journal",
         li4Week: "Zero ads · Cancel anytime",
@@ -376,7 +376,7 @@
         q1: "How is \"Not your bible chat\" different from mainstream Bible Chat apps?",
         a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Can I use the app for free?",
-        a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and 5 live AI chats every day are always free — with zero ads.",
+        a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and the library chat are always free — with zero ads.",
         q3: "How do the 7-day free trial and cancellation work?",
         a3: "On Monthly and Annual plans you can try everything free for 7 days and cancel anytime with 1 click, with zero hidden contracts. If you’re going through a tough financial season, you can always request a free scholarship code.",
         q4: "Does it work on iPhone, Android, and desktop?",
@@ -387,7 +387,7 @@
       newsPh: "your.email@example.com",
       newsBtnIcon: "✉ Subscribe",
       footer: {
-        tagline: "3-minute daily reflections, emotion-based verses, and 24/7 Bible chat without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
+        tagline: "3-minute daily reflections, emotion-based verses, and a Bible library chat without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
         col1: "App",
         c1l1: "Get started free (Onboarding)",
         c1l2: "Open app",
@@ -440,7 +440,7 @@
           "Is doubt a sin or proof I’m awake?"
         ],
         marqueeItems: [
-          "✦ 24/7 zero sermons",
+          "✦ Zero sermons",
           "✦ Zero guilt",
           "✦ 3-minute daily peace",
           "✦ \"Not your bible chat\"",
@@ -457,7 +457,7 @@
     },
 
     de: {
-      docTitle: "\"Not your bible chat\" — Tägliche Ruhe & 24/7 ehrlicher Bibel-Chat ohne Predigt",
+      docTitle: "\"Not your bible chat\" — Tägliche Ruhe & ehrlicher Bibel-Chat ohne Predigt",
       nav: {
         mission: "Mission",
         hub: "Tagesrhythmus",
@@ -489,7 +489,7 @@
       hub: {
         l1t: "Tagesimpuls & Tagesvers",
         l1s: "Text, Audio und teilbare Story-PNG-Karte",
-        l2t: "24/7 Bibel-Chat ohne Tabus",
+        l2t: "Bibliotheks-Chat ohne Tabus",
         l2s: "Ehrliche Antworten auf jede echte Frage",
         l3t: "60-Sekunden-Atemübung",
         l3s: "Schnelle Ruhe in unruhigen Momenten",
@@ -590,7 +590,7 @@
         noteWeek: "Jederzeit kündbar · Kein Risiko",
         noteMonth: "7 Tage kostenlos · Flexibel",
         noteYear: "2 Monate gratis · 7 Tage kostenlos · 1-Klick-Kündigung",
-        li1: "Unbegrenzter 24/7-Chat in allen 3 Stimmen",
+        li1: "Chat in allen 3 Stimmen",
         li2: "Alle geführten Pläne & komplette Bibliothek",
         li3: "Audio, Story-PNG-Karten & privates Offline-Tagebuch",
         li4Week: "Keine Werbung · Jederzeit kündbar",
@@ -603,7 +603,7 @@
         q1: "Wie unterscheidet sich \"Not your bible chat\" von klassischen Bible-Chat-Apps?",
         a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Kann ich die App kostenlos nutzen?",
-        a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch und 5 Live-KI-Gespräche pro Tag sind dauerhaft kostenlos — ohne Werbung.",
+        a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch und der Bibliotheks-Chat sind dauerhaft kostenlos — ohne Werbung.",
         q3: "Wie funktionieren die 7 Tage gratis und die Kündigung?",
         a3: "Beim Monats- und Jahresabo testest du 7 Tage kostenlos und kannst jederzeit mit 1 Klick kündigen, ohne versteckte Laufzeiten. Bei finanziellen Engpässen erhältst du auf Anfrage einen kostenlosen Stipendium-Code.",
         q4: "Funktioniert die App auf iPhone, Android und Computer?",
@@ -614,7 +614,7 @@
       newsPh: "deine.email@beispiel.de",
       newsBtnIcon: "✉ Abonnieren",
       footer: {
-        tagline: "3-Minuten-Tagesimpulse, Verse nach Stimmung und 24/7 Bibel-Chat ohne Predigt — entwickelt von Constantin Ziegler (M.A. Theologie · 20+ Jahre Erfahrung).",
+        tagline: "3-Minuten-Tagesimpulse, Verse nach Stimmung und Bibliotheks-Chat ohne Predigt — entwickelt von Constantin Ziegler (M.A. Theologie · 20+ Jahre Erfahrung).",
         col1: "App",
         c1l1: "Kostenlos starten (Onboarding)",
         c1l2: "App öffnen",
@@ -667,7 +667,7 @@
           "Ist Zweifel Sünde oder Ehrlichkeit?"
         ],
         marqueeItems: [
-          "✦ 24/7 ohne Predigt",
+          "✦ Ohne Predigt",
           "✦ Null Schuldgefühle",
           "✦ 3 Minuten Ruhe täglich",
           "✦ \"Not your bible chat\"",

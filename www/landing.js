@@ -365,11 +365,11 @@
       navOpenApp: "Intră în App",
       navCta: "Începe gratuit",
       heroH1: "Liniște sufletească și răspunsuri sincere — la o atingere distanță.",
-      heroSub: "Reflecții zilnice de 3 minute, versete pe stări și chat biblic 24/7 fără predici și fără vinovăție — construite din peste 20 de ani de consiliere reală.",
+      heroSub: "Reflecții zilnice de 3 minute, versete pe stări și chat din biblioteca biblică fără predici și fără vinovăție — construite din peste 20 de ani de consiliere reală.",
       laurelMain: "20+ ani · M.A. Teologie",
       laurelSub: "Constantin Ziegler · RO · EN · DE · Fără reclame",
       heroCta: "Începe gratuit →",
-      heroMicro: "Fără reclame. Fără presiune. Fără vinovăție — doar conversații oneste, accesibile 24/7.",
+      heroMicro: "Fără reclame. Fără presiune. Fără vinovăție — doar conversații oneste, accesibile oricând.",
       missionTitle: "Misiunea noastră — fără spectacol",
       missionSub: "Am creat \"Not your bible chat\" pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.",
       missionBridge: "Vezi \"Not your bible chat\" în acțiune — începe gratuit →",
@@ -419,11 +419,11 @@
       navOpenApp: "Open App",
       navCta: "Get started",
       heroH1: "Honest answers and daily peace — one tap away.",
-      heroSub: "3-minute daily reflections, emotion-based Scripture guides, and 24/7 Bible Chat with zero guilt and zero sermons — shaped by 20+ years of real counseling.",
+      heroSub: "3-minute daily reflections, emotion-based Scripture guides, and a Bible library chat with zero guilt and zero sermons — shaped by 20+ years of real counseling.",
       laurelMain: "20+ yrs · M.A. Theology",
       laurelSub: "Constantin Ziegler · EN · RO · DE · Zero ads",
       heroCta: "Get started →",
-      heroMicro: "No ads. No pressure. No guilt — just honest conversations, available 24/7.",
+      heroMicro: "No ads. No pressure. No guilt — just honest conversations, available any time.",
       missionTitle: "Our Mission — Without the Performance",
       missionSub: "\"Not your bible chat\" was built for thoughtful people who still care about meaning, peace, and truth — yet are done with rigid sermons and canned answers.",
       missionBridge: "See \"Not your bible chat\" in action — start free →",
@@ -473,7 +473,7 @@
       navOpenApp: "App öffnen",
       navCta: "Kostenlos starten",
       heroH1: "Ehrliche Antworten und tägliche Ruhe — einen Fingertipp entfernt.",
-      heroSub: "3-Minuten-Tagesimpulse, Bibelverse nach Stimmung und 24/7 Bibel-Chat ohne Predigt und ohne Schuldgefühle — aus über 20 Jahren echter Beratung.",
+      heroSub: "3-Minuten-Tagesimpulse, Bibelverse nach Stimmung und Bibliotheks-Chat ohne Predigt und ohne Schuldgefühle — aus über 20 Jahren echter Beratung.",
       laurelMain: "20+ J. · M.A. Theologie",
       laurelSub: "Constantin Ziegler · DE · EN · RO · Werbefrei",
       heroCta: "Kostenlos starten →",
@@ -680,10 +680,10 @@
       heroSecondary: "Deschide direct Chat-ul ↗",
       heroTrust: [
         "3 tonuri: Autoironie · Blând · Consiliere",
-        "5 conversații AI gratuite zilnic · 0 reclame",
+        "Chat gratuit din bibliotecă · 0 reclame",
         "Privat, fără vinovăție · Web, iOS & Android"
       ],
-      deviceStatus: "Online 24/7 · Live Demo",
+      deviceStatus: "Demo",
       tonePlayful: "😏 Ironie",
       toneGentle: "🤍 Blând",
       devicePromptsLbl: "Testează o întrebare reală chiar aici:",
@@ -693,11 +693,11 @@
       aiTagPlayful: "MOD AUTOIRONIE CALDĂ",
       aiTagGentle: "MOD CONSILIERE BLÂNDĂ",
       featEyebrow: "Experiența completă",
-      f1Num: "01 · CHAT BIBLIC 24/7 FĂRĂ TABUURI",
+      f1Num: "01 · CHAT DIN BIBLIOTECĂ, FĂRĂ TABUURI",
       f2Num: "02 · QUIZ INTERACTIV & CURIOZITATE",
       f3Num: "03 · VERSETE & RITM ZILNIC DE 3 MINUTE",
       f4Num: "04 · JURNAL PRIVAT & OM REAL ÎN SPATE",
-      f1Cta: "Deschide Chat-ul 24/7 →",
+      f1Cta: "Deschide Chat-ul →",
       f2Cta: "Joacă Quiz-ul complet în App →",
       f3Cta: "Vezi Reflecția Zilei →",
       f4Cta: "Deschide Jurnalul Privat →",
@@ -745,7 +745,7 @@
       ],
       videoTag: "De ce există această aplicație",
       freeStripTitle: "🎁 Planul Gratuit — 0 lei mereu",
-      freeStripDesc: "Include 5 conversații AI zilnic, Reflecția Zilei, Versete pe stări, Quiz Biblic și Jurnalul privat offline. Fără reclame.",
+      freeStripDesc: "Include chatul din bibliotecă, Reflecția Zilei, Versete pe stări, Quiz Biblic și Jurnalul privat offline. Fără reclame.",
       freeStripBtn: "Începe gratuit →",
       pricingSafety: "🛡️ AI-ul poate greși și nu înlocuiește psihoterapia. În crize acute apelează 112 (RO/UE), 988 (SUA/CA) sau 0800 111 0 111 (DE).",
       demos: [
@@ -773,10 +773,10 @@
       heroSecondary: "Open Chat Directly ↗",
       heroTrust: [
         "3 tones: Self-Irony · Gentle · Counseling",
-        "5 free AI chats daily · 0 ads",
+        "Free library chat · 0 ads",
         "Private, guilt-free · Web, iOS & Android"
       ],
-      deviceStatus: "Online 24/7 · Live Demo",
+      deviceStatus: "Demo",
       tonePlayful: "😏 Witty",
       toneGentle: "🤍 Gentle",
       devicePromptsLbl: "Tap a real question to test right here:",
@@ -786,11 +786,11 @@
       aiTagPlayful: "WITTY & SELF-IRONIC MODE",
       aiTagGentle: "GENTLE COUNSELING MODE",
       featEyebrow: "Complete product experience",
-      f1Num: "01 · 24/7 TABOO-FREE BIBLE CHAT",
+      f1Num: "01 · TABOO-FREE LIBRARY CHAT",
       f2Num: "02 · INTERACTIVE BIBLE QUIZ",
       f3Num: "03 · MOOD VERSES & 3-MIN DAILY RHYTHM",
       f4Num: "04 · PRIVATE JOURNAL & REAL THEOLOGIAN",
-      f1Cta: "Open 24/7 Chat →",
+      f1Cta: "Open the Chat →",
       f2Cta: "Play Full Quiz in App →",
       f3Cta: "Open Today's Reflection →",
       f4Cta: "Open Private Journal →",
@@ -838,7 +838,7 @@
       ],
       videoTag: "Why this app exists",
       freeStripTitle: "🎁 Free Plan — $0 Forever",
-      freeStripDesc: "Includes 5 AI chats every day, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.",
+      freeStripDesc: "Includes the library chat, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.",
       freeStripBtn: "Start Free →",
       pricingSafety: "🛡️ AI can make mistakes and is not psychotherapy. In acute crisis call 988 (US/CA), 112 (EU/RO), or 0800 111 0 111 (DE).",
       demos: [
@@ -866,10 +866,10 @@
       heroSecondary: "Direkt in den Chat ↗",
       heroTrust: [
         "3 Töne: Selbstironie · Sanft · Seelsorge",
-        "5 kostenlose KI-Chats täglich · 0 Werbung",
+        "Kostenloser Bibliotheks-Chat · 0 Werbung",
         "Privat & schuldfrei · Web, iOS & Android"
       ],
-      deviceStatus: "Online 24/7 · Live-Demo",
+      deviceStatus: "Demo",
       tonePlayful: "😏 Ironie",
       toneGentle: "🤍 Sanft",
       devicePromptsLbl: "Tippe hier auf eine echte Frage:",
@@ -879,11 +879,11 @@
       aiTagPlayful: "WITZIG & SELBSTIRONISCH",
       aiTagGentle: "SANFTE SEELSORGE",
       featEyebrow: "Das komplette Produkt",
-      f1Num: "01 · 24/7 TABUFREIER BIBEL-CHAT",
+      f1Num: "01 · TABUFREIER BIBLIOTHEKS-CHAT",
       f2Num: "02 · INTERAKTIVES BIBEL-QUIZ",
       f3Num: "03 · VERSE & 3-MINUTEN-RHYTHMUS",
       f4Num: "04 · PRIVATES JOURNAL & ECHTER THEOLOGE",
-      f1Cta: "24/7 Chat öffnen →",
+      f1Cta: "Chat öffnen →",
       f2Cta: "Komplettes Quiz in der App →",
       f3Cta: "Tagesimpuls öffnen →",
       f4Cta: "Privates Journal öffnen →",
@@ -931,7 +931,7 @@
       ],
       videoTag: "Warum es diese App gibt",
       freeStripTitle: "🎁 Kostenlos-Plan — 0 € dauerhaft",
-      freeStripDesc: "Enthält 5 KI-Chats täglich, Tagesimpuls, Stimmungsverse, Bibel-Quiz und privates Offline-Journal. Ohne Werbung.",
+      freeStripDesc: "Enthält den Bibliotheks-Chat, Tagesimpuls, Stimmungsverse, Bibel-Quiz und privates Offline-Journal. Ohne Werbung.",
       freeStripBtn: "Kostenlos starten →",
       pricingSafety: "🛡️ KI kann Fehler machen und ersetzt keine Psychotherapie. Bei akuten Krisen: 0800 111 0 111 (DE), 112 (EU) oder 988 (US).",
       demos: [
@@ -1359,7 +1359,7 @@
     if (!track) return;
     const full = getFullDict();
     const items = (full && full.dynamic && full.dynamic.marqueeItems) || [
-      "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"Not your church\""
+      "✦ Fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"Not your church\""
     ];
     const doubled = items.concat(items, items, items);
     track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${escHtml(txt)}</span>`).join("");

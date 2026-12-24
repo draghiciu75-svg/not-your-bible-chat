@@ -2094,3 +2094,9 @@ html.dark .chat-composer:focus-within .chat-input { border-color: var(--gold); b
   body .mobile-header .lang-btn { padding-left: 7px; padding-right: 7px; }
   body .mobile-header .avatar-ring { width: 30px !important; height: 30px !important; }
 }
+
+/* No AI server (GitHub Pages only): hide subscriptions, quotas and AI settings */
+#tbcPricing, a[href="#tbcPricing"], #nybcTab-tbcPricing,
+[data-tab="supporter"], [data-jump="supporter"], #view-supporter, #chatQuotaPill,
+.side-supporter-card, #plans, #compare, a[href="#plans"], a[href="#compare"],
+#aiOptHybrid, #aiOptAi, .supporter-mini, .web-only-billing { display: none !important; }

@@ -14,7 +14,7 @@
 
   const EXTRA_UI = {
     ro: {
-      offlineNote: "Mod offline · din biblioteca locală (fără consum din limită)",
+      offlineNote: "Din biblioteca de texte",
       saveToJournal: "📓 Jurnal",
       savedToJournal: "✓ Salvat",
       jTitlePh: "Titlu (opțional)",
@@ -54,7 +54,7 @@
       backupInvalid: "Fișier backup invalid."
     },
     en: {
-      offlineNote: "Offline mode · local library (no quota used)",
+      offlineNote: "From the text library",
       saveToJournal: "📓 Journal",
       savedToJournal: "✓ Saved",
       jTitlePh: "Title (optional)",
@@ -94,7 +94,7 @@
       backupInvalid: "Invalid backup file."
     },
     de: {
-      offlineNote: "Offline-Modus · lokale Bibliothek (kein Kontingent verbraucht)",
+      offlineNote: "Aus der Textbibliothek",
       saveToJournal: "📓 Tagebuch",
       savedToJournal: "✓ Gespeichert",
       jTitlePh: "Titel (optional)",
@@ -242,8 +242,9 @@
     return location.protocol === "capacitor:" || location.protocol === "ionic:";
   }
 
+  const NO_AI = true; // GitHub Pages only: no AI server, answers come from the local library
   function canUseRemoteApi() {
-    return location.protocol.startsWith("http") || isNativeApp();
+    return !NO_AI && (location.protocol.startsWith("http") || isNativeApp());
   }
 
   if (isNativeApp()) {
@@ -1161,7 +1162,7 @@
           title: "\"Not your bible chat\" — Despre & Setări",
           sub: "Construit din pasiune, nu pentru bani — 20+ ani de consiliere umană & teologie fără dogmatism.",
           mTitle: "Construit din pasiune & 20+ ani de consiliere umană",
-          mDesc: "\"Not your bible chat\" a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
+          mDesc: "\"Not your bible chat\" a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chatul din bibliotecă, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
         },
         en: {
           nav: "Community",
@@ -1689,11 +1690,11 @@
     const el = byId("chatSafetyNotice");
     if (!el) return;
     if (lang === "ro") {
-      el.innerHTML = 'AI-ul poate greși · Nu este psihoterapie sau act medical · Ajutor de criză: <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (RO/UE)</a> · <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (SUA/CA)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>';
+      el.innerHTML = 'Răspunsuri din bibliotecă, nu de la un AI · Nu este psihoterapie sau act medical · Ajutor de criză: <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (RO/UE)</a> · <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (SUA/CA)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>';
     } else if (lang === "de") {
-      el.innerHTML = 'KI kann Fehler machen · Keine Psychotherapie · Krisenhilfe: <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU)</a> · <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a>';
+      el.innerHTML = 'Antworten aus der Bibliothek, nicht von einer KI · Keine Psychotherapie · Krisenhilfe: <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU)</a> · <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a>';
     } else {
-      el.innerHTML = 'AI can make mistakes · Not psychotherapy or medical care · Crisis help: <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU/RO)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>';
+      el.innerHTML = 'Answers come from a library, not an AI · Not psychotherapy or medical care · Crisis help: <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU/RO)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>';
     }
   }
 
