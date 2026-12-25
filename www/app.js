@@ -403,7 +403,7 @@
   let adminPassword = store.get("nybc_admin_pass", "");
   let adminUnlocked = false;
   let adminBackend = "netlify"; // "netlify" | "github"
-  const GH_REPO = "draghiciu75-svg/not-your-bible-chat";
+  const GH_REPO = "not-your-church-org/not-your-bible-chat";
   const GH_CONTENT_PATH = "www/cloud-content.json";
   let adminConfig = { aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, supporterCodes: [] };
 
@@ -800,7 +800,7 @@
     ctx.fillText("20+ YRS COUNSELING · 5 LEI / 1 € / 1 $", 100, 1236);
     ctx.fillStyle = "rgba(255,255,255,0.65)";
     ctx.font = "500 22px monospace";
-    ctx.fillText("draghiciu75-svg.github.io/not-your-bible-chat", 100, 1272);
+    ctx.fillText("not-your-church-org.github.io/not-your-bible-chat", 100, 1272);
 
     const link = document.createElement("a");
     link.download = "not-your-bible-chat-story.png";
