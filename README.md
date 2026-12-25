@@ -99,7 +99,7 @@ Bible Chat a crescut cu marketing plătit masiv; tu pornești de la zero. Ordine
 4. Abia după ce vezi conversie reală (câți din 100 de vizitatori ating limita și plătesc), testează reclame plătite.
 
 ## Legătura cu site-ul (pâlnia de trafic)
-Site-ul „What Remains Sacred” trimite vizitatorii în chat cu linkuri de forma:
+Site-ul „Not Your Church” trimite vizitatorii în chat cu linkuri de forma:
 `https://not-your-bible-chat.netlify.app/?topic=hurt&lang=ro`
 - `topic`: `doubt`, `hurt`, `hell`, `psalm`, `pray` → chatul se deschide și trimite automat prima întrebare (doar dacă utilizatorul nu are deja o conversație).
 - `lang`: `en`, `ro`, `de`.

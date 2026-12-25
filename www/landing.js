@@ -719,7 +719,7 @@
       f4Bullets: [
         "Jurnal privat salvat local pe telefon — nimeni altcineva nu îl citește",
         "Întrebări blânde de reflecție zilnică pentru claritate emoțională",
-        "Opțiune reală de conversație umană 1-la-1 prin \"What Remains Sacred\""
+        "Opțiune reală de conversație umană 1-la-1 prin \"Not Your Church\""
       ],
       breathLabel: "🌬️ Exercițiu calm 60s inclus · + Audio",
       breathBtn: "Deschide →",
@@ -812,7 +812,7 @@
       f4Bullets: [
         "100% private offline journal stored locally on your device",
         "Gentle reflection prompts for emotional clarity",
-        "Optional real human 1-on-1 talks via \"What Remains Sacred\""
+        "Optional real human 1-on-1 talks via \"Not Your Church\""
       ],
       breathLabel: "🌬️ 60s calming breath included · + Audio",
       breathBtn: "Open →",
@@ -905,7 +905,7 @@
       f4Bullets: [
         "100 % privates Offline-Journal — bleibt nur auf deinem Gerät",
         "Sanfte Reflexionsfragen für innere Klarheit",
-        "Optional echte 1:1-Gespräche über \"What Remains Sacred\""
+        "Optional echte 1:1-Gespräche über \"Not Your Church\""
       ],
       breathLabel: "🌬️ 60s Atemübung inklusive · + Audio",
       breathBtn: "Öffnen →",
@@ -1359,7 +1359,7 @@
     if (!track) return;
     const full = getFullDict();
     const items = (full && full.dynamic && full.dynamic.marqueeItems) || [
-      "✦ Fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"What Remains Sacred\""
+      "✦ Fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"Not Your Church\""
     ];
     const doubled = items.concat(items, items, items);
     track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${escHtml(txt)}</span>`).join("");
