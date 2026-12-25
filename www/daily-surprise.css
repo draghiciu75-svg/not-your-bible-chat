@@ -253,3 +253,5 @@
     animation: none !important;
   }
 }
+
+.daily-surprise-fab[hidden]{display:none!important}

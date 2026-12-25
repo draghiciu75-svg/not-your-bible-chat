@@ -65,12 +65,17 @@
     return ((day % len) + len) % len;
   }
 
+  // Entries still holding the [placeholder] text are never shown.
+  function isReal(item) {
+    return Boolean(item && item.text && !String(item.text).trim().startsWith("["));
+  }
+
   function pickEntry(list) {
     if (!Array.isArray(list) || list.length === 0) return null;
     const today = todayKey();
     const exact = list.find((item) => item && item.date === today);
-    if (exact) return exact;
-    const valid = list.filter((item) => item && (item.title || item.text));
+    if (isReal(exact)) return exact;
+    const valid = list.filter((item) => isReal(item));
     if (valid.length === 0) return null;
     return valid[dayOfYearIndex(valid.length)];
   }
@@ -187,18 +192,15 @@
     const tomorrow = document.createElement("span");
     tomorrow.textContent = t.tomorrow;
     footer.appendChild(tomorrow);
-    if (editUrl) {
-      const editLink = document.createElement("a");
-      editLink.href = editUrl;
-      editLink.target = "_blank";
-      editLink.rel = "noopener noreferrer";
-      editLink.textContent = t.edit;
-      footer.appendChild(editLink);
-    }
 
     modal.append(confetti, closeBtn, badge, dateEl, wrapped, revealed, footer);
     backdrop.appendChild(modal);
+    fab.hidden = true;
     document.body.append(fab, backdrop);
+    fetch(dataUrl, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((json) => { fab.hidden = !pickEntry(json); })
+      .catch(() => {});
 
     let loadedEntry = null;
     let loadPromise = null;
