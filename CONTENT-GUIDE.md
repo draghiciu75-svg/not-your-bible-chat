@@ -21,7 +21,7 @@ Acest ghid arată exact **unde** și **cum** poți adăuga sau modifica conținu
 
 ## 1. Cel mai ușor: Admin Studio (publicare live, fără editare de fișiere)
 
-1. Deschide aplicația: `https://draghiciu75-svg.github.io/not-your-bible-chat/?app=1`
+1. Deschide aplicația: `https://not-your-church-org.github.io/not-your-bible-chat/?app=1`
 2. Intră în meniul **Admin Studio**.
 3. Introdu fie:
    - un **GitHub Personal Access Token** (`ghp_...` / `github_pat_...`) pentru publicare direct în repository, **sau**

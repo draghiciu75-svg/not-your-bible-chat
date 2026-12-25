@@ -227,7 +227,7 @@
   let cloudQas = [];
   let cloudPlans = [];
   const DEFAULT_API_BASE = "https://not-your-bible-chat.netlify.app";
-  const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
+  const GH_CLOUD_JSON = "https://not-your-church-org.github.io/not-your-bible-chat/cloud-content.json";
   const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
   // Optional: paste your Formspree URL (e.g. "https://formspree.io/f/xxxxxxx") to switch from Web3Forms
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";

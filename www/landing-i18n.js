@@ -147,7 +147,7 @@
       },
       faq: {
         q1: "Cum diferă \"Not your bible chat\" de aplicațiile clasice de Bible Chat?",
-        a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
+        a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://not-your-church-org.github.io/not-your-church-en/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Pot folosi aplicația gratuit?",
         a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat sunt gratuite mereu, fără reclame.",
         q3: "Cum funcționează perioada de probă de 7 zile și anularea?",
@@ -374,7 +374,7 @@
       },
       faq: {
         q1: "How is \"Not your bible chat\" different from mainstream Bible Chat apps?",
-        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
+        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://not-your-church-org.github.io/not-your-church-en/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Can I use the app for free?",
         a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, and private journal are always free — with zero ads.",
         q3: "How do the 7-day free trial and cancellation work?",
@@ -601,7 +601,7 @@
       },
       faq: {
         q1: "Wie unterscheidet sich \"Not your bible chat\" von klassischen Bible-Chat-Apps?",
-        a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
+        a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://not-your-church-org.github.io/not-your-church-en/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Kann ich die App kostenlos nutzen?",
         a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch sind dauerhaft kostenlos — ohne Werbung.",
         q3: "Wie funktionieren die 7 Tage gratis und die Kündigung?",

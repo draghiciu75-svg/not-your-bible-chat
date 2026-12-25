@@ -3,7 +3,7 @@
 "use strict";
 
 const API = String(window.NYBC_API || "https://not-your-bible-chat.netlify.app").replace(/\/+$/, "");
-const SITE = "https://draghiciu75-svg.github.io/not-your-bible-chat";
+const SITE = "https://not-your-church-org.github.io/not-your-bible-chat";
 const FREE_DAILY = 5;
 const VERSION = "2.0.0";
 const KEY = "nybc_m2";

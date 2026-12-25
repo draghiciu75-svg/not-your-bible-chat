@@ -2491,7 +2491,7 @@ function renderProfile() {
     { label: "988", sub: "US & Canada (24/7)", href: "tel:988" },
     { label: "0800 111 0 111", sub: "DE · TelefonSeelsorge", href: "tel:08001110111" },
     { label: "findahelpline.com", sub: "Worldwide free lines", href: "https://findahelpline.com", ext: true },
-    { label: "“What Remains Sacred” ↗", sub: x.communitySub, href: "https://draghiciu75-svg.github.io/not-your-church/", ext: true },
+    { label: "“What Remains Sacred” ↗", sub: x.communitySub, href: "https://not-your-church-org.github.io/not-your-church-en/", ext: true },
   ];
   $("prHelpLinks").replaceChildren(...helpItems.map((h) => {
     const a = Object.assign(document.createElement("a"), { className: "help-link", href: h.href });
