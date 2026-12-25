@@ -1,8 +1,20 @@
 [
   {
-    "date": "2026-12-25",
-    "title": "[Adaugă titlul gândului de azi]",
-    "text": "[Înlocuiește acest text cu gândul tău pentru azi. Duplică acest bloc cu o altă dată YYYY-MM-DD pentru zilele următoare.]",
+    "date": "2026-12-26",
+    "title": "Liber la râs",
+    "text": "Isus a fost la o nuntă și a avut grijă să nu se termine vinul. E greu să-L acuzi că voia să strice atmosfera.",
+    "author": "Constantin Daniel Ziegler"
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Și lacrimile, și râsul",
+    "text": "„Isus plângea.” Versetul e scurt și nu cere scuze. Nici râsul tău nu trebuie să ceară. Credința are loc pentru amândouă, uneori în aceeași după-amiază.",
+    "author": "Constantin Daniel Ziegler"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Sara a râs prima",
+    "text": "Când a auzit că va avea un copil la bătrânețe, Sara a râs. Apoi a negat. Apoi fiul ei a primit numele Isaac, care vine de la „a râde”. Unele glume ale lui Dumnezeu cer răbdare.",
     "author": "Constantin Daniel Ziegler"
   }
 ]
