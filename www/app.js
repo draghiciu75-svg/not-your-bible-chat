@@ -1375,7 +1375,7 @@
 
     if (settings.geminiKey) {
       const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
-      const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of "Not your church"). Reply in ${langName} with sparkling humor, warm self-irony, playful sarcasm at rigid religious pomp (never cruel to people), radical tolerance, optimism, and honest historical Bible context.`;
+      const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of "What Remains Sacred"). Reply in ${langName} with sparkling humor, warm self-irony, playful sarcasm at rigid religious pomp (never cruel to people), radical tolerance, optimism, and honest historical Bible context.`;
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
       const res = await fetch(endpoint, {
         method: "POST",

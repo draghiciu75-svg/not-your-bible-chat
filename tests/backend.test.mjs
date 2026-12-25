@@ -595,7 +595,7 @@ test("pagini legale public/: trilingve RO/EN/DE cu sincronizare cloud și subpro
   assert.match(terms, /0800 111 0 111/);
 });
 
-test("Not your church integration: deep-links (church_hurt/hell_fear/prayer_mute/confusing_verse), Oracle, Certificat & Eco Candle", async () => {
+test("What Remains Sacred integration: deep-links (church_hurt/hell_fear/prayer_mute/confusing_verse), Oracle, Certificat & Eco Candle", async () => {
   const fs = await import("node:fs");
   const data = await import("../public/dashboard-data.js");
   assert.ok(Array.isArray(data.ORACLE_THOUGHTS) && data.ORACLE_THOUGHTS.length >= 8);

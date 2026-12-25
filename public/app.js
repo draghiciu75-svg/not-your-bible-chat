@@ -59,7 +59,7 @@ const T = {
     certRankLbl: "Honorary title",
     certPng: "Download PNG",
     certShare: "Copy Stories text",
-    certIssuedBy: "Issued by Not Your Bible Chat · “Not Your Church”",
+    certIssuedBy: "Issued by Not Your Bible Chat · “What Remains Sacred”",
     certPngSaved: "Certificate PNG downloaded ✓",
     communitySub: "Human community & 1-on-1 sessions",
     exSearch: "Search verses, books, or topics…", all: "All", noResults: "Nothing found. Try another keyword.",
@@ -154,7 +154,7 @@ const T = {
     certRankLbl: "Titlu onorific",
     certPng: "Descarcă PNG",
     certShare: "Copiază text Stories",
-    certIssuedBy: "Emis de Not Your Bible Chat · “Not Your Church”",
+    certIssuedBy: "Emis de Not Your Bible Chat · “What Remains Sacred”",
     certPngSaved: "Certificatul PNG a fost descărcat ✓",
     communitySub: "Comunitate umană & sesiuni 1-la-1",
     exSearch: "Caută versete, cărți sau teme…", all: "Toate", noResults: "Nimic găsit. Încearcă alt cuvânt.",
@@ -249,7 +249,7 @@ const T = {
     certRankLbl: "Ehrentitel",
     certPng: "PNG herunterladen",
     certShare: "Text für Stories kopieren",
-    certIssuedBy: "Ausgestellt von Not Your Bible Chat · “Not Your Church”",
+    certIssuedBy: "Ausgestellt von Not Your Bible Chat · “What Remains Sacred”",
     certPngSaved: "Zertifikat als PNG gespeichert ✓",
     communitySub: "Echte Community & 1-zu-1-Gespräche",
     exSearch: "Verse, Bücher oder Themen suchen…", all: "Alle", noResults: "Nichts gefunden. Versuche ein anderes Wort.",
@@ -2491,7 +2491,7 @@ function renderProfile() {
     { label: "988", sub: "US & Canada (24/7)", href: "tel:988" },
     { label: "0800 111 0 111", sub: "DE · TelefonSeelsorge", href: "tel:08001110111" },
     { label: "findahelpline.com", sub: "Worldwide free lines", href: "https://findahelpline.com", ext: true },
-    { label: "“Not your church” ↗", sub: x.communitySub, href: "https://draghiciu75-svg.github.io/not-your-church/", ext: true },
+    { label: "“What Remains Sacred” ↗", sub: x.communitySub, href: "https://draghiciu75-svg.github.io/not-your-church/", ext: true },
   ];
   $("prHelpLinks").replaceChildren(...helpItems.map((h) => {
     const a = Object.assign(document.createElement("a"), { className: "help-link", href: h.href });

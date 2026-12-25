@@ -82,7 +82,7 @@
         quizCorrect: "✓ Corect! Ioan 11:35 — «Isus plângea.» Cel mai uman verset din Biblie.",
         quizWrong: "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.",
         f3t: "Un om real în spate — nu doar un algoritm",
-        f3pHtml: "Fiecare reflecție și fiecare ton din aplicație poartă amprenta lui <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere). Fără vinovăție, fără presiune și cu legătură directă la comunitatea \"Not your church\".",
+        f3pHtml: "Fiecare reflecție și fiecare ton din aplicație poartă amprenta lui <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere). Fără vinovăție, fără presiune și cu legătură directă la comunitatea \"What Remains Sacred\".",
         f3quote: "„Aici râdem de rigiditate și luăm oamenii în serios.”"
       },
       carousel: [
@@ -147,7 +147,7 @@
       },
       faq: {
         q1: "Cum diferă \"Not your bible chat\" de aplicațiile clasice de Bible Chat?",
-        a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Pot folosi aplicația gratuit?",
         a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat sunt gratuite mereu, fără reclame.",
         q3: "Cum funcționează perioada de probă de 7 zile și anularea?",
@@ -219,7 +219,7 @@
           "✦ \"Not your bible chat\"",
           "✦ RO · EN · DE",
           "✦ Creat de Constantin Ziegler (20+ ani)",
-          "✦ \"Not your church\""
+          "✦ \"What Remains Sacred\""
         ],
         hubMoods: {
           anxious: "Respiră 4s inspir · 6s expir. „Nu vă îngrijorați de ziua de mâine.” (Matei 6:34) — azi ajunge doar pasul de azi.",
@@ -309,7 +309,7 @@
         quizCorrect: "✓ Correct! John 11:35 — “Jesus wept.” The most human verse in the Bible.",
         quizWrong: "Close! Hint: it’s from the Gospel of John, chapter 11.",
         f3t: "A real human behind it — not just an algorithm",
-        f3pHtml: "Every reflection and conversation voice carries the craft of <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years of counseling). Zero guilt, zero pressure, and directly connected to the \"Not your church\" community.",
+        f3pHtml: "Every reflection and conversation voice carries the craft of <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years of counseling). Zero guilt, zero pressure, and directly connected to the \"What Remains Sacred\" community.",
         f3quote: "“Here we laugh at rigidity and take people seriously.”"
       },
       carousel: [
@@ -374,7 +374,7 @@
       },
       faq: {
         q1: "How is \"Not your bible chat\" different from mainstream Bible Chat apps?",
-        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Can I use the app for free?",
         a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, and private journal are always free — with zero ads.",
         q3: "How do the 7-day free trial and cancellation work?",
@@ -446,7 +446,7 @@
           "✦ \"Not your bible chat\"",
           "✦ EN · RO · DE",
           "✦ Crafted by Constantin Ziegler (20+ yrs)",
-          "✦ \"Not your church\""
+          "✦ \"What Remains Sacred\""
         ],
         hubMoods: {
           anxious: "Breathe 4s in · 6s out. “Do not worry about tomorrow.” (Matthew 6:34) — today only asks for today’s step.",
@@ -536,7 +536,7 @@
         quizCorrect: "✓ Richtig! Johannes 11,35 — „Jesus weinte.“ Der menschlichste Vers der Bibel.",
         quizWrong: "Fast! Hinweis: Er steht im Johannesevangelium, Kapitel 11.",
         f3t: "Ein echter Mensch dahinter — nicht nur ein Algorithmus",
-        f3pHtml: "Jeder Impuls und jeder Gesprächston trägt die Handschrift von <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung). Ohne Schuldgefühle, ohne Druck und direkt verbunden mit der Community \"Not your church\".",
+        f3pHtml: "Jeder Impuls und jeder Gesprächston trägt die Handschrift von <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung). Ohne Schuldgefühle, ohne Druck und direkt verbunden mit der Community \"What Remains Sacred\".",
         f3quote: "„Hier lachen wir über Starrheit und nehmen Menschen ernst.“"
       },
       carousel: [
@@ -601,7 +601,7 @@
       },
       faq: {
         q1: "Wie unterscheidet sich \"Not your bible chat\" von klassischen Bible-Chat-Apps?",
-        a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Kann ich die App kostenlos nutzen?",
         a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch sind dauerhaft kostenlos — ohne Werbung.",
         q3: "Wie funktionieren die 7 Tage gratis und die Kündigung?",
@@ -673,7 +673,7 @@
           "✦ \"Not your bible chat\"",
           "✦ DE · EN · RO",
           "✦ Von Constantin Ziegler (20+ Jahre)",
-          "✦ \"Not your church\""
+          "✦ \"What Remains Sacred\""
         ],
         hubMoods: {
           anxious: "Atme 4s ein · 6s aus. „Sorgt nicht für morgen.“ (Matthäus 6,34) — heute zählt nur der eine Schritt heute.",
