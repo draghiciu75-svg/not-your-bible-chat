@@ -1,0 +1,255 @@
+/* Daily Surprise Card ("Gândul Zilei" / "Thought of the Day") — Lidl/Kaufland Advent style */
+.daily-surprise-fab {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #142d27 0%, #23473d 100%);
+  color: #fffdf5;
+  font: 700 0.86rem/1 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: 0 14px 32px rgba(10, 26, 22, 0.34);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.daily-surprise-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(10, 26, 22, 0.42);
+}
+.daily-surprise-fab:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+}
+.daily-surprise-fab-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.daily-surprise-dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #142d27;
+  font: 800 0.72rem/20px sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 2px #fffdf5;
+}
+.daily-surprise-fab.is-unread::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(251, 191, 36, 0.7);
+  animation: ds-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ds-pulse {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+.ds-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(9, 24, 20, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.ds-backdrop[hidden] {
+  display: none !important;
+}
+.ds-modal {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: linear-gradient(165deg, #fffdf7 0%, #fff4db 100%);
+  color: #142d27;
+  padding: 28px 26px 22px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+.ds-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 45, 39, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: #142d27;
+  font: 700 1rem/1 sans-serif;
+  cursor: pointer;
+}
+.ds-close:hover {
+  background: #fff;
+}
+.ds-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font: 800 0.72rem/1 sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ds-date {
+  margin: 0 0 18px;
+  font-size: 0.85rem;
+  color: #5b6862;
+  font-weight: 600;
+}
+
+.ds-wrapped {
+  padding: 26px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #142d27 0%, #23473d 60%, #1c3a32 100%);
+  color: #fffdf5;
+  border: 1px dashed rgba(251, 191, 36, 0.65);
+  position: relative;
+  overflow: hidden;
+}
+.ds-wrapped-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  display: block;
+}
+.ds-wrapped-title {
+  margin: 0 0 8px;
+  font: 700 1.25rem/1.25 "Fraunces", Georgia, serif;
+  color: #fde68a;
+}
+.ds-wrapped-sub {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: rgba(255, 253, 245, 0.82);
+}
+.ds-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #142d27;
+  font: 800 0.92rem/1 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ds-reveal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45);
+}
+
+.ds-revealed {
+  text-align: left;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 45, 39, 0.12);
+  box-shadow: 0 8px 24px rgba(20, 45, 39, 0.08);
+  animation: ds-unfold 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ds-unfold {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ds-revealed-title {
+  margin: 0 0 10px;
+  font: 700 1.28rem/1.3 "Fraunces", Georgia, serif;
+  color: #142d27;
+}
+.ds-revealed-text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #36453f;
+  white-space: pre-line;
+}
+.ds-revealed-author {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.ds-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 45, 39, 0.12);
+  font-size: 0.78rem;
+  color: #5b6862;
+}
+.ds-footer a {
+  color: #142d27;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ds-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ds-confetti i {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: ds-burst 0.9s ease-out forwards;
+}
+@keyframes ds-burst {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); }
+}
+
+@media (max-width: 600px) {
+  .daily-surprise-fab {
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+  .ds-modal {
+    padding: 24px 18px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-surprise-fab.is-unread::after,
+  .ds-revealed,
+  .ds-confetti i {
+    animation: none !important;
+  }
+}

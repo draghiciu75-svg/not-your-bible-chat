@@ -1736,5 +1736,15 @@
   } else { els.forEach(el => el.classList.add('visible')); }
 })();
 </script>
+  <link rel="stylesheet" href="./daily-surprise.css?v=20261225-1" />
+  <script>
+    window.DAILY_SURPRISE_CONFIG = {
+      lang: "ro",
+      dataUrl: "./gandul-zilei.json",
+      storageKey: "nybc_daily_surprise_v1",
+      editUrl: "https://github.com/not-your-church-org/not-your-bible-chat/edit/main/www/gandul-zilei.json"
+    };
+  </script>
+  <script src="./daily-surprise.js?v=20261225-1" defer></script>
 </body>
 </html>
