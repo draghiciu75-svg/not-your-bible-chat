@@ -638,7 +638,7 @@ test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și link
   assert.match(styles, /\.admin-nav-hidden\s*\{/);
   assert.match(styles, /\.cycle-btn\.active\s*\{/);
   assert.match(idx, /tbc-hero-platforms/);
-  assert.match(idx, /id="btnFounderAdminLink"/);
+  assert.doesNotMatch(idx, /id="btnFounderAdminLink"/);
 });
 
 test("public/ 1-5 upgrades: offline chat fallback, journal categories/title, custom verses, live quiz, characters slot & sync", async () => {
